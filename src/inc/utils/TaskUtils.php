@@ -1082,26 +1082,21 @@ class TaskUtils {
    * @throws Exception
    */
   private static function getCandidateTasks(Agent $agent, array $accessGroups, TaskWrapper $taskWrapper): array {
-    $totalAssignments = 0;
     $candidateTasks = [];
+    
+    // no task of this wrapper can be a candidate if the wrapper limit is already reached by other agents
+    if (self::isWrapperSaturatedByOtherAgents($taskWrapper, $agent)) {
+      return [];
+    }
     
     // load assigned tasks for this TaskWrapper
     $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=");
     $oF = new OrderFilter(Task::PRIORITY, "DESC");
     $tasks = Factory::getTaskFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
     foreach ($tasks as $task) {
-      // count number of other agents already working on the task,
-      // no tasks can be candidates if limit is already reached
-      $totalAssignments += self::numberOfOtherAssignedAgents($task, $agent);
-      if ($taskWrapper->getMaxAgents() > 0 && $totalAssignments >= $taskWrapper->getMaxAgents()) {
-        return [];
-      }
-      
       // check if it's a small task or maxAgents limits the number of assignments
-      if ($task->getIsSmall() == 1 || $task->getMaxAgents() > 0) {
-        if (self::isSaturatedByOtherAgents($task, $agent)) {
-          continue;
-        }
+      if (self::isTaskSaturatedByOtherAgents($task, $agent)) {
+        continue;
       }
       
       // check if a task suits to this agent
@@ -1475,17 +1470,65 @@ class TaskUtils {
   
   /**
    * Check if a task already has enough agents - apart from given agent - working on it,
-   * with respect to the 'maxAgents' configuration
+   * with respect to the 'maxAgents' configuration of the task itself and of its TaskWrapper
+   * (the latter is the limit set on a supertask).
    *
    * @param Task $task
    * @param Agent $agent
-   * @return boolean true if maxAgents != 0 and number of assigned agents >= maxAgents, false otherwise
+   * @return boolean true if the task or its TaskWrapper is saturated by other agents, false otherwise
    * @throws Exception
    */
   public static function isSaturatedByOtherAgents(Task $task, Agent $agent): bool {
+    if (self::isTaskSaturatedByOtherAgents($task, $agent)) {
+      return true;
+    }
+    $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
+    return $taskWrapper !== null && self::isWrapperSaturatedByOtherAgents($taskWrapper, $agent);
+  }
+  
+  /**
+   * Check if a task already has enough agents - apart from given agent - working on it,
+   * with respect to the 'isSmall' and 'maxAgents' configuration of the task only.
+   *
+   * @param Task $task
+   * @param Agent $agent
+   * @return boolean true if the task is small and has another agent, or maxAgents > 0 and number of other assigned agents >= maxAgents
+   * @throws Exception
+   */
+  private static function isTaskSaturatedByOtherAgents(Task $task, Agent $agent): bool {
+    if ($task->getIsSmall() != 1 && $task->getMaxAgents() <= 0) {
+      return false; // no limit configured, avoid the query
+    }
     $numAssignments = self::numberOfOtherAssignedAgents($task, $agent);
     return ($task->getIsSmall() == 1 && $numAssignments > 0) || // at least one agent is already assigned here
       ($task->getMaxAgents() > 0 && $numAssignments >= $task->getMaxAgents()); // at least maxAgents agents are already assigned
+  }
+  
+  /**
+   * Check if a TaskWrapper already has enough agents - apart from given agent - working on any of its tasks,
+   * with respect to the 'maxAgents' configuration of the TaskWrapper.
+   *
+   * Agents already working on a task of the wrapper are counted here as well, so an agent running on a
+   * supertask whose limit is reached (e.g. because the limit was lowered) is released again.
+   *
+   * @param TaskWrapper $taskWrapper
+   * @param Agent $agent
+   * @return boolean true if maxAgents > 0 and number of other agents assigned to tasks of the wrapper >= maxAgents
+   * @throws Exception
+   */
+  public static function isWrapperSaturatedByOtherAgents(TaskWrapper $taskWrapper, Agent $agent): bool {
+    if ($taskWrapper->getMaxAgents() <= 0) {
+      return false; // no wrapper limit configured
+    }
+    $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=");
+    $taskIds = Util::arrayOfIds(Factory::getTaskFactory()->filter([Factory::FILTER => $qF]));
+    if (empty($taskIds)) {
+      return false;
+    }
+    $qF1 = new ContainFilter(Assignment::TASK_ID, $taskIds);
+    $qF2 = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), "<>");
+    $numAssignments = Factory::getAssignmentFactory()->countFilter([Factory::FILTER => [$qF1, $qF2]]);
+    return $numAssignments >= $taskWrapper->getMaxAgents();
   }
   
   /**

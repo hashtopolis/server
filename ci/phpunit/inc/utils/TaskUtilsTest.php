@@ -5,12 +5,16 @@ namespace Hashtopolis\inc\utils;
 use Exception;
 
 use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\models\AccessGroupAgent;
+use Hashtopolis\dba\models\Agent;
+use Hashtopolis\dba\models\Assignment;
 use Hashtopolis\dba\models\Chunk;
 use Hashtopolis\dba\models\CrackerBinaryHashtype;
 use Hashtopolis\dba\models\Hashlist;
 use Hashtopolis\dba\models\Task;
 use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\inc\apiv2\error\HttpError;
+use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\TestBase;
 
 
@@ -468,5 +472,139 @@ final class TaskUtilsTest extends TestBase {
 
     $this->assertStringNotContainsString("--hex-salt", $task->getAttackCmd());
     $this->assertStringContainsString("#HL# -a3 ?l?l?l?l", $task->getAttackCmd());
+  }
+
+  /**
+   * Creates a supertask wrapper with the given maxAgents containing a high and a low priority
+   * subtask without own limits, plus three agents which have access to it.
+   *
+   * @throws Exception
+   */
+  private function createSupertaskFixtures(int $wrapperMaxAgents): array {
+    $accessGroup = $this->createAccessGroup("phpunitSupertask");
+    $hashlist = $this->createHashlist($accessGroup, $this->createHashType());
+    $taskWrapper = $this->createTaskWrapper($accessGroup, $hashlist, DTaskTypes::SUPERTASK);
+    $taskWrapper = Factory::getTaskWrapperFactory()->mset($taskWrapper, [TaskWrapper::MAX_AGENTS => $wrapperMaxAgents]);
+    $crackerBinaryType = $this->createCrackerBinaryType();
+    $crackerBinary = $this->createCrackerBinary($crackerBinaryType, $accessGroup->getId());
+    
+    $high = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
+    $high = Factory::getTaskFactory()->mset($high, [Task::PRIORITY => 10, Task::MAX_AGENTS => 0]);
+    $low = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
+    $low = Factory::getTaskFactory()->mset($low, [Task::PRIORITY => 5, Task::MAX_AGENTS => 0]);
+    
+    $agents = [];
+    foreach (["a", "b", "c"] as $name) {
+      $agent = $this->createAgent("phpunitSupertask_" . $name);
+      $this->createDatabaseObject(Factory::getAccessGroupAgentFactory(), new AccessGroupAgent(null, $accessGroup->getId(), $agent->getId()));
+      $agents[$name] = $agent;
+    }
+    return ["taskWrapper" => $taskWrapper, "high" => $high, "low" => $low, "agents" => $agents];
+  }
+  
+  /**
+   * @throws Exception
+   */
+  private function assign(Task $task, Agent $agent): void {
+    $this->createDatabaseObject(Factory::getAssignmentFactory(), new Assignment(null, $task->getId(), $agent->getId(), '0'));
+  }
+  
+  /**
+   * @return int[] ids of the tasks of the given wrapper the agent would get offered
+   * @throws Exception
+   */
+  private function candidateTaskIds(Agent $agent, TaskWrapper $taskWrapper): array {
+    $tasks = array_filter(TaskUtils::getBestTask($agent, true), fn(Task $t) => $t->getTaskWrapperId() == $taskWrapper->getId());
+    return array_values(array_map(fn(Task $t) => $t->getId(), $tasks));
+  }
+  
+  /**
+   * The supertask limit counts agents on all subtasks of the wrapper, not only on the task itself.
+   *
+   * @return void
+   * @throws Exception
+   */
+  public function testIsSaturatedByOtherAgentsRespectsSupertaskLimit(): void {
+    $f = $this->createSupertaskFixtures(2);
+    $this->assign($f["low"], $f["agents"]["a"]);
+    
+    // one of two slots used: nobody is saturated yet
+    $this->assertFalse(TaskUtils::isSaturatedByOtherAgents($f["high"], $f["agents"]["b"]));
+    $this->assertFalse(TaskUtils::isWrapperSaturatedByOtherAgents($f["taskWrapper"], $f["agents"]["b"]));
+    
+    $this->assign($f["high"], $f["agents"]["b"]);
+    
+    // both slots used by a and b: a third agent is rejected on either subtask ...
+    $this->assertTrue(TaskUtils::isSaturatedByOtherAgents($f["high"], $f["agents"]["c"]));
+    $this->assertTrue(TaskUtils::isSaturatedByOtherAgents($f["low"], $f["agents"]["c"]));
+    // ... while the assigned agents do not count themselves
+    $this->assertFalse(TaskUtils::isSaturatedByOtherAgents($f["high"], $f["agents"]["b"]));
+    $this->assertFalse(TaskUtils::isSaturatedByOtherAgents($f["low"], $f["agents"]["a"]));
+  }
+  
+  /**
+   * An agent which is already running on a supertask is released when the supertask limit is lowered.
+   *
+   * @return void
+   * @throws Exception
+   */
+  public function testIsSaturatedByOtherAgentsReleasesRunningAgentWhenSupertaskLimitLowered(): void {
+    $f = $this->createSupertaskFixtures(2);
+    $this->assign($f["low"], $f["agents"]["a"]);
+    $this->assign($f["high"], $f["agents"]["b"]);
+    $this->assertFalse(TaskUtils::isSaturatedByOtherAgents($f["high"], $f["agents"]["b"]));
+    
+    Factory::getTaskWrapperFactory()->mset($f["taskWrapper"], [TaskWrapper::MAX_AGENTS => 1]);
+    
+    $this->assertTrue(TaskUtils::isSaturatedByOtherAgents($f["high"], $f["agents"]["b"]));
+  }
+  
+  /**
+   * A supertask limit of 0 means unlimited.
+   *
+   * @return void
+   * @throws Exception
+   */
+  public function testIsSaturatedByOtherAgentsSupertaskWithoutLimit(): void {
+    $f = $this->createSupertaskFixtures(0);
+    $this->assign($f["low"], $f["agents"]["a"]);
+    $this->assign($f["high"], $f["agents"]["b"]);
+    
+    $this->assertFalse(TaskUtils::isWrapperSaturatedByOtherAgents($f["taskWrapper"], $f["agents"]["c"]));
+    $this->assertFalse(TaskUtils::isSaturatedByOtherAgents($f["high"], $f["agents"]["c"]));
+  }
+  
+  /**
+   * The task's own maxAgents is still enforced next to the supertask limit.
+   *
+   * @return void
+   * @throws Exception
+   */
+  public function testIsSaturatedByOtherAgentsStillRespectsTaskLimit(): void {
+    $f = $this->createSupertaskFixtures(0);
+    $f["high"] = Factory::getTaskFactory()->mset($f["high"], [Task::MAX_AGENTS => 1]);
+    $this->assign($f["high"], $f["agents"]["a"]);
+    
+    $this->assertTrue(TaskUtils::isSaturatedByOtherAgents($f["high"], $f["agents"]["b"]));
+    $this->assertFalse(TaskUtils::isSaturatedByOtherAgents($f["low"], $f["agents"]["b"]));
+  }
+  
+  /**
+   * When the supertask limit is reached by an agent on a low priority subtask, the higher priority
+   * subtask must not be offered to another agent either.
+   *
+   * @return void
+   * @throws Exception
+   */
+  public function testGetBestTaskRespectsSupertaskLimitAcrossSubtasks(): void {
+    $f = $this->createSupertaskFixtures(1);
+    
+    $this->assertEquals([$f["high"]->getId(), $f["low"]->getId()], $this->candidateTaskIds($f["agents"]["b"], $f["taskWrapper"]));
+    
+    $this->assign($f["low"], $f["agents"]["a"]);
+    
+    $this->assertEquals([], $this->candidateTaskIds($f["agents"]["b"], $f["taskWrapper"]));
+    // the agent occupying the slot still gets the supertask offered
+    $this->assertEquals([$f["high"]->getId(), $f["low"]->getId()], $this->candidateTaskIds($f["agents"]["a"], $f["taskWrapper"]));
   }
 }
