@@ -1520,14 +1520,10 @@ class TaskUtils {
     if ($taskWrapper->getMaxAgents() <= 0) {
       return false; // no wrapper limit configured
     }
-    $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=");
-    $taskIds = Util::arrayOfIds(Factory::getTaskFactory()->filter([Factory::FILTER => $qF]));
-    if (empty($taskIds)) {
-      return false;
-    }
-    $qF1 = new ContainFilter(Assignment::TASK_ID, $taskIds);
+    $qF1 = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=", Factory::getTaskFactory());
     $qF2 = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), "<>");
-    $numAssignments = Factory::getAssignmentFactory()->countFilter([Factory::FILTER => [$qF1, $qF2]]);
+    $jF  = new JoinFilter(Factory::getTaskFactory(), Assignment::TASK_ID, Task::TASK_ID);
+    $numAssignments = Factory::getAssignmentFactory()->countFilter([Factory::FILTER => [$qF1, $qF2], Factory::JOIN => $jF]);
     return $numAssignments >= $taskWrapper->getMaxAgents();
   }
   
