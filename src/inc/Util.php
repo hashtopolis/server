@@ -62,6 +62,13 @@ use SplFileObject;
 class Util {
   /** grace period in seconds before an expired TUS upload is reclaimed */
   const TUS_EXPIRY_GRACE = 300;
+  const MAGIC_BYTES_FILE_GZIP = "\x1F\x8B\x08";
+  const MAGIC_BYTES_FILE_XZ = "\xFD\x37\x7A\x58\x5A\x00";
+  const MAGIC_BYTES_FILE_ZSTD = "\x28\xB5\x2F\xFD";
+  const MAGIC_BYTES_FILE_SKIPPABLE = "\xF0\x50\x2A\x4D\x18";
+  const MAGIC_BYTES_COUNT_FILE_GZIP = 3;
+  const MAGIC_BYTES_COUNT_FILE_XZ = 4;
+  const MAGIC_BYTES_COUNT_FILE_ZSTD = 4;
   
   /**
    * Determines the file extension of the given file name (based on the last dot).
@@ -790,36 +797,72 @@ class Util {
     }
     // find out what a prettier solution for this would be, as opposed to setting the max execution time to an arbitrary two hours
     ini_set('max_execution_time', '7200');
-    if (str_ends_with($file, '.gz')) {
-      // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
-      $raw = @fopen($file, 'rb');
-      if ($raw === false) {
-        return -1;
-      }
-      $magic = fread($raw, 2);
-      fclose($raw);
-      if ($magic !== "\x1f\x8b") {
-        return -1;
-      }
-      $handle = @fopen('compress.zlib://' . $file, 'rb');
-      if ($handle === false) {
-        return -1;
-      }
-      $count = 0;
-      while (($line = @fgets($handle)) !== false) {
-        $count++;
-      }
-      if (!feof($handle)) {
-        fclose($handle);
-        return -1;
-      }
-      fclose($handle);
-      return $count;
+    
+    return match(true) {
+      Util::isCompressedFile($file, Util::MAGIC_BYTES_FILE_GZIP, Util::MAGIC_BYTES_COUNT_FILE_GZIP) =>  Util::fileLineCountForGzipFile($file),
+      default => Util::fileLineCountForDefaultCase($file)
+    };
+  }
+  
+  /**
+   * This counts the number of lines in a given gzip file
+   * @param $file string Filepath you want to get the size from
+   * @return int -1 if the file doesn't exist, else filesize
+   */
+  private static function fileLineCountForGzipFile(string $file): int {
+    // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
+    $handle = @fopen('compress.zlib://' . $file, 'rb');
+    if ($handle === false) {
+      return -1;
     }
+    $count = 0;
+    while (($line = @fgets($handle)) !== false) {
+      $count++;
+    }
+    if (!feof($handle)) {
+      fclose($handle);
+      return -1;
+    }
+    fclose($handle);
+    
+    return $count;
+  }
+  
+  /**
+   * This counts the number of lines in a given file for default case
+   * @param $file string Filepath you want to get the size from
+   * @return int -1 if the file doesn't exist, else filesize
+   */
+  private static function fileLineCountForDefaultCase(string $file): int {
     $file = new SplFileObject($file, 'r');
     $file->seek(PHP_INT_MAX);
     
     return $file->key();
+  }
+  
+  /**
+   * This tests if file is a compressed file (like e.g .gz, .zstd or .xz)
+   * @param string $filepath Filepath from file
+   * @param int $countReadBytesFromFile up to length number of bytes read from file
+   * @param string $magicBytesFile the magic bytes at beginning of file (which are compared with)
+   * @return bool true of file is a .gzip file. Otherwise false.
+   */
+  public static function isCompressedFile(string $filepath, string $magicBytesFile = "", int $countReadBytesFromFile = 0): bool
+  {
+    if (!is_readable($filepath) || $magicBytesFile == "" || $countReadBytesFromFile < 1) {
+      return false;
+    }
+
+    $handle = fopen($filepath, 'rb'); // read in binary mode
+    if ($handle === false) {
+      return false;
+    }
+
+    // Read first x bytes
+    $header = fread($handle, $countReadBytesFromFile);
+    fclose($handle);
+
+    return $header === $magicBytesFile;
   }
   
   /**
