@@ -146,6 +146,54 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
 
     return static::fetchExpandObjects($objects, $expand, $relationFilters);
   }
+
+  /**
+   * Batch aggregate preparation for primary resources and resolved includes.
+   *
+   * @param AbstractModel[] $objects
+   * @return array<class-string<AbstractModel>, AbstractModelAPI>
+   */
+  protected function prepareResponseAggregates(array $objects, array $expandResult, Request $request): array {
+    $includedObjects = [];
+    $aggregate = $request->getQueryParams()['aggregate'] ?? null;
+    if ($request->getMethod() === 'GET' && is_array($aggregate) && $aggregate !== []) {
+      $relationships = $this->getAllRelationships();
+      foreach ($expandResult as $expand => $resultsById) {
+        $modelClass = $relationships[$expand]['relationType'];
+        if (!array_key_exists($this->getObjectTypeName($modelClass), $aggregate)) {
+          continue;
+        }
+        // Check a requested include even if it resolves to no visible rows.
+        $includedObjects[$modelClass] ??= [];
+        foreach ($resultsById as $result) {
+          $relatedObjects = $result instanceof AbstractModel ? [$result] : ($result ?? []);
+          foreach ($relatedObjects as $object) {
+            $includedObjects[$modelClass][$object->getId()] = $object;
+          }
+        }
+      }
+    }
+
+    $primaryClass = $this->getDBAClass();
+    $this->prepareAggregates(array_merge($objects, $includedObjects[$primaryClass] ?? []), $request);
+    unset($includedObjects[$primaryClass]);
+
+    $includedApis = [];
+    foreach ($includedObjects as $modelClass => $relatedObjects) {
+      $relatedApiClass = $this->container->get('classMapper')->get($modelClass);
+      $relatedApi = new $relatedApiClass($this->container);
+      $relatedApi->setCurrentUser($this->getCurrentUser());
+      try {
+        if ($relatedApi->prepareAggregates(array_values($relatedObjects), $request)) {
+          $includedApis[$modelClass] = $relatedApi;
+        }
+      }
+      catch (HttpForbidden $error) {
+        $this->permissionErrors[] = $error->getMessage();
+      }
+    }
+    return $includedApis;
+  }
   
   
   /**
@@ -877,14 +925,13 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       $objects = array_reverse($objects);
     }
     
-    $apiClass->prepareAggregates($objects, $request);
-
     /* Resolve all expandables */
     $expandResult = [];
     foreach ($expands as $expand) {
       // mapping from $objectId -> result objects in
       $expandResult[$expand] = $apiClass->fetchVisibleExpandObjects($objects, $expand);
     }
+    $includedApis = $apiClass->prepareResponseAggregates($objects, $expandResult, $request);
     
     /* Convert objects to JSON:API */
     $dataResources = [];
@@ -894,7 +941,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     foreach ($objects as $object) {
       // Create object
       $newObject = $apiClass->obj2Resource($object, $expandResult, $request->getQueryParams()['fields'] ?? null, $request->getQueryParams()['aggregate'] ?? null);
-      $includedResources = $apiClass->processExpands($apiClass, $expands, $object, $expandResult, $includedResources, $request->getQueryParams()['fields'] ?? null, $request->getQueryParams()['aggregate'] ?? null);
+      $includedResources = $apiClass->processExpands($apiClass, $expands, $object, $expandResult, $includedResources, $request->getQueryParams()['fields'] ?? null, $request->getQueryParams()['aggregate'] ?? null, $includedApis);
       
       // Add to result output
       $dataResources[] = $newObject;

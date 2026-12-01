@@ -3,8 +3,9 @@
 namespace Hashtopolis\inc\apiv2\model;
 
 use Exception;
-use PDO;
 use Hashtopolis\dba\AbstractModel;
+use Hashtopolis\dba\Aggregation;
+use Hashtopolis\dba\ComparisonFilter;
 use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\defines\UQueryHashlist;
 use Hashtopolis\inc\utils\AccessUtils;
@@ -12,6 +13,7 @@ use Hashtopolis\inc\utils\HashlistUtils;
 use Hashtopolis\dba\models\AccessGroup;
 use Hashtopolis\dba\ContainFilter;
 use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\JoinFilter;
 
 use Hashtopolis\dba\models\Hash;
 use Hashtopolis\dba\models\HashType;
@@ -122,24 +124,46 @@ class HashlistAPI extends AbstractModelAPI {
     return ['taskCount' => self::aggregateFeature('int', 'taskCount')];
   }
 
-  protected function prepareAggregates(array $objects, Request $request): void {
+  public function aggregateData(AbstractModel $object, array &$includedData = [], ?array $aggregateFieldsets = null): array {
+    // Only GET responses prepare these counts. A write response can include
+    // a hashlist without parsing its aggregate options after the save.
+    if (!isset($this->taskCounts[$object->getId()])) {
+      return [];
+    }
+    return parent::aggregateData($object, $includedData, $aggregateFieldsets);
+  }
+
+  /** @param Hashlist[] $objects */
+  protected function prepareAggregates(array $objects, Request $request): bool {
     $this->taskCounts = [];
-    $aggregate = $request->getQueryParams()['aggregate']['hashlist'] ?? '';
-    if (!is_string($aggregate) || !in_array('taskCount', explode(',', $aggregate), true)) {
-      return;
+    if ($request->getMethod() !== 'GET') {
+      return false;
+    }
+    $aggregate = $request->getQueryParams()['aggregate']['hashlist'] ?? null;
+    if ($aggregate === null) {
+      return false;
+    }
+    if (!is_string($aggregate) || array_diff(explode(',', $aggregate), array_keys($this->getAggregateFieldsets()['hashlist']))) {
+      throw new HttpError("Invalid aggregation requested!");
     }
 
-    // Successful authorization resets permissionErrors, which may already contain include errors.
-    $includeErrors = $this->permissionErrors;
-    $this->authorize($request, [Task::PERM_READ]);
-    $this->permissionErrors = $includeErrors;
+    $this->authorizeStrict($request, [Task::PERM_READ]);
     if ($objects === []) {
-      return;
+      return false;
     }
 
-    $ids = Util::arrayOfIds($objects);
     $groups = Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($this->getCurrentUser()));
-    $this->taskCounts = $this->countTasksForHashlists($ids, $groups);
+    // Some relationships do not apply the related model's access-group filter.
+    $ids = [];
+    foreach ($objects as $hashlist) {
+      if (in_array($hashlist->getAccessGroupId(), $groups, true)) {
+        $ids[$hashlist->getId()] = $hashlist->getId();
+      }
+    }
+    if ($ids !== []) {
+      $this->taskCounts = $this->countTasksForHashlists(array_values($ids), $groups);
+    }
+    return $this->taskCounts !== [];
   }
 
   /**
@@ -151,38 +175,33 @@ class HashlistAPI extends AbstractModelAPI {
    * @return array<int, int>
    */
   private function countTasksForHashlists(array $ids, array $groups): array {
-    $counts = array_fill_keys($ids, 0);
-    if ($groups === []) {
-      return $counts;
-    }
+    $hashlists = Factory::getHashlistFactory();
+    $wrappers = Factory::getTaskWrapperFactory();
+    $tasks = Factory::getTaskFactory();
+    $direct = $wrappers->multicolAggregationFilter([
+      Factory::JOIN => new JoinFilter($tasks, TaskWrapper::TASK_WRAPPER_ID, Task::TASK_WRAPPER_ID),
+      Factory::FILTER => new ContainFilter(TaskWrapper::HASHLIST_ID, $ids),
+      Factory::GROUP => [TaskWrapper::HASHLIST_ID],
+    ], [new Aggregation(Task::TASK_ID, Aggregation::COUNT, $tasks)]);
 
-    $idParams = implode(',', array_fill(0, count($ids), '?'));
-    $groupParams = implode(',', array_fill(0, count($groups), '?'));
-    $hashlists = Factory::getHashlistFactory()->getMappedModelTable();
-    $memberships = Factory::getHashlistHashlistFactory()->getMappedModelTable();
-    $wrappers = Factory::getTaskWrapperFactory()->getMappedModelTable();
-    $tasks = Factory::getTaskFactory()->getMappedModelTable();
+    // Duplicate memberships must not multiply counts. Self-links are already counted directly.
+    $parents = Factory::getHashlistHashlistFactory()->multicolAggregationFilter([
+      Factory::JOIN => [
+        new JoinFilter($hashlists, HashlistHashlist::PARENT_HASHLIST_ID, Hashlist::HASHLIST_ID),
+        new JoinFilter($wrappers, Hashlist::HASHLIST_ID, TaskWrapper::HASHLIST_ID, $hashlists),
+        new JoinFilter($tasks, TaskWrapper::TASK_WRAPPER_ID, Task::TASK_WRAPPER_ID, $wrappers),
+      ],
+      Factory::FILTER => [
+        new ContainFilter(HashlistHashlist::HASHLIST_ID, $ids),
+        new ContainFilter(Hashlist::ACCESS_GROUP_ID, $groups, $hashlists),
+        new ComparisonFilter(HashlistHashlist::HASHLIST_ID, HashlistHashlist::PARENT_HASHLIST_ID, '<>'),
+      ],
+      Factory::GROUP => [HashlistHashlist::HASHLIST_ID],
+    ], [new Aggregation(Task::TASK_ID, Aggregation::COUNT_DISTINCT, $tasks)]);
 
-    // UNION deduplicates (list, target) pairs before joining to Task.
-    $statement = Factory::getTaskFactory()->getDB()->prepare("
-      SELECT targets.listId, COUNT(*) AS taskCount
-      FROM (
-        SELECT hashlistId AS listId, hashlistId AS targetId
-        FROM $hashlists
-        WHERE hashlistId IN ($idParams)
-        UNION
-        SELECT membership.hashlistId AS listId, membership.parentHashlistId AS targetId
-        FROM $memberships membership
-        JOIN $hashlists parent ON parent.hashlistId = membership.parentHashlistId
-        WHERE membership.hashlistId IN ($idParams) AND parent.accessGroupId IN ($groupParams)
-      ) targets
-      JOIN $wrappers wrapper ON wrapper.hashlistId = targets.targetId
-      JOIN $tasks task ON task.taskWrapperId = wrapper.taskWrapperId
-      GROUP BY targets.listId
-    ");
-    $statement->execute([...$ids, ...$ids, ...$groups]);
-    foreach ($statement->fetchAll(PDO::FETCH_KEY_PAIR) as $id => $count) {
-      $counts[$id] = (int)$count;
+    $counts = [];
+    foreach ($ids as $id) {
+      $counts[$id] = (int)($direct[$id] ?? 0) + (int)($parents[$id] ?? 0);
     }
     return $counts;
   }

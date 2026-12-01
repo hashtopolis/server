@@ -1,3 +1,7 @@
+import json
+import time
+from pathlib import Path
+
 from hashtopolis import Hashlist, Helper, File, HashtopolisError
 from utils import BaseTest, request_with_api_token
 
@@ -60,6 +64,171 @@ class HashlistTest(BaseTest):
             token.token, f'/ui/hashlists/{hashlist.id}?aggregate[hashlist]=taskCount'
         )
         self.assertEqual(response.status_code, 403, response.text)
+
+    def test_create_ignores_hashlist_aggregates(self):
+        token = self.create_apitoken(extra_payload={'scopes': ['permHashlistCreate']})
+        for aggregate in ('aggregate[hashlist]=taskCount', 'aggregate[hashlist]=bogus',
+                          'aggregate[hashlist][]=taskCount'):
+            with self.subTest(aggregate=aggregate):
+                attributes = json.loads(
+                    (Path(__file__).parent / 'testfiles/hashlist/create_hashlist_001.json').read_text()
+                )
+                attributes['name'] = f'Create with aggregate {time.time_ns()}'
+                response = request_with_api_token(
+                    token.token, f'/ui/hashlists?{aggregate}', method='POST',
+                    payload={'data': {'type': 'hashlist', 'attributes': attributes}},
+                )
+
+                hashlist = Hashlist.objects.get(name=attributes['name'])
+                self.delete_after_test(hashlist)
+                self.assertEqual(response.status_code, 201, response.text)
+                self.assertEqual(response.json()['data']['id'], hashlist.id)
+                self.assertNotIn('taskCount', response.json()['data']['attributes'])
+
+    def test_patch_ignores_hashlist_aggregates(self):
+        hashlist = self.create_hashlist()
+        token = self.create_apitoken(extra_payload={'scopes': ['permHashlistUpdate']})
+        for index, aggregate in enumerate(('aggregate[hashlist]=taskCount', 'aggregate[hashlist]=bogus',
+                                           'aggregate[hashlist][]=taskCount')):
+            with self.subTest(aggregate=aggregate):
+                name = f'Updated with aggregate {index}'
+                response = request_with_api_token(
+                    token.token, f'/ui/hashlists/{hashlist.id}?{aggregate}', method='PATCH',
+                    payload={'data': {'type': 'hashlist', 'id': hashlist.id, 'attributes': {'name': name}}},
+                )
+
+                self.assertEqual(Hashlist.objects.get(pk=hashlist.id).name, name)
+                self.assertEqual(response.status_code, 200, response.text)
+                self.assertNotIn('taskCount', response.json()['data']['attributes'])
+
+    def test_task_count_on_included_hashlists(self):
+        hashlist = self.create_hashlist()
+        task = self.create_task(hashlist)
+        self.create_task(hashlist)
+        token = self.create_apitoken(extra_payload={'scopes': ['permHashlistRead', 'permTaskRead']})
+        for path in [f'/ui/tasks/{task.id}', f'/ui/tasks?filter[taskId__eq]={task.id}']:
+            with self.subTest(path=path):
+                separator = '&' if '?' in path else '?'
+                response = request_with_api_token(
+                    token.token, path + separator + 'include=hashlist&aggregate[hashlist]=taskCount'
+                    '&aggregate[task]=totalNumberOfChunks',
+                )
+                self.assertEqual(response.status_code, 200, response.text)
+                body = response.json()
+                task_resource = body['data'][0] if isinstance(body['data'], list) else body['data']
+                self.assertEqual(task_resource['attributes']['totalNumberOfChunks'], 0)
+                self.assertEqual(len(body['included']), 1)
+                self.assertEqual(body['included'][0]['id'], hashlist.id)
+                self.assertEqual(body['included'][0]['attributes']['taskCount'], 2)
+
+    def test_task_count_on_included_members(self):
+        member = self.create_hashlist()
+        parent = Helper().create_superhashlist(name='Aggregate included members', hashlists=[member])
+        self.delete_after_test(parent)
+        self.create_task(member)
+        token = self.create_apitoken(extra_payload={'scopes': ['permHashlistRead', 'permTaskRead']})
+        response = request_with_api_token(
+            token.token, f'/ui/hashlists/{parent.id}?include=hashlists&aggregate[hashlist]=taskCount'
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertEqual(body['data']['attributes']['taskCount'], 0)
+        self.assertEqual(len(body['included']), 1)
+        self.assertEqual(body['included'][0]['id'], member.id)
+        self.assertEqual(body['included'][0]['attributes']['taskCount'], 1)
+
+    def test_task_count_on_related_hashlists(self):
+        member = self.create_hashlist()
+        parent = Helper().create_superhashlist(name='Aggregate related members', hashlists=[member])
+        self.delete_after_test(parent)
+        task = self.create_task(member)
+        token = self.create_apitoken(extra_payload={'scopes': ['permHashlistRead', 'permTaskRead']})
+        for path in (f'/ui/tasks/{task.id}/hashlist', f'/ui/hashlists/{parent.id}/hashlists'):
+            with self.subTest(path=path):
+                response = request_with_api_token(token.token, path + '?aggregate[hashlist]=taskCount')
+                self.assertEqual(response.status_code, 200, response.text)
+                data = response.json()['data']
+                resource = data[0] if isinstance(data, list) else data
+                self.assertEqual(resource['id'], member.id)
+                self.assertEqual(resource['attributes']['taskCount'], 1)
+
+    def test_helper_response_ignores_hashlist_aggregates(self):
+        member = self.create_hashlist()
+        token = self.create_apitoken(extra_payload={'scopes': [
+            'permHashlistCreate', 'permHashlistRead', 'permHashlistHashlistCreate',
+        ]})
+        for aggregate in ('aggregate[hashlist]=taskCount', 'aggregate[hashlist]=bogus',
+                          'aggregate[hashlist][]=taskCount'):
+            with self.subTest(aggregate=aggregate):
+                name = f'Helper with aggregate {time.time_ns()}'
+                response = request_with_api_token(
+                    token.token, f'/helper/createSuperHashlist?include=hashlists&{aggregate}',
+                    method='POST', payload={'hashlistIds': [member.id], 'name': name},
+                )
+                parent = Hashlist.objects.get(name=name)
+                self.delete_after_test(parent)
+                self.assertEqual(response.status_code, 200, response.text)
+                body = response.json()
+                self.assertEqual(body['data']['id'], parent.id)
+                self.assertNotIn('taskCount', body['data']['attributes'])
+                self.assertEqual(body['included'][0]['id'], member.id)
+                self.assertNotIn('taskCount', body['included'][0]['attributes'])
+
+    def test_task_count_include_permission_errors_are_independent_of_rows(self):
+        hashlist = self.create_hashlist()
+        task = self.create_task(hashlist)
+        token = self.create_apitoken(extra_payload={'scopes': ['permTaskWrapperRead', 'permHashlistRead']})
+        detail = f'/ui/taskwrappers/{task.taskWrapperId}?include=hashlist,accessGroup'
+        empty = '/ui/taskwrappers?filter[taskWrapperId__eq]=0&include=hashlist,accessGroup'
+
+        for path in (detail, empty):
+            with self.subTest(path=path):
+                plain = request_with_api_token(token.token, path)
+                self.assertEqual(plain.status_code, 200, plain.text)
+                response = request_with_api_token(token.token, path + '&aggregate[hashlist]=taskCount')
+                self.assertEqual(response.status_code, 200, response.text)
+                body = response.json()
+                self.assertEqual(body['data'], plain.json()['data'])
+                self.assertEqual(body.get('included'), plain.json().get('included'))
+                errors = body['meta']['Include errors']
+                self.assertEqual(errors[:-1], plain.json()['meta']['Include errors'])
+                self.assertIn('permTaskRead', errors[-1])
+
+        response = request_with_api_token(
+            token.token, '/ui/taskwrappers?filter[taskWrapperId__eq]=0&aggregate[hashlist]=taskCount'
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()['meta']['Include errors'], [])
+
+        response = request_with_api_token(
+            token.token, '/ui/hashlists?filter[hashlistId__eq]=0&aggregate[hashlist]=taskCount'
+        )
+        self.assertEqual(response.status_code, 403, response.text)
+        self.assertIn('permTaskRead', response.text)
+
+    def test_malformed_hashlist_aggregates_on_reads_return_bad_request(self):
+        hashlist = self.create_hashlist()
+        token = self.create_apitoken(extra_payload={'scopes': ['permHashlistRead', 'permTaskRead']})
+        for aggregate in ('aggregate[hashlist]=bogus', 'aggregate[hashlist][]=taskCount'):
+            with self.subTest(aggregate=aggregate):
+                response = request_with_api_token(token.token, f'/ui/hashlists/{hashlist.id}?{aggregate}')
+                self.assertEqual(response.status_code, 400, response.text)
+
+    def test_task_count_preserves_include_permission_errors(self):
+        hashlist = self.create_hashlist()
+        token = self.create_apitoken(extra_payload={'scopes': ['permHashlistRead', 'permTaskRead']})
+        path = f'/ui/hashlists/{hashlist.id}?include=accessGroup'
+        response = request_with_api_token(token.token, path)
+        self.assertEqual(response.status_code, 200, response.text)
+        errors = response.json()['meta']['Include errors']
+        self.assertIn('permAccessGroupRead', errors[0])
+
+        response = request_with_api_token(token.token, path + '&aggregate[hashlist]=taskCount')
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertEqual(body['meta']['Include errors'], errors)
+        self.assertFalse(body.get('included'))
+        self.assertEqual(body['data']['attributes']['taskCount'], 0)
 
     def test_filter_archived(self):
         model_obj = self.create_test_object()
