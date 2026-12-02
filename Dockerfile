@@ -49,6 +49,8 @@ RUN apt-get update \
     && apt-get -y install git iproute2 procps lsb-release \
     # 7z is needed to unpack cracker binary archives for the background scan \
     && apt-get -y install p7zip-full \
+    # ztsd is needed to upload compressed zstd files for wordlists \
+    #&& apt-get -y install php-zstd \
     # b3sum computes the BLAKE3 checksums of files in the background job runner \
     && apt-get -y install b3sum \
     && apt-get -y install mariadb-client postgresql-client libpq-dev \
@@ -99,6 +101,12 @@ RUN mkdir -p \
 COPY --from=prebuild /usr/local/cargo/bin/sqlx /usr/bin/
 
 COPY --from=preprocess /HEA[D] ${HASHTOPOLIS_DOCUMENT_ROOT}/../.git/
+
+# Copy the extension installer script
+COPY --from=ghcr.io/mlocati/install-php-extensions:latest /usr/bin/install-php-extensions /usr/local/bin/
+
+# Install and enable zstd
+RUN install-php-extensions zstd
 
 # Install composer
 COPY composer.json composer.lock ${HASHTOPOLIS_DOCUMENT_ROOT}/../
