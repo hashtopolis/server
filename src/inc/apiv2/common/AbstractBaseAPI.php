@@ -68,7 +68,6 @@ use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\models\SupertaskPretask;
 use Hashtopolis\dba\models\TaskWrapperDisplay;
 use Psr\Container\ContainerInterface;
-use Hashtopolis\inc\utils\UserUtils;
 
 
 /**
@@ -318,23 +317,30 @@ abstract class AbstractBaseAPI {
   }
   
   /**
-   * Retrieve currently logged-in user.
+   * The logged-in user, complete and as it is in the database now.
    *
-   * For a login token this user is built from the token's claims and is partial: only id, username,
-   * rightGroupId and isValid are set. Load the user from the database when any other field is needed.
-   */
-  final protected function getCurrentUser(): User {
-    return $this->identity->user;
-  }
-  
-  /**
-   * Read the logged-in user's full row from the database, for the few endpoints that need a field
-   * getCurrentUser() does not carry (email, password hash, session lifetime, ...).
+   * This costs a query the first time it is called in a request (unless the user was read already, as
+   * for an API token), so prefer getCurrentUserId() when the id is all that is needed.
    *
    * @throws HTException when the user no longer exists
    */
-  final protected function loadCurrentUser(): User {
-    return UserUtils::getUser($this->getCurrentUser()->getId());
+  final protected function getCurrentUser(): User {
+    return $this->identity->user();
+  }
+  
+  /**
+   * Id of the logged-in user, known without a query
+   */
+  final protected function getCurrentUserId(): int {
+    return $this->identity->userId;
+  }
+  
+  /**
+   * Right group of the logged-in user as of when the token was issued, i.e. the group the token's scope
+   * was taken from. Use getCurrentUser()->getRightGroupId() where the group as it is now matters.
+   */
+  final protected function getCurrentUserRightGroupId(): int {
+    return $this->identity->rightGroupId;
   }
   
   /**
@@ -356,9 +362,11 @@ abstract class AbstractBaseAPI {
   
   /**
    * Whether the logged-in user's right group holds the 'ALL' (administrator) permissions
+   *
+   * @throws Exception
    */
   final protected function currentUserIsAdmin(): bool {
-    return $this->identity->isAdmin;
+    return $this->identity->isAdmin();
   }
   
   final protected function getIdentity(): RequestIdentity {

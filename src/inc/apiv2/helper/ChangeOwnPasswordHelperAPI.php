@@ -46,8 +46,7 @@ class ChangeOwnPasswordHelperAPI extends AbstractHelperAPI {
    * @throws HttpError
    */
   public function actionPost($data): AbstractModel|array|null {
-    // The password check needs the stored hash, which the token does not carry
-    $user = $this->loadCurrentUser();
+    $user = $this->getCurrentUser();
     
     /* Set user password if provided */
     UserUtils::changePassword($user, $data["oldPassword"], $data["newPassword"], $data["confirmPassword"]);

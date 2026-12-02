@@ -130,12 +130,11 @@ final class JWTBeforeHandlerTest extends TestBase {
   public function testALoginTokenWithClaimsIsResolvedWithoutTheDatabase(): void {
     $identity = $this->identity($this->userClaims(self::UNKNOWN_USER_ID));
     
-    $this->assertSame(self::UNKNOWN_USER_ID, $identity->user->getId());
-    $this->assertSame('from_token', $identity->user->getUsername());
-    $this->assertSame(42, $identity->user->getRightGroupId());
-    $this->assertSame(1, $identity->user->getIsValid());
+    $this->assertSame(self::UNKNOWN_USER_ID, $identity->userId);
+    $this->assertSame('from_token', $identity->username);
+    $this->assertSame(42, $identity->rightGroupId);
     $this->assertSame('user_hashtopolis', $identity->aud);
-    $this->assertFalse($identity->isAdmin);
+    $this->assertFalse($identity->isAdmin());
   }
   
   /**
@@ -151,8 +150,22 @@ final class JWTBeforeHandlerTest extends TestBase {
     $this->assertContains($group->getId(), $identity->accessGroupIds());
   }
   
+  /**
+   * The identity never hands out a partly filled user: user() is the complete row, read on demand.
+   */
+  public function testTheUserOfALoginTokenIsReadCompletelyWhenAskedFor(): void {
+    $user = $this->createUser('jwt_full_user');
+    $identity = $this->identity($this->userClaims($user->getId()));
+    
+    $loaded = $identity->user();
+    $this->assertSame($user->getEmail(), $loaded->getEmail());
+    $this->assertSame($user->getPasswordHash(), $loaded->getPasswordHash());
+    $this->assertSame($user->getSessionLifetime(), $loaded->getSessionLifetime());
+    $this->assertSame($loaded, $identity->user(), 'The row is read once and kept for the request');
+  }
+  
   public function testALoginTokenWithTheAllScopeIsAnAdmin(): void {
-    $this->assertTrue($this->identity($this->userClaims(self::UNKNOWN_USER_ID, 'ALL'))->isAdmin);
+    $this->assertTrue($this->identity($this->userClaims(self::UNKNOWN_USER_ID, 'ALL'))->isAdmin());
   }
   
   /**
@@ -166,8 +179,8 @@ final class JWTBeforeHandlerTest extends TestBase {
     
     $identity = $this->identity(['userId' => $user->getId(), 'scope' => '[]', 'aud' => 'user_hashtopolis']);
     
-    $this->assertSame($user->getUsername(), $identity->user->getUsername());
-    $this->assertSame($user->getEmail(), $identity->user->getEmail());
+    $this->assertSame($user->getUsername(), $identity->username);
+    $this->assertSame($user->getEmail(), $identity->user()->getEmail());
     $this->assertContains($group->getId(), $identity->accessGroupIds());
   }
   
@@ -195,12 +208,12 @@ final class JWTBeforeHandlerTest extends TestBase {
       ];
     $identity = $this->identity($claims);
     
-    $this->assertSame($user->getUsername(), $identity->user->getUsername());
-    $this->assertSame($user->getRightGroupId(), $identity->user->getRightGroupId());
+    $this->assertSame($user->getUsername(), $identity->username);
+    $this->assertSame($user->getRightGroupId(), $identity->rightGroupId);
     $this->assertContains($group->getId(), $identity->accessGroupIds());
     $this->assertSame(ApiTokenAPI::API_AUD, $identity->aud);
     // The user's right group is not 'ALL', whatever the token's scope says
-    $this->assertFalse($identity->isAdmin);
+    $this->assertFalse($identity->isAdmin());
   }
   
   /**
@@ -213,7 +226,7 @@ final class JWTBeforeHandlerTest extends TestBase {
     Factory::getRightGroupFactory()->set($group, RightGroup::PERMISSIONS, 'ALL');
     $key = $this->createJwtApiKey($user);
     
-    $this->assertTrue($this->identity($this->apiTokenClaims($user, $key->getId()))->isAdmin);
+    $this->assertTrue($this->identity($this->apiTokenClaims($user, $key->getId()))->isAdmin());
   }
   
   public function testAnApiTokenOfADisabledUserIsRefused(): void {

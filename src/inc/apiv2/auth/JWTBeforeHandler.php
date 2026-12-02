@@ -4,7 +4,6 @@ namespace Hashtopolis\inc\apiv2\auth;
 
 use Exception;
 use Hashtopolis\dba\Factory;
-use Hashtopolis\dba\models\User;
 use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\apiv2\error\HttpForbidden;
 use Hashtopolis\inc\apiv2\model\ApiTokenAPI;
@@ -45,8 +44,7 @@ class JWTBeforeHandler implements BeforeHandlerInterface {
     }
     $decoded = $arguments["decoded"];
     $aud = $decoded["aud"] ?? "user_hashtopolis";
-    $user = self::resolveUser($decoded, $aud);
-    $identity = new RequestIdentity($user, $decoded["scope"], $aud, self::resolveIsAdmin($user, $decoded, $aud));
+    $identity = self::resolveIdentity($decoded, $aud);
     
     // adds the decoded userId, scope and aud to the request attributes, plus the identity built from them
     return $request->withAttribute("userId", $decoded["userId"])->withAttribute("scope", $decoded["scope"])
@@ -69,30 +67,16 @@ class JWTBeforeHandler implements BeforeHandlerInterface {
    * @throws HttpForbidden when the user is deactivated (only checked when the user is read from the database)
    * @throws HTException when the user no longer exists
    */
-  private static function resolveUser(array $decoded, string $aud): User {
+  private static function resolveIdentity(array $decoded, string $aud): RequestIdentity {
     if (self::carriesUserClaims($decoded, $aud)) {
       // A deactivated user cannot refresh, so a token in hand means the user was valid when it was minted
-      return new User((int)$decoded["userId"], (string)$decoded["username"], null, null, null, 1, null, null, null, null, (int)$decoded["rightGroupId"]);
+      return new RequestIdentity((int)$decoded["userId"], (string)$decoded["username"], (int)$decoded["rightGroupId"], $decoded["scope"], $aud);
     }
     $user = UserUtils::getUser((int)$decoded["userId"]);
     if ($user->getIsValid() != 1) {
       throw new HttpForbidden("User is set to invalid");
     }
-    return $user;
-  }
-  
-  /**
-   * A login token's scope is the user's right-group permissions, so it answers this directly; an API
-   * token's scope is its own, so the right group is looked up.
-   *
-   * @param array<string, mixed> $decoded
-   * @throws Exception
-   */
-  private static function resolveIsAdmin(User $user, array $decoded, string $aud): bool {
-    if ($aud !== ApiTokenAPI::API_AUD) {
-      return $decoded["scope"] === "ALL";
-    }
-    $group = Factory::getRightGroupFactory()->get($user->getRightGroupId());
-    return $group !== null && $group->getPermissions() === "ALL";
+    // The row has been read anyway, so the identity keeps it and user() needs no second query
+    return new RequestIdentity($user->getId(), $user->getUsername(), $user->getRightGroupId(), $decoded["scope"], $aud, $user);
   }
 }
