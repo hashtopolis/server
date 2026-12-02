@@ -3,12 +3,13 @@
 namespace Hashtopolis\inc;
 
 use Exception;
-use Override;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\models\StoredValue;
-use Hashtopolis\TestBase;
 use Hashtopolis\inc\defines\DConfig;
 use Hashtopolis\inc\defines\DHashcatStatus;
+use Hashtopolis\inc\utils\MagicBytes;
+use Hashtopolis\TestBase;
+use Override;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\TestWith;
 
@@ -1276,42 +1277,45 @@ final class UtilTest extends TestBase {
     gzwrite($gz, file_get_contents($plainPath));
     gzclose($gz);
     unlink($plainPath);
-    $this->assertEquals(true, Util::isCompressedFile($path, Util::MAGIC_BYTES_FILE_GZIP, Util::MAGIC_BYTES_COUNT_FILE_GZIP));
+    $this->assertEquals(true, Util::isCompressedFile($path, MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP));
     unlink($path);
   }
   
   /**
    * isCompressedFile reads a text file
+   * @param object $magicBytesCase magic byte case, which should be tested
+   * @param int $countReadBytesFromFile countof read file header bytes
    * @param bool $expected expected value from is gzip
    * @param string $msg error message
    * @return void
    */
   #[Group('test')]
-  #[TestWith([Util::MAGIC_BYTES_FILE_GZIP, Util::MAGIC_BYTES_COUNT_FILE_GZIP, false, "This is no .gz-file! There exists only a plain text file!"])]
-  #[TestWith(["", Util::MAGIC_BYTES_COUNT_FILE_GZIP, false, "The magic bytes for file start are unknown"])]
-  #[TestWith([Util::MAGIC_BYTES_FILE_XZ, Util::MAGIC_BYTES_COUNT_FILE_XZ, false, "This is no .sz-file! There exists only a plain text file!"])]
-  #[TestWith([Util::MAGIC_BYTES_FILE_ZSTD, Util::MAGIC_BYTES_COUNT_FILE_ZSTD, false, "This is no .zstd-file! There exists only a plain text file!"])]
-  public function testIsCompressedFileReadTextFile(string $magicBytesFile, int $countReadBytesFromFile, bool $expected, string $msg): void {
+  #[TestWith([MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP, false, "This is no .gz-file! There exists only a plain text file!"])]
+  #[TestWith([MagicBytes::Xz, MagicBytes::MAGIC_BYTES_LENGTH_XZ, false, "This is no .sz-file! There exists only a plain text file!"])]
+  #[TestWith([MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, false, "This is no .zstd-file! There exists only a plain text file!"])]
+  public function testIsCompressedFileReadTextFile(object $magicBytesCase, int $countReadBytesFromFile, bool $expected, string $msg): void {
     $path = tempnam(sys_get_temp_dir(), 'hashtopolis_util_');
     file_put_contents($path, "line1\nline2\nline3\n");
-    $this->assertEquals($expected, Util::isCompressedFile($path, $magicBytesFile, $countReadBytesFromFile), $msg);
+    $this->assertEquals($expected, Util::isCompressedFile($path, $magicBytesCase, $countReadBytesFromFile), $msg);
     unlink($path);
   }
   
   /**
    * IsCompressedFile reads a none existing file
+   * @param object $magicBytesCase magic byte case, which should be tested
+   * @param int $countReadBytesFromFile countof read file header bytes
    * @param bool $expected expected value from is gzip
    * @param string $msg error message
    * @return void
    */
   #[Group('test')]
-  #[TestWith(["file_not_exists", Util::MAGIC_BYTES_FILE_GZIP, Util::MAGIC_BYTES_COUNT_FILE_GZIP, false, "This is no .gz-file! There exists no file!"])]
-  #[TestWith(["file_not_exists", Util::MAGIC_BYTES_FILE_GZIP, 0, false, "The bytes count from reading a file must be greater or equal 1!"])]
-  #[TestWith(["file_not_exists", Util::MAGIC_BYTES_FILE_XZ, Util::MAGIC_BYTES_COUNT_FILE_XZ, false, "This is no .sz-file! There exists no file!"])]
-  #[TestWith(["file_not_exists", Util::MAGIC_BYTES_FILE_ZSTD, Util::MAGIC_BYTES_COUNT_FILE_ZSTD, false, "This is no .zstd-file! There exists no file!"])]
-   public function testIsCompressedFileNotExists(string $case,  string $magicBytesFile, int $countReadBytesFromFile, bool $expected, string $msg): void {
+  #[TestWith([MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP, false, "This is no .gz-file! There exists no file!"])]
+  #[TestWith([MagicBytes::Gzip, 0, false, "The bytes count from reading a file must be greater or equal 1!"])]
+  #[TestWith([MagicBytes::Xz, MagicBytes::MAGIC_BYTES_LENGTH_XZ, false, "This is no .sz-file! There exists no file!"])]
+  #[TestWith([MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, false, "This is no .zstd-file! There exists no file!"])]
+   public function testIsCompressedFileNotExists(object $magicBytesCase, int $countReadBytesFromFile, bool $expected, string $msg): void {
     $path = tempnam(sys_get_temp_dir(), 'hashtopolis_util_');
-    $this->assertEquals($expected, Util::isCompressedFile($path, $magicBytesFile, $countReadBytesFromFile), $msg);
+    $this->assertEquals($expected, Util::isCompressedFile($path, $magicBytesCase, $countReadBytesFromFile), $msg);
   }
   
   /**

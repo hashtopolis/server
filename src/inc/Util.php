@@ -2,37 +2,37 @@
 
 namespace Hashtopolis\inc;
 
+use Composer\Semver\Comparator;
 use Exception;
+use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\AbstractModelFactory;
 use Hashtopolis\dba\Aggregation;
-use Hashtopolis\dba\AbstractModel;
+use Hashtopolis\dba\ContainFilter;
+use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\JoinFilter;
 use Hashtopolis\dba\models\AccessGroup;
 use Hashtopolis\dba\models\AccessGroupUser;
+use Hashtopolis\dba\models\AgentBinary;
+use Hashtopolis\dba\models\AgentStat;
 use Hashtopolis\dba\models\AgentZap;
 use Hashtopolis\dba\models\Assignment;
 use Hashtopolis\dba\models\Chunk;
-use Hashtopolis\dba\ContainFilter;
 use Hashtopolis\dba\models\CrackerBinary;
 use Hashtopolis\dba\models\File;
+use Hashtopolis\dba\models\FileDelete;
 use Hashtopolis\dba\models\FileTask;
 use Hashtopolis\dba\models\Hash;
 use Hashtopolis\dba\models\Hashlist;
 use Hashtopolis\dba\models\HashlistHashlist;
-use Hashtopolis\dba\JoinFilter;
 use Hashtopolis\dba\models\LogEntry;
-use Hashtopolis\dba\OrderFilter;
-use Hashtopolis\dba\QueryFilter;
+use Hashtopolis\dba\models\Speed;
 use Hashtopolis\dba\models\StoredValue;
 use Hashtopolis\dba\models\Task;
 use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\dba\models\Zap;
-use Hashtopolis\dba\models\AgentBinary;
-use Hashtopolis\dba\models\AgentStat;
-use Hashtopolis\dba\models\FileDelete;
-use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\OrderFilter;
+use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\UpdateSet;
-use Hashtopolis\dba\models\Speed;
-use Composer\Semver\Comparator;
 use Hashtopolis\inc\defines\DConfig;
 use Hashtopolis\inc\defines\DDeviceCompress;
 use Hashtopolis\inc\defines\DDirectories;
@@ -49,6 +49,7 @@ use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\inc\handlers\NotificationHandler;
 use Hashtopolis\inc\utils\AccessUtils;
 use Hashtopolis\inc\utils\FileChecksumUtils;
+use Hashtopolis\inc\utils\MagicBytes;
 use PDO;
 use Random\RandomException;
 use SplFileObject;
@@ -62,13 +63,6 @@ use SplFileObject;
 class Util {
   /** grace period in seconds before an expired TUS upload is reclaimed */
   const TUS_EXPIRY_GRACE = 300;
-  const MAGIC_BYTES_FILE_GZIP = "\x1F\x8B\x08";
-  const MAGIC_BYTES_FILE_XZ = "\xFD\x37\x7A\x58\x5A\x00";
-  const MAGIC_BYTES_FILE_ZSTD = "\x28\xB5\x2F\xFD";
-  const MAGIC_BYTES_FILE_SKIPPABLE = "\xF0\x50\x2A\x4D\x18";
-  const MAGIC_BYTES_COUNT_FILE_GZIP = 3;
-  const MAGIC_BYTES_COUNT_FILE_XZ = 4;
-  const MAGIC_BYTES_COUNT_FILE_ZSTD = 4;
   
   /**
    * Determines the file extension of the given file name (based on the last dot).
@@ -799,7 +793,8 @@ class Util {
     ini_set('max_execution_time', '7200');
     
     return match(true) {
-      Util::isCompressedFile($file, Util::MAGIC_BYTES_FILE_GZIP, Util::MAGIC_BYTES_COUNT_FILE_GZIP) =>  Util::fileLineCountForGzipFile($file),
+      Util::isCompressedFile($file, MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP) =>  Util::fileLineCountForGzipFile($file),
+      Util::isCompressedFile($file, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD) =>  Util::fileLineCountForZstdFile($file),
       default => Util::fileLineCountForDefaultCase($file)
     };
   }
@@ -812,6 +807,30 @@ class Util {
   private static function fileLineCountForGzipFile(string $file): int {
     // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
     $handle = @fopen('compress.zlib://' . $file, 'rb');
+    if ($handle === false) {
+      return -1;
+    }
+    $count = 0;
+    while (($line = @fgets($handle)) !== false) {
+      $count++;
+    }
+    if (!feof($handle)) {
+      fclose($handle);
+      return -1;
+    }
+    fclose($handle);
+    
+    return $count;
+  }
+  
+  /**
+   * This counts the number of lines in a given zstd file
+   * @param $file string Filepath you want to get the size from
+   * @return int -1 if the file doesn't exist, else filesize
+   */
+  private static function fileLineCountForZstdFile(string $file): int {
+    // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
+    $handle = @fopen('compress.zstd://' . $file, 'rb');
     if ($handle === false) {
       return -1;
     }
@@ -844,12 +863,12 @@ class Util {
    * This tests if file is a compressed file (like e.g .gz, .zstd or .xz)
    * @param string $filepath Filepath from file
    * @param int $countReadBytesFromFile up to length number of bytes read from file
-   * @param string $magicBytesFile the magic bytes at beginning of file (which are compared with)
+   * @param object $magicBytesCase the magic case to compare with
    * @return bool true of file is a .gzip file. Otherwise false.
    */
-  public static function isCompressedFile(string $filepath, string $magicBytesFile = "", int $countReadBytesFromFile = 0): bool
+  public static function isCompressedFile(string $filepath, object $magicBytesCase, int $countReadBytesFromFile = 0): bool
   {
-    if (!is_readable($filepath) || $magicBytesFile == "" || $countReadBytesFromFile < 1) {
+    if (!is_readable($filepath) || $countReadBytesFromFile < 1) {
       return false;
     }
 
@@ -862,7 +881,7 @@ class Util {
     $header = fread($handle, $countReadBytesFromFile);
     fclose($handle);
 
-    return $header === $magicBytesFile;
+    return MagicBytes::detectFormat($header) === $magicBytesCase;
   }
   
   /**
