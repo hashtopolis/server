@@ -63,12 +63,12 @@ class ApiTokenAPI extends AbstractModelAPI {
   /**
    * @param JwtApiKey $object
    */
-  protected function getSingleACL(User $user, AbstractModel $object): bool {
-    return ($object->getUserId() === $user->getId());
+  protected function getSingleACL(AbstractModel $object): bool {
+    return ($object->getUserId() === $this->getCurrentUserId());
   }
   
   protected function getFilterACL(): array {
-    $userId = $this->getCurrentUser()->getId();
+    $userId = $this->getCurrentUserId();
     return [
       Factory::FILTER => [
         new QueryFilter(User::USER_ID, $userId, "=")
@@ -90,6 +90,9 @@ class ApiTokenAPI extends AbstractModelAPI {
     //Scopes is an array of permissions in format [permFileTaskUpdate, permAgentDelete]
     $scopes = explode(",", $data["scopes"]);
     
+    /* Cap the scopes by the user's right group as it is now (getCurrentUser() reads the database), not as
+       the login token remembers it (getCurrentUserRightGroupId()): an API token keeps its scopes for its
+       whole lifetime, so a group change since login must not be carried over. */
     $userCrudPerms = AccessUtils::getPermissionArrayConverted(
       $this->getRightGroup($this->getCurrentUser()->getRightGroupId())->getPermissions()
     );
@@ -104,14 +107,14 @@ class ApiTokenAPI extends AbstractModelAPI {
     $iat = $data[JwtApiKey::START_VALID];
     $expires = $data[JwtApiKey::END_VALID];
     $tokenName = $data[JwtApiKey::TOKEN_NAME];
-    $token = JwtTokenUtils::createKey($this->getCurrentUser()->getId(), $iat, $expires, $tokenName, $data[JwtApiKey::IS_REVOKED]);
+    $token = JwtTokenUtils::createKey($this->getCurrentUserId(), $iat, $expires, $tokenName, $data[JwtApiKey::IS_REVOKED]);
     $jti = $token->getId();
     
     $payload = [
       "iat" => $iat,
       "exp" => $expires,
       "jti" => $jti,
-      "userId" => $this->getCurrentUser()->getId(),
+      "userId" => $this->getCurrentUserId(),
       "scope" => json_encode($requestedScopes),
       "iss" => "Hashtopolis",
       "aud" => $this::API_AUD,
