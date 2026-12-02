@@ -829,21 +829,36 @@ class Util {
    * @return int -1 if the file doesn't exist, else filesize
    */
   private static function fileLineCountForZstdFile(string $file): int {
-    // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
+    // note: due to a bug with feof() function handling in php extension ext-zstd, here is realized a separate function for this
+    // zstd files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
     $handle = @fopen('compress.zstd://' . $file, 'rb');
     if ($handle === false) {
       return -1;
     }
+    
     $count = 0;
-    while (($line = @fgets($handle)) !== false) {
+    $lastChar = '';
+    
+    while (true) {
+      $chunk = fread($handle, 65536);
+      if ($chunk === false) {
+        fclose($handle);
+        return -1;
+      }
+      // file end reached: php extension ext-zstd returns '', but feof() is not true
+      if ($chunk === '') {
+        break;
+      }
+      
+      $count += substr_count($chunk, "\n");
+      $lastChar = $chunk[strlen($chunk) - 1];
+    }
+    
+    if ($lastChar !== '' && $lastChar !== "\n") {
       $count++;
     }
-    if (!feof($handle)) {
-      fclose($handle);
-      return -1;
-    }
-    fclose($handle);
     
+    fclose($handle);
     return $count;
   }
   
