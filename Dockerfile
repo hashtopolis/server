@@ -126,7 +126,7 @@ RUN apt-get update \
 
 # Setting up development requirements, install xdebug via PIE (PECL is deprecated)
 RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.6.1/pie.phar \
-    && echo "921788d172c04ab08210f12ddd93c4658499f8dd1e562a0f5d7e77db5553ee5c /tmp/pie.phar" | sha256sum -c - \
+    && echo "e99400532e25cd3b65cb7b6688df93c9296a689f01bb0a4471869a3cbbac83ba /tmp/pie.phar" | sha256sum -c - \
     && chmod +x /tmp/pie.phar \
     && mv /tmp/pie.phar /usr/local/bin/pie \
     && pie install --skip-enable-extension xdebug/xdebug:3.5.3 \
