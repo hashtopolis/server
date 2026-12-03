@@ -1,4 +1,4 @@
-from hashtopolis import CrackerType
+from hashtopolis import CrackerType, HashtopolisError
 from utils import BaseTest
 
 
@@ -27,3 +27,21 @@ class CrackerTypeTest(BaseTest):
         model_obj = self.create_test_object()
         expandables = ['crackerVersions']
         self._test_expandables(model_obj, expandables)
+
+    def test_create_misspelled_hashcat_rejects(self):
+        # hashcat binaries are recognized by the exact type name 'hashcat'
+        for type_name in ['Hashcat', 'HASHCAT', 'hashCat']:
+            with self.subTest(type_name=type_name):
+                with self.assertRaises(HashtopolisError) as e:
+                    self.create_test_object(extra_payload={'typeName': type_name}, delete=False)
+                self.assertEqual(400, e.exception.status_code)
+
+    def test_patch_misspelled_hashcat_rejects(self):
+        model_obj = self.create_test_object()
+        model_obj.typeName = 'Hashcat'
+        with self.assertRaises(HashtopolisError) as e:
+            model_obj.save()
+        self.assertEqual(400, e.exception.status_code)
+
+        model_obj = CrackerType.objects.get(pk=model_obj.id)
+        self.assertEqual('generic2', model_obj.typeName)

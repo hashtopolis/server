@@ -12,6 +12,7 @@ use Hashtopolis\inc\utils\CrackerUtils;
 use Hashtopolis\dba\models\CrackerBinary;
 use Hashtopolis\dba\models\CrackerBinaryType;
 use Hashtopolis\dba\models\Task;
+use Hashtopolis\dba\models\User;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Hashtopolis\inc\apiv2\error\HttpConflict;
 use Hashtopolis\inc\apiv2\error\HttpError;
@@ -58,6 +59,21 @@ class CrackerBinaryTypeAPI extends AbstractModelAPI {
     $features = parent::getAllPostParameters($features);
     unset($features[CrackerBinaryType::IS_CHUNKING_AVAILABLE]);
     return $features;
+  }
+  
+  /**
+   * The type name is validated on a patch the same way as on creation.
+   *
+   * @param int $id
+   * @param User $current_user
+   */
+  protected function getUpdateHandlers($id, $current_user): array {
+    return [
+      CrackerBinaryType::TYPE_NAME => function ($value) use ($id) {
+        CrackerUtils::validateBinaryTypeName($value);
+        $this->DatabaseSet($this->doFetch($id), CrackerBinaryType::TYPE_NAME, $value);
+      }
+    ];
   }
   
   /**

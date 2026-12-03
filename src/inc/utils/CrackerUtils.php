@@ -37,6 +37,20 @@ class CrackerUtils {
   public const HASHCAT_BINARY_TYPE = 'hashcat';
 
   /**
+   * Rejects names which are only a differently capitalized spelling of the
+   * hashcat cracker binary type, e.g. 'Hashcat'. Hashcat binaries are recognized
+   * by the exact type name, so a type with such a name would hold hashcat
+   * binaries which are never scanned for their supported hash-modes.
+   *
+   * @throws HttpError
+   */
+  public static function validateBinaryTypeName(string $typeName): void {
+    if (strtolower($typeName) === CrackerUtils::HASHCAT_BINARY_TYPE && $typeName !== CrackerUtils::HASHCAT_BINARY_TYPE) {
+      throw new HttpError("The name of the hashcat cracker type must be '" . CrackerUtils::HASHCAT_BINARY_TYPE . "'!");
+    }
+  }
+
+  /**
    * Whether the given cracker binary is of the hashcat cracker binary type,
    * i.e. one of the binaries whose supported hashtypes are determined by a
    * scan of the binary.
@@ -167,6 +181,7 @@ class CrackerUtils {
    * @throws Exception
    */
   public static function createBinaryType(string $typeName): CrackerBinaryType {
+    CrackerUtils::validateBinaryTypeName($typeName);
     $qF = new QueryFilter(CrackerBinaryType::TYPE_NAME, $typeName, "=");
     $check = Factory::getCrackerBinaryTypeFactory()->filter([Factory::FILTER => $qF], true);
     if ($check !== null) {

@@ -100,6 +100,31 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::createBinaryType('');
   }
 
+  // Verifies that createBinaryType() rejects a differently capitalized spelling
+  // of the hashcat type: its binaries would never be recognized as hashcat
+  // binaries, as those are identified by the exact type name.
+  public function testCreateBinaryTypeMisspelledHashcatThrowsHttpError(): void {
+    $this->expectException(HttpError::class);
+    CrackerUtils::createBinaryType('Hashcat');
+  }
+
+  // Verifies that the exact hashcat type name and unrelated names pass the
+  // type name validation, only other capitalizations of hashcat are rejected.
+  public function testValidateBinaryTypeName(): void {
+    CrackerUtils::validateBinaryTypeName(CrackerUtils::HASHCAT_BINARY_TYPE);
+    CrackerUtils::validateBinaryTypeName('Generic');
+    CrackerUtils::validateBinaryTypeName('hashcat-legacy');
+    foreach (['Hashcat', 'HASHCAT', 'hashCat'] as $typeName) {
+      try {
+        CrackerUtils::validateBinaryTypeName($typeName);
+        $this->fail("Expected HttpError for type name '$typeName'");
+      }
+      catch (HttpError) {
+        $this->addToAssertionCount(1);
+      }
+    }
+  }
+
   // Verifies that createBinaryType() throws HttpConflict when a type with the
   // same name already exists in the database (setUp created "test-crackerutils-type").
   public function testCreateBinaryTypeDuplicateNameThrowsHttpConflict(): void {
