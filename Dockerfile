@@ -57,7 +57,7 @@ RUN apt-get update \
     && rm -f /etc/ssmtp/ssmtp.conf \
     \
     # Install extensions (optional)
-    && docker-php-ext-install pdo_mysql pgsql pdo_pgsql gd bcmath \
+    && docker-php-ext-install pdo_mysql pgsql pdo_pgsql gd bcmath mbstring \
     \
     # Install Composer
     && curl -sS https://getcomposer.org/installer | php \
