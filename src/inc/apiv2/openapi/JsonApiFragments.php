@@ -176,6 +176,10 @@ class JsonApiFragments {
       "type" => "object",
       "required" => ["page"],
       "properties" => [
+        "serverTime" => [
+          "type" => "integer",
+          "description" => "Server Unix time in seconds immediately before the collection read."
+        ],
         "page" => [
           "type" => "object",
           "required" => ["total_elements"],
