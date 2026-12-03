@@ -49,14 +49,19 @@ RUN apt-get update \
     && apt-get -y install git iproute2 procps lsb-release \
     # 7z is needed to unpack cracker binary archives for the background scan \
     && apt-get -y install p7zip-full \
-    # ztsd is needed to upload compressed zstd files for wordlists \
-    #&& apt-get -y install php-zstd \
     # b3sum computes the BLAKE3 checksums of files in the background job runner \
     && apt-get -y install b3sum \
     && apt-get -y install mariadb-client postgresql-client libpq-dev \
     && apt-get -y install libpng-dev \
     && apt-get -y install ssmtp \
     && rm -f /etc/ssmtp/ssmtp.conf \
+    # xz is needed to upload compressed xz files for wordlists \
+    && apt-get -y install --no-install-recommends liblzma-dev \
+    && mkdir -p /usr/src/php/ext/xz \
+    && URL=$(printf 'https://%s/%s/%s' 'github.com' 'codemasher/php-ext-xz' 'archive/refs/heads/main.tar.gz') \
+    && curl -fsSL "$URL" | tar -xz --strip-components=1 -C /usr/src/php/ext/xz \
+    && docker-php-ext-install xz \
+    && rm -rf /usr/src/php/ext/xz /var/lib/apt/lists/* \
     \
     # Install extensions (optional)
     && docker-php-ext-install pdo_mysql pgsql pdo_pgsql gd bcmath \
