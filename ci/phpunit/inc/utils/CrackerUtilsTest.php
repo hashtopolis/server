@@ -100,21 +100,22 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::createBinaryType('');
   }
 
-  // Verifies that createBinaryType() rejects a differently capitalized spelling
-  // of the hashcat type: its binaries would never be recognized as hashcat
+  // Verifies that createBinaryType() rejects a type name which is not lower
+  // case, e.g. 'Hashcat': its binaries would never be recognized as hashcat
   // binaries, as those are identified by the exact type name.
-  public function testCreateBinaryTypeMisspelledHashcatThrowsHttpError(): void {
+  public function testCreateBinaryTypeUpperCaseNameThrowsHttpError(): void {
     $this->expectException(HttpError::class);
     CrackerUtils::createBinaryType('Hashcat');
   }
 
-  // Verifies that the exact hashcat type name and unrelated names pass the
-  // type name validation, only other capitalizations of hashcat are rejected.
+  // Verifies that lower case type names pass the type name validation and
+  // every name containing an upper case letter is rejected.
   public function testValidateBinaryTypeName(): void {
     CrackerUtils::validateBinaryTypeName(CrackerUtils::HASHCAT_BINARY_TYPE);
-    CrackerUtils::validateBinaryTypeName('Generic');
-    CrackerUtils::validateBinaryTypeName('hashcat-legacy');
-    foreach (['Hashcat', 'HASHCAT', 'hashCat'] as $typeName) {
+    CrackerUtils::validateBinaryTypeName('generic');
+    CrackerUtils::validateBinaryTypeName('hashcat-legacy 6.2_beta');
+    CrackerUtils::validateBinaryTypeName('john-ärger');
+    foreach (['Hashcat', 'HASHCAT', 'hashCat', 'Generic', 'john-Ärger'] as $typeName) {
       try {
         CrackerUtils::validateBinaryTypeName($typeName);
         $this->fail("Expected HttpError for type name '$typeName'");

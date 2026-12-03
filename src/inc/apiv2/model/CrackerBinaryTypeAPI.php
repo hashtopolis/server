@@ -62,7 +62,8 @@ class CrackerBinaryTypeAPI extends AbstractModelAPI {
   }
   
   /**
-   * The type name is validated on a patch the same way as on creation.
+   * The type name is validated on a patch the same way as on creation, it
+   * has to be lower case.
    *
    * @param int $id
    * @param User $current_user
