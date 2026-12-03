@@ -5,6 +5,22 @@
 -- into one type: the correctly spelled one if it exists, otherwise the oldest.
 -- Everything referencing the other spellings is moved over to it before they
 -- are deleted, and the remaining type is renamed to 'hashcat'.
+-- Binaries of a misspelled type were never scanned for their supported
+-- hash-modes, a scan is queued for each of them which has none pending yet.
+-- This has to run before the merge, which moves them to the 'hashcat' type.
+INSERT INTO backgroundjob (jobtype, payload, status, userid, createdat)
+  SELECT 'scan_cracker',
+         json_build_object('crackerBinaryId', b.crackerbinaryid),
+         0, NULL, extract(epoch from now())
+  FROM crackerbinary b
+  JOIN crackerbinarytype t ON b.crackerbinarytypeid = t.crackerbinarytypeid
+  WHERE LOWER(t.typename) = 'hashcat' AND t.typename <> 'hashcat'
+    AND NOT EXISTS (
+      SELECT 1 FROM backgroundjob j
+      WHERE j.jobtype = 'scan_cracker' AND j.status = 0
+        AND (j.payload ->> 'crackerBinaryId')::int = b.crackerbinaryid
+    );
+
 CREATE TEMPORARY TABLE hashcat_type_merge AS
 SELECT t.crackerbinarytypeid AS oldid,
        (SELECT c.crackerbinarytypeid
