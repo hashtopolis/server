@@ -47,7 +47,7 @@ class CrackerUtils {
    */
   public static function validateBinaryTypeName(string $typeName): void {
     if ($typeName !== mb_strtolower($typeName, 'UTF-8')) {
-      throw new HttpError("Cracker type names must be lower case, e.g. '" . mb_strtolower($typeName, 'UTF-8') . "'!");
+      throw new HttpError("Cracker type names must be lower case!");
     }
   }
 
