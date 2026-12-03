@@ -1682,7 +1682,7 @@
                         "required": false,
                         "description": "Aggregated fields to include by type (comma separated values). Possible options: agent: crackingTime",
                         "example": {
-                            "aggregate[agent]": "crackingTime"
+                            "agent": "crackingTime"
                         }
                     }
                 ],
@@ -5044,7 +5044,7 @@
                         "required": false,
                         "description": "Aggregated fields to include by type (comma separated values). Possible options: assignment: crackingTime, cracked, currentSpeed, currentChunkId, searched",
                         "example": {
-                            "aggregate[assignment]": "crackingTime,cracked,currentSpeed,currentChunkId,searched"
+                            "assignment": "crackingTime,cracked,currentSpeed,currentChunkId,searched"
                         }
                     }
                 ],
@@ -10486,7 +10486,7 @@
                         "required": false,
                         "description": "Aggregated fields to include by type (comma separated values). Possible options: config: valueBoundaries",
                         "example": {
-                            "aggregate[config]": "valueBoundaries"
+                            "config": "valueBoundaries"
                         }
                     }
                 ],
@@ -17904,6 +17904,23 @@
                             "accessGroup",
                             "hashType"
                         ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: hashlist: taskCount",
+                        "example": {
+                            "hashlist": "taskCount"
+                        }
                     }
                 ],
                 "summary": "List Hashlists",
@@ -25522,7 +25539,7 @@
                         "required": false,
                         "description": "Aggregated fields to include by type (comma separated values). Possible options: pretask: auxiliaryKeyspace",
                         "example": {
-                            "aggregate[pretask]": "auxiliaryKeyspace"
+                            "pretask": "auxiliaryKeyspace"
                         }
                     }
                 ],
@@ -27448,7 +27465,7 @@
                         "required": false,
                         "description": "Aggregated fields to include by type (comma separated values). Possible options: supertask: amountPretasks",
                         "example": {
-                            "aggregate[supertask]": "amountPretasks"
+                            "supertask": "amountPretasks"
                         }
                     }
                 ],
@@ -29046,7 +29063,7 @@
                         "required": false,
                         "description": "Aggregated fields to include by type (comma separated values). Possible options: task: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
                         "example": {
-                            "aggregate[task]": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
+                            "task": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
                         }
                     }
                 ],
@@ -33419,7 +33436,7 @@
                         "required": false,
                         "description": "Aggregated fields to include by type (comma separated values). Possible options: taskwrapperdisplay: totalAssignedAgents, dispatched, searched, status, currentSpeed, estimatedTime, cprogress, timeSpent",
                         "example": {
-                            "aggregate[taskwrapperdisplay]": "totalAssignedAgents,dispatched,searched,status,currentSpeed,estimatedTime,cprogress,timeSpent"
+                            "taskwrapperdisplay": "totalAssignedAgents,dispatched,searched,status,currentSpeed,estimatedTime,cprogress,timeSpent"
                         }
                     }
                 ],
@@ -61254,6 +61271,9 @@
                                     },
                                     "isArchived": {
                                         "type": "boolean"
+                                    },
+                                    "taskCount": {
+                                        "type": "integer"
                                     }
                                 }
                             },
@@ -62031,6 +62051,9 @@
                                     },
                                     "isArchived": {
                                         "type": "boolean"
+                                    },
+                                    "taskCount": {
+                                        "type": "integer"
                                     }
                                 }
                             },
@@ -62808,6 +62831,9 @@
                                     },
                                     "isArchived": {
                                         "type": "boolean"
+                                    },
+                                    "taskCount": {
+                                        "type": "integer"
                                     }
                                 }
                             },
@@ -63636,6 +63662,9 @@
                                         },
                                         "isArchived": {
                                             "type": "boolean"
+                                        },
+                                        "taskCount": {
+                                            "type": "integer"
                                         }
                                     }
                                 },

@@ -14,6 +14,7 @@ class Aggregation {
   const MAX   = "MAX";
   const MIN   = "MIN";
   const COUNT = "COUNT";
+  const COUNT_DISTINCT = "COUNT_DISTINCT";
   
   function __construct(string $column, string $function, ?AbstractModelFactory $overrideFactory = null) {
     $this->column = $column;
@@ -21,7 +22,7 @@ class Aggregation {
     $this->overrideFactory = $overrideFactory;
     
     // test for function validity
-    if (!in_array($this->function, [Aggregation::SUM, Aggregation::MAX, Aggregation::MIN, Aggregation::COUNT])) {
+    if (!in_array($this->function, [Aggregation::SUM, Aggregation::MAX, Aggregation::MIN, Aggregation::COUNT, Aggregation::COUNT_DISTINCT])) {
       throw new RuntimeException("Invalid function for aggregation!");
     }
     
@@ -48,7 +49,8 @@ class Aggregation {
       $table = $factory->getMappedModelTable() . ".";
     }
     
-    return $this->function . "(" . $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->column) . ") AS " . $this->getName();
+    $function = $this->function === self::COUNT_DISTINCT ? "COUNT(DISTINCT " : $this->function . "(";
+    return $function . $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->column) . ") AS " . $this->getName();
   }
 }
 
