@@ -604,6 +604,44 @@ final class ScanCrackerJobTest extends TestBase {
   }
 
   /**
+   * The archive of an uploaded binary keeps the name it was stored under,
+   * which contains the type name at upload time. A binary uploaded under a
+   * misspelled hashcat type ('Hashcat') which the migration moved to the
+   * 'hashcat' type is still scanned from its archive, the name of the
+   * archive no longer matches the name composed of the current type.
+   *
+   * @throws Exception
+   */
+  public function testScanOfUploadedBinaryAfterTypeChangeFindsArchive(): void {
+    $otherType = $this->createCrackerBinaryType();
+    $archive = $this->buildFakeArchive('fakecracker', self::MODES_OUTPUT_V1);
+    $binary = CrackerUtils::createBinaryFromUpload(
+      '1.0.0', 'fakecracker', $otherType->getId(), 'inline',
+      base64_encode(file_get_contents($archive)), 1
+    );
+    $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
+    $this->trackBinary($binary);
+    $storedPath = CrackerScanUtils::getLocalArchivePath($binary);
+    $this->assertFileExists($storedPath);
+
+    // what the migration does: the binary ends up in the 'hashcat' type
+    $binary = Factory::getCrackerBinaryFactory()->set($binary, CrackerBinary::CRACKER_BINARY_TYPE_ID, $this->hashcatType()->getId());
+    $this->assertSame($storedPath, CrackerScanUtils::getLocalArchivePath($binary));
+
+    CrackerUtils::checkCrackerBinary($binary->getId());
+    $jobs = $this->pendingScanJobs($binary->getId());
+    $this->assertCount(1, $jobs);
+    BackgroundJobRunner::run();
+
+    $job = Factory::getBackgroundJobFactory()->get($jobs[0]->getId());
+    $this->assertSame(DBackgroundJobStatus::DONE, $job->getStatus(), $job->getResultMessage());
+    $this->assertEquals([0, 99901, 99902], $this->associatedHashtypeIds($binary->getId()));
+
+    CrackerUtils::deleteBinary($binary->getId());
+    $this->cleanupScanJobs($binary->getId());
+  }
+
+  /**
    * A scan job of a binary which does not exist anymore when it runs is
    * recorded as failed without crashing the runner.
    *
