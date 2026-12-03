@@ -54,6 +54,7 @@ RUN apt-get update \
     && apt-get -y install mariadb-client postgresql-client libpq-dev \
     && apt-get -y install libpng-dev \
     && apt-get -y install ssmtp \
+    && apt-get -y install libonig-dev \
     && rm -f /etc/ssmtp/ssmtp.conf \
     \
     # Install extensions (optional)
