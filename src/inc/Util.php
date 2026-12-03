@@ -794,8 +794,9 @@ class Util {
     ini_set('max_execution_time', '7200');
     
     return match(true) {
-      Util::isCompressedFile($file, MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP) =>  Util::fileLineCountForGzipFile($file),
-      Util::isCompressedFile($file, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD) =>  Util::fileLineCountForZstdFile($file),
+      Util::isCompressedFile($file, MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Gzip),
+      Util::isCompressedFile($file, MagicBytes::Xz, MagicBytes::MAGIC_BYTES_LENGTH_XZ) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Xz),
+      Util::isCompressedFile($file, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Zstd),
       default => Util::fileLineCountForDefaultCase($file)
     };
   }
@@ -804,7 +805,7 @@ class Util {
    * This counts the number of lines in a given gzip file
    * @param $file string Filepath you want to get the size from
    * @return int -1 if the file doesn't exist, else filesize
-   */
+   *//*
   private static function fileLineCountForGzipFile(string $file): int {
     // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
     $handle = @fopen(StreamWrapper::Gzip->value . $file, 'rb');
@@ -822,17 +823,19 @@ class Util {
     fclose($handle);
     
     return $count;
-  }
+  }*/
   
   /**
-   * This counts the number of lines in a given zstd file
+   * This counts the number of lines in a given compressed file
    * @param $file string Filepath you want to get the size from
+   * @param $streamWrapper StreamWrapper stream wrapper for compressed file
    * @return int -1 if the file doesn't exist, else filesize
    */
-  private static function fileLineCountForZstdFile(string $file): int {
-    // note: due to a bug with feof() function handling in php extension ext-zstd, here is realized a separate function for this
-    // zstd files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
-    $handle = @fopen(StreamWrapper::Zstd->value. $file, 'rb');
+  private static function fileLineCountForCompressedFile(string $file, StreamWrapper $streamWrapper): int {
+    // notes:
+    // * due to a bug with feof() function handling in php extension ext-zstd feof() is not used here
+    // * It is assumed that the archive contains exactly one file.
+    $handle = @fopen($streamWrapper->value. $file, 'rb');
     if ($handle === false) {
       return -1;
     }
@@ -846,7 +849,7 @@ class Util {
         fclose($handle);
         return -1;
       }
-      // file end reached: php extension ext-zstd returns '', but feof() is not true
+      // file end reached: php extension ext-zstd returns '', but feof() is not true. This is a known bug.
       if ($chunk === '') {
         break;
       }
@@ -879,10 +882,10 @@ class Util {
    * This tests if file is a compressed file (like e.g .gz, .zstd or .xz)
    * @param string $filepath Filepath from file
    * @param int $countReadBytesFromFile up to length number of bytes read from file
-   * @param object $magicBytesCase the magic case to compare with
+   * @param MagicBytes $magicBytesCase the magic case to compare with
    * @return bool true of file is a .gzip file. Otherwise false.
    */
-  public static function isCompressedFile(string $filepath, object $magicBytesCase, int $countReadBytesFromFile = 0): bool
+  public static function isCompressedFile(string $filepath, MagicBytes $magicBytesCase, int $countReadBytesFromFile = 0): bool
   {
     if (!is_readable($filepath) || $countReadBytesFromFile < 1) {
       return false;
@@ -894,6 +897,7 @@ class Util {
     }
 
     // Read first x bytes
+    // @TODO: optimize code ohne $countReadBytesFromFile als Argument
     $header = fread($handle, $countReadBytesFromFile);
     fclose($handle);
 
