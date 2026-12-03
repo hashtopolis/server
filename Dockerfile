@@ -125,8 +125,8 @@ RUN apt-get update \
     && apt-get install -y python3 python3-pip python3-requests python3-pytest libtool unzip
 
 # Setting up development requirements, install xdebug via PIE (PECL is deprecated)
-RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.4.8/pie.phar \
-    && echo "ef9f19c2698334aa8ce8fc458c8cf2a31a2fd6a29230216dbde3422343cf952d  /tmp/pie.phar" | sha256sum -c - \
+RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.6.1/pie.phar \
+    && echo "921788d172c04ab08210f12ddd93c4658499f8dd1e562a0f5d7e77db5553ee5c /tmp/pie.phar" | sha256sum -c - \
     && chmod +x /tmp/pie.phar \
     && mv /tmp/pie.phar /usr/local/bin/pie \
     && pie install --skip-enable-extension xdebug/xdebug:3.5.3 \
