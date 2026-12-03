@@ -309,7 +309,7 @@ class StartupConfig {
   }
   
   public function getVersion(): string {
-    return "v1.2.0";
+    return "v1.2.0+dev";
   }
   
   public function getBuild(): string {
