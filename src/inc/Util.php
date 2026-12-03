@@ -50,6 +50,7 @@ use Hashtopolis\inc\handlers\NotificationHandler;
 use Hashtopolis\inc\utils\AccessUtils;
 use Hashtopolis\inc\utils\FileChecksumUtils;
 use Hashtopolis\inc\utils\MagicBytes;
+use Hashtopolis\inc\utils\StreamWrapper;
 use PDO;
 use Random\RandomException;
 use SplFileObject;
@@ -806,7 +807,7 @@ class Util {
    */
   private static function fileLineCountForGzipFile(string $file): int {
     // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
-    $handle = @fopen('compress.zlib://' . $file, 'rb');
+    $handle = @fopen(StreamWrapper::Gzip->value . $file, 'rb');
     if ($handle === false) {
       return -1;
     }
@@ -831,7 +832,7 @@ class Util {
   private static function fileLineCountForZstdFile(string $file): int {
     // note: due to a bug with feof() function handling in php extension ext-zstd, here is realized a separate function for this
     // zstd files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
-    $handle = @fopen('compress.zstd://' . $file, 'rb');
+    $handle = @fopen(StreamWrapper::Zstd->value. $file, 'rb');
     if ($handle === false) {
       return -1;
     }
