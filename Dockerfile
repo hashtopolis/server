@@ -12,7 +12,7 @@ RUN cd / && git rev-parse --short HEAD > /HEAD; exit 0
 
 # BASE image
 # ----BEGIN----
-FROM php:8.5-apache AS hashtopolis-server-base
+FROM php:8.6-apache AS hashtopolis-server-base
 
 # Enable possible build args for injecting user commands
 ARG CONTAINER_USER_CMD_PRE
@@ -54,10 +54,11 @@ RUN apt-get update \
     && apt-get -y install mariadb-client postgresql-client libpq-dev \
     && apt-get -y install libpng-dev \
     && apt-get -y install ssmtp \
+    && apt-get -y install libonig-dev \
     && rm -f /etc/ssmtp/ssmtp.conf \
     \
     # Install extensions (optional)
-    && docker-php-ext-install pdo_mysql pgsql pdo_pgsql gd bcmath \
+    && docker-php-ext-install pdo_mysql pgsql pdo_pgsql gd bcmath mbstring \
     \
     # Install Composer
     && curl -sS https://getcomposer.org/installer | php \
@@ -124,8 +125,8 @@ RUN apt-get update \
     && apt-get install -y python3 python3-pip python3-requests python3-pytest libtool unzip
 
 # Setting up development requirements, install xdebug via PIE (PECL is deprecated)
-RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.4.8/pie.phar \
-    && echo "ef9f19c2698334aa8ce8fc458c8cf2a31a2fd6a29230216dbde3422343cf952d  /tmp/pie.phar" | sha256sum -c - \
+RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.6.1/pie.phar \
+    && echo "e99400532e25cd3b65cb7b6688df93c9296a689f01bb0a4471869a3cbbac83ba /tmp/pie.phar" | sha256sum -c - \
     && chmod +x /tmp/pie.phar \
     && mv /tmp/pie.phar /usr/local/bin/pie \
     && pie install --skip-enable-extension xdebug/xdebug:3.5.3 \

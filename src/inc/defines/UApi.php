@@ -13,7 +13,7 @@ abstract class UApi {
     return $oClass->getConstants();
   }
   
-  static function getSection($section): object {
+  static function getSection($section): ?object {
     return match ($section) {
       USection::TEST => new USectionTest(),
       USection::AGENT => new USectionAgent(),
@@ -35,7 +35,7 @@ abstract class UApi {
   
   static function getDescription($section, $constant): string {
     $sectionObject = UApi::getSection($section);
-    if ($sectionObject == null) {
+    if ($sectionObject === null) {
       return "__" . $section . "_" . $constant . "__";
     }
     return $sectionObject->describe($constant);
