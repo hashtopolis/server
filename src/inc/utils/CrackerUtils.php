@@ -37,6 +37,21 @@ class CrackerUtils {
   public const HASHCAT_BINARY_TYPE = 'hashcat';
 
   /**
+   * Cracker binary type names are lower case only. Types are recognized by
+   * their exact name (e.g. hashcat binaries by 'hashcat'), a differently
+   * capitalized spelling like 'Hashcat' would be a separate type whose
+   * binaries are not recognized, e.g. never scanned for their supported
+   * hash-modes.
+   *
+   * @throws HttpError
+   */
+  public static function validateBinaryTypeName(string $typeName): void {
+    if ($typeName !== mb_strtolower($typeName, 'UTF-8')) {
+      throw new HttpError("Cracker type names must be lower case!");
+    }
+  }
+
+  /**
    * Whether the given cracker binary is of the hashcat cracker binary type,
    * i.e. one of the binaries whose supported hashtypes are determined by a
    * scan of the binary.
@@ -167,6 +182,7 @@ class CrackerUtils {
    * @throws Exception
    */
   public static function createBinaryType(string $typeName): CrackerBinaryType {
+    CrackerUtils::validateBinaryTypeName($typeName);
     $qF = new QueryFilter(CrackerBinaryType::TYPE_NAME, $typeName, "=");
     $check = Factory::getCrackerBinaryTypeFactory()->filter([Factory::FILTER => $qF], true);
     if ($check !== null) {

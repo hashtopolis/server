@@ -43,13 +43,22 @@ class CrackerScanUtils {
   public const MACHINE_READABLE_VERSION = [6, 2, 6];
 
   /**
-   * Path of the locally stored archive of the given cracker binary.
+   * Path of the locally stored archive of the given cracker binary. An
+   * uploaded archive keeps the filename it was stored under, which is
+   * persisted with the binary: the name is composed of the type name and the
+   * version at upload time, which both can change later (e.g. a 'Hashcat'
+   * type renamed to 'hashcat'). The local copy of a url-referenced binary
+   * has no persisted filename, its name is composed of the current values,
+   * a copy under an outdated name is downloaded again.
    *
    * @throws Exception
    */
   public static function getLocalArchivePath(CrackerBinary $binary): string {
-    $binaryType = CrackerUtils::getBinaryType($binary->getCrackerBinaryTypeId());
-    $filename = CrackerUtils::buildArchiveFilename($binaryType, $binary->getVersion());
+    $filename = $binary->getFilename();
+    if ($filename === null) {
+      $binaryType = CrackerUtils::getBinaryType($binary->getCrackerBinaryTypeId());
+      $filename = CrackerUtils::buildArchiveFilename($binaryType, $binary->getVersion());
+    }
     return CrackerUtils::getCrackersPath() . $binary->getId() . '_' . $filename;
   }
 
