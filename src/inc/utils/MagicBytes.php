@@ -16,6 +16,7 @@ enum MagicBytes
   
   /**
    * detectFormat checks the file header and detects format
+   * note: The implementation of this method is similar to hashcat code (https://gist.github.com/four-random-common-words/967f8aa399ce191de17ab556ab884df9)
    * @param string $header file header
    * @return self returns found case
    */
