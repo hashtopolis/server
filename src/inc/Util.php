@@ -802,30 +802,6 @@ class Util {
   }
   
   /**
-   * This counts the number of lines in a given gzip file
-   * @param $file string Filepath you want to get the size from
-   * @return int -1 if the file doesn't exist, else filesize
-   *//*
-  private static function fileLineCountForGzipFile(string $file): int {
-    // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
-    $handle = @fopen(StreamWrapper::Gzip->value . $file, 'rb');
-    if ($handle === false) {
-      return -1;
-    }
-    $count = 0;
-    while (($line = @fgets($handle)) !== false) {
-      $count++;
-    }
-    if (!feof($handle)) {
-      fclose($handle);
-      return -1;
-    }
-    fclose($handle);
-    
-    return $count;
-  }*/
-  
-  /**
    * This counts the number of lines in a given compressed file
    * @param $file string Filepath you want to get the size from
    * @param $streamWrapper StreamWrapper stream wrapper for compressed file
