@@ -55,8 +55,8 @@ RUN apt-get update \
     && apt-get -y install libpng-dev \
     && apt-get -y install ssmtp \
     && rm -f /etc/ssmtp/ssmtp.conf \
-    # xz is needed to upload compressed xz files for wordlists \
-    && apt-get -y install --no-install-recommends liblzma-dev \
+    # zstd and xz are needed to upload compressed xz and zstd files for wordlists \
+    && apt-get -y install --no-install-recommends liblzma-dev zstd \
     && mkdir -p /usr/src/php/ext/xz \
     && URL=$(printf 'https://%s/%s/%s' 'github.com' 'codemasher/php-ext-xz' 'archive/refs/heads/main.tar.gz') \
     && curl -fsSL "$URL" | tar -xz --strip-components=1 -C /usr/src/php/ext/xz \
@@ -134,7 +134,7 @@ FROM hashtopolis-server-base AS hashtopolis-server-dev
 
 # Install python (unittests)
 RUN apt-get update \
-    && apt-get install -y python3 python3-pip python3-requests python3-pytest libtool unzip
+    && apt-get install -y python3 python3-pip python3-requests python3-pytest libtool unzip zstd
 
 # Setting up development requirements, install xdebug via PIE (PECL is deprecated)
 RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.4.8/pie.phar \
