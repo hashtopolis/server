@@ -34,7 +34,7 @@ enum MagicBytes
   /**
    * This fct. returns the required magic bytes length for the specific format case.
    *
-   * @return int required byte length (-1 for Unknown)
+   * @return int returns required byte length for known case. Otherwise -1 is returned
    */
   public function getRequiredMagicBytesLength(): int
   {
@@ -42,7 +42,7 @@ enum MagicBytes
       self::Gzip => self::MAGIC_BYTES_LENGTH_GZIP,
       self::Xz => self::MAGIC_BYTES_LENGTH_XZ,
       self::Zstd => self::MAGIC_BYTES_LENGTH_ZSTD,
-      self::Unknown => -1,
+      default => -1,
     };
   }
  
