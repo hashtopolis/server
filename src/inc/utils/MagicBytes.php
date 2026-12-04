@@ -32,6 +32,21 @@ enum MagicBytes
   }
   
   /**
+   * This fct. returns the required magic bytes length for the specific format case.
+   *
+   * @return int required byte length (-1 for Unknown)
+   */
+  public function getRequiredMagicBytesLength(): int
+  {
+    return match ($this) {
+      self::Gzip => self::MAGIC_BYTES_LENGTH_GZIP,
+      self::Xz => self::MAGIC_BYTES_LENGTH_XZ,
+      self::Zstd => self::MAGIC_BYTES_LENGTH_ZSTD,
+      self::Unknown => -1,
+    };
+  }
+ 
+  /**
    * isZstdFrameSkippable checks if it is a skippable frame
    * @param string $header file header
    * @return bool true if it is skippable frame. Otherwise false

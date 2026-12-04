@@ -20,6 +20,35 @@ final class MagicBytesTest extends TestBase
   public function testDetectFormat(string $header, MagicBytes $expected): void {
     $this->assertSame($expected, MagicBytes::detectFormat($header), 'Data set \''. $this->dataName(). '\' for unit test testDetectFormat() failed!');
   }
+ 
+  /**
+   * Tests that getRequiredMagicBytesLength returns the expected byte length for each format
+   *
+   * @param MagicBytes $format enum case to test
+   * @param int $expectedLength expected magic bytes length
+   * @return void
+   */
+  #[DataProvider('magicBytesLengthProvider')]
+  public function testGetRequiredMagicBytesLength(MagicBytes $format, int $expectedLength): void
+  {
+    var_dump($expectedLength ."-".$format->getRequiredMagicBytesLength());
+    $this->assertSame($expectedLength, $format->getRequiredMagicBytesLength(), 'Data set \''. $this->dataName(). '\' for unit test testGetRequiredMagicBytesLength() failed!');
+  }
+  
+  /**
+   * Provides MagicBytes enum cases and their expected required magic bytes length
+   *
+   * @return array<string, array{MagicBytes, int}> test cases
+   */
+  public static function magicBytesLengthProvider(): array
+  {
+    return [
+      'Gzip' => [MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP],
+      'Xz' => [MagicBytes::Xz, MagicBytes::MAGIC_BYTES_LENGTH_XZ],
+      'Zstd' => [MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD],
+      'Unknown' => [MagicBytes::Unknown, -1],
+    ];
+  }
   
   /**
    * test data for unit test testDetectFormat()
