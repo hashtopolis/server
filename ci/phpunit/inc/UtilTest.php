@@ -12,7 +12,6 @@ use Hashtopolis\inc\utils\StreamWrapper;
 use Hashtopolis\TestBase;
 use Override;
 use PHPUnit\Framework\Attributes\TestWith;
-use PHPUnit\Framework\Attributes\Group;
 
 require_once(dirname(__FILE__) . '/../TestBase.php');
 
@@ -1276,7 +1275,7 @@ final class UtilTest extends TestBase {
    * @return void
    */
   #[TestWith(['.gz', StreamWrapper::Gzip->value, MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP, "This is no genuine .gz-file!"])]
-  #[TestWith(['.zstd', StreamWrapper::Zstd->value, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, "This is no genuine .zstd-file!"])]
+  #[TestWith(['.zst', StreamWrapper::Zstd->value, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, "This is no genuine .zst-file!"])]
   #[TestWith(['.xz', StreamWrapper::Xz->value, MagicBytes::Xz, MagicBytes::MAGIC_BYTES_LENGTH_XZ, "This is no genuine .xz-file!"])]
   public function testIsCompressedFileReadGenuineFile(string $extension, string $streamWrapper, MagicBytes $magicBytesCase, int $countReadBytesFromFile, string $errorMsg): void {
     $path = $this->renameSysTempName('hashtopolis_util_', $extension);
@@ -1298,7 +1297,7 @@ final class UtilTest extends TestBase {
    */
   #[TestWith([MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP, false, "This is no .gz-file! There exists only a plain text file!"])]
   #[TestWith([MagicBytes::Xz, MagicBytes::MAGIC_BYTES_LENGTH_XZ, false, "This is no .xz-file! There exists only a plain text file!"])]
-  #[TestWith([MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, false, "This is no .zstd-file! There exists only a plain text file!"])]
+  #[TestWith([MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, false, "This is no .zst-file! There exists only a plain text file!"])]
   public function testIsCompressedFileReadTextFile(MagicBytes $magicBytesCase, int $countReadBytesFromFile, bool $expected, string $msg): void {
     $path = tempnam(sys_get_temp_dir(), 'hashtopolis_util_');
     file_put_contents($path, "line1\nline2\nline3\n");
@@ -1317,7 +1316,7 @@ final class UtilTest extends TestBase {
   #[TestWith([MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP, false, "This is no .gz-file! There exists no file!"])]
   #[TestWith([MagicBytes::Gzip, 0, false, "The bytes count from reading a file must be greater or equal 1!"])]
   #[TestWith([MagicBytes::Xz, MagicBytes::MAGIC_BYTES_LENGTH_XZ, false, "This is no .xz-file! There exists no file!"])]
-  #[TestWith([MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, false, "This is no .zstd-file! There exists no file!"])]
+  #[TestWith([MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, false, "This is no .zst-file! There exists no file!"])]
    public function testIsCompressedFileNotExists(MagicBytes $magicBytesCase, int $countReadBytesFromFile, bool $expected, string $msg): void {
     $path = tempnam(sys_get_temp_dir(), 'hashtopolis_util_');
     
@@ -1335,9 +1334,8 @@ final class UtilTest extends TestBase {
    * @return void
    */
   #[TestWith(['.gz', StreamWrapper::Gzip->value, MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP, "The line count from .gz-file isn't 3!"])]
-  #[TestWith(['.zstd', StreamWrapper::Zstd->value, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, "The line count from .zstd-file isn't 3!"])]
+  #[TestWith(['.zst', StreamWrapper::Zstd->value, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, "The line count from .zst-file isn't 3!"])]
   #[TestWith(['.xz', StreamWrapper::Xz->value, MagicBytes::Xz, MagicBytes::MAGIC_BYTES_LENGTH_XZ, "The line count from .xz-file isn't 3!"])]
-  #[Group('fast')]
   public function testFileLineCountForCompressedFile(string $extension, string $streamWrapper, MagicBytes $magicBytesCase, int $countReadBytesFromFile, string $errorMsg): void {
     $path = $this->renameSysTempName('hashtopolis_util_', $extension);
     $fp = fopen($streamWrapper.$path, 'w');
@@ -1358,14 +1356,13 @@ final class UtilTest extends TestBase {
    * @return void
    */
   #[TestWith(['.gz', StreamWrapper::Gzip->value, MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP, "The line count from .gz-file isn't 3!"])]
-  #[TestWith(['.zstd', StreamWrapper::Zstd->value, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, "The line count from .zstd-file isn't 3!"])]
+  #[TestWith(['.zst', StreamWrapper::Zstd->value, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, "The line count from .zst-file isn't 3!"])]
   #[TestWith(['.xz', StreamWrapper::Xz->value, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD, "The line count from .xz-file isn't 3!"])]
   public function testFileLineCountForEmptyFile(string $extension, string $streamWrapper, MagicBytes $magicBytesCase, int $countReadBytesFromFile, string $errorMsg): void {
     $path = $this->renameSysTempName('hashtopolis_util_', $extension);
-    
     $fp = fopen($streamWrapper.$path, 'wb');
     fclose($fp);
-    
+
     $this->assertEquals(0, Util::fileLineCount($path), $errorMsg);
     unlink($path);
   }
@@ -1376,7 +1373,7 @@ final class UtilTest extends TestBase {
    * (note: lines are counted with default line count in this case)
    */
   #[TestWith(['.gz', "this is not gzip data\n", "The line count from .gz-file isn't 1!"])]
-  #[TestWith(['.zstd', "this is not zstd data\n", "The line count from .zstd-file isn't 1!"])]
+  #[TestWith(['.zst', "this is not zstd data\n", "The line count from .zst-file isn't 1!"])]
   #[TestWith(['.xz', "this is not xz data\n", "The line count from .xz-file isn't 1!"])]
   public function testFileLineCountGzFileCorrupted(string $extension, string $content, string $errorMsg): void {
     $path = $this->renameSysTempName('hashtopolis_util_', $extension);
