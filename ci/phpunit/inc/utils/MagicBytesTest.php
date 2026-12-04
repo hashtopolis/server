@@ -31,7 +31,6 @@ final class MagicBytesTest extends TestBase
   #[DataProvider('magicBytesLengthProvider')]
   public function testGetRequiredMagicBytesLength(MagicBytes $format, int $expectedLength): void
   {
-    var_dump($expectedLength ."-".$format->getRequiredMagicBytesLength());
     $this->assertSame($expectedLength, $format->getRequiredMagicBytesLength(), 'Data set \''. $this->dataName(). '\' for unit test testGetRequiredMagicBytesLength() failed!');
   }
   

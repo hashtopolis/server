@@ -794,9 +794,9 @@ class Util {
     ini_set('max_execution_time', '7200');
     
     return match(true) {
-      Util::isCompressedFile($file, MagicBytes::Gzip, MagicBytes::MAGIC_BYTES_LENGTH_GZIP) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Gzip),
-      Util::isCompressedFile($file, MagicBytes::Xz, MagicBytes::MAGIC_BYTES_LENGTH_XZ) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Xz),
-      Util::isCompressedFile($file, MagicBytes::Zstd, MagicBytes::MAGIC_BYTES_LENGTH_ZSTD) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Zstd),
+      Util::isCompressedFile($file, MagicBytes::Gzip) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Gzip),
+      Util::isCompressedFile($file, MagicBytes::Xz) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Xz),
+      Util::isCompressedFile($file, MagicBytes::Zstd) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Zstd),
       default => Util::fileLineCountForDefaultCase($file)
     };
   }
@@ -855,15 +855,14 @@ class Util {
   }
   
   /**
-   * This tests if file is a compressed file (like e.g .gz, .zstd or .xz)
+   * This tests if file is a compressed file (like e.g .gz, .zst or .xz)
    * @param string $filepath Filepath from file
-   * @param int $countReadBytesFromFile up to length number of bytes read from file
    * @param MagicBytes $magicBytesCase the magic case to compare with
    * @return bool true of file is a .gzip file. Otherwise false.
    */
-  public static function isCompressedFile(string $filepath, MagicBytes $magicBytesCase, int $countReadBytesFromFile = 0): bool
+  public static function isCompressedFile(string $filepath, MagicBytes $magicBytesCase): bool
   {
-    if (!is_readable($filepath) || $countReadBytesFromFile < 1) {
+    if (!is_readable($filepath)) {
       return false;
     }
 
@@ -873,8 +872,7 @@ class Util {
     }
 
     // Read first x bytes
-    // @TODO: optimize code ohne $countReadBytesFromFile als Argument
-    $header = fread($handle, $countReadBytesFromFile);
+    $header = fread($handle, $magicBytesCase->getRequiredMagicBytesLength());
     fclose($handle);
 
     return MagicBytes::detectFormat($header) === $magicBytesCase;
