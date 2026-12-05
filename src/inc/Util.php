@@ -811,10 +811,7 @@ class Util {
     // notes:
     // * due to a bug with feof() function handling in php extension ext-zstd feof() is not used here
     // * It is assumed that the archive contains exactly one file.
-    $handle = @fopen($streamWrapper->value. $file, 'rb');
-    if ($handle === false) {
-      return -1;
-    }
+    if (($handle = @fopen($streamWrapper->value. $file, 'rb')) === false) return -1;
     
     $count = 0;
     $lastChar = '';
@@ -865,12 +862,9 @@ class Util {
     if (!is_readable($filepath)) {
       return false;
     }
-
-    $handle = fopen($filepath, 'rb'); // read in binary mode
-    if ($handle === false) {
-      return false;
-    }
-
+    
+    if (($handle = @fopen($filepath, 'rb')) === false) return false;
+    
     // Read first x bytes
     $header = fread($handle, $magicBytesCase->getRequiredMagicBytesLength());
     fclose($handle);

@@ -1315,10 +1315,9 @@ final class UtilTest extends TestBase {
   #[TestWith([MagicBytes::Xz, false, "This is no .xz-file! There exists no file!"])]
   #[TestWith([MagicBytes::Zstd, false, "This is no .zst-file! There exists no file!"])]
    public function testIsCompressedFileNotExists(MagicBytes $magicBytesCase, bool $expected, string $msg): void {
-    $path = tempnam(sys_get_temp_dir(), 'hashtopolis_util_');
+    $path = sys_get_temp_dir() . 'hashtopolis_util_';
     
     $this->assertEquals($expected, Util::isCompressedFile($path, $magicBytesCase), $msg);
-    unlink($path);
   }
   
   /**
@@ -1334,7 +1333,7 @@ final class UtilTest extends TestBase {
   public function testFileLineCountForCompressedFile(string $extension, string $streamWrapper, string $errorMsg): void {
     $path = $this->renameSysTempName('hashtopolis_util_', $extension);
     $fp = fopen($streamWrapper.$path, 'w');
-    fwrite($fp, "line1\nline2\nline3\n");
+    fwrite($fp, "line1\nline2\nline3");
     fclose($fp);
 
     $this->assertEquals(3, Util::fileLineCount($path), $errorMsg);
