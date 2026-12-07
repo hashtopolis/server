@@ -1270,7 +1270,6 @@ final class UtilTest extends TestBase {
    * @param string $extension file extension
    * @param string $streamWrapper php stream wrapper
    * @param MagicBytes $magicBytesCase magic byte case, which should be tested
-   * @param int $countReadBytesFromFile countof read file header bytes
    * @param string $errorMsg error message
    * @return void
    */
