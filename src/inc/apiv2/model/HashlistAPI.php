@@ -4,6 +4,8 @@ namespace Hashtopolis\inc\apiv2\model;
 
 use Exception;
 use Hashtopolis\dba\AbstractModel;
+use Hashtopolis\dba\Aggregation;
+use Hashtopolis\dba\ComparisonFilter;
 use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\defines\UQueryHashlist;
 use Hashtopolis\inc\utils\AccessUtils;
@@ -11,6 +13,7 @@ use Hashtopolis\inc\utils\HashlistUtils;
 use Hashtopolis\dba\models\AccessGroup;
 use Hashtopolis\dba\ContainFilter;
 use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\JoinFilter;
 
 use Hashtopolis\dba\models\Hash;
 use Hashtopolis\dba\models\HashType;
@@ -23,6 +26,7 @@ use Hashtopolis\dba\models\User;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Hashtopolis\inc\HTException;
 use Middlewares\Utils\HttpErrorException;
+use Psr\Http\Message\ServerRequestInterface as Request;
 use Hashtopolis\inc\Util;
 
 
@@ -30,6 +34,8 @@ use Hashtopolis\inc\Util;
  * @extends AbstractModelAPI<Hashlist>
  */
 class HashlistAPI extends AbstractModelAPI {
+  private array $taskCounts = [];
+
   public static function getBaseUri(): string {
     return "/api/v2/ui/hashlists";
   }
@@ -110,6 +116,96 @@ class HashlistAPI extends AbstractModelAPI {
     ];
   }
   
+  public function getAggregateFieldsets(): array {
+    return ['hashlist' => ['taskCount' => fn(AbstractModel $object) => $this->taskCounts[$object->getId()] ?? null]];
+  }
+
+  public static function getAggregateFeatures(): array {
+    return ['taskCount' => self::aggregateFeature('int', 'taskCount')];
+  }
+
+  public function aggregateData(AbstractModel $object, array &$includedData = [], ?array $aggregateFieldsets = null): array {
+    // Only GET responses prepare these counts. A write response can include
+    // a hashlist without parsing its aggregate options after the save.
+    if (!isset($this->taskCounts[$object->getId()])) {
+      return [];
+    }
+    return parent::aggregateData($object, $includedData, $aggregateFieldsets);
+  }
+
+  /** @param Hashlist[] $objects */
+  protected function prepareAggregates(array $objects, Request $request): bool {
+    $this->taskCounts = [];
+    if ($request->getMethod() !== 'GET') {
+      return false;
+    }
+    $aggregate = $request->getQueryParams()['aggregate']['hashlist'] ?? null;
+    if ($aggregate === null) {
+      return false;
+    }
+    if (!is_string($aggregate) || array_diff(explode(',', $aggregate), array_keys($this->getAggregateFieldsets()['hashlist']))) {
+      throw new HttpError("Invalid aggregation requested!");
+    }
+
+    $this->authorizeStrict($request, [Task::PERM_READ]);
+    if ($objects === []) {
+      return false;
+    }
+
+    $groups = Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($this->getCurrentUser()));
+    // Some relationships do not apply the related model's access-group filter.
+    $ids = [];
+    foreach ($objects as $hashlist) {
+      if (in_array($hashlist->getAccessGroupId(), $groups, true)) {
+        $ids[$hashlist->getId()] = $hashlist->getId();
+      }
+    }
+    if ($ids !== []) {
+      $this->taskCounts = $this->countTasksForHashlists(array_values($ids), $groups);
+    }
+    return $this->taskCounts !== [];
+  }
+
+  /**
+   * Count actual Task rows, including archived tasks and tasks deployed through a supertask.
+   * A member hashlist also counts tasks attached to visible parent superhashlists.
+   *
+   * @param int[] $ids
+   * @param int[] $groups
+   * @return array<int, int>
+   */
+  private function countTasksForHashlists(array $ids, array $groups): array {
+    $hashlists = Factory::getHashlistFactory();
+    $wrappers = Factory::getTaskWrapperFactory();
+    $tasks = Factory::getTaskFactory();
+    $direct = $wrappers->multicolAggregationFilter([
+      Factory::JOIN => new JoinFilter($tasks, TaskWrapper::TASK_WRAPPER_ID, Task::TASK_WRAPPER_ID),
+      Factory::FILTER => new ContainFilter(TaskWrapper::HASHLIST_ID, $ids),
+      Factory::GROUP => [TaskWrapper::HASHLIST_ID],
+    ], [new Aggregation(Task::TASK_ID, Aggregation::COUNT, $tasks)]);
+
+    // Duplicate memberships must not multiply counts. Self-links are already counted directly.
+    $parents = Factory::getHashlistHashlistFactory()->multicolAggregationFilter([
+      Factory::JOIN => [
+        new JoinFilter($hashlists, HashlistHashlist::PARENT_HASHLIST_ID, Hashlist::HASHLIST_ID),
+        new JoinFilter($wrappers, Hashlist::HASHLIST_ID, TaskWrapper::HASHLIST_ID, $hashlists),
+        new JoinFilter($tasks, TaskWrapper::TASK_WRAPPER_ID, Task::TASK_WRAPPER_ID, $wrappers),
+      ],
+      Factory::FILTER => [
+        new ContainFilter(HashlistHashlist::HASHLIST_ID, $ids),
+        new ContainFilter(Hashlist::ACCESS_GROUP_ID, $groups, $hashlists),
+        new ComparisonFilter(HashlistHashlist::HASHLIST_ID, HashlistHashlist::PARENT_HASHLIST_ID, '<>'),
+      ],
+      Factory::GROUP => [HashlistHashlist::HASHLIST_ID],
+    ], [new Aggregation(Task::TASK_ID, Aggregation::COUNT_DISTINCT, $tasks)]);
+
+    $counts = [];
+    foreach ($ids as $id) {
+      $counts[$id] = (int)($direct[$id] ?? 0) + (int)($parents[$id] ?? 0);
+    }
+    return $counts;
+  }
+
   public function getFormFields(): array {
     // TODO Form declarations in more generic class to allow auto-generated OpenAPI specifications
     return [

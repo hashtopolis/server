@@ -6,6 +6,7 @@ use Exception;
 use Hashtopolis\dba\models\AccessGroup;
 use Hashtopolis\dba\models\Hashlist;
 use Hashtopolis\dba\models\HashType;
+use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\dba\models\User;
 use Hashtopolis\TestBase;
 use RuntimeException;
@@ -92,6 +93,62 @@ final class AggregationTest extends TestBase {
     $results = Factory::getHashTypeFactory()->multicolAggregationFilter([Factory::FILTER => $qF, Factory::JOIN => $jF], $aggregations);
     $this->assertEquals(1, $results[$aggregations[0]->getName()]);
     $this->assertEquals(10, $results[$aggregations[1]->getName()]);
+  }
+
+  public function testGroupedAggregationRejectsInvalidOptions(): void {
+    $factory = Factory::getHashTypeFactory();
+    $count = new Aggregation(HashType::HASH_TYPE_ID, Aggregation::COUNT);
+    foreach ([
+      [[Factory::GROUP => HashType::HASH_TYPE_ID], [$count]],
+      [[Factory::GROUP => []], [$count]],
+      [[Factory::GROUP => [HashType::HASH_TYPE_ID, HashType::DESCRIPTION]], [$count]],
+      [[Factory::GROUP => ['notAColumn']], [$count]],
+      [[Factory::GROUP => [HashType::HASH_TYPE_ID]], []],
+      [[Factory::GROUP => [HashType::HASH_TYPE_ID]], [$count, $count]],
+    ] as [$options, $aggregations]) {
+      try {
+        $factory->multicolAggregationFilter($options, $aggregations);
+        $this->fail('Invalid grouping must be rejected');
+      }
+      catch (\InvalidArgumentException $error) {
+        $this->assertNotEmpty($error->getMessage());
+      }
+    }
+  }
+
+  public function testGroupedCountDistinct(): void {
+    $id = uniqid();
+    foreach ([1, 1, 2] as $i => $value) {
+      $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'distinct' . $i . $id, $value, 0));
+    }
+    $options = [Factory::FILTER => new LikeFilter(HashType::DESCRIPTION, '%' . $id), Factory::GROUP => [HashType::IS_SLOW_HASH]];
+    $factory = Factory::getHashTypeFactory();
+    $this->assertEquals([0 => 3], $factory->multicolAggregationFilter($options, [new Aggregation(HashType::IS_SALTED, Aggregation::COUNT)]));
+    $this->assertEquals([0 => 2], $factory->multicolAggregationFilter($options, [new Aggregation(HashType::IS_SALTED, Aggregation::COUNT_DISTINCT)]));
+  }
+
+  public function testGroupedAggregationReturnsValuesByQualifiedGroupColumn(): void {
+    $group = $this->createAccessGroup('grouped_aggregation');
+    $hashType = $this->createHashType();
+    $first = $this->createHashlist($group, $hashType);
+    $second = $this->createHashlist($group, $hashType);
+    $empty = $this->createHashlist($group, $hashType);
+    $this->createTaskWrapper($group, $first);
+    $this->createTaskWrapper($group, $first);
+    $this->createTaskWrapper($group, $second);
+
+    $wrappers = Factory::getTaskWrapperFactory();
+    $options = [
+      Factory::JOIN => new JoinFilter($wrappers, Hashlist::HASHLIST_ID, TaskWrapper::HASHLIST_ID),
+      Factory::FILTER => new ContainFilter(Hashlist::HASHLIST_ID, [$first->getId(), $second->getId(), $empty->getId()]),
+      Factory::GROUP => [Hashlist::HASHLIST_ID],
+    ];
+    $count = new Aggregation(TaskWrapper::TASK_WRAPPER_ID, Aggregation::COUNT, $wrappers);
+    $result = Factory::getHashlistFactory()->multicolAggregationFilter($options, [$count]);
+    $this->assertEquals([$first->getId() => 2, $second->getId() => 1], $result);
+
+    $options[Factory::FILTER] = new ContainFilter(Hashlist::HASHLIST_ID, [$empty->getId()]);
+    $this->assertSame([], Factory::getHashlistFactory()->multicolAggregationFilter($options, [$count]));
   }
   
   /**

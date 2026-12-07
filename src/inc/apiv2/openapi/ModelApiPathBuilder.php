@@ -566,7 +566,7 @@ class ModelApiPathBuilder {
             if (empty($options)) {
               continue;
             }
-            $aggregateExamples["aggregate[" . $fieldset . "]"] = implode(",", array_keys($options));
+            $aggregateExamples[$fieldset] = implode(",", array_keys($options));
             $aggregateDescriptionParts[] = $fieldset . ": " . implode(", ", array_keys($options));
           }
 

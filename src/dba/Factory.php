@@ -607,6 +607,7 @@ class Factory {
   
   const FILTER = "filter";
   const JOIN = "join";
+  const GROUP = "group";
   const ORDER = "order";
   const UPDATE = "update";
   const LIMIT = "limit";

@@ -4,6 +4,7 @@ namespace Hashtopolis\dba;
 
 use Exception;
 use PDO, PDOStatement, PDOException;
+use InvalidArgumentException;
 use Hashtopolis\inc\StartupConfig;
 
 /**
@@ -674,13 +675,26 @@ abstract class AbstractModelFactory {
   }
   
   /**
-   * @param $options array as usual, to filter and join
+   * @param $options array as usual, to filter and join. GROUP accepts one base-model column.
    * @param $aggregations array of Aggregation objects
-   * @return mixed
+   * @return mixed A single associative row, or a group-keyed map for GROUP with one aggregation.
    * @throws Exception
    */
   public function multicolAggregationFilter(array $options, array $aggregations): mixed {
     $elements = [];
+    $groupColumn = null;
+    if (array_key_exists(Factory::GROUP, $options)) {
+      $groupColumns = $options[Factory::GROUP];
+      if (!is_array($groupColumns) || count($groupColumns) !== 1 || count($aggregations) !== 1) {
+        throw new InvalidArgumentException("Grouped aggregation requires one group column and one aggregation");
+      }
+      $column = reset($groupColumns);
+      if (!is_string($column) || !array_key_exists($column, $this->getNullObject()->getKeyValueDict())) {
+        throw new InvalidArgumentException("Group column does not match the factory");
+      }
+      $groupColumn = $this->getMappedModelTable() . "." . self::getMappedModelKey($this->getNullObject(), $column);
+      $elements[] = $groupColumn;
+    }
     foreach ($aggregations as $aggregation) {
       $elements[] = $aggregation->getQueryString($this, isset($options[Factory::JOIN]));
     }
@@ -697,12 +711,15 @@ abstract class AbstractModelFactory {
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $options[Factory::FILTER]);
     }
+    if ($groupColumn !== null) {
+      $query .= " GROUP BY " . $groupColumn;
+    }
     
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
     
-    return $stmt->fetch(PDO::FETCH_ASSOC);
+    return $groupColumn === null ? $stmt->fetch(PDO::FETCH_ASSOC) : $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
   }
   
   /**
