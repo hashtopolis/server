@@ -1282,7 +1282,6 @@ final class UtilTest extends TestBase {
     $fp = fopen($streamWrapper.$path, 'wb');
     fwrite($fp, "line1\nline2\nline3\n");
     fclose($fp);
-
     $this->assertTrue(Util::isCompressedFile($path, $magicBytesCase), $errorMsg);
     unlink($path);
   }
@@ -1316,7 +1315,6 @@ final class UtilTest extends TestBase {
   #[TestWith([MagicBytes::Zstd, false, "This is no .zst-file! There exists no file!"])]
    public function testIsCompressedFileNotExists(MagicBytes $magicBytesCase, bool $expected, string $msg): void {
     $path = sys_get_temp_dir() . 'hashtopolis_util_';
-    
     $this->assertEquals($expected, Util::isCompressedFile($path, $magicBytesCase), $msg);
   }
   
@@ -1369,7 +1367,6 @@ final class UtilTest extends TestBase {
   #[TestWith(['.xz', "this is not xz data\n", "The line count from .xz-file isn't 1!"])]
   public function testFileLineCountGzFileCorrupted(string $extension, string $content, string $errorMsg): void {
     $path = $this->renameSysTempName('hashtopolis_util_', $extension);
- 
     file_put_contents($path, $content);
     $this->assertEquals(1, Util::fileLineCount($path), $errorMsg);
     unlink($path);
