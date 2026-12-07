@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<ruleset name="Hashtopolis">
+    <description>Hashtopolis PHP house style: PSR12, 2-space indent, K&amp;R braces.</description>
+
+    <file>src/</file>
+    <file>ci/phpunit/</file>
+    <file>ci/tools/</file>
+
+    <arg name="extensions" value="php"/>
+    <arg name="cache" value=".phpcs-cache"/>
+    <arg name="parallel" value="32"/>
+
+    <!-- match composer.json: "php": "^8.2" -->
+    <config name="php_version" value="80200"/>
+
+    <rule ref="PSR12">
+        <!-- K&amp;R: classes keep the opening brace on the declaration line -->
+        <exclude name="PSR2.Classes.ClassDeclaration.OpenBraceNewLine"/>
+        <!-- K&amp;R: functions/methods keep the opening brace on the signature line -->
+        <exclude name="Squiz.Functions.MultiLineFunctionDeclaration.BraceOnSameLine"/>
+    </rule>
+
+    <!-- 2-space indentation (house convention) -->
+    <rule ref="Generic.WhiteSpace.ScopeIndent">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+    <rule ref="Generic.WhiteSpace.DisallowTabIndent"/>
+
+    <!-- soft 200-char limit; absoluteLineLimit 0 disables the hard error -->
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="200"/>
+            <property name="absoluteLineLimit" value="0"/>
+        </properties>
+    </rule>
+
+    <!-- test bootstraps require files; that is not a side-effect bug -->
+    <rule ref="PSR1.Files.SideEffects">
+        <exclude-pattern>*/ci/phpunit/*</exclude-pattern>
+    </rule>
+
+    <!-- tests may colocate fixtures/stubs with the test class -->
+    <rule ref="PSR1.Classes.ClassDeclaration">
+        <exclude-pattern>*/ci/phpunit/*</exclude-pattern>
+    </rule>
+
+    <!-- frozen / generated code -->
+    <exclude-pattern>*/src/install/updates/*</exclude-pattern>
+    <exclude-pattern>*/src/dba/models/_sqlx_migrations*.php</exclude-pattern>
+    <exclude-pattern>*/src/dba/models/generator.php</exclude-pattern>
+</ruleset>

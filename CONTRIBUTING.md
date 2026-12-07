@@ -8,7 +8,7 @@
 
 ## Code Contributions
 
-- **Coding style** — Follow the existing coding style and conventions used throughout the project.
+- **Coding style** — Enforced by PHP_CodeSniffer with the house ruleset `phpcs.xml.dist` (PSR12-based, with 2-space indentation, K&R braces, and a soft 200-character line limit; see `PHPCS.md` for details). Run `composer cs-check` to verify and `composer cs-fix` to auto-fix; inside the devcontainer use `docker exec hashtopolis-server-dev vendor/bin/phpcs`. Frozen (`src/install/updates/`) and generated (`src/dba/models/_sqlx_*`, `src/dba/models/generator.php`) paths are excluded.
 
 - **Test coverage** — Include tests for your changes. Depending on the case this means PHPUnit tests, pytest tests for the API, or both if necessary.
 
