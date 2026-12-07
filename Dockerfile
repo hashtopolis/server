@@ -55,13 +55,6 @@ RUN apt-get update \
     && apt-get -y install libpng-dev \
     && apt-get -y install ssmtp \
     && rm -f /etc/ssmtp/ssmtp.conf \
-    # zstd and xz are needed to upload compressed xz and zstd files for wordlists \
-    && apt-get -y install --no-install-recommends liblzma-dev zstd \
-    && mkdir -p /usr/src/php/ext/xz \
-    && URL=$(printf 'https://%s/%s/%s' 'github.com' 'codemasher/php-ext-xz' 'archive/refs/heads/main.tar.gz') \
-    && curl -fsSL "$URL" | tar -xz --strip-components=1 -C /usr/src/php/ext/xz \
-    && docker-php-ext-install xz \
-    && rm -rf /usr/src/php/ext/xz /var/lib/apt/lists/* \
     \
     # Install extensions (optional)
     && docker-php-ext-install pdo_mysql pgsql pdo_pgsql gd bcmath \
@@ -76,6 +69,18 @@ RUN apt-get update \
     # Clean Up
     && apt-get autoremove -y \
     && apt-get clean -y \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Pie, Xz and Zstd
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends liblzma-dev libzstd-dev \
+    && curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.4.8/pie.phar \
+    && echo "ef9f19c2698334aa8ce8fc458c8cf2a31a2fd6a29230216dbde3422343cf952d  /tmp/pie.phar" | sha256sum -c - \
+    && chmod +x /tmp/pie.phar \
+    && mv /tmp/pie.phar /usr/local/bin/pie \
+    && pie install codemasher/php-ext-xz:1.2.2 \
+    && pie install kjdev/zstd:0.19.1 \
+    && apt-get purge -y liblzma-dev libzstd-dev \
     && rm -rf /var/lib/apt/lists/*
 
 RUN sed -i 's/KeepAliveTimeout 5/KeepAliveTimeout 10/' /etc/apache2/apache2.conf
@@ -107,12 +112,6 @@ COPY --from=prebuild /usr/local/cargo/bin/sqlx /usr/bin/
 
 COPY --from=preprocess /HEA[D] ${HASHTOPOLIS_DOCUMENT_ROOT}/../.git/
 
-# Copy the extension installer script
-COPY --from=ghcr.io/mlocati/php-extension-installer:latest /usr/bin/install-php-extensions /usr/local/bin/
-
-# Install and enable zstd
-RUN install-php-extensions zstd
-
 # Install composer
 COPY composer.json composer.lock ${HASHTOPOLIS_DOCUMENT_ROOT}/../
 RUN composer install --working-dir=${HASHTOPOLIS_DOCUMENT_ROOT}/..
@@ -137,11 +136,7 @@ RUN apt-get update \
     && apt-get install -y python3 python3-pip python3-requests python3-pytest libtool unzip zstd
 
 # Setting up development requirements, install xdebug via PIE (PECL is deprecated)
-RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.4.8/pie.phar \
-    && echo "ef9f19c2698334aa8ce8fc458c8cf2a31a2fd6a29230216dbde3422343cf952d  /tmp/pie.phar" | sha256sum -c - \
-    && chmod +x /tmp/pie.phar \
-    && mv /tmp/pie.phar /usr/local/bin/pie \
-    && pie install --skip-enable-extension xdebug/xdebug:3.5.3 \
+RUN pie install --skip-enable-extension xdebug/xdebug:3.5.3 \
     && XDEBUG_SO="$(find /usr/local/lib/php/extensions/ -name xdebug.so -print -quit)" \
     && test -n "$XDEBUG_SO" \
     && echo "zend_extension=$XDEBUG_SO" > /usr/local/etc/php/conf.d/xdebug.ini \
