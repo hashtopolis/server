@@ -152,7 +152,11 @@ RUN pie install --skip-enable-extension xdebug/xdebug:3.5.3 \
 	&& echo "upload_max_filesize = 256m" >> /usr/local/etc/php/conf.d/custom.ini \
 	&& echo "max_execution_time = 60" >> /usr/local/etc/php/conf.d/custom.ini \
 	&& echo "log_errors = On" >> /usr/local/etc/php/conf.d/custom.ini \
-	&& echo "error_log = /dev/stderr" >> /usr/local/etc/php/conf.d/custom.ini
+	&& echo "error_log = /dev/stderr" >> /usr/local/etc/php/conf.d/custom.ini \
+    # xz.max_memory caps the memory (in bytes) allocated for the decompression dictionary when reading .xz files, 
+    # preventing memory exhaustion from crafted or excessively compressed archives. 
+    # Max. memory is set here to value 128 MiB.
+    && echo "xz.max_memory = 134217728" >> /usr/local/etc/php/conf.d/custom.ini
 
 # Install python (unittests)
 RUN apt-get update \
@@ -196,7 +200,11 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && echo "memory_limit = 256m" >> /usr/local/etc/php/conf.d/custom.ini \
     && echo "upload_max_filesize = 256m" >> /usr/local/etc/php/conf.d/custom.ini \
     && echo "max_execution_time = 60" >> /usr/local/etc/php/conf.d/custom.ini \
-    && echo "display_errors = 0" >> /usr/local/etc/php/conf.d/custom.ini
+    && echo "display_errors = 0" >> /usr/local/etc/php/conf.d/custom.ini \
+    # xz.max_memory caps the memory (in bytes) allocated for the decompression dictionary when reading .xz files, 
+    # preventing memory exhaustion from crafted or excessively compressed archives. 
+    # Max. memory is set here to value 128 MiB.
+    && echo "xz.max_memory = 134217728" >> /usr/local/etc/php/conf.d/custom.ini
 
 USER www-data
 # ----END----
