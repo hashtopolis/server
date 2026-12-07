@@ -859,7 +859,7 @@ class Util {
    */
   public static function isCompressedFile(string $filepath, MagicBytes $magicBytesCase): bool
   {
-    if (!is_readable($filepath)) {
+    if ($magicBytesCase === MagicBytes::Unknown || !is_readable($filepath) ) {
       return false;
     }
     
