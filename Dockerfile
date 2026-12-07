@@ -108,7 +108,7 @@ COPY --from=prebuild /usr/local/cargo/bin/sqlx /usr/bin/
 COPY --from=preprocess /HEA[D] ${HASHTOPOLIS_DOCUMENT_ROOT}/../.git/
 
 # Copy the extension installer script
-COPY --from=ghcr.io/mlocati/install-php-extensions:latest /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=ghcr.io/mlocati/php-extension-installer:latest /usr/bin/install-php-extensions /usr/local/bin/
 
 # Install and enable zstd
 RUN install-php-extensions zstd
