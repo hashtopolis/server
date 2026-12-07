@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<ruleset name="Hashtopolis">
+    <description>Hashtopolis-specific PHP_CodeSniffer sniffs.</description>
+</ruleset>
