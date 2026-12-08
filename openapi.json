@@ -35875,7 +35875,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postAbortChunk",
+                "operationId": "postHelperAbortChunk",
                 "security": [
                     {
                         "bearerAuth": []
@@ -35953,7 +35953,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postAssignAgent",
+                "operationId": "postHelperAssignAgent",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36031,7 +36031,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postBulkSupertaskBuilder",
+                "operationId": "postHelperBulkSupertaskBuilder",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36109,7 +36109,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postChangeOwnPassword",
+                "operationId": "postHelperChangeOwnPassword",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36187,7 +36187,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postCreateSuperHashlist",
+                "operationId": "postHelperCreateSuperHashlist",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36265,7 +36265,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postCreateSupertask",
+                "operationId": "postHelperCreateSupertask",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36333,7 +36333,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getCurrentUser",
+                "operationId": "getHelperCurrentUser",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36391,7 +36391,7 @@
                     "Helpers"
                 ],
                 "summary": "Update Helpers",
-                "operationId": "patchCurrentUser",
+                "operationId": "patchHelperCurrentUser",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36469,7 +36469,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postExportCrackedHashes",
+                "operationId": "postHelperExportCrackedHashes",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36547,7 +36547,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postExportLeftHashes",
+                "operationId": "postHelperExportLeftHashes",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36625,7 +36625,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postExportWordlist",
+                "operationId": "postHelperExportWordlist",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36693,7 +36693,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetAccessGroups",
+                "operationId": "getHelperGetAccessGroups",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36766,7 +36766,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetAgentBinary",
+                "operationId": "getHelperGetAgentBinary",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36823,7 +36823,7 @@
                         "content": {
                             "application/vnd.api+json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/GetBestTasksAgentResponse"
+                                    "$ref": "#/components/schemas/GetBestTasksAgentHelperAPIResponse"
                                 }
                             }
                         }
@@ -36846,7 +36846,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetBestTasksAgent",
+                "operationId": "getHelperGetBestTasksAgent",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36914,7 +36914,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetCompletedCount",
+                "operationId": "getHelperGetCompletedCount",
                 "security": [
                     {
                         "bearerAuth": []
@@ -36971,7 +36971,7 @@
                         "content": {
                             "application/vnd.api+json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/GetCracksOfTaskHelperResponse"
+                                    "$ref": "#/components/schemas/GetCracksOfTaskHelperAPIResponse"
                                 }
                             }
                         }
@@ -36994,7 +36994,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetCracksOfTask",
+                "operationId": "getHelperGetCracksOfTask",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37062,7 +37062,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetCracksPerDay",
+                "operationId": "getHelperGetCracksPerDay",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37135,7 +37135,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetFile",
+                "operationId": "getHelperGetFile",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37203,7 +37203,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetGlobalConfig",
+                "operationId": "getHelperGetGlobalConfig",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37287,7 +37287,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetTaskProgressImage",
+                "operationId": "getHelperGetTaskProgressImage",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37355,7 +37355,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getGetUserPermission",
+                "operationId": "getHelperGetUserPermission",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37433,7 +37433,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postImportCrackedHashes",
+                "operationId": "postHelperImportCrackedHashes",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37563,7 +37563,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postImportFile",
+                "operationId": "postHelperImportFile",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37629,7 +37629,7 @@
                     "Helpers"
                 ],
                 "summary": "List Helpers",
-                "operationId": "getImportFile",
+                "operationId": "getHelperImportFile",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37734,7 +37734,7 @@
                     }
                 ],
                 "summary": "Head Helpers",
-                "operationId": "headImportFileById",
+                "operationId": "headHelperImportFileById",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37862,7 +37862,7 @@
                     "Helpers"
                 ],
                 "summary": "Update Helpers",
-                "operationId": "patchImportFileById",
+                "operationId": "patchHelperImportFileById",
                 "security": [
                     {
                         "bearerAuth": []
@@ -37937,7 +37937,7 @@
                     }
                 ],
                 "summary": "Delete Helpers",
-                "operationId": "deleteImportFileById",
+                "operationId": "deleteHelperImportFileById",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38015,7 +38015,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postMaskSupertaskBuilder",
+                "operationId": "postHelperMaskSupertaskBuilder",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38093,7 +38093,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postPurgeTask",
+                "operationId": "postHelperPurgeTask",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38171,7 +38171,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postRebuildChunkCache",
+                "operationId": "postHelperRebuildChunkCache",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38249,7 +38249,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postRecomputeFileChecksum",
+                "operationId": "postHelperRecomputeFileChecksum",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38327,7 +38327,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postRecountFileLines",
+                "operationId": "postHelperRecountFileLines",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38405,7 +38405,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postRescanCrackerBinary",
+                "operationId": "postHelperRescanCrackerBinary",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38483,7 +38483,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postRescanGlobalFiles",
+                "operationId": "postHelperRescanGlobalFiles",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38561,7 +38561,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postResetChunk",
+                "operationId": "postHelperResetChunk",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38639,7 +38639,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postResetUserPassword",
+                "operationId": "postHelperResetUserPassword",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38717,7 +38717,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postSearchHashes",
+                "operationId": "postHelperSearchHashes",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38795,7 +38795,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postSetUserPassword",
+                "operationId": "postHelperSetUserPassword",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38873,7 +38873,7 @@
                     "Helpers"
                 ],
                 "summary": "Create Helpers",
-                "operationId": "postUnassignAgent",
+                "operationId": "postHelperUnassignAgent",
                 "security": [
                     {
                         "bearerAuth": []
@@ -38934,7 +38934,7 @@
                     }
                 ],
                 "summary": "Create Login",
-                "operationId": "postToken",
+                "operationId": "postAuthToken",
                 "description": "Create Login"
             }
         },
@@ -38991,7 +38991,7 @@
                         "refreshCookie": []
                     }
                 ],
-                "operationId": "postRefresh"
+                "operationId": "postAuthRefresh"
             },
             "delete": {
                 "tags": [
@@ -39029,7 +39029,7 @@
                     },
                     {}
                 ],
-                "operationId": "deleteRefresh"
+                "operationId": "deleteAuthRefresh"
             }
         }
     },
@@ -85706,7 +85706,7 @@
                     }
                 }
             },
-            "GetBestTasksAgentResponse": {
+            "GetBestTasksAgentHelperAPIResponse": {
                 "type": "object",
                 "required": [
                     "jsonapi",
@@ -85794,7 +85794,7 @@
                     }
                 }
             },
-            "GetCracksOfTaskHelperResponse": {
+            "GetCracksOfTaskHelperAPIResponse": {
                 "type": "object",
                 "required": [
                     "jsonapi",

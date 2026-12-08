@@ -179,8 +179,10 @@ class SpecSanitizer {
         }
 
         // Fix: Generate unique operationId
+        // Only the /ui prefix is dropped, so helper and auth operations keep their segment (postHelperAbortChunk,
+        // postAuthToken) and generated clients can tell them apart from the resource collections by name.
         if (!isset($operation['operationId'])) {
-          $stripped = preg_replace('#^/api/v2/(ui|helper|auth)/#', '', $path);
+          $stripped = preg_replace('#^/api/v2/(ui/)?#', '', $path);
           $parts = [];
           foreach (explode('/', $stripped) as $seg) {
             if ($seg === '') {
