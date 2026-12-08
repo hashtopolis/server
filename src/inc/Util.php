@@ -2,37 +2,37 @@
 
 namespace Hashtopolis\inc;
 
+use Composer\Semver\Comparator;
 use Exception;
+use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\AbstractModelFactory;
 use Hashtopolis\dba\Aggregation;
-use Hashtopolis\dba\AbstractModel;
+use Hashtopolis\dba\ContainFilter;
+use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\JoinFilter;
 use Hashtopolis\dba\models\AccessGroup;
 use Hashtopolis\dba\models\AccessGroupUser;
+use Hashtopolis\dba\models\AgentBinary;
+use Hashtopolis\dba\models\AgentStat;
 use Hashtopolis\dba\models\AgentZap;
 use Hashtopolis\dba\models\Assignment;
 use Hashtopolis\dba\models\Chunk;
-use Hashtopolis\dba\ContainFilter;
 use Hashtopolis\dba\models\CrackerBinary;
 use Hashtopolis\dba\models\File;
+use Hashtopolis\dba\models\FileDelete;
 use Hashtopolis\dba\models\FileTask;
 use Hashtopolis\dba\models\Hash;
 use Hashtopolis\dba\models\Hashlist;
 use Hashtopolis\dba\models\HashlistHashlist;
-use Hashtopolis\dba\JoinFilter;
 use Hashtopolis\dba\models\LogEntry;
-use Hashtopolis\dba\OrderFilter;
-use Hashtopolis\dba\QueryFilter;
+use Hashtopolis\dba\models\Speed;
 use Hashtopolis\dba\models\StoredValue;
 use Hashtopolis\dba\models\Task;
 use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\dba\models\Zap;
-use Hashtopolis\dba\models\AgentBinary;
-use Hashtopolis\dba\models\AgentStat;
-use Hashtopolis\dba\models\FileDelete;
-use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\OrderFilter;
+use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\UpdateSet;
-use Hashtopolis\dba\models\Speed;
-use Composer\Semver\Comparator;
 use Hashtopolis\inc\defines\DConfig;
 use Hashtopolis\inc\defines\DDeviceCompress;
 use Hashtopolis\inc\defines\DDirectories;
@@ -49,6 +49,8 @@ use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\inc\handlers\NotificationHandler;
 use Hashtopolis\inc\utils\AccessUtils;
 use Hashtopolis\inc\utils\FileChecksumUtils;
+use Hashtopolis\inc\utils\MagicBytes;
+use Hashtopolis\inc\utils\StreamWrapper;
 use PDO;
 use Random\RandomException;
 use SplFileObject;
@@ -790,36 +792,88 @@ class Util {
     }
     // find out what a prettier solution for this would be, as opposed to setting the max execution time to an arbitrary two hours
     ini_set('max_execution_time', '7200');
-    if (str_ends_with($file, '.gz')) {
-      // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
-      $raw = @fopen($file, 'rb');
-      if ($raw === false) {
-        return -1;
-      }
-      $magic = fread($raw, 2);
-      fclose($raw);
-      if ($magic !== "\x1f\x8b") {
-        return -1;
-      }
-      $handle = @fopen('compress.zlib://' . $file, 'rb');
-      if ($handle === false) {
-        return -1;
-      }
-      $count = 0;
-      while (($line = @fgets($handle)) !== false) {
-        $count++;
-      }
-      if (!feof($handle)) {
+    
+    return match(true) {
+      Util::isCompressedFile($file, MagicBytes::Gzip) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Gzip),
+      Util::isCompressedFile($file, MagicBytes::Xz) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Xz),
+      Util::isCompressedFile($file, MagicBytes::Zstd) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Zstd),
+      default => Util::fileLineCountForDefaultCase($file)
+    };
+  }
+  
+  /**
+   * This counts the number of lines in a given compressed file
+   * @param $file string Filepath you want to get the size from
+   * @param $streamWrapper StreamWrapper stream wrapper for compressed file
+   * @return int -1 if the file doesn't exist, else filesize
+   */
+  private static function fileLineCountForCompressedFile(string $file, StreamWrapper $streamWrapper): int {
+    // notes:
+    // * due to a bug with feof() function handling in php extension ext-zstd feof() is not used here
+    // * It is assumed that the archive contains exactly one file.
+    if (($handle = @fopen($streamWrapper->value. $file, 'rb')) === false) {
+      return -1;
+    }
+
+    $count = 0;
+    $lastChar = '';
+    
+    while (true) {
+      $chunk = fread($handle, 65536);
+      if ($chunk === false) {
         fclose($handle);
         return -1;
       }
-      fclose($handle);
-      return $count;
+      // file end reached: php extension ext-zstd returns '', but feof() is not true. This is a known bug.
+      if ($chunk === '') {
+        break;
+      }
+      
+      $count += substr_count($chunk, "\n");
+      $lastChar = $chunk[strlen($chunk) - 1];
     }
+    
+    if ($lastChar !== '' && $lastChar !== "\n") {
+      $count++;
+    }
+    
+    fclose($handle);
+    return $count;
+  }
+  
+  /**
+   * This counts the number of lines in a given file for default case
+   * @param $file string Filepath you want to get the size from
+   * @return int -1 if the file doesn't exist, else filesize
+   */
+  private static function fileLineCountForDefaultCase(string $file): int {
     $file = new SplFileObject($file, 'r');
     $file->seek(PHP_INT_MAX);
     
     return $file->key();
+  }
+  
+  /**
+   * This tests if file is a compressed file (like e.g .gz, .zst or .xz)
+   * @param string $filepath Filepath from file
+   * @param MagicBytes $magicBytesCase the magic case to compare with
+   * @return bool true of file is a .gzip file. Otherwise false.
+   */
+  public static function isCompressedFile(string $filepath, MagicBytes $magicBytesCase): bool
+  {
+    if ($magicBytesCase === MagicBytes::Unknown || !is_readable($filepath) ) {
+      return false;
+    }
+    
+    if (($handle = @fopen($filepath, 'rb')) === false) {
+       return false;
+    }
+
+    // Read first x bytes
+    $header = fread($handle, $magicBytesCase->getRequiredMagicBytesLength());
+    fclose($handle);
+
+    return MagicBytes::detectFormat($header) === $magicBytesCase;
   }
   
   /**
