@@ -46,9 +46,8 @@ class GetUserPermissionHelperAPI extends AbstractHelperAPI {
    */
   public function handleGet(Request $request, Response $response): Response {
     $this->preCommon($request);
-    $user = $this->getCurrentUser();
-    
-    $rightGroup = Factory::getRightGroupFactory()->get($user->getRightGroupId());
+    // The group the token's scope was taken from, so the permissions shown are the ones enforced
+    $rightGroup = Factory::getRightGroupFactory()->get($this->getCurrentUserRightGroupId());
     
     $ret = self::createJsonResponse(data: self::obj2Resource($rightGroup));
     
