@@ -30,7 +30,7 @@ final class SpecSanitizerTest extends TestCase {
           'description' => 'ok',
           'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/' . $fqcn]]],
         ]],
-        ]]],
+      ]]],
       [$fqcn => ['type' => 'object']]
     ));
 
@@ -69,6 +69,22 @@ final class SpecSanitizerTest extends TestCase {
     $this->assertSame('deleteThingsById', $operation['operationId']);
   }
 
+  /**
+   * Only the /ui prefix is dropped from operationIds; helper and auth operations keep their segment so that
+   * generated clients can tell them apart from the resource collections.
+   */
+  public function testKeepsTheHelperAndAuthSegmentsInOperationIds(): void {
+    $result = $this->sanitize($this->minimalSpec([
+      '/api/v2/ui/things' => ['get' => ['responses' => ['200' => ['description' => 'ok']]]],
+      '/api/v2/helper/abortChunk' => ['post' => ['responses' => ['200' => ['description' => 'ok']]]],
+      '/api/v2/auth/token' => ['post' => ['responses' => ['200' => ['description' => 'ok']]]],
+    ]));
+
+    $this->assertSame('getThings', $result['paths']['/api/v2/ui/things']['get']['operationId']);
+    $this->assertSame('postHelperAbortChunk', $result['paths']['/api/v2/helper/abortChunk']['post']['operationId']);
+    $this->assertSame('postAuthToken', $result['paths']['/api/v2/auth/token']['post']['operationId']);
+  }
+
   public function testMovesPaginationParamsToQueryAndFixesStyleCasing(): void {
     $result = $this->sanitize($this->minimalSpec(
       ['/api/v2/ui/things' => ['get' => [
@@ -77,7 +93,7 @@ final class SpecSanitizerTest extends TestCase {
           ['name' => 'filter', 'in' => 'path', 'style' => 'deepobject', 'schema' => ['type' => 'object']],
         ],
         'responses' => ['200' => ['description' => 'ok']],
-        ]]]
+      ]]]
     ));
 
     $parameters = $result['paths']['/api/v2/ui/things']['get']['parameters'];
@@ -95,7 +111,7 @@ final class SpecSanitizerTest extends TestCase {
           'content' => ['application/offset+octet-stream' => ['schema' => ['type' => 'string']]],
         ]],
         'responses' => ['204' => ['description' => 'accepted']],
-        ]]]
+      ]]]
     ));
 
     $requestBody = $result['paths']['/api/v2/helper/upload']['patch']['requestBody'];
@@ -108,7 +124,7 @@ final class SpecSanitizerTest extends TestCase {
       ['/api/v2/ui/things/{id}' => ['delete' => [
         'requestBody' => ['required' => true, 'content' => ['application/json' => []]],
         'responses' => ['200' => ['description' => 'ok', 'content' => ['application/json' => []]]],
-        ]]]
+      ]]]
     ));
 
     $operation = $result['paths']['/api/v2/ui/things/{id}']['delete'];
@@ -123,7 +139,7 @@ final class SpecSanitizerTest extends TestCase {
           'description' => 'created',
           'content' => ['application/pdf' => ['type' => 'string', 'format' => 'binary']],
         ]],
-        ]]]
+      ]]]
     ));
 
     $this->assertSame(
@@ -139,7 +155,7 @@ final class SpecSanitizerTest extends TestCase {
           'description' => 'ok',
           'headers' => ['Tus-Resumable' => ['schema' => ['type' => 'string', 'enum' => "enum: ['1.0.0']"]]],
         ]],
-        ]]]
+      ]]]
     ));
 
     $this->assertSame(
@@ -153,7 +169,7 @@ final class SpecSanitizerTest extends TestCase {
       ['/api/v2/ui/things' => ['get' => [
         'security' => [['bearerAuth' => [['permission1', 'permission2']]]],
         'responses' => ['200' => ['description' => 'ok']],
-        ]]]
+      ]]]
     ));
 
     $this->assertSame([['bearerAuth' => []]], $result['paths']['/api/v2/ui/things']['get']['security']);
@@ -163,20 +179,20 @@ final class SpecSanitizerTest extends TestCase {
     $result = $this->sanitize($this->minimalSpec(
       ['/api/v2/helper/abortChunk' => ['post' => [
         'responses' => ['200' => ['description' => 'ok']],
-        ]]]
+      ]]]
     ));
 
     $operation = $result['paths']['/api/v2/helper/abortChunk']['post'];
     $this->assertSame(['Helpers'], $operation['tags']);
     $this->assertSame('Create Helpers', $operation['summary']);
-    $this->assertSame('postAbortChunk', $operation['operationId']);
+    $this->assertSame('postHelperAbortChunk', $operation['operationId']);
     $this->assertSame('Create Helpers', $operation['description']);
     $this->assertSame([['bearerAuth' => []]], $operation['security']);
     $this->assertSame(
       [[
         'name' => 'Helpers',
         'description' => 'Helper endpoints under `/api/v2/helper/`: actions and file transfers that do not map onto a resource collection.'
-        ]],
+      ]],
       $result['tags']
     );
   }
@@ -215,7 +231,7 @@ final class SpecSanitizerTest extends TestCase {
     $result = $this->sanitize($this->minimalSpec(
       ['/api/v2/ui/things' => ['get' => [
         'responses' => ['400' => ['description' => 'bad']],
-        ]]]
+      ]]]
     ));
 
     $this->assertSame(
@@ -231,13 +247,13 @@ final class SpecSanitizerTest extends TestCase {
           'description' => 'ok',
           'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/KeptRoot']]],
         ]],
-        ]]],
+      ]]],
       [
         'KeptRoot' => ['type' => 'object', 'properties' => ['child' => ['$ref' => '#/components/schemas/KeptChild']]],
         'KeptChild' => ['type' => 'string'],
         'OrphanParent' => ['type' => 'object', 'properties' => ['child' => ['$ref' => '#/components/schemas/OrphanChild']]],
         'OrphanChild' => ['type' => 'string'],
-        ]
+      ]
     ));
 
     $this->assertSame(['KeptRoot', 'KeptChild'], array_keys($result['components']['schemas']));
@@ -250,7 +266,7 @@ final class SpecSanitizerTest extends TestCase {
           'description' => 'ok',
           'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/Empty']]],
         ]],
-        ]]],
+      ]]],
       ['Empty' => ['type' => 'object', 'properties' => []]]
     ));
 

@@ -24,7 +24,7 @@ use Hashtopolis\dba\models\Task;
 use Middlewares\Utils\HttpErrorException;
 use Hashtopolis\inc\Util;
 
-class GetCracksOfTaskHelper extends AbstractHelperAPI {
+class GetCracksOfTaskHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/getCracksOfTask";
   }
@@ -117,7 +117,7 @@ class GetCracksOfTaskHelper extends AbstractHelperAPI {
   }
 
   public static function register($app): void {
-    $baseUri = GetCracksOfTaskHelper::getBaseUri();
+    $baseUri = GetCracksOfTaskHelperAPI::getBaseUri();
 
     /* Allow CORS preflight requests */
     $app->options($baseUri, function (Request $request, Response $response): Response {
