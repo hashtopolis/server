@@ -8,6 +8,11 @@ services:
       args:
         - CONTAINER_USER_CMD_PRE
         - CONTAINER_USER_CMD_POST
+      # Feeds the optional composer_auth Dockerfile secret (COMPOSER_AUTH JSON
+      # with a github-oauth token) so PIE's api.github.com requests during the
+      # build are authenticated instead of anonymous (shared runner IP rate limit).
+      secrets:
+        - composer_auth
     environment:
       HASHTOPOLIS_DB_TYPE: postgres
       HASHTOPOLIS_DB_USER: hashtopolis
@@ -49,3 +54,7 @@ volumes:
 networks:
   hashtopolis_dev:
     name: hashtopolis_dev
+
+secrets:
+  composer_auth:
+    environment: COMPOSER_AUTH

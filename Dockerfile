@@ -72,14 +72,33 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Pie, Xz and Zstd
-RUN apt-get update \
+# PIE queries api.github.com to fetch the extension sources. Without a token,
+# the anonymous rate limit is shared between all workloads on the runner IP
+# and regularly exhausted on CI hosts, failing the build. The optional
+# composer_auth build secret (a COMPOSER_AUTH JSON with a github-oauth token,
+# passed with: docker build --secret id=composer_auth,env=COMPOSER_AUTH) makes
+# PIE authenticate with a per-repository limit instead. Local builds without
+# the secret fall back to anonymous access.
+RUN --mount=type=secret,id=composer_auth \
+    install_pie_ext() { \
+      for i in 1 2 3; do \
+        if pie install "$1"; then return 0; fi; \
+        echo "pie install $1 failed (attempt $i/3), retrying in 15s..." >&2; \
+        sleep 15; \
+      done; \
+      return 1; \
+    }; \
+    if [ -s /run/secrets/composer_auth ]; then \
+      export COMPOSER_AUTH="$(cat /run/secrets/composer_auth)"; \
+    fi; \
+    apt-get update \
     && apt-get install -y --no-install-recommends liblzma-dev libzstd-dev \
-    && curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.4.8/pie.phar \
+    && curl -fL --retry 3 --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.4.8/pie.phar \
     && echo "ef9f19c2698334aa8ce8fc458c8cf2a31a2fd6a29230216dbde3422343cf952d  /tmp/pie.phar" | sha256sum -c - \
     && chmod +x /tmp/pie.phar \
     && mv /tmp/pie.phar /usr/local/bin/pie \
-    && pie install codemasher/php-ext-xz:1.2.2 \
-    && pie install kjdev/zstd:0.19.1 \
+    && install_pie_ext codemasher/php-ext-xz:1.2.2 \
+    && install_pie_ext kjdev/zstd:0.19.1 \
     && apt-get purge -y liblzma-dev libzstd-dev \
     && rm -rf /var/lib/apt/lists/*
 
