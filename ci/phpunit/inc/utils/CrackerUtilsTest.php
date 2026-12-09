@@ -152,6 +152,13 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::createBinaryType('Hashcat');
   }
 
+  // Verifies that createBinaryType() is created normally, when type name is valid
+  public function testCreateBinaryTypeValidTypeName(): void {
+    $result = CrackerUtils::createBinaryType(CrackerUtils::HASHCAT_BINARY_TYPE.'_only_for_unit_test');
+    $this->assertEquals($result, CrackerUtils::getBinaryType($result->getId()));
+    CrackerUtils::deleteBinaryType($result->getId());
+  }
+
   // Verifies that lower case type names pass the type name validation and
   // every name containing an upper case letter is rejected.
   public function testValidateBinaryTypeName(): void {
@@ -815,6 +822,7 @@ final class CrackerUtilsTest extends TestBase {
 
     $this->assertEquals([], $this->associatedHashtypeIds($binary->getId()));
     $this->assertSame(1, $this->pendingScanJobCount($binary->getId()));
+  
     CrackerUtils::deleteBinary($binary->getId());
     $this->cleanupScanJobs($binary->getId());
   }
