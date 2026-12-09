@@ -18,7 +18,7 @@ $taskWrapper = Factory::getTaskWrapperFactory()->get($_GET['taskWrapperId']);
 if ($taskWrapper == null) {
   die("Invalid task wrapper!");
 }
-elseif (!AccessUtils::userCanAccessTask($taskWrapper, Login::getInstance()->getUser())) {
+else if (!AccessUtils::userCanAccessTask($taskWrapper, Login::getInstance()->getUser())) {
   die("No access to task!");
 }
 $accessGroups = AccessUtils::getAccessGroupsOfUser(Login::getInstance()->getUser());

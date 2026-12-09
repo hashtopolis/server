@@ -78,7 +78,7 @@ final class CleaningJobTest extends TestBase {
         $factory->delete($entry);
       }
     }
-    elseif ($entry !== null) {
+    else if ($entry !== null) {
       $factory->set($entry, StoredValue::VAL, $this->savedTusDirectory);
     }
 

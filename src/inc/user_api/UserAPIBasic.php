@@ -34,7 +34,7 @@ abstract class UserAPIBasic {
     if ($error !== false) {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $error);
     }
-    elseif ($response != null) {
+    else if ($response != null) {
       $this->sendResponse($response);
     }
     $this->sendSuccessResponse($QUERY);
@@ -74,10 +74,10 @@ abstract class UserAPIBasic {
     if ($apiKey == null) {
       $this->sendErrorResponse($section, $request, "Invalid access key!");
     }
-    elseif ($apiKey->getStartValid() > time() || $apiKey->getEndValid() < time()) {
+    else if ($apiKey->getStartValid() > time() || $apiKey->getEndValid() < time()) {
       $this->sendErrorResponse($section, $request, "Expired access key!");
     }
-    elseif (!$this->hasPermission($section, $request, $apiKey)) {
+    else if (!$this->hasPermission($section, $request, $apiKey)) {
       $this->sendErrorResponse($section, $request, "Permission denied!");
     }
     $this->apiKey = $apiKey;
@@ -99,10 +99,10 @@ abstract class UserAPIBasic {
     if (!isset($json[$section])) {
       return false;
     }
-    elseif (!isset($json[$section][$request])) {
+    else if (!isset($json[$section][$request])) {
       return false;
     }
-    elseif ($json[$section][$request] == true) {
+    else if ($json[$section][$request] == true) {
       return true;
     }
     return false;

@@ -39,7 +39,7 @@ if (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessCo
   Template::loadInstance("preprocessors/new");
   UI::add('pageTitle', "Add Preprocessor");
 }
-elseif (isset($_GET['edit']) && AccessControl::getInstance()->hasPermission(DAccessControl::SERVER_CONFIG_ACCESS)) {
+else if (isset($_GET['edit']) && AccessControl::getInstance()->hasPermission(DAccessControl::SERVER_CONFIG_ACCESS)) {
   $preprocessor = Factory::getPreprocessorFactory()->get($_GET['id']);
   if ($preprocessor !== null) {
     UI::add('preprocessor', $preprocessor);
@@ -47,7 +47,7 @@ elseif (isset($_GET['edit']) && AccessControl::getInstance()->hasPermission(DAcc
     UI::add('pageTitle', "Edit preprocessor " . htmlentities($preprocessor->getName(), ENT_QUOTES, "UTF-8"));
   }
 }
-elseif (isset($_GET['id'])) {
+else if (isset($_GET['id'])) {
   $preprocessor = Factory::getPreprocessorFactory()->get($_GET['id']);
   if ($preprocessor !== null) {
     UI::add('preprocessor', $preprocessor);

@@ -19,34 +19,34 @@ class FeatureTypeMapper {
     if ($feature['type'] == 'int') {
       $type = "integer";
     }
-    elseif ($feature['type'] == 'uint64') {
+    else if ($feature['type'] == 'uint64') {
       /* TODO: Specify integer ranges */
       $type = "integer";
     }
-    elseif ($feature['type'] == 'int64') {
+    else if ($feature['type'] == 'int64') {
       $type = "integer";
       $type_format = "int64";
     }
-    elseif ($feature['type'] == 'dict') {
+    else if ($feature['type'] == 'dict') {
       $type = "object";
       if ($feature['subtype'] !== 'unset') {
         $sub_type = $this->typeLookup(['type' => $feature['subtype'], 'choices' => 'unset'])['type'];
       }
     }
-    elseif ($feature['type'] == 'json') {
+    else if ($feature['type'] == 'json') {
       $type = "object";
     }
-    elseif ($feature['type'] == 'array') {
+    else if ($feature['type'] == 'array') {
       $type = "array";
       $sub_type = $this->typeLookup(['type' => $feature['subtype'] ?? 'int', 'choices' => 'unset'])['type'];
     }
-    elseif ($feature['type'] == 'bool') {
+    else if ($feature['type'] == 'bool') {
       $type = "boolean";
     }
-    elseif (str_starts_with($feature['type'], 'str(')) {
+    else if (str_starts_with($feature['type'], 'str(')) {
       $type = "string";
     }
-    elseif ($feature['type'] == 'str' || $feature['type'] == 'string') {
+    else if ($feature['type'] == 'str' || $feature['type'] == 'string') {
       $type = "string";
     }
     else {
@@ -75,13 +75,13 @@ class FeatureTypeMapper {
       if (is_int($value)) {
         $type = "integer";
       }
-      elseif (is_float($value)) {
+      else if (is_float($value)) {
         $type = "number";
       }
-      elseif (is_bool($value)) {
+      else if (is_bool($value)) {
         $type = "boolean";
       }
-      elseif (is_array($value) || is_object($value)) {
+      else if (is_array($value) || is_object($value)) {
         $type = "object";
       }
       else {

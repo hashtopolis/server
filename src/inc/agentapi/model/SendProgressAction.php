@@ -193,7 +193,7 @@ final class SendProgressAction implements AgentAction {
       if (!is_array($crackedHash) && $crackedHash == '') {
           continue;
       }
-      elseif (!is_array($crackedHash)) {
+      else if (!is_array($crackedHash)) {
           $splitLine = explode(SConfig::getInstance()->getVal(DConfig::FIELD_SEPARATOR), $crackedHash);
           $splitLine[] = '';
           $splitLine[] = -1;
@@ -540,7 +540,7 @@ final class SendProgressAction implements AgentAction {
         $mac_cli = $split[2];
         $essid = $split[3];
     }
-    elseif (sizeof($split) == 3) {
+    else if (sizeof($split) == 3) {
         $mac_ap = $split[0];
         $mac_cli = $split[1];
         $essid = $split[2];
@@ -553,7 +553,7 @@ final class SendProgressAction implements AgentAction {
     if (str_starts_with($essid, '$HEX[') && str_starts_with($essid, ']') && strlen($essid) % 2 == 0) {
         $essid = substr($essid, 5, strlen($essid) - 6);
     }
-    elseif (sizeof($split) < 4) {
+    else if (sizeof($split) < 4) {
         $essid = Util::strToHex($essid);
     }
         $identification = $mac_ap . SConfig::getInstance()->getVal(DConfig::FIELD_SEPARATOR) . $mac_cli;

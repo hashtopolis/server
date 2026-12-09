@@ -27,7 +27,7 @@ $agent = Factory::getAgentFactory()->filter([Factory::FILTER => $qF], true);
 if (!$agent) {
   die("No access!");
 }
-elseif (!isset($_GET['hashlists'])) {
+else if (!isset($_GET['hashlists'])) {
   die("No hashlists set!");
 }
 $qF = new ContainFilter(Hashlist::HASHLIST_ID, explode(",", $_GET['hashlists']));

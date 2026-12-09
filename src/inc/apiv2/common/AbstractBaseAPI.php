@@ -715,7 +715,7 @@ abstract class AbstractBaseAPI {
     if ($feature['type'] == 'bool') {
       $obj = $val == "1";
     }
-    elseif ($feature['type'] == 'dict') {
+    else if ($feature['type'] == 'dict') {
       $obj = json_decode($val, true, 512, JSON_OBJECT_AS_ARRAY);
       // During encoding of the data, the data is saved as an empty array
       // An empty array is something different in json and in python.
@@ -725,16 +725,16 @@ abstract class AbstractBaseAPI {
         $obj = (object)[];
       }
     }
-    elseif ($feature['type'] == 'json') {
+    else if ($feature['type'] == 'json') {
       $obj = json_decode($val, true, 512, JSON_OBJECT_AS_ARRAY);
       if (empty($obj)) {
         $obj = (object)[];
       }
     }
-    elseif ($feature['type'] == 'array' && $feature['subtype'] == 'int') {
+    else if ($feature['type'] == 'array' && $feature['subtype'] == 'int') {
       $obj = array_map('intval', preg_split("/,/", $val, -1, PREG_SPLIT_NO_EMPTY));
     }
-    elseif (str_starts_with($feature['type'], 'str') && $val !== null) {
+    else if (str_starts_with($feature['type'], 'str') && $val !== null) {
       $obj = $val;
     }
     else {
@@ -751,22 +751,22 @@ abstract class AbstractBaseAPI {
     if ($feature['null'] && is_null($obj)) {
       return null;
     }
-    elseif ($feature['type'] == 'bool') {
+    else if ($feature['type'] == 'bool') {
       $val = ($obj) ? "1" : "0";
     }
-    elseif ($feature['type'] == 'int' && is_null($obj)) {
+    else if ($feature['type'] == 'int' && is_null($obj)) {
       $val = $obj;
     }
-    elseif (str_starts_with($feature['type'], 'str')) {
+    else if (str_starts_with($feature['type'], 'str')) {
       $val = $obj;
     }
-    elseif ($feature['type'] == 'array' && ($feature['subtype'] == 'int' || $feature['subtype'] == 'string')) {
+    else if ($feature['type'] == 'array' && ($feature['subtype'] == 'int' || $feature['subtype'] == 'string')) {
       $val = implode(",", $obj);
     }
-    elseif ($feature['type'] == 'dict' && $feature['subtype'] == 'bool') {
+    else if ($feature['type'] == 'dict' && $feature['subtype'] == 'bool') {
       $val = serialize($obj);
     }
-    elseif ($feature['type'] == 'json') {
+    else if ($feature['type'] == 'json') {
       $val = json_encode($obj);
     }
     else {
@@ -1108,7 +1108,7 @@ abstract class AbstractBaseAPI {
         }
         // Int
       }
-      elseif (str_starts_with($features[$key]['type'], 'int')) {
+      else if (str_starts_with($features[$key]['type'], 'int')) {
         if (!is_integer($value)) {
           throw new HttpError("Key '$key' is not of type integer");
         }
@@ -1118,7 +1118,7 @@ abstract class AbstractBaseAPI {
         }
         // Str
       }
-      elseif (str_starts_with($features[$key]['type'], 'str')) {
+      else if (str_starts_with($features[$key]['type'], 'str')) {
         if (!is_string($value)) {
           throw new HttpError("Key '$key' is not of type string");
         }
@@ -1131,7 +1131,7 @@ abstract class AbstractBaseAPI {
         // TODO: Length validation
         // Array
       }
-      elseif (str_starts_with($features[$key]['type'], 'array')) {
+      else if (str_starts_with($features[$key]['type'], 'array')) {
         if (!is_array($value)) {
           throw new HttpError("Key '$key' is not of type array");
         }
@@ -1143,7 +1143,7 @@ abstract class AbstractBaseAPI {
         }
         // Dict
       }
-      elseif (str_starts_with($features[$key]['type'], 'dict')) {
+      else if (str_starts_with($features[$key]['type'], 'dict')) {
         if (!is_array($value)) {
           throw new HttpError("Key '$key' is not of type dict");
         }
@@ -1155,7 +1155,7 @@ abstract class AbstractBaseAPI {
         }
         // Json
       }
-      elseif (str_starts_with($features[$key]['type'], 'json')) {
+      else if (str_starts_with($features[$key]['type'], 'json')) {
         if (!is_array($value)) {
           throw new HttpError("Key '$key' is not of type json (object)");
         }
@@ -1637,7 +1637,7 @@ abstract class AbstractBaseAPI {
           return true;
         }
       }
-      elseif (isset(self::$acl_mapping[$perm]) && count(array_diff(self::$acl_mapping[$perm], $available)) === 0) {
+      else if (isset(self::$acl_mapping[$perm]) && count(array_diff(self::$acl_mapping[$perm], $available)) === 0) {
         return true;
       }
     }
@@ -1692,7 +1692,7 @@ abstract class AbstractBaseAPI {
               if (isset($this->getToManyRelationships()[$expand])) {
                 $classType = $this->getToManyRelationships()[$expand]['relationType'];
               }
-              elseif (isset($this->getToOneRelationships()[$expand])) {
+              else if (isset($this->getToOneRelationships()[$expand])) {
                 $classType = $this->getToOneRelationships()[$expand]['relationType'];
               }
 
@@ -1791,7 +1791,7 @@ abstract class AbstractBaseAPI {
       return intval($queryParams[$param]);
     }
     // Check body parameters and make sure it is an array
-    elseif (is_array($bodyParams) && array_key_exists($param, $bodyParams)) {
+    else if (is_array($bodyParams) && array_key_exists($param, $bodyParams)) {
       return intval($bodyParams[$param]);
       // Return default value if parameter not found
     }

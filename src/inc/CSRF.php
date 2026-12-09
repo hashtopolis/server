@@ -24,7 +24,7 @@ class CSRF {
       UI::addMessage(UI::ERROR, "Invalid form submission!");
       return false;
     }
-    elseif (!isset($_SESSION[StartupConfig::getInstance()->getPepper(3)])) {
+    else if (!isset($_SESSION[StartupConfig::getInstance()->getPepper(3)])) {
       UI::addMessage(UI::ERROR, "Invalid form submission!");
       return false;
     }

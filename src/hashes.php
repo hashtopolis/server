@@ -51,7 +51,7 @@ if (isset($_GET['hashlist'])) {
   if ($list == null) {
     UI::printError("ERROR", "Invalid hashlist!");
   }
-  elseif (!AccessUtils::userCanAccessHashlists([$list], Login::getInstance()->getUser())) {
+  else if (!AccessUtils::userCanAccessHashlists([$list], Login::getInstance()->getUser())) {
     UI::printError("ERROR", "No access to these hashes!");
   }
   UI::add('list', $list);
@@ -84,7 +84,7 @@ if (isset($_GET['hashlist'])) {
   $srcId = $list->getId();
   UI::add('pageTitle', "Hashes of Hashlist " . $list->getHashlistName());
 }
-elseif (isset($_GET['chunk'])) {
+else if (isset($_GET['chunk'])) {
   $jF1 = new JoinFilter(Factory::getTaskFactory(), Task::TASK_ID, Chunk::TASK_ID, Factory::getChunkFactory());
   $qF = new QueryFilter(Chunk::CHUNK_ID, $_GET['chunk'], "=", Factory::getChunkFactory());
   $joined = Factory::getChunkFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF1]);
@@ -118,7 +118,7 @@ elseif (isset($_GET['chunk'])) {
   $srcId = $chunk->getId();
   UI::add('pageTitle', "Hashes of Chunk " . $chunk->getId());
 }
-elseif (isset($_GET['task'])) {
+else if (isset($_GET['task'])) {
   $task = Factory::getTaskFactory()->get($_GET['task']);
   if ($task == null) {
     UI::printError("ERROR", "Invalid task!");
@@ -192,7 +192,7 @@ UI::add('filters', $filtersSet);
 if ($filter == "cracked") {
   $queryFilters[] = new QueryFilter(Hash::IS_CRACKED, 1, "=");
 }
-elseif ($filter == "uncracked") {
+else if ($filter == "uncracked") {
   $queryFilters[] = new QueryFilter(Hash::IS_CRACKED, 0, "=");
 }
 
@@ -237,7 +237,7 @@ foreach ($hashes as $hash) {
     if (!$binaryFormat) {
       $output .= htmlentities($hash->getHash(), ENT_QUOTES, "UTF-8");
     }
-    elseif ($binaryFormat && $isWpa) {
+    else if ($binaryFormat && $isWpa) {
       /** @var $hash HashBinary */
       $output .= htmlentities($hash->getEssid(), ENT_QUOTES, "UTF-8");
     }
@@ -253,13 +253,13 @@ foreach ($hashes as $hash) {
       }
     }
   }
-  elseif ($displaying == "hash") {
+  else if ($displaying == "hash") {
     $output .= $hash->getHash();
     if (!$binaryFormat && strlen($hash->getSalt() ?? '') > 0) {
       $output .= ":" . htmlentities($hash->getSalt(), ENT_QUOTES, "UTF-8");
     }
   }
-  elseif ($displaying == "plain") {
+  else if ($displaying == "plain") {
     if ($hash->getIsCracked() == 1) {
       $output .= htmlentities($hash->getPlaintext(), ENT_QUOTES, "UTF-8");
     }

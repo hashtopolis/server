@@ -135,7 +135,7 @@ class Login {
     if ($user->getIsValid() != 1) {
       return false;
     }
-    elseif (!Encryption::passwordVerify($password, $user->getPasswordSalt(), $user->getPasswordHash())) {
+    else if (!Encryption::passwordVerify($password, $user->getPasswordSalt(), $user->getPasswordHash())) {
       Util::createLogEntry(DLogEntryIssuer::USER, $user->getId(), DLogEntry::WARN, "Failed login attempt due to wrong password!");
 
       $payload = new DataSet(array(DPayloadKeys::USER => $user));

@@ -86,7 +86,7 @@ class AccessControlUtils {
       if ($set) {
         continue;
       }
-      elseif ($acl->givenByDependency($constant)) {
+      else if ($acl->givenByDependency($constant)) {
         $arr[$constant] = true;
         $changes = true;
       }

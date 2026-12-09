@@ -45,7 +45,7 @@ if (isset($_GET['new'])) {
   Template::loadInstance("groups/new");
   UI::add('pageTitle', "Create Group");
 }
-elseif (isset($_GET['id'])) {
+else if (isset($_GET['id'])) {
   $group = Factory::getAccessGroupFactory()->get($_GET['id']);
   if ($group == null) {
     UI::printError("ERROR", "Invalid group!");

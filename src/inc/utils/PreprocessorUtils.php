@@ -31,25 +31,25 @@ class PreprocessorUtils {
     if ($check !== null) {
       throw new HttpConflict("This preprocessor name already exists!");
     }
-    elseif (strlen($name) == 0) {
+    else if (strlen($name) == 0) {
       throw new HttpError("Preprocessor name cannot be empty!");
     }
-    elseif (strlen($binaryName) == 0) {
+    else if (strlen($binaryName) == 0) {
       throw new HttpError("Binary basename cannot be empty!");
     }
-    elseif (Util::containsBlacklistedChars($binaryName)) {
+    else if (Util::containsBlacklistedChars($binaryName)) {
       throw new HttpError("The binary name must contain no blacklisted characters!");
     }
-    elseif (Util::containsBlacklistedChars($keyspaceCommand)) {
+    else if (Util::containsBlacklistedChars($keyspaceCommand)) {
       throw new HttpError("The keyspace command must contain no blacklisted characters!");
     }
-    elseif (Util::containsBlacklistedChars($skipCommand)) {
+    else if (Util::containsBlacklistedChars($skipCommand)) {
       throw new HttpError("The skip command must contain no blacklisted characters!");
     }
-    elseif (Util::containsBlacklistedChars($limitCommand)) {
+    else if (Util::containsBlacklistedChars($limitCommand)) {
       throw new HttpError("The limit command must contain no blacklisted characters!");
     }
-    elseif (strlen($url) == 0) {
+    else if (strlen($url) == 0) {
       throw new HttpError("URL cannot be empty!");
     }
 
@@ -128,7 +128,7 @@ class PreprocessorUtils {
     if (strlen($binaryName) == 0) {
       throw new HTException("Binary basename cannot be empty!");
     }
-    elseif (Util::containsBlacklistedChars($binaryName)) {
+    else if (Util::containsBlacklistedChars($binaryName)) {
       throw new HTException("The binary name must contain no blacklisted characters!");
     }
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
@@ -147,7 +147,7 @@ class PreprocessorUtils {
     if (strlen($keyspaceCommand) == 0) {
       $keyspaceCommand = null;
     }
-    elseif (Util::containsBlacklistedChars($keyspaceCommand)) {
+    else if (Util::containsBlacklistedChars($keyspaceCommand)) {
       throw new HTException("The keyspace command must contain no blacklisted characters!");
     }
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
@@ -166,7 +166,7 @@ class PreprocessorUtils {
     if (strlen($skipCommand) == 0) {
       $skipCommand = null;
     }
-    elseif (Util::containsBlacklistedChars($skipCommand)) {
+    else if (Util::containsBlacklistedChars($skipCommand)) {
       throw new HTException("The skip command must contain no blacklisted characters!");
     }
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
@@ -185,7 +185,7 @@ class PreprocessorUtils {
     if (strlen($limitCommand) == 0) {
       $limitCommand = null;
     }
-    elseif (Util::containsBlacklistedChars($limitCommand)) {
+    else if (Util::containsBlacklistedChars($limitCommand)) {
       throw new HTException("The limit command must contain no blacklisted characters!");
     }
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
@@ -212,25 +212,25 @@ class PreprocessorUtils {
     if ($check !== null) {
       throw new HTException("This preprocessor name already exists!");
     }
-    elseif (strlen($name) == 0) {
+    else if (strlen($name) == 0) {
       throw new HTException("Preprocessor name cannot be empty!");
     }
-    elseif (strlen($binaryName) == 0) {
+    else if (strlen($binaryName) == 0) {
       throw new HTException("Binary basename cannot be empty!");
     }
-    elseif (Util::containsBlacklistedChars($binaryName)) {
+    else if (Util::containsBlacklistedChars($binaryName)) {
       throw new HTException("The binary name must contain no blacklisted characters!");
     }
-    elseif (Util::containsBlacklistedChars($keyspaceCommand)) {
+    else if (Util::containsBlacklistedChars($keyspaceCommand)) {
       throw new HTException("The keyspace command must contain no blacklisted characters!");
     }
-    elseif (Util::containsBlacklistedChars($skipCommand)) {
+    else if (Util::containsBlacklistedChars($skipCommand)) {
       throw new HTException("The skip command must contain no blacklisted characters!");
     }
-    elseif (Util::containsBlacklistedChars($limitCommand)) {
+    else if (Util::containsBlacklistedChars($limitCommand)) {
       throw new HTException("The limit command must contain no blacklisted characters!");
     }
-    elseif (strlen($url) == 0) {
+    else if (strlen($url) == 0) {
       throw new HTException("URL cannot be empty!");
     }
 

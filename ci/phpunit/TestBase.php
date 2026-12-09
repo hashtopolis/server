@@ -105,7 +105,7 @@ class TestBase extends TestCase {
           $qF = new QueryFilter(CrackerBinaryHashtype::CRACKER_BINARY_ID, $object->getId(), "=");
           Factory::getCrackerBinaryHashtypeFactory()->massDeletion([Factory::FILTER => $qF]);
         }
-        elseif ($object instanceof HashType) {
+        else if ($object instanceof HashType) {
           $qF = new QueryFilter(CrackerBinaryHashtype::HASH_TYPE_ID, $object->getId(), "=");
           Factory::getCrackerBinaryHashtypeFactory()->massDeletion([Factory::FILTER => $qF]);
         }

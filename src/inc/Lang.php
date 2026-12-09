@@ -26,7 +26,7 @@ class Lang {
       if (strlen($entry) == 0) {
         continue;
       }
-      elseif ($entry[0] == '.') {
+      else if ($entry[0] == '.') {
         continue;
       }
       include(dirname(__FILE__) . "/../lang/" . $entry);
@@ -46,7 +46,7 @@ class Lang {
         setcookie("htp_lang", $this->language, time() + 86400);
       }
     }
-    elseif (isset($_COOKIE['htp_lang'])) {
+    else if (isset($_COOKIE['htp_lang'])) {
       if (in_array($_COOKIE['htp_lang'], $this->available)) {
         $this->language = $_COOKIE['htp_lang'];
         $this->array = $this->langArr[$this->language];
@@ -78,7 +78,7 @@ class Lang {
     if (isset($this->array[$key])) {
       return true;
     }
-    elseif (!$strict) {
+    else if (!$strict) {
       if (isset($this->langArr[$this->defaultLanguage][$key])) {
         return true;
       }

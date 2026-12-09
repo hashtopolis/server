@@ -40,7 +40,7 @@ if (isset($_GET['new'])) {
   Template::loadInstance("access/new");
   UI::add('pageTitle', "Create new Permission Group");
 }
-elseif (isset($_GET['id'])) {
+else if (isset($_GET['id'])) {
   $group = Factory::getRightGroupFactory()->get($_GET['id']);
   if ($group == null) {
     UI::printError("ERROR", "Invalid permission group!");

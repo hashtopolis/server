@@ -32,7 +32,7 @@ foreach (StartupConfig::getInstance()->getDirectories() as $name => $path) {
       exit(-1);
     }
   }
-  elseif (!is_writable($path)) {
+  else if (!is_writable($path)) {
     echo "Directory '$path' is not writable!\n";
     exit(-1);
   }

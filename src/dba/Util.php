@@ -14,7 +14,7 @@ class Util {
     if ($obj == null) {
       return null;
     }
-    elseif (class_exists($to_class)) {
+    else if (class_exists($to_class)) {
       $obj_in = serialize($obj);
       $obj_in_split = explode(":", $obj_in);
       unset($obj_in_split[0]);

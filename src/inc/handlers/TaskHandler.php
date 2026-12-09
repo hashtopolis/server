@@ -191,7 +191,7 @@ class TaskHandler implements Handler {
       UI::addMessage(UI::ERROR, "No hashlist was selected!");
       return;
     }
-    elseif ($hashlist->getIsArchived()) {
+    else if ($hashlist->getIsArchived()) {
       UI::addMessage(UI::ERROR, "You cannot create a task for an archived hashlist!");
       return;
     }
@@ -199,7 +199,7 @@ class TaskHandler implements Handler {
     if ($usePreprocessor < 0) {
       $usePreprocessor = 0;
     }
-    elseif ($usePreprocessor > 0) {
+    else if ($usePreprocessor > 0) {
       PreprocessorUtils::getPreprocessor($usePreprocessor);
     }
 
@@ -207,47 +207,47 @@ class TaskHandler implements Handler {
       UI::addMessage(UI::ERROR, "Command line must contain hashlist (" . SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . ")!");
       return;
     }
-    elseif ($accessGroup == null) {
+    else if ($accessGroup == null) {
       UI::addMessage(UI::ERROR, "Invalid access group!");
       return;
     }
-    elseif ($staticChunking < DTaskStaticChunking::NORMAL || $staticChunking > DTaskStaticChunking::NUM_CHUNKS) {
+    else if ($staticChunking < DTaskStaticChunking::NORMAL || $staticChunking > DTaskStaticChunking::NUM_CHUNKS) {
       UI::addMessage(UI::ERROR, "Invalid static chunking value selected!");
       return;
     }
-    elseif ($enforcePipe < 0 || $enforcePipe > 1) {
+    else if ($enforcePipe < 0 || $enforcePipe > 1) {
       UI::addMessage(UI::ERROR, "Invalid enforce pipe value selected!");
       return;
     }
-    elseif ($staticChunking > DTaskStaticChunking::NORMAL && $chunkSize <= 0) {
+    else if ($staticChunking > DTaskStaticChunking::NORMAL && $chunkSize <= 0) {
       UI::addMessage(UI::ERROR, "Invalid chunk size / number of chunks for static chunking selected!");
       return;
     }
-    elseif (Util::containsBlacklistedChars($cmdline)) {
+    else if (Util::containsBlacklistedChars($cmdline)) {
       UI::addMessage(UI::ERROR, "The command must contain no blacklisted characters!");
       return;
     }
-    elseif (Util::containsBlacklistedChars($preprocessorCommand)) {
+    else if (Util::containsBlacklistedChars($preprocessorCommand)) {
       UI::addMessage(UI::ERROR, "The preprocessor command must contain no blacklisted characters!");
       return;
     }
-    elseif ($crackerBinary == null || $crackerBinaryType == null) {
+    else if ($crackerBinary == null || $crackerBinaryType == null) {
       UI::addMessage(UI::ERROR, "Invalid cracker binary selection!");
       return;
     }
-    elseif ($crackerBinary->getCrackerBinaryTypeId() != $crackerBinaryType->getId()) {
+    else if ($crackerBinary->getCrackerBinaryTypeId() != $crackerBinaryType->getId()) {
       UI::addMessage(UI::ERROR, "Non-matching cracker binary selection!");
       return;
     }
-    elseif (!AccessUtils::userCanAccessCrackerBinary($crackerBinary, Login::getInstance()->getUser())) {
+    else if (!AccessUtils::userCanAccessCrackerBinary($crackerBinary, Login::getInstance()->getUser())) {
       UI::addMessage(UI::ERROR, "No access to this cracker binary!");
       return;
     }
-    elseif (!CrackerUtils::binarySupportsHashtype($crackerBinary, $hashlist->getHashTypeId())) {
+    else if (!CrackerUtils::binarySupportsHashtype($crackerBinary, $hashlist->getHashTypeId())) {
       UI::addMessage(UI::ERROR, "The selected cracker binary does not support the hash type of the given hashlist!");
       return;
     }
-    elseif ($chunk < 0 || $status < 0 || $chunk < $status) {
+    else if ($chunk < 0 || $status < 0 || $chunk < $status) {
       UI::addMessage(UI::ERROR, "Chunk time must be higher than status timer!");
       return;
     }

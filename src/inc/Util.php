@@ -156,7 +156,7 @@ class Util {
       if ($pos < 0) {
         continue; // too old entry
       }
-      elseif (in_array($entry->getAgentId(), $used[$pos])) {
+      else if (in_array($entry->getAgentId(), $used[$pos])) {
         continue; // if we already have a newer entry in this range, we ignore it
       }
       $data[$pos] += $entry->getSpeed();
@@ -359,10 +359,10 @@ class Util {
       if ($string[$i] == '#') {
         $output .= "\\#";
       }
-      elseif ($string[$i] == '\\') {
+      else if ($string[$i] == '\\') {
         $output .= "\\textbackslash";
       }
-      elseif ($string[$i] == '_') {
+      else if ($string[$i] == '_') {
         $output .= "\\_";
       }
       else {
@@ -416,7 +416,7 @@ class Util {
     if ($type == 'rule') {
       $fileType = DFileType::RULE;
     }
-    elseif ($type == 'dict') {
+    else if ($type == 'dict') {
       $fileType = DFileType::WORDLIST;
     }
 
@@ -954,7 +954,7 @@ class Util {
     if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
       $ip = $_SERVER['HTTP_CLIENT_IP'];
     }
-    elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+    else if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
       $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
     }
     else {
@@ -1150,7 +1150,7 @@ class Util {
     if (Comparator::greaterThan($binary1->getVersion(), $binary2->getVersion())) {
       return 1;
     }
-    elseif (Comparator::lessThan($binary1->getVersion(), $binary2->getVersion())) {
+    else if (Comparator::lessThan($binary1->getVersion(), $binary2->getVersion())) {
       return -1;
     }
     return 0;
@@ -1172,7 +1172,7 @@ class Util {
     if (Comparator::greaterThan($version2, $version1)) {
       return 1;
     }
-    elseif (Comparator::lessThan($version2, $version1)) {
+    else if (Comparator::lessThan($version2, $version1)) {
       return -1;
     }
     return 0;
@@ -1663,7 +1663,7 @@ class Util {
       if ($DB->query("ALTER TABLE " . Factory::getHashFactory()->getModelTable() . " MODIFY " . Hash::HASH . " VARCHAR($limit) NOT NULL;") === false) {
         return false;
       }
-      elseif ($DB->query("ALTER TABLE " . Factory::getZapFactory()->getModelTable() . " MODIFY " . Hash::HASH . " VARCHAR($limit) NOT NULL;") === false) {
+      else if ($DB->query("ALTER TABLE " . Factory::getZapFactory()->getModelTable() . " MODIFY " . Hash::HASH . " VARCHAR($limit) NOT NULL;") === false) {
         return false;
       }
     }

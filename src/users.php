@@ -43,7 +43,7 @@ if (isset($_GET['new'])) {
   UI::add('groups', Factory::getRightGroupFactory()->filter([]));
   UI::add('pageTitle', "Create User");
 }
-elseif (isset($_GET['id'])) {
+else if (isset($_GET['id'])) {
   $user = Factory::getUserFactory()->get($_GET['id']);
   if ($user == null) {
     UI::printError("ERROR", "Invalid user!");

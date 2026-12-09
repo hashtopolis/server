@@ -324,7 +324,7 @@ class ModelApiPathBuilder {
               "#/components/schemas/" . $name . "Relation" . ucfirst($relation) . "GetResponse"
           );
         }
-        elseif (str_contains($pattern, "relation:")) {
+        else if (str_contains($pattern, "relation:")) {
           /* The related-resource route answers with the documents of the
              related API class itself, a single resource or a paginated list
              (getToOneRelatedResource, getToManyRelatedResource) */
@@ -352,7 +352,7 @@ class ModelApiPathBuilder {
         //     ],
         // ]];
       }
-      elseif ($method == 'patch') {
+      else if ($method == 'patch') {
         /* A rename can collide with an existing object */
         $paths[$path][$method]["responses"]["409"] = $this->jsonApiFragments->problemResponse("Resource already exists");
 
@@ -372,7 +372,7 @@ class ModelApiPathBuilder {
           );
         }
       }
-      elseif ($method == 'delete') {
+      else if ($method == 'delete') {
         $paths[$path][$method]["responses"]["204"] = [
           "description" => "successfully deleted",
         ];
@@ -384,7 +384,7 @@ class ModelApiPathBuilder {
         }
         /* deleteOne identifies the object by its path id and reads no body */
       }
-      elseif ($method == 'post') {
+      else if ($method == 'post') {
         $paths[$path][$method]["responses"]["204"] = [
           "description" => "successfully created",
         ];
@@ -424,7 +424,7 @@ class ModelApiPathBuilder {
         //     ]
         // ]];
       }
-      elseif ($method == 'post') {
+      else if ($method == 'post') {
         $paths[$path][$method]["responses"]["201"] = $this->jsonApiFragments->jsonApiResponse(
             "successful operation",
             "#/components/schemas/" . $name . "PostPatchResponse"
@@ -443,7 +443,7 @@ class ModelApiPathBuilder {
           );
         }
       }
-      elseif ($method == 'patch') {
+      else if ($method == 'patch') {
         /**
          * patchMultiple: the resource records to update are sent as data, the
          * updated objects are not returned (see AbstractModelAPI::patchMultiple).
@@ -457,7 +457,7 @@ class ModelApiPathBuilder {
             "#/components/schemas/" . $name . "PatchMultiple"
         );
       }
-      elseif ($method == 'delete') {
+      else if ($method == 'delete') {
         /**
          * deleteMultiple: the resource identifiers to delete are sent as data
          * (see AbstractModelAPI::deleteMultiple).

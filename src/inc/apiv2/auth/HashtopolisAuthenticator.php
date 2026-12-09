@@ -34,7 +34,7 @@ class HashtopolisAuthenticator implements AuthenticatorInterface {
     if ($user->getIsValid() != 1) {
       throw new HttpForbidden("Cannot log in. Please contact your administrator for further information");
     }
-    elseif (!Encryption::passwordVerify($password, $user->getPasswordSalt(), $user->getPasswordHash())) {
+    else if (!Encryption::passwordVerify($password, $user->getPasswordSalt(), $user->getPasswordHash())) {
       Util::createLogEntry(DLogEntryIssuer::USER, $user->getId(), DLogEntry::WARN, "Failed login attempt due to wrong password!");
       return false;
     }

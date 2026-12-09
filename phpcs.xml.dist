@@ -27,10 +27,15 @@
         <exclude name="Squiz.Functions.MultiLineFunctionDeclaration.BraceOnSameLine"/>
         <!-- else/elseif/catch/finally go on their own line (see Hashtopolis.ControlStructures.ControlContinuationNewline) -->
         <exclude name="Squiz.ControlStructures.ControlSignature.SpaceAfterCloseBrace"/>
+        <!-- two-keyword else if is the house form (see Hashtopolis.ControlStructures.RequiresElseIf) -->
+        <exclude name="PSR2.ControlStructures.ElseIfDeclaration"/>
     </rule>
 
     <!-- continuation keywords must start on a new line after the closing brace -->
     <rule ref="Hashtopolis.ControlStructures.ControlContinuationNewline"/>
+
+    <!-- two-keyword else if instead of elseif -->
+    <rule ref="Hashtopolis.ControlStructures.RequiresElseIf"/>
 
     <!-- 2-space indentation (house convention) -->
     <rule ref="Generic.WhiteSpace.ScopeIndent">

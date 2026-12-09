@@ -37,7 +37,7 @@ class HealthUtils {
     if ($check->getStatus() == DHealthCheckStatus::COMPLETED) {
       $check->setStatus(DHealthCheckStatus::PENDING);
     }
-    elseif ($check->getStatus() == DHealthCheckStatus::ABORTED) {
+    else if ($check->getStatus() == DHealthCheckStatus::ABORTED) {
       throw new HTException("You cannot restart an agent check of an aborted health check!");
     }
     Factory::getHealthCheckFactory()->update($check);
@@ -113,7 +113,7 @@ class HealthUtils {
     if ($type == DHealthCheckType::BRUTE_FORCE && $hashtypeId == DHealthCheckMode::MD5) {
       return " -1 ?l?u?d ?1?1?1?1?1";
     }
-    elseif ($type == DHealthCheckType::BRUTE_FORCE && $hashtypeId == DHealthCheckMode::BCRYPT) {
+    else if ($type == DHealthCheckType::BRUTE_FORCE && $hashtypeId == DHealthCheckMode::BCRYPT) {
       return " ?l?l?l";
     }
     throw new HTException("Not able to get attack input for this type!");
@@ -131,7 +131,7 @@ class HealthUtils {
     if ($type == DHealthCheckType::BRUTE_FORCE && $hashtypeId == DHealthCheckMode::MD5) {
       return Util::randomString(($crackable) ? 5 : 8);
     }
-    elseif ($type == DHealthCheckType::BRUTE_FORCE && $hashtypeId == DHealthCheckMode::BCRYPT) {
+    else if ($type == DHealthCheckType::BRUTE_FORCE && $hashtypeId == DHealthCheckMode::BCRYPT) {
       return Util::randomString(($crackable) ? 3 : 8, "abcdefghijklmnopqrstuvwxyz");
     }
     throw new HTException("Not able to get attack plain for attack $type and hashtype $hashtypeId ($crackable)");
@@ -163,7 +163,7 @@ class HealthUtils {
     if ($crackerBinary == null) {
       throw new HttpError("Invalid cracker binary selected!");
     }
-    elseif ($type != DHealthCheckType::BRUTE_FORCE) {
+    else if ($type != DHealthCheckType::BRUTE_FORCE) {
       throw new HttpError("Invalid health check type!");
     }
 

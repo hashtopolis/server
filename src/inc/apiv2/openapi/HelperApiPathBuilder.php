@@ -61,7 +61,7 @@ class HelperApiPathBuilder {
         ]
       ];
     }
-    elseif ($method == "get") {
+    else if ($method == "get") {
       $paths[$path][$method]["parameters"] = $class->getParamsSwagger();
     }
 
@@ -79,13 +79,13 @@ class HelperApiPathBuilder {
       $components[$name . "Response"] = $this->jsonApiFragments->buildMetaSchemaResponse($metaResponseSchema);
       $ref = "#/components/schemas/" . $name . "Response";
     }
-    elseif (is_array($request_response)) {
+    else if (is_array($request_response)) {
       $components[$name . "Response"] = $this->jsonApiFragments->buildMetaResponse(
           $this->typeMapper->mapToProperties($request_response)
       );
       $ref = "#/components/schemas/" . $name . "Response";
     }
-    elseif (is_string($request_response)) {
+    else if (is_string($request_response)) {
       /**
        * A "Model[]" declaration marks a helper that answers with a list of
        * resource objects. GET helpers hand-assemble their document (jsonapi
@@ -106,7 +106,7 @@ class HelperApiPathBuilder {
         $ref = "#/components/schemas/" . $model . "SingleResponse";
       }
     }
-    elseif ($name == "ImportFileHelperAPI") {
+    else if ($name == "ImportFileHelperAPI") {
       //ImportFileHelperAPI is hardcoded, because its different than other helpers.
       return;
     }

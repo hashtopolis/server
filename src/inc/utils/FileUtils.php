@@ -48,10 +48,10 @@ class FileUtils {
       if ($singleFile->getFileType() == DFileType::RULE) {
         $rules[] = $set;
       }
-      elseif ($singleFile->getFileType() == DFileType::WORDLIST) {
+      else if ($singleFile->getFileType() == DFileType::WORDLIST) {
         $wordlists[] = $set;
       }
-      elseif ($singleFile->getFileType() == DFileType::OTHER) {
+      else if ($singleFile->getFileType() == DFileType::OTHER) {
         $other[] = $set;
       }
     }
@@ -103,7 +103,7 @@ class FileUtils {
     if (sizeof($tasks) > 0) {
       throw new HTException("This file is currently used in a task!");
     }
-    elseif (sizeof($pretasks) > 0) {
+    else if (sizeof($pretasks) > 0) {
       throw new HTException("This file is currently used in a preconfigured task!");
     }
 
@@ -225,7 +225,7 @@ class FileUtils {
         if (strlen($realname) == 0) {
           throw new HttpError("Empty URL/name provided!");
         }
-        elseif ($realname[0] == '.') {
+        else if ($realname[0] == '.') {
           $realname[0] = "_";
         }
         $tmpfile = Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/" . $realname;
@@ -348,7 +348,7 @@ class FileUtils {
     if ($file == null) {
       throw new HTException("Invalid file ID!");
     }
-    elseif (!in_array($file->getAccessGroupId(), $accessGroupIds)) {
+    else if (!in_array($file->getAccessGroupId(), $accessGroupIds)) {
       throw new HTException("No access to this file!");
     }
     return $file;

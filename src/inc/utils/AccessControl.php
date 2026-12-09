@@ -26,7 +26,7 @@ class AccessControl {
     if ($user != null || $groupId != 0) {
       self::$instance = new AccessControl($user, $groupId);
     }
-    elseif (self::$instance == null) {
+    else if (self::$instance == null) {
       self::$instance = new AccessControl();
     }
     return self::$instance;
@@ -50,7 +50,7 @@ class AccessControl {
     if ($this->user != null) {
       $this->rightGroup = Factory::getRightGroupFactory()->get($this->user->getRightGroupId());
     }
-    elseif ($groupId != 0) {
+    else if ($groupId != 0) {
       $this->rightGroup = Factory::getRightGroupFactory()->get($groupId);
     }
   }
@@ -85,7 +85,7 @@ class AccessControl {
       if (is_array($constant) && $singlePerm == $constant[0] && $this->hasPermission($constant)) {
         return true;
       }
-      elseif (!is_array($constant) && $constant == $singlePerm && $this->hasPermission($constant)) {
+      else if (!is_array($constant) && $constant == $singlePerm && $this->hasPermission($constant)) {
         return true;
       }
     }
@@ -100,13 +100,13 @@ class AccessControl {
     if ($perm == DAccessControl::PUBLIC_ACCESS) {
       return true;
     }
-    elseif ($perm == DAccessControl::LOGIN_ACCESS && Login::getInstance()->isLoggedin()) {
+    else if ($perm == DAccessControl::LOGIN_ACCESS && Login::getInstance()->isLoggedin()) {
       return true;
     }
-    elseif ($this->rightGroup == null) {
+    else if ($this->rightGroup == null) {
       return false;
     }
-    elseif ($this->rightGroup->getPermissions() == 'ALL') {
+    else if ($this->rightGroup->getPermissions() == 'ALL') {
       return true; // ALL denotes admin permissions which are independent of which access variables exactly exist
     }
     if (!is_array($perm)) {

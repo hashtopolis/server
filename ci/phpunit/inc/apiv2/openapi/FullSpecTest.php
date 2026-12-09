@@ -331,7 +331,7 @@ final class FullSpecTest extends TestCase {
       if ($key === '$ref' && is_string($value)) {
         $refs[] = $value;
       }
-      elseif (is_array($value)) {
+      else if (is_array($value)) {
         $this->collectRefs($value, $refs);
       }
     }

@@ -55,7 +55,7 @@ class UserAPIConfig extends UserAPIBasic {
     if ($value === false && $QUERY[UQueryConfig::CONFIG_FORCE] !== true) {
       throw new HTException("Unknown config item!");
     }
-    elseif ($QUERY[UQueryConfig::CONFIG_FORCE] === true) {
+    else if ($QUERY[UQueryConfig::CONFIG_FORCE] === true) {
       try {
         $config = ConfigUtils::get($QUERY[UQueryConfig::CONFIG_ITEM]);
         $config->setValue($QUERY[UQueryConfig::CONFIG_VALUE]);

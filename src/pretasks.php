@@ -69,7 +69,7 @@ if (isset($_GET['id'])) {
   UI::add('isUsed', $isUsed);
   UI::add('pageTitle', "Preconfigured task details for " . $pretask->getTaskName());
 }
-elseif (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_PRETASK_ACCESS)) {
+else if (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_PRETASK_ACCESS)) {
   Template::loadInstance("pretasks/new");
   Menu::get()->setActive("tasks_prenew");
 
@@ -100,7 +100,7 @@ elseif (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAcce
       }
     }
   }
-  elseif (isset($_GET['copyTask'])) {
+  else if (isset($_GET['copyTask'])) {
     $copy = Factory::getTaskFactory()->get($_GET['copyTask']);
     if ($copy != null) {
       $orig = $copy->getId();
@@ -117,7 +117,7 @@ elseif (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAcce
   if ($origType == 1) {
     $origFiles = Util::arrayOfIds(TaskUtils::getFilesOfTask($origTask));
   }
-  elseif ($origType == 2) {
+  else if ($origType == 2) {
     $origFiles = Util::arrayOfIds(TaskUtils::getFilesOfPretask($origTask));
   }
 

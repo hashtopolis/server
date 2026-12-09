@@ -73,7 +73,7 @@ final class SendKeyspaceAction implements AgentAction {
           DServerLog::log(DServerLog::TRACE, 'Keyspace is too large to save, we set it to a specific number', [$agent]);
           $keyspace = DPrince::PRINCE_KEYSPACE;
       }
-      elseif ($keyspace < 0) {
+      else if ($keyspace < 0) {
           DServerLog::log(DServerLog::WARNING, 'Keyspace is negative, most likely due to 32bit server', [$agent, $keyspace]);
           return $this->error($response, PActions::SEND_KEYSPACE, "Server parsed a negative keyspace, it's very likely that the number was too big to be handled by the server system!");
       }

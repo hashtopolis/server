@@ -66,13 +66,13 @@ class AccountUtils {
     if (!Encryption::passwordVerify($oldPassword, $user->getPasswordSalt(), $user->getPasswordHash())) {
       throw new HTException("Your old password is wrong!");
     }
-    elseif (strlen($newPassword) < 4) {
+    else if (strlen($newPassword) < 4) {
       throw new HTException("Your password is too short!");
     }
-    elseif ($newPassword != $repeatedPassword) {
+    else if ($newPassword != $repeatedPassword) {
       throw new HTException("Your new passwords do not match!");
     }
-    elseif ($newPassword == $oldPassword) {
+    else if ($newPassword == $oldPassword) {
       throw new HTException("Your new password is the same as the old one!");
     }
 

@@ -188,7 +188,7 @@ class CrackerUtils {
     if ($check !== null) {
       throw new HttpConflict("This binary type already exists!");
     }
-    elseif (strlen($typeName) == 0) {
+    else if (strlen($typeName) == 0) {
       throw new HttpError("Cracker name cannot be empty!");
     }
     $binaryType = new CrackerBinaryType(null, $typeName, 1);

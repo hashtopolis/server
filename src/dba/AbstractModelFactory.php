@@ -126,7 +126,7 @@ abstract class AbstractModelFactory {
       $dbType = StartupConfig::getInstance()->getDatabaseType();
       return $dbType === 'mysql' ? "UNHEX(?)" : "decode(?, 'hex')";
     }
-    elseif (self::isJsonColumn($model, $key)) {
+    else if (self::isJsonColumn($model, $key)) {
       $dbType = StartupConfig::getInstance()->getDatabaseType();
       return $dbType === 'mysql' ? "?" : "?::json";
     }
@@ -234,7 +234,7 @@ abstract class AbstractModelFactory {
         $model->setId($id);
         return $model;
       }
-      elseif ($model->getId() != 0) {
+      else if ($model->getId() != 0) {
         return $model;
       }
       else {
@@ -1292,7 +1292,7 @@ abstract class AbstractModelFactory {
         $dsn = "mysql:dbname=$dbDB;host=$dbHost;port=$dbPort;charset=utf8mb4";
         self::$dbh = new PDO($dsn, $dbUser, $dbPass);
       }
-      elseif ($dbType == 'postgres') {
+      else if ($dbType == 'postgres') {
         // connect as postgres
         $dsn = "pgsql:dbname=$dbDB;host=$dbHost;port=$dbPort;user=$dbUser;password=$dbPass";
         self::$dbh = new PDO($dsn);

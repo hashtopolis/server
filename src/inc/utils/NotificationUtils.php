@@ -62,13 +62,13 @@ class NotificationUtils {
     if (!isset(HashtopolisNotification::getInstances()[$notification])) {
       throw new HttpError("This notification is not available!");
     }
-    elseif (!in_array($actionType, DNotificationType::getAll())) {
+    else if (!in_array($actionType, DNotificationType::getAll())) {
       throw new HttpError("This actionType is not available!");
     }
-    elseif (strlen($receiver) == 0) {
+    else if (strlen($receiver) == 0) {
       throw new HttpError("You need to fill in a receiver!");
     }
-    elseif (!$hasPermission(DNotificationType::getRequiredPermission($actionType))) {
+    else if (!$hasPermission(DNotificationType::getRequiredPermission($actionType))) {
       throw new HttpError("You are not allowed to use this action type!");
     }
     $objectId = null;

@@ -35,7 +35,7 @@ if (isset($_GET['hashlistId'])) {
   if ($hashlist == null) {
     UI::printError(UI::ERROR, "Invalid hashlist!");
   }
-  elseif (!AccessUtils::userCanAccessHashlists($hashlist, Login::getInstance()->getUser())) {
+  else if (!AccessUtils::userCanAccessHashlists($hashlist, Login::getInstance()->getUser())) {
     UI::printError(UI::ERROR, "No access to hashlist!");
   }
 
@@ -58,7 +58,7 @@ if (isset($_GET['hashlistId'])) {
   $typeId = $hashlist->getId();
   $filename = "Hashlist_Report_" . $hashlist->getId() . ".pdf";
 }
-elseif (isset($_GET['checkId'])) {
+else if (isset($_GET['checkId'])) {
   AccessControl::getInstance()->checkPermission(DAccessControl::SERVER_CONFIG_ACCESS);
 
   // load health check
@@ -96,7 +96,7 @@ foreach ($reports as $r) {
   if (strpos($r, $type . "-") !== 0) {
     continue;
   }
-  elseif (strpos(substr($r, strlen($type) + 1, -13), $report) === 0) {
+  else if (strpos(substr($r, strlen($type) + 1, -13), $report) === 0) {
     $found = $r;
   }
 }

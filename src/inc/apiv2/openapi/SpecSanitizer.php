@@ -96,7 +96,7 @@ class SpecSanitizer {
               if (is_array($mediaObj) && empty($mediaObj)) {
                 $mediaObj = ["schema" => ["type" => "object"]];
               }
-              elseif (is_array($mediaObj) && isset($mediaObj['type']) && !isset($mediaObj['schema'])) {
+              else if (is_array($mediaObj) && isset($mediaObj['type']) && !isset($mediaObj['schema'])) {
                 // Fix: Missing schema wrapper (has 'type' but no 'schema')
                 $mediaObj = ["schema" => $mediaObj];
               }
@@ -127,7 +127,7 @@ class SpecSanitizer {
           if (str_starts_with($path, '/api/v2/helper/')) {
             $operation['tags'] = ['Helpers'];
           }
-          elseif (str_starts_with($path, '/api/v2/auth/')) {
+          else if (str_starts_with($path, '/api/v2/auth/')) {
             $operation['tags'] = ['Authentication'];
           }
         }
@@ -312,7 +312,7 @@ class SpecSanitizer {
       if ($key === '$ref' && is_string($value) && str_starts_with($value, '#/components/schemas/')) {
         $refs[substr($value, strlen('#/components/schemas/'))] = true;
       }
-      elseif (is_array($value) || is_object($value)) {
+      else if (is_array($value) || is_object($value)) {
         $this->collectSchemaRefs($value, $refs);
       }
     }

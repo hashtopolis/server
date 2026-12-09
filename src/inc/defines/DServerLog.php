@@ -30,7 +30,7 @@ class DServerLog {
           if (is_object($d) && method_exists($d, "expose")) {
             $d = $d->expose();
           }
-          elseif (is_object($d)) {
+          else if (is_object($d)) {
             $d = (array)$d;
           }
           $message .= " " . json_encode($d) . "EOD";

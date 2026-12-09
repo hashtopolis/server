@@ -49,16 +49,16 @@ class SupertaskUtils {
     if ($crackerBinaryType == null) {
       throw new HTException("Invalid cracker type ID!");
     }
-    elseif (!str_contains($command, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
+    else if (!str_contains($command, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
       throw new HTException("Command line must contain hashlist alias (" . SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . ")!");
     }
-    elseif (Util::containsBlacklistedChars($command)) {
+    else if (Util::containsBlacklistedChars($command)) {
       throw new HTException("The command must contain no blacklisted characters!");
     }
-    elseif (sizeof($iterfiles) == 0) {
+    else if (sizeof($iterfiles) == 0) {
       throw new HTException("At least one file needs to be selected to iterate over!");
     }
-    elseif (!str_contains($command, "FILE")) {
+    else if (!str_contains($command, "FILE")) {
       throw new HTException("No placeholder (FILE) for the iteration!");
     }
 
@@ -68,7 +68,7 @@ class SupertaskUtils {
       if ($file == null) {
         throw new HTException("Invalid file selected!");
       }
-      elseif (!AccessUtils::userCanAccessFile($file, $user)) {
+      else if (!AccessUtils::userCanAccessFile($file, $user)) {
         throw new HTException("For at least one file you don't have enough access rights!");
       }
       $basefilesChecked[] = $file;
@@ -80,7 +80,7 @@ class SupertaskUtils {
       if ($file == null) {
         throw new HTException("Invalid file selected!");
       }
-      elseif (!AccessUtils::userCanAccessFile($file, $user)) {
+      else if (!AccessUtils::userCanAccessFile($file, $user)) {
         throw new HTException("For at least one file you don't have enough access rights!");
       }
       $iterfilesChecked[] = $file;
@@ -212,7 +212,7 @@ class SupertaskUtils {
     if ($supertask == null) {
       throw new HTException("Invalid taskwrapper ID!");
     }
-    elseif (!AccessUtils::userCanAccessTask($supertask, $user)) {
+    else if (!AccessUtils::userCanAccessTask($supertask, $user)) {
       throw new HTException("No access to this task!");
     }
     return $supertask;
@@ -271,14 +271,14 @@ class SupertaskUtils {
     if ($hashlist == null) {
       throw new HTException("Invalid hashlist ID!");
     }
-    elseif ($hashlist->getIsArchived()) {
+    else if ($hashlist->getIsArchived()) {
       throw new HTException("Supertask cannot be applied to an archived hashlist!");
     }
     $cracker = Factory::getCrackerBinaryFactory()->get($crackerId);
     if ($cracker == null) {
       throw new HTException("Invalid cracker ID!");
     }
-    elseif (!AccessUtils::userCanAccessCrackerBinary($cracker, $user)) {
+    else if (!AccessUtils::userCanAccessCrackerBinary($cracker, $user)) {
       throw new HTException("You have no access to this cracker binary!");
     }
     $qF = new QueryFilter(SupertaskPretask::SUPERTASK_ID, $supertask->getId(), "=", Factory::getSupertaskPretaskFactory());

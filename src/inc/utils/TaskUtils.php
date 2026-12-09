@@ -209,10 +209,10 @@ class TaskUtils {
     if (strlen($attackCmd) == 0) {
       throw new HTException("Attack command cannot be empty!");
     }
-    elseif (!str_contains($attackCmd, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
+    else if (!str_contains($attackCmd, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
       throw new HTException("Attack command must contain the hashlist alias!");
     }
-    elseif (Util::containsBlacklistedChars($attackCmd)) {
+    else if (Util::containsBlacklistedChars($attackCmd)) {
       throw new HTException("The attack command must contain no blacklisted characters!");
     }
 
@@ -232,7 +232,7 @@ class TaskUtils {
       // no change required, we avoid all the overhead
       return;
     }
-    elseif (Util::containsBlacklistedChars($preprocessorCmd)) {
+    else if (Util::containsBlacklistedChars($preprocessorCmd)) {
       throw new HTException("The preprocessor command must contain no blacklisted characters!");
     }
     TaskUtils::purgeTask($task->getId(), $user);
@@ -374,7 +374,7 @@ class TaskUtils {
     if ($taskWrapper == null) {
       throw new HTException("Invalid taskWrapper ID!");
     }
-    elseif (!AccessUtils::userCanAccessTask($taskWrapper, $user)) {
+    else if (!AccessUtils::userCanAccessTask($taskWrapper, $user)) {
       throw new HTException("No access to this task!");
     }
     return $taskWrapper;
@@ -620,7 +620,7 @@ class TaskUtils {
     if ($assignment == null) {
       throw new HTException("No assignment for this agent!");
     }
-    elseif (!AccessUtils::userCanAccessAgent(Factory::getAgentFactory()->get($agentId), $user)) {
+    else if (!AccessUtils::userCanAccessAgent(Factory::getAgentFactory()->get($agentId), $user)) {
       throw new HTException("No access to this agent!");
     }
     // TODO: check benchmark validity
@@ -880,7 +880,7 @@ class TaskUtils {
     if ($hashlist == null) {
       throw new HttpError("Invalid hashlist ID!");
     }
-    elseif ($hashlist->getIsArchived()) {
+    else if ($hashlist->getIsArchived()) {
       throw new HttpError("You cannot create a task for an archived hashlist!");
     }
 
@@ -898,41 +898,41 @@ class TaskUtils {
     if ($cracker == null) {
       throw new HttpError("Invalid cracker ID!");
     }
-    elseif (!AccessUtils::userCanAccessCrackerBinary($cracker, $user)) {
+    else if (!AccessUtils::userCanAccessCrackerBinary($cracker, $user)) {
       throw new HttpForbidden("You have no access to this cracker binary!");
     }
-    elseif (!CrackerUtils::binarySupportsHashtype($cracker, $hashlist->getHashTypeId())) {
+    else if (!CrackerUtils::binarySupportsHashtype($cracker, $hashlist->getHashTypeId())) {
       $hashtypeId = $hashlist->getHashTypeId();
       throw new HttpError("The selected cracker binary (" . $cracker->getId() . ") does not support the hash type ($hashtypeId) of the given hashlist!");
     }
-    elseif (!str_contains($attackCmd, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
+    else if (!str_contains($attackCmd, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
       throw new HttpError("Attack command does not contain hashlist alias!");
     }
-    elseif (strlen($attackCmd) > 65535) {
+    else if (strlen($attackCmd) > 65535) {
       throw new HttpError("Attack command is too long (max 65535 characters)!");
     }
-    elseif ($staticChunking < DTaskStaticChunking::NORMAL || $staticChunking > DTaskStaticChunking::NUM_CHUNKS) {
+    else if ($staticChunking < DTaskStaticChunking::NORMAL || $staticChunking > DTaskStaticChunking::NUM_CHUNKS) {
       throw new HttpError("Invalid static chunk setting!");
     }
-    elseif ($staticChunking > DTaskStaticChunking::NORMAL && $chunkSize <= 0) {
+    else if ($staticChunking > DTaskStaticChunking::NORMAL && $chunkSize <= 0) {
       throw new HttpError("Invalid chunk size / number of chunks for static chunking!");
     }
-    elseif (Util::containsBlacklistedChars($attackCmd)) {
+    else if (Util::containsBlacklistedChars($attackCmd)) {
       throw new HttpError("Attack command contains blacklisted characters!");
     }
-    elseif (Util::containsBlacklistedChars($preprocessorCommand)) {
+    else if (Util::containsBlacklistedChars($preprocessorCommand)) {
       throw new HttpError("Preprocessor command contains blacklisted characters!");
     }
-    elseif ($chunkTime < 1) {
+    else if ($chunkTime < 1) {
       throw new HttpError("Invalid chunk size!");
     }
-    elseif ($status < 1) {
+    else if ($status < 1) {
       throw new HttpError("Invalid status timer!");
     }
-    elseif ($benchtype != 'speed' && $benchtype != 'runtime') {
+    else if ($benchtype != 'speed' && $benchtype != 'runtime') {
       throw new HttpError("Invalid benchmark type!");
     }
-    elseif ($enforcePipe < 0 || $enforcePipe > 1) {
+    else if ($enforcePipe < 0 || $enforcePipe > 1) {
       throw new HttpError("Invalid enforce pipe value");
     }
 
@@ -949,7 +949,7 @@ class TaskUtils {
     if ($usePreprocessor < 0) {
       $usePreprocessor = 0;
     }
-    elseif ($usePreprocessor > 0) {
+    else if ($usePreprocessor > 0) {
       $preprocessor = PreprocessorUtils::getPreprocessor($usePreprocessor);
     }
     if ($skip < 0) {
@@ -1046,17 +1046,17 @@ class TaskUtils {
         if ($hashlist->getIsSecret() > $agent->getIsTrusted()) {
           $permitted = false;
         }
-        elseif (!in_array($hashlist->getAccessGroupId(), $accessGroups)) {
+        else if (!in_array($hashlist->getAccessGroupId(), $accessGroups)) {
           $permitted = false;
         }
-        elseif ($hashlist->getHashCount() > $hashlist->getCracked()) {
+        else if ($hashlist->getHashCount() > $hashlist->getCracked()) {
           $fullyCracked = false;
         }
       }
       if (!$permitted) {
         continue; // if at least one of the hashlists is secret and the agent not, this taskWrapper cannot be used
       }
-      elseif ($fullyCracked) {
+      else if ($fullyCracked) {
         continue; // all hashes of this hashlist are cracked, so we continue
       }
 
@@ -1106,7 +1106,7 @@ class TaskUtils {
         if ($file->getIsSecret() > $agent->getIsTrusted()) {
           $permitted = false;
         }
-        elseif (!in_array($file->getAccessGroupId(), $accessGroups)) {
+        else if (!in_array($file->getAccessGroupId(), $accessGroups)) {
           $permitted = false;
         }
       }
@@ -1227,10 +1227,10 @@ class TaskUtils {
     if ($task->getIsArchived() == 1) {
       return null;
     }
-    elseif ($task->getKeyspace() == 0) {
+    else if ($task->getKeyspace() == 0) {
       return $task;
     }
-    elseif ($task->getUsePreprocessor() && $task->getKeyspace() == DPrince::PRINCE_KEYSPACE) {
+    else if ($task->getUsePreprocessor() && $task->getKeyspace() == DPrince::PRINCE_KEYSPACE) {
       return $task;
     }
 
@@ -1249,13 +1249,13 @@ class TaskUtils {
       if ($chunk->getAgentId() == null) {
         return $task; // at least one chunk is not assigned
       }
-      elseif (time() - max($chunk->getSolveTime(), $chunk->getDispatchTime()) > SConfig::getInstance()->getVal(DConfig::AGENT_TIMEOUT)) {
+      else if (time() - max($chunk->getSolveTime(), $chunk->getDispatchTime()) > SConfig::getInstance()->getVal(DConfig::AGENT_TIMEOUT)) {
         // this chunk timed out, so we remove the agent from it and therefore this task is not complete yet
         //$chunk->setAgentId(null);
         //Factory::getChunkFactory()->update($chunk);
         return $task;
       }
-      elseif ($agent != null && $chunk->getAgentId() == $agent->getId()) {
+      else if ($agent != null && $chunk->getAgentId() == $agent->getId()) {
         return $task;
       }
       else {
@@ -1272,7 +1272,7 @@ class TaskUtils {
       LockUtils::deleteLockFile($task->getId());
       return null;
     }
-    elseif ($dispatched >= $task->getKeyspace()) {
+    else if ($dispatched >= $task->getKeyspace()) {
       return null;
     }
     return $task;
@@ -1305,7 +1305,7 @@ class TaskUtils {
     if ($task1 == null) {
       return $task2;
     }
-    elseif ($task2 == null) {
+    else if ($task2 == null) {
       return $task1;
     }
 
@@ -1314,7 +1314,7 @@ class TaskUtils {
     if ($taskWrapper1->getPriority() > $taskWrapper2->getPriority()) {
       return $task1; // if first task wrapper has more priority, this task should be done
     }
-    elseif ($taskWrapper1->getPriority() == $taskWrapper2->getPriority() && $task1->getPriority() > $task2->getPriority()) {
+    else if ($taskWrapper1->getPriority() == $taskWrapper2->getPriority() && $task1->getPriority() > $task2->getPriority()) {
       return $task1; // if both wrappers have the same priority but the subtask not (this can be the case when comparing supertasks)
     }
     return $task2;
@@ -1371,7 +1371,7 @@ class TaskUtils {
     if ($taskWrapper === null) {
       throw new HTException("Invalid supertask!");
     }
-    elseif (!AccessUtils::userCanAccessTask($taskWrapper, $user)) {
+    else if (!AccessUtils::userCanAccessTask($taskWrapper, $user)) {
       throw new HTException("No access to this supertask!");
     }
 
@@ -1440,7 +1440,7 @@ class TaskUtils {
         if ($modifier == "info") {
           return "Version: " . $binary->getVersion() . " — Binary Name: " . $binary->getBinaryName();
         }
-        elseif ($modifier == "id") {
+        else if ($modifier == "id") {
           return "" . $binary->getCrackerBinaryTypeId();
         }
         else {
@@ -1564,7 +1564,7 @@ class TaskUtils {
         $timeSpent += $row[1] - $row[0];
         $current = $row[1];
       }
-      elseif ($row[1] > $current) {
+      else if ($row[1] > $current) {
         $timeSpent += $row[1] - $current;
         $current = $row[1];
       }

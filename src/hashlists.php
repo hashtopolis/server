@@ -65,7 +65,7 @@ if (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessCo
   UI::add('pageTitle', "Add new Hashlist");
   Template::loadInstance("hashlists/new");
 }
-elseif (isset($_GET['id'])) {
+else if (isset($_GET['id'])) {
   //show hashlist detail page
   $jF = new JoinFilter(Factory::getHashTypeFactory(), HashType::HASH_TYPE_ID, Hashlist::HASH_TYPE_ID);
   $qF = new QueryFilter(Hashlist::HASHLIST_ID, $_GET['id'], "=");
@@ -75,7 +75,7 @@ elseif (isset($_GET['id'])) {
   if (sizeof($hashlists) == 0) {
     UI::printError("ERROR", "Hashlist not found!");
   }
-  elseif (!AccessUtils::userCanAccessHashlists($hashlists, Login::getInstance()->getUser())) {
+  else if (!AccessUtils::userCanAccessHashlists($hashlists, Login::getInstance()->getUser())) {
     UI::printError("ERROR", "No access to this hashlist!");
   }
   $list = new DataSet(array('hashlist' => $hashlists[0], 'hashtype' => $joined[Factory::getHashTypeFactory()->getModelName()][0]));

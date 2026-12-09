@@ -47,7 +47,7 @@ class ChunkUtils {
           Chunk::SPEED => 0
         ]);
     }
-    elseif ($chunk->getCheckpoint() == $chunk->getSkip() || SConfig::getInstance()->getVal(DConfig::DISABLE_TRIMMING)) {
+    else if ($chunk->getCheckpoint() == $chunk->getSkip() || SConfig::getInstance()->getVal(DConfig::DISABLE_TRIMMING)) {
       //split chunk into two parts
       DServerLog::log(DServerLog::TRACE, "Chunk has not started, but needs to be split", [$task, $chunk, $assignment]);
       $originalLength = $chunk->getLength();
@@ -153,7 +153,7 @@ class ChunkUtils {
     if ($chunkTime <= 0) {
       $chunkTime = SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION);
     }
-    elseif ($staticChunking > DTaskStaticChunking::NORMAL) {
+    else if ($staticChunking > DTaskStaticChunking::NORMAL) {
       switch ($staticChunking) {
         case DTaskStaticChunking::CHUNK_SIZE:
           if ($chunkSize == 0) {
@@ -164,7 +164,7 @@ class ChunkUtils {
           if ($chunkSize == 0) {
             throw new HTException("Invalid number of static chunks set!");
           }
-          elseif ($chunkSize > 10000) { // just protection to avoid millions or whatever chunk number
+          else if ($chunkSize > 10000) { // just protection to avoid millions or whatever chunk number
             throw new HTException("Too large number of static chunks, most likely because of misconfiguration!");
           }
             return intval(ceil($keyspace / $chunkSize));

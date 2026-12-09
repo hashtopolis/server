@@ -537,9 +537,6 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     return $updates;
   }
 
-  /**
-   * @throws HttpError
-   */
   protected static function calculateNextCursor(string|int $cursor, bool $ascending = true): int|string {
     if (is_int($cursor)) {
       if ($ascending) {
@@ -549,7 +546,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
         return $cursor - 1;
       }
     }
-    elseif (is_string($cursor)) {
+    else {
       $len = strlen($cursor);
       $lastChar = $cursor[$len - 1];
       $ord = ord($lastChar);
@@ -576,9 +573,6 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
           return substr($cursor, 0, $len - 1);
         }
       }
-    }
-    else {
-      throw new HttpError("Internal error", 500);
     }
   }
 
@@ -702,7 +696,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     if (!is_numeric($pageSize) || $pageSize < 0) {
       throw new HttpError("Invalid parameter, page[size] must be a positive integer");
     }
-    elseif ($pageSize > $maxPageSize) {
+    else if ($pageSize > $maxPageSize) {
       throw new HttpError(sprintf("You requested a size of %d, but %d is the maximum.", $pageSize, $maxPageSize));
     }
 
@@ -762,28 +756,28 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       $operator = ">";
       $paginationCursor = $pageAfter;
     }
-    elseif (!$isNegativeSort && isset($pageBefore) && !isset($pageAfter)) {
+    else if (!$isNegativeSort && isset($pageBefore) && !isset($pageAfter)) {
       // this happens when going to the previous page while having an ascending sort
       $defaultSort = "DESC";
       $reverseArray = true;
       $operator = "<";
       $paginationCursor = $pageBefore;
     }
-    elseif ($isNegativeSort && (isset($pageBefore) && !isset($pageAfter))) {
+    else if ($isNegativeSort && (isset($pageBefore) && !isset($pageAfter))) {
       // this happens when going to the previous page while having a descending sort
       $defaultSort = "ASC";
       $reverseArray = true;
       $operator = ">";
       $paginationCursor = $pageBefore;
     }
-    elseif ($isNegativeSort && isset($pageAfter) && !isset($pageBefore)) {
+    else if ($isNegativeSort && isset($pageAfter) && !isset($pageBefore)) {
       // this happens when going to the next page while having an ascending sort
       $defaultSort = "DESC";
       $reverseArray = false;
       $operator = "<";
       $paginationCursor = $pageAfter;
     }
-    elseif ($isNegativeSort) {
+    else if ($isNegativeSort) {
       //the default negative case to retrieve the first elements in a descending way
       $defaultSort = "DESC";
       $reverseArray = false;
@@ -823,7 +817,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       if ($relationKey == Factory::FILTER) {
         $finalFs[$relationKey] = array_merge($finalFs[$relationKey] ?? [], $relationValue);
       }
-      elseif ($relationKey == Factory::JOIN) {
+      else if ($relationKey == Factory::JOIN) {
         $mergedJoins = $finalFs[$relationKey] ?? [];
         foreach ($relationValue as $join) {
           if (!$apiClass::checkJoinExists($mergedJoins, $join->getOtherFactory()->getModelName())) {
@@ -911,7 +905,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       $new_secondary_cursor = $apiClass::calculateNextCursor($lastCursorObject->getId(), !$isNegativeSort);
       $last_cursor = $apiClass::buildCursor($primaryFilter, $lastCursorObject->expose()[$primaryFilter], true, $primaryKey, $new_secondary_cursor);
     }
-    elseif (isset($lastCursorObject)) {
+    else if (isset($lastCursorObject)) {
       $new_cursor = $apiClass::calculateNextCursor($lastCursorObject->getId(), !$isNegativeSort);
       $last_cursor = $apiClass::buildCursor($primaryFilter, $new_cursor);
     }
@@ -1542,7 +1536,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     if ($data == null) {
       $this->databaseSet($object, $relationKey, null);
     }
-    elseif (!$this->validateResourceRecord($data)) {
+    else if (!$this->validateResourceRecord($data)) {
       throw new HttpError('No valid resource identifier object was given as data!');
     }
     else {

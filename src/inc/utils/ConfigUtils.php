@@ -44,12 +44,12 @@ class ConfigUtils {
         'max' => self::DEFAULT_NUMBER_MAX,
       ];
     }
-    elseif ($type === DConfigType::TICKBOX) {
+    else if ($type === DConfigType::TICKBOX) {
       $bounds = [
         'binaryValues' => ['0', '1'],
       ];
     }
-    elseif ($type === DConfigType::STRING_INPUT || $type === DConfigType::EMAIL || $type === DConfigType::SELECT) {
+    else if ($type === DConfigType::STRING_INPUT || $type === DConfigType::EMAIL || $type === DConfigType::SELECT) {
       $bounds = [
         'maxLength' => self::DEFAULT_STRING_MAX_LENGTH,
       ];
@@ -147,7 +147,7 @@ class ConfigUtils {
       // multicast was ticked to enable -> start runner
       RunnerUtils::startService();
     }
-    elseif ($config->getItem() == DConfig::MULTICAST_ENABLE && !$config->getValue()) {
+    else if ($config->getItem() == DConfig::MULTICAST_ENABLE && !$config->getValue()) {
       // multicast was ticked to disable -> stop runner
       RunnerUtils::stopService();
     }
@@ -268,7 +268,7 @@ class ConfigUtils {
               throw new HTException("Failed to update max hash length!");
             }
           }
-          elseif ($name == DConfig::PLAINTEXT_MAX_LENGTH) {
+          else if ($name == DConfig::PLAINTEXT_MAX_LENGTH) {
             $limit = intval($newValue);
             if (!Util::setPlaintextMaxLength($limit)) {
               throw new HTException("Failed to update max plaintext length!");
@@ -394,7 +394,7 @@ class ConfigUtils {
         $allOk = false;
         $messages[] = "Failed to determine file size of " . $file->getFilename();
       }
-      elseif ($size != $file->getSize()) {
+      else if ($size != $file->getSize()) {
         $allOk = false;
         $messages[] = "File size mismatch of " . $file->getFilename() . ", will be corrected.";
         Factory::getFileFactory()->set($file, File::SIZE, $size);
@@ -403,7 +403,7 @@ class ConfigUtils {
         FileChecksumUtils::invalidate($file->getId());
         $needChecksum[] = $file->getId();
       }
-      elseif ($file->getChecksum() === null) {
+      else if ($file->getChecksum() === null) {
         // backfills files which predate checksumming, or whose previous job failed
         $needChecksum[] = $file->getId();
       }

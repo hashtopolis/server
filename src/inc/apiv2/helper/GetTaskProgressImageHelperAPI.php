@@ -107,7 +107,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
         throw new HttpError("Inconsistency on task!");
       }
     }
-    elseif ($supertask_id) {
+    else if ($supertask_id) {
       $taskWrapper = Factory::getTaskWrapperFactory()->get($supertask_id);
       if ($taskWrapper == null) {
         throw new HttpError("Invalid task wrapper!");
@@ -156,10 +156,10 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
         if ($cracked > 0) {
           imagefilledrectangle($image, $i * $size[0] / $numTasks, 0, ($i + 1) * $size[0] / $numTasks, $size[1] - 1, $green);
         }
-        elseif ($tasks[$i]->getKeyspace() > 0 && $progress >= $tasks[$i]->getKeyspace()) {
+        else if ($tasks[$i]->getKeyspace() > 0 && $progress >= $tasks[$i]->getKeyspace()) {
           imagefilledrectangle($image, $i * $size[0] / $numTasks, 0, ($i + 1) * $size[0] / $numTasks, $size[1] - 1, $blue);
         }
-        elseif ($tasks[$i]->getKeyspace() > 0 && $progress > 0) {
+        else if ($tasks[$i]->getKeyspace() > 0 && $progress > 0) {
           imagefilledrectangle($image, $i * $size[0] / $numTasks, 0, ($i + 1) * $size[0] / $numTasks, $size[1] - 1, $yellow);
         }
         else {
@@ -167,7 +167,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
         }
       }
     }
-    elseif (isset($task)) {
+    else if (isset($task)) {
       $keyspace = max($task->getKeyspace(), 1);
 
       //load chunks
@@ -190,7 +190,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
           if (in_array($chunk->getState(), DHashcatStatus::ABORTED_STATES, true)) {
             imagefilledrectangle($image, $start, 0, $end, $size[1] - 1, $red);
           }
-          elseif ($chunk->getCracked() > 0) {
+          else if ($chunk->getCracked() > 0) {
             imagefilledrectangle($image, $start, 0, $end, $size[1] - 1, $green);
           }
           else {

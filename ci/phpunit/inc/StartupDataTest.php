@@ -93,7 +93,7 @@ final class StartupDataTest extends TestBase {
           $item .= $valuesStr[$i] . $valuesStr[$i + 1];
           $i += 2;
         }
-        elseif ($valuesStr[$i] === "'") {
+        else if ($valuesStr[$i] === "'") {
           $i++; // skip closing '
           break;
         }
@@ -119,7 +119,7 @@ final class StartupDataTest extends TestBase {
           $value .= $valuesStr[$i] . $valuesStr[$i + 1];
           $i += 2;
         }
-        elseif ($valuesStr[$i] === "'") {
+        else if ($valuesStr[$i] === "'") {
           $i++; // skip closing '
           break;
         }

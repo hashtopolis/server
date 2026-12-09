@@ -32,7 +32,7 @@ if (isset($_GET['err'])) {
     }
   }
 }
-elseif (isset($_GET['logout'])) {
+else if (isset($_GET['logout'])) {
   $logout = $_GET['logout'];
   $time = substr($logout, 1);
   if (time() - $time < 10) {

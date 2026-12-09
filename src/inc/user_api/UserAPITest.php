@@ -45,7 +45,7 @@ class UserAPITest extends UserAPIBasic {
           UResponseErrorMessage::MESSAGE => "API key was not found!"
         ));
     }
-    elseif ($apiKey->getStartValid() > time() || $apiKey->getEndValid() < time()) {
+    else if ($apiKey->getStartValid() > time() || $apiKey->getEndValid() < time()) {
       $this->sendResponse(array(
           UResponseErrorMessage::SECTION => USection::TEST,
           UResponseErrorMessage::REQUEST => USectionTest::ACCESS,

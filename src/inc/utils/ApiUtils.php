@@ -24,7 +24,7 @@ class ApiUtils {
     if ($group == null) {
       throw new HTException("Invalid API group!");
     }
-    elseif ($group->getPermissions() == 'ALL') {
+    else if ($group->getPermissions() == 'ALL') {
       throw new HTException("Administrator group cannot be changed!");
     }
 
@@ -64,13 +64,13 @@ class ApiUtils {
     if ($key == null) {
       throw new HTException("Invalid API key!");
     }
-    elseif ($user == null) {
+    else if ($user == null) {
       throw new HTException("Invalid user selected!");
     }
-    elseif ($group == null) {
+    else if ($group == null) {
       throw new HTException("Invalid API group selected!");
     }
-    elseif (($key->getUserId() != $userId)) {
+    else if (($key->getUserId() != $userId)) {
       throw new HTException("Can't change key owner!");
     }
 
@@ -94,7 +94,7 @@ class ApiUtils {
     if ($user == null) {
       throw new HTException("Invalid user ID!");
     }
-    elseif ($group == null) {
+    else if ($group == null) {
       throw new HTException("Invalid API group ID!");
     }
 

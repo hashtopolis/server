@@ -72,7 +72,7 @@ final class SendHealthCheckAction implements AgentAction {
     if (sizeof($errors) > 0 && $agent->getIgnoreErrors() == DAgentIgnoreErrors::NO) {
         $status = DHealthCheckAgentStatus::FAILED;
     }
-    elseif ($numCracked != $healthCheck->getExpectedCracks()) {
+    else if ($numCracked != $healthCheck->getExpectedCracks()) {
         $status = DHealthCheckAgentStatus::FAILED;
     }
 

@@ -75,7 +75,7 @@ if (isset($_GET['id'])) {
   if (!$agent) {
     UI::printError("ERROR", "Agent not found!");
   }
-  elseif (!AccessUtils::userCanAccessAgent($agent, Login::getInstance()->getUser())) {
+  else if (!AccessUtils::userCanAccessAgent($agent, Login::getInstance()->getUser())) {
     UI::printError("ERROR", "No access to this agent!");
   }
   else {
@@ -141,7 +141,7 @@ if (isset($_GET['id'])) {
     UI::add('timeSpent', $timeSpent);
   }
 }
-elseif (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_AGENT_ACCESS)) {
+else if (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_AGENT_ACCESS)) {
   Menu::get()->setActive("agents_new");
   Template::loadInstance("agents/new");
   UI::add('pageTitle', "New Agent");

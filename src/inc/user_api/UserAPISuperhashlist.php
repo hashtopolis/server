@@ -81,7 +81,7 @@ class UserAPISuperhashlist extends UserAPIBasic {
     if ($hashlist->getFormat() != DHashlistFormat::SUPERHASHLIST) {
       throw new HTException("This is not a superhashlist!");
     }
-    elseif (!AccessUtils::userCanAccessHashlists($hashlist, $this->user)) {
+    else if (!AccessUtils::userCanAccessHashlists($hashlist, $this->user)) {
       throw new HTException("No access to this hashlist!");
     }
     $hashlists = Util::arrayOfIds(Util::checkSuperHashlist($hashlist));

@@ -72,7 +72,7 @@ final class GetFoundAction implements AgentAction {
         DServerLog::log(DServerLog::WARNING, 'Agent requested hashlist not used for task!', [$agent, $taskWrapper, $task, $hashlist]);
         return $this->error($response, PActions::GET_FOUND, 'This hashlist is not used for the assigned task!');
     }
-    elseif ($agent->getIsTrusted() < $hashlist->getIsSecret()) {
+    else if ($agent->getIsTrusted() < $hashlist->getIsSecret()) {
         return $this->error($response, PActions::GET_FOUND, 'You have not access to this hashlist!');
     }
 

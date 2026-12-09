@@ -343,12 +343,12 @@ class CrackerScanUtils {
         self::commitPlainMode($modes, $entry);
         $entry = ['mode' => (int)$matches[1], 'description' => '', 'isSalted' => false, 'isSlowHash' => false];
       }
-      elseif (preg_match('/^MODE: (\d+)$/', $line, $matches) === 1) {
+      else if (preg_match('/^MODE: (\d+)$/', $line, $matches) === 1) {
         self::commitPlainMode($modes, $entry);
         $entry = null;
         $pendingModeId = (int)$matches[1];
       }
-      elseif ($pendingModeId !== null && preg_match('/^TYPE: (.+)$/', $line, $matches) === 1) {
+      else if ($pendingModeId !== null && preg_match('/^TYPE: (.+)$/', $line, $matches) === 1) {
         $modes[$pendingModeId] = [
           'mode' => $pendingModeId,
           'description' => $matches[1],
@@ -357,13 +357,13 @@ class CrackerScanUtils {
         ];
         $pendingModeId = null;
       }
-      elseif ($entry !== null && preg_match('/^Name\.+: (.+)$/', $line, $matches) === 1) {
+      else if ($entry !== null && preg_match('/^Name\.+: (.+)$/', $line, $matches) === 1) {
         $entry['description'] = $matches[1];
       }
-      elseif ($entry !== null && preg_match('/^Slow\.Hash\.+: (Yes|No)$/', $line, $matches) === 1) {
+      else if ($entry !== null && preg_match('/^Slow\.Hash\.+: (Yes|No)$/', $line, $matches) === 1) {
         $entry['isSlowHash'] = $matches[1] === 'Yes';
       }
-      elseif ($entry !== null && preg_match('/^Salt\.Type\.+: (Generic|Embedded|Virtual)$/', $line, $matches) === 1) {
+      else if ($entry !== null && preg_match('/^Salt\.Type\.+: (Generic|Embedded|Virtual)$/', $line, $matches) === 1) {
         $entry['isSalted'] = $matches[1] === 'Generic';
       }
     }

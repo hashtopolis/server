@@ -89,7 +89,7 @@ final class MassUpdateSetTest extends TestBase {
       if ($ht->getDescription() === $ht1->getDescription()) {
         $this->assertEquals(99, $ht->getIsSalted());
       }
-      elseif ($ht->getDescription() === $ht2->getDescription()) {
+      else if ($ht->getDescription() === $ht2->getDescription()) {
         $this->assertEquals(88, $ht->getIsSalted());
       }
       else {

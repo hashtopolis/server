@@ -72,7 +72,7 @@ class RunnerUtils {
     if (!file_exists($path)) {
       return false;
     }
-    elseif (!file_exists($uftp)) {
+    else if (!file_exists($uftp)) {
       return false;
     }
     return true;

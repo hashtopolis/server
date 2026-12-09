@@ -175,7 +175,7 @@ if (isset($_GET['id'])) {
       $timeSpent += $c->getSolveTime() - $c->getDispatchTime();
       $current = $c->getSolveTime();
     }
-    elseif ($c->getSolveTime() > $current) {
+    else if ($c->getSolveTime() > $current) {
       $timeSpent += $c->getSolveTime() - $current;
       $current = $c->getSolveTime();
     }
@@ -263,7 +263,7 @@ if (isset($_GET['id'])) {
       $oF = new OrderFilter(Chunk::SOLVE_TIME, "DESC LIMIT 100");
       UI::add('chunks', Factory::getChunkFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]));
     }
-    elseif ($_GET['all'] == 2) {
+    else if ($_GET['all'] == 2) {
       UI::add('chunkFilter', 2);
       //  show all, page by page
 
@@ -344,7 +344,7 @@ if (isset($_GET['id'])) {
   }
   UI::add('taskGraph', (sizeof($data) > 0) ? 1 : 0);
 }
-elseif (isset($_GET['new'])) {
+else if (isset($_GET['new'])) {
   AccessControl::getInstance()->checkPermission(array_merge(DAccessControl::RUN_TASK_ACCESS, DAccessControl::CREATE_TASK_ACCESS));
   Template::loadInstance("tasks/new");
   Menu::get()->setActive("tasks_new");
@@ -375,7 +375,7 @@ elseif (isset($_GET['new'])) {
       }
     }
   }
-  elseif (isset($_GET["copyPre"])) {
+  else if (isset($_GET["copyPre"])) {
     //copied from a task
     $copy = Factory::getPretaskFactory()->get($_GET['copyPre']);
     if ($copy != null) {
@@ -425,7 +425,7 @@ elseif (isset($_GET['new'])) {
   if ($origType == 1) {
     $origFiles = Util::arrayOfIds(TaskUtils::getFilesOfTask($origTask));
   }
-  elseif ($origType == 2) {
+  else if ($origType == 2) {
     $origFiles = Util::arrayOfIds(TaskUtils::getFilesOfPretask($origTask));
   }
 

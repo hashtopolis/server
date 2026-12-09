@@ -98,14 +98,10 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
          requirements. getOneResource() does not check again, which is what we want: a
          POST helper should not need the create permission of the model route. */
       return self::getOneResource($apiClass, $newObject, $request, $response);
-      /* A meta response of a helper function */
     }
-    elseif (is_array($newObject)) {
-      return self::getMetaResponse($newObject, $request, $response);
-    }
-    else {
-      throw new HttpError("Unable to process request!");
-    }
+
+    /* A meta response of a helper function */
+    return self::getMetaResponse($newObject, $request, $response);
   }
 
   /**

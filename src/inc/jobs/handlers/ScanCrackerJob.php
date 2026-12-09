@@ -161,7 +161,7 @@ class ScanCrackerJob implements BackgroundJobHandler {
         // remove the link itself, never recurse through it
         @unlink($path);
       }
-      elseif (is_dir($path)) {
+      else if (is_dir($path)) {
         self::removeDirectory($path);
       }
       else {

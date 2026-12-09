@@ -39,7 +39,7 @@ class RouteIntrospector {
         $apiClassName = is_object($reflectionCallable[0]) ? get_class($reflectionCallable[0]) : $reflectionCallable[0];
         $apiMethod = $reflectionCallable[1];
       }
-      elseif (is_string($reflectionCallable)) {
+      else if (is_string($reflectionCallable)) {
         $explodedCallable = explode(':', $reflectionCallable);
         $apiClassName = $explodedCallable[0];
         $apiMethod = $explodedCallable[1];
@@ -82,7 +82,7 @@ class RouteIntrospector {
         if ($path[$j] === '{') {
           $depth++;
         }
-        elseif ($path[$j] === '}') {
+        else if ($path[$j] === '}') {
           $depth--;
           if ($depth === 0) {
             $end = $j;

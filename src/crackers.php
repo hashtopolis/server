@@ -46,12 +46,12 @@ if (isset($_GET['new']) && isset($_GET['id']) && AccessControl::getInstance()->h
     Template::loadInstance("crackers/newVersion");
   }
 }
-elseif (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::CRACKER_BINARY_ACCESS)) {
+else if (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::CRACKER_BINARY_ACCESS)) {
   Template::loadInstance("crackers/new");
   Menu::get()->setActive("crackers_new");
   UI::add('pageTitle', "Add Cracker Binary");
 }
-elseif (isset($_GET['edit']) && AccessControl::getInstance()->hasPermission(DAccessControl::CRACKER_BINARY_ACCESS)) {
+else if (isset($_GET['edit']) && AccessControl::getInstance()->hasPermission(DAccessControl::CRACKER_BINARY_ACCESS)) {
   $binary = Factory::getCrackerBinaryFactory()->get($_GET['id']);
   if ($binary !== null) {
     UI::add('binary', $binary);
@@ -61,7 +61,7 @@ elseif (isset($_GET['edit']) && AccessControl::getInstance()->hasPermission(DAcc
     UI::add('pageTitle', "Edit Cracker Binary Version for " . UI::get('binaryType')->getTypeName());
   }
 }
-elseif (isset($_GET['id'])) {
+else if (isset($_GET['id'])) {
   $binaryType = Factory::getCrackerBinaryTypeFactory()->get($_GET['id']);
   if ($binaryType !== null) {
     UI::add('binaryType', $binaryType);

@@ -211,7 +211,7 @@ class HashlistUtils {
     if (sizeof($lists) == 0) {
       throw new HTException("Failed to determine the hashlists which should get exported!");
     }
-    elseif (!AccessUtils::userCanAccessHashlists($lists, $user)) {
+    else if (!AccessUtils::userCanAccessHashlists($lists, $user)) {
       throw new HTException("No access to hashlist!");
     }
 
@@ -478,7 +478,7 @@ class HashlistUtils {
           $notFound++;
           continue;
         }
-        elseif ($hashEntry->getIsCracked() == 1) {
+        else if ($hashEntry->getIsCracked() == 1) {
           $alreadyCracked++;
           if (!$overwritePlaintext) {
             continue;
@@ -506,7 +506,7 @@ class HashlistUtils {
           $invalid++;
           continue;
         }
-        elseif ($hashlist->getFormat() == DHashlistFormat::WPA) {
+        else if ($hashlist->getFormat() == DHashlistFormat::WPA) {
           if (sizeof($split) < 4) {
             $invalid++;
             continue;
@@ -846,22 +846,22 @@ class HashlistUtils {
     if ($format < DHashlistFormat::PLAIN || $format > DHashlistFormat::BINARY) {
       throw new HttpError("Invalid hashlist format!");
     }
-    elseif ($accessGroup == null) {
+    else if ($accessGroup == null) {
       throw new HttpError("Invalid access group selected!");
     }
-    elseif (sizeof(AccessUtils::intersection(array($accessGroup), AccessUtils::getAccessGroupsOfUser($user))) == 0) {
+    else if (sizeof(AccessUtils::intersection(array($accessGroup), AccessUtils::getAccessGroupsOfUser($user))) == 0) {
       throw new HttpError("Access group with no rights selected!");
     }
-    elseif (strlen($name) == 0) {
+    else if (strlen($name) == 0) {
       throw new HttpError("Hashlist name cannot be empty!");
     }
-    elseif ($salted == '1' && strlen($saltSeparator) == 0) {
+    else if ($salted == '1' && strlen($saltSeparator) == 0) {
       throw new HttpError("Salt separator cannot be empty when hashes are salted!");
     }
-    elseif ($brainId && !SConfig::getInstance()->getVal(DConfig::HASHCAT_BRAIN_ENABLE)) {
+    else if ($brainId && !SConfig::getInstance()->getVal(DConfig::HASHCAT_BRAIN_ENABLE)) {
       throw new HttpError("Hashcat brain cannot be used if not enabled in config!");
     }
-    elseif ($brainId && $brainFeatures < 1 || $brainFeatures > 3) {
+    else if ($brainId && $brainFeatures < 1 || $brainFeatures > 3) {
       throw new HttpError("Invalid brain features selected!");
     }
 
@@ -890,11 +890,11 @@ class HashlistUtils {
       Factory::getAgentFactory()->getDB()->rollback();
       throw new HttpError("Failed to process file!");
     }
-    elseif (!file_exists($tmpfile)) {
+    else if (!file_exists($tmpfile)) {
       Factory::getAgentFactory()->getDB()->rollback();
       throw new HttpError("Required file does not exist!");
     }
-    elseif (Util::countLines($tmpfile) > SConfig::getInstance()->getVal(DConfig::MAX_HASHLIST_SIZE)) {
+    else if (Util::countLines($tmpfile) > SConfig::getInstance()->getVal(DConfig::MAX_HASHLIST_SIZE)) {
       // replace countLines with fileLineCount? Seems like a better option, not OS-dependent
       Factory::getAgentFactory()->getDB()->rollback();
       throw new HttpError("Hashlist has too many lines!");
@@ -1088,7 +1088,7 @@ class HashlistUtils {
     if (strlen($name) == 0) {
       $name = "SHL_" . $lists[0]->getHashtypeId();
     }
-    elseif (!AccessUtils::userCanAccessHashlists($lists, $user)) {
+    else if (!AccessUtils::userCanAccessHashlists($lists, $user)) {
       throw new HTException("You have no access to at least one of the provided hashlists!");
     }
     $hashcount = 0;
@@ -1103,13 +1103,13 @@ class HashlistUtils {
       if ($accessGroupId == null) {
         $accessGroupId = $list->getAccessGroupId();
       }
-      elseif ($list->getFormat() == DHashlistFormat::SUPERHASHLIST) {
+      else if ($list->getFormat() == DHashlistFormat::SUPERHASHLIST) {
         throw new HTException("You cannot create a new superhashlist containing a superhashlist!");
       }
-      elseif ($accessGroupId != $list->getAccessGroupId()) {
+      else if ($accessGroupId != $list->getAccessGroupId()) {
         throw new HTException("You cannot create superhashlists from hashlists which belong to different access groups");
       }
-      elseif ($list->getIsArchived()) {
+      else if ($list->getIsArchived()) {
         throw new HTException("You cannot create a superhashlist containing archived hashlists!");
       }
     }

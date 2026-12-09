@@ -52,7 +52,7 @@ if (isset($_GET['create']) && $_GET['create'] == "new" && AccessControl::getInst
   UI::add('crackerBinaryTypes', Factory::getCrackerBinaryTypeFactory()->filter([]));
   UI::add('pageTitle', "Create Supertask");
 }
-elseif (isset($_GET['create']) && $_GET['create'] == "import" && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_SUPERTASK_ACCESS)) {
+else if (isset($_GET['create']) && $_GET['create'] == "import" && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_SUPERTASK_ACCESS)) {
   Menu::get()->setActive("tasks_superimport");
   Template::loadInstance("supertasks/import");
 
@@ -64,7 +64,7 @@ elseif (isset($_GET['create']) && $_GET['create'] == "import" && AccessControl::
   UI::add('crackerBinaryTypes', Factory::getCrackerBinaryTypeFactory()->filter([]));
   UI::add('pageTitle', "Import Supertask from Masks");
 }
-elseif (isset($_GET['id']) && isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::RUN_TASK_ACCESS)) {
+else if (isset($_GET['id']) && isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::RUN_TASK_ACCESS)) {
   Template::loadInstance("supertasks/new");
   $supertask = Factory::getSupertaskFactory()->get($_GET['id']);
   UI::add('orig', $supertask->getId());
@@ -75,7 +75,7 @@ elseif (isset($_GET['id']) && isset($_GET['new']) && AccessControl::getInstance(
   UI::add('versions', $versions);
   UI::add('pageTitle', "Issue Supertask");
 }
-elseif (isset($_GET['id'])) {
+else if (isset($_GET['id'])) {
   Template::loadInstance("supertasks/detail");
   $supertask = Factory::getSupertaskFactory()->get($_GET['id']);
   if ($supertask == null) {

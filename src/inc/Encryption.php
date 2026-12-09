@@ -43,10 +43,10 @@ class Encryption {
       if (ctype_upper($string[$x])) {
         $upper = true;
       }
-      elseif (ctype_lower($string[$x])) {
+      else if (ctype_lower($string[$x])) {
         $lower = true;
       }
-      elseif (ctype_digit($string[$x])) {
+      else if (ctype_digit($string[$x])) {
         $number = true;
       }
       else {

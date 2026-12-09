@@ -37,7 +37,7 @@ if (isset($_GET['task'])) {
     die("Inconsistency on task!");
   }
 }
-elseif (isset($_GET['supertask'])) {
+else if (isset($_GET['supertask'])) {
   $taskWrapper = Factory::getTaskWrapperFactory()->get($_GET['supertask']);
   if ($taskWrapper == null) {
     die("Invalid task wrapper!");
@@ -81,10 +81,10 @@ if ($taskWrapper->getTaskType() == DTaskTypes::SUPERTASK && isset($_GET['superta
     if ($cracked > 0) {
       imagefilledrectangle($image, $i * $size[0] / $numTasks, 0, ($i + 1) * $size[0] / $numTasks, $size[1] - 1, $green);
     }
-    elseif ($tasks[$i]->getKeyspace() > 0 && $progress >= $tasks[$i]->getKeyspace()) {
+    else if ($tasks[$i]->getKeyspace() > 0 && $progress >= $tasks[$i]->getKeyspace()) {
       imagefilledrectangle($image, $i * $size[0] / $numTasks, 0, ($i + 1) * $size[0] / $numTasks, $size[1] - 1, $blue);
     }
-    elseif ($tasks[$i]->getKeyspace() > 0 && $progress > 0) {
+    else if ($tasks[$i]->getKeyspace() > 0 && $progress > 0) {
       imagefilledrectangle($image, $i * $size[0] / $numTasks, 0, ($i + 1) * $size[0] / $numTasks, $size[1] - 1, $yellow);
     }
     else {
@@ -117,7 +117,7 @@ else {
       if (in_array($chunk->getState(), DHashcatStatus::ABORTED_STATES, true)) {
         imagefilledrectangle($image, $start, 0, $end, $size[1] - 1, $red);
       }
-      elseif ($chunk->getCracked() > 0) {
+      else if ($chunk->getCracked() > 0) {
         imagefilledrectangle($image, $start, 0, $end, $size[1] - 1, $green);
       }
       else {

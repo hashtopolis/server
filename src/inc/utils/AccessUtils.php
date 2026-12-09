@@ -229,7 +229,7 @@ class AccessUtils {
       if ($hashlist->getIsSecret() > $agent->getIsTrusted()) {
         return false; // hashlist is secret and agent is not trusted
       }
-      elseif (!in_array($hashlist->getAccessGroupId(), $accessGroupsIds)) {
+      else if (!in_array($hashlist->getAccessGroupId(), $accessGroupsIds)) {
         return false; // agent is not in the access group to which the hashlist is assigned
       }
     }

@@ -53,7 +53,7 @@ final class PeriodicJobSchedulerTest extends TestBase {
         $factory->delete($entry);
       }
     }
-    elseif ($entry === null) {
+    else if ($entry === null) {
       $factory->save(new StoredValue(self::ANCHOR_KEY, $this->savedAnchor));
     }
     else {

@@ -140,7 +140,7 @@ class HashlistAPI extends AbstractModelAPI {
       if (strlen($data["sourceData"]) == 0) {
         throw new HttpError("sourceType=paste, requires sourceData to be non-empty");
       }
-      elseif (!$dummyPost["hashfield"]) {
+      else if (!$dummyPost["hashfield"]) {
         throw new HttpError("sourceData not valid base64 encoding");
       }
     }

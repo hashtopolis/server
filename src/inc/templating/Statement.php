@@ -266,15 +266,15 @@ class Statement {
       if ($nextOpen === false && $nextClose === false) {
         UI::printFatalError("Syntax error when parsing variable $content!");
       }
-      elseif ($nextOpen === false) {
+      else if ($nextOpen === false) {
         $opencount--;
         $pos = $nextClose + 2;
       }
-      elseif ($nextClose === false) {
+      else if ($nextClose === false) {
         $opencount++;
         $pos = $nextOpen + 2;
       }
-      elseif ($nextClose < $nextOpen) {
+      else if ($nextClose < $nextOpen) {
         $opencount--;
         $pos = $nextClose + 2;
       }
@@ -348,7 +348,7 @@ class Statement {
         return eval(Statement::getPrefix() . "return \$objects['$varname']$calls;");
       }
     }
-    elseif (isset($objects[preg_replace('/\[.*\] /', "", $value)])) {
+    else if (isset($objects[preg_replace('/\[.*\] /', "", $value)])) {
       //is a array (this case is not very good to use, it cannot be used with inner variables)
       $varname = substr($varname, 0, strpos($varname, "["));
       if ($inner) {
@@ -358,7 +358,7 @@ class Statement {
         return eval(Statement::getPrefix() . "return \$objects['$varname'][" . str_replace($varname . "[", "", str_replace("] ", "", $value)) . "];");
       }
     }
-    elseif (Statement::isCallable(preg_replace('/\(.*\)/', "", $value))) {
+    else if (Statement::isCallable(preg_replace('/\(.*\)/', "", $value))) {
       //is a static function call
       if ($inner) {
         return "$value";
@@ -367,7 +367,7 @@ class Statement {
         return eval(Statement::getPrefix() . "return $value;");
       }
     }
-    elseif (strpos($value, '$') === 0) {
+    else if (strpos($value, '$') === 0) {
       // is a constant
       if ($inner) {
         return substr($value, 1);

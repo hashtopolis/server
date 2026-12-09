@@ -184,13 +184,13 @@ class UserUtils {
     if (!Encryption::passwordVerify($oldPassword, $user->getPasswordSalt(), $user->getPasswordHash())) {
       throw new HttpError("Your old password is wrong!");
     }
-    elseif (strlen($newPassword) < 4) {
+    else if (strlen($newPassword) < 4) {
       throw new HttpError("Your password is too short!");
     }
-    elseif ($newPassword != $confirmPassword) {
+    else if ($newPassword != $confirmPassword) {
       throw new HttpError("Your new passwords do not match!");
     }
-    elseif ($newPassword == $oldPassword) {
+    else if ($newPassword == $oldPassword) {
       throw new HttpError("Your new password is the same as the old one!");
     }
     $newSalt = Util::randomString(20);
@@ -213,7 +213,7 @@ class UserUtils {
     if ($user->getId() == $adminUser->getId()) {
       throw new HTException("To change your own password go to your settings!");
     }
-    elseif (strlen($password) == 0) {
+    else if (strlen($password) == 0) {
       throw new HTException("Password cannot be of zero length!");
     }
 
@@ -244,7 +244,7 @@ class UserUtils {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) == 0) {
       throw new HttpError("Invalid email address!");
     }
-    elseif (strlen($username) < 2) {
+    else if (strlen($username) < 2) {
       throw new HttpError("Username is too short!");
     }
     AccountUtils::validateSessionLifetime($session_lifetime);

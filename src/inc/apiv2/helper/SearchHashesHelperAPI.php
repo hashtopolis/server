@@ -130,10 +130,10 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
     if (strlen($search) == 0) {
       throw new HttpError("Search query cannot be empty!");
     }
-    elseif ($search === false || !mb_check_encoding($search, "UTF-8")) {
+    else if ($search === false || !mb_check_encoding($search, "UTF-8")) {
       throw new HttpError("Search query is not valid base64!");
     }
-    elseif ($isSalted && strlen($separator) == 0) {
+    else if ($isSalted && strlen($separator) == 0) {
       throw new HttpError("Salt separator cannot be empty!");
     }
 

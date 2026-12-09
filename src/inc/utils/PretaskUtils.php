@@ -35,7 +35,7 @@ class PretaskUtils {
     if (!str_contains($attackCmd, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
       throw new HTException("The attack command does not contain the hashlist alias!");
     }
-    elseif (Util::containsBlacklistedChars($attackCmd)) {
+    else if (Util::containsBlacklistedChars($attackCmd)) {
       throw new HTException("The command must contain no blacklisted characters!");
     }
     Factory::getPretaskFactory()->set($pretask, Pretask::ATTACK_CMD, $attackCmd);
@@ -255,13 +255,13 @@ class PretaskUtils {
     if ($cracker == null) {
       throw new HTException("Invalid cracker ID!");
     }
-    elseif ($pretask->getCrackerBinaryTypeId() != $cracker->getCrackerBinaryTypeId()) {
+    else if ($pretask->getCrackerBinaryTypeId() != $cracker->getCrackerBinaryTypeId()) {
       throw new HTException("Provided cracker does not match the type of the pretask!");
     }
-    elseif (!AccessUtils::userCanAccessCrackerBinary($cracker, $user)) {
+    else if (!AccessUtils::userCanAccessCrackerBinary($cracker, $user)) {
       throw new HTException("You have no access to this cracker binary!");
     }
-    elseif (!CrackerUtils::binarySupportsHashtype($cracker, $hashlist->getHashTypeId())) {
+    else if (!CrackerUtils::binarySupportsHashtype($cracker, $hashlist->getHashTypeId())) {
       $hashtypeId = $hashlist->getHashTypeId();
       throw new HttpError("The selected cracker binary (" . $cracker->getId() . ") does not support the hash type ($hashtypeId) of the given hashlist!");
     }
@@ -327,35 +327,35 @@ class PretaskUtils {
     if (strlen($name) == 0) {
       throw new HttpError("Name cannot be empty!");
     }
-    elseif (!str_contains($cmdLine, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
+    else if (!str_contains($cmdLine, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
       throw new HttpError("The attack command does not contain the hashlist alias!");
     }
-    elseif (strlen($cmdLine) > 65535) {
+    else if (strlen($cmdLine) > 65535) {
       throw new HttpError("Attack command is too long (max 65535 characters)!");
     }
-    elseif (Util::containsBlacklistedChars($cmdLine)) {
+    else if (Util::containsBlacklistedChars($cmdLine)) {
       throw new HttpError("The command must contain no blacklisted characters!");
     }
-    elseif ($crackerBinaryType == null) {
+    else if ($crackerBinaryType == null) {
       throw new HttpError("Invalid cracker binary type!");
     }
     $maxAgents = intval($maxAgents);
     if (strlen($color) > 0 && preg_match("/[0-9A-Fa-f]{6}/", $color) == 0) {
       $color = "";
     }
-    elseif ($cpuOnly < 0 || $cpuOnly > 1) {
+    else if ($cpuOnly < 0 || $cpuOnly > 1) {
       throw new HttpError("Invalid cpuOnly value!");
     }
-    elseif ($isSmall < 0 || $isSmall > 1) {
+    else if ($isSmall < 0 || $isSmall > 1) {
       throw new HttpError("Invalid isSmall value!");
     }
-    elseif ($benchmarkType < 0 || $benchmarkType > 1) {
+    else if ($benchmarkType < 0 || $benchmarkType > 1) {
       throw new HttpError("Invalid benchmark type!");
     }
-    elseif ($chunkTime <= 0) {
+    else if ($chunkTime <= 0) {
       $chunkTime = SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION);
     }
-    elseif ($statusTimer <= 0) {
+    else if ($statusTimer <= 0) {
       $statusTimer = SConfig::getInstance()->getVal(DConfig::STATUS_TIMER);
     }
     $pretask = new Pretask(

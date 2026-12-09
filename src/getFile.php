@@ -50,10 +50,10 @@ if (!Login::getInstance()->isLoggedin()) {
     if ($apiKey == null) {
       die("Invalid access key!");
     }
-    elseif ($apiKey->getStartValid() > time() || $apiKey->getEndValid() < time()) {
+    else if ($apiKey->getStartValid() > time() || $apiKey->getEndValid() < time()) {
       die("Expired access key!");
     }
-    elseif (!$apiFile->hasPermission(USection::FILE, USectionFile::GET_FILE, $apiKey)) {
+    else if (!$apiFile->hasPermission(USection::FILE, USectionFile::GET_FILE, $apiKey)) {
       die("Permission denied!");
     }
     $accessGroupIds = Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser(Factory::getUserFactory()->get($apiKey->getUserId())));
@@ -71,7 +71,7 @@ if (!Login::getInstance()->isLoggedin()) {
     $accessGroupIds = Util::arrayOfIds(AccessUtils::getAccessGroupsOfAgent($agent));
   }
 }
-elseif (!AccessControl::getInstance()->hasPermission(DAccessControl::VIEW_FILE_ACCESS)) {
+else if (!AccessControl::getInstance()->hasPermission(DAccessControl::VIEW_FILE_ACCESS)) {
   die("No access!");
 }
 else {

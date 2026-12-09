@@ -44,7 +44,7 @@ if (isset($_GET['new'])) {
   Template::loadInstance("api/new");
   UI::add('pageTitle', "Create new API Group");
 }
-elseif (isset($_GET['id'])) {
+else if (isset($_GET['id'])) {
   $group = Factory::getApiGroupFactory()->get($_GET['id']);
   if ($group == null) {
     UI::printError("ERROR", "Invalid api group!");
@@ -93,13 +93,13 @@ elseif (isset($_GET['id'])) {
     UI::add('pageTitle', "Details of API Group " . htmlentities($group->getName(), ENT_QUOTES, "UTF-8"));
   }
 }
-elseif (isset($_GET['newkey'])) {
+else if (isset($_GET['newkey'])) {
   Template::loadInstance("api/newkey");
   UI::add('users', Factory::getUserFactory()->filter([]));
   UI::add('groups', Factory::getApiGroupFactory()->filter([]));
   UI::add('pageTitle', "Create new API key");
 }
-elseif (isset($_GET['keyId'])) {
+else if (isset($_GET['keyId'])) {
   $key = Factory::getApiKeyFactory()->get($_GET['keyId']);
   if ($key == null) {
     UI::printError(UI::ERROR, "Invalid API key ID!");

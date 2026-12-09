@@ -65,7 +65,7 @@ class AgentUtils {
     if ($avg > SConfig::getInstance()->getVal(DConfig::AGENT_UTIL_THRESHOLD_1)) {
       return "#009933";
     }
-    elseif ($avg > SConfig::getInstance()->getVal(DConfig::AGENT_UTIL_THRESHOLD_2)) {
+    else if ($avg > SConfig::getInstance()->getVal(DConfig::AGENT_UTIL_THRESHOLD_2)) {
       return "#ff9900";
     }
     else {
@@ -98,7 +98,7 @@ class AgentUtils {
     if ($max <= SConfig::getInstance()->getVal(DConfig::AGENT_TEMP_THRESHOLD_1)) {
       return "#009933";
     }
-    elseif ($max <= SConfig::getInstance()->getVal(DConfig::AGENT_TEMP_THRESHOLD_2)) {
+    else if ($max <= SConfig::getInstance()->getVal(DConfig::AGENT_TEMP_THRESHOLD_2)) {
       return "#ff9900";
     }
     else {
@@ -132,7 +132,7 @@ class AgentUtils {
     if ($avg > SConfig::getInstance()->getVal(DConfig::AGENT_UTIL_THRESHOLD_1)) {
       return "#009933";
     }
-    elseif ($avg > SConfig::getInstance()->getVal(DConfig::AGENT_UTIL_THRESHOLD_2)) {
+    else if ($avg > SConfig::getInstance()->getVal(DConfig::AGENT_UTIL_THRESHOLD_2)) {
       return "#ff9900";
     }
     else {
@@ -414,7 +414,7 @@ class AgentUtils {
     if ($task == null) {
       throw new HttpError("Invalid task!");
     }
-    elseif (!AccessUtils::agentCanAccessTask($agent, $task)) {
+    else if (!AccessUtils::agentCanAccessTask($agent, $task)) {
       throw new HttpError("This agent cannot access this task - either group mismatch, or agent is not configured as Trusted to access secret tasks");
     }
 
@@ -480,7 +480,7 @@ class AgentUtils {
     if ($agent == null) {
       throw new HTException("Invalid agent!");
     }
-    elseif ($user != null && !AccessUtils::userCanAccessAgent($agent, $user)) {
+    else if ($user != null && !AccessUtils::userCanAccessAgent($agent, $user)) {
       throw new HTException("No access to this agent!");
     }
     return $agent;
@@ -556,7 +556,7 @@ class AgentUtils {
     if ($agent == null) {
       throw new HTException("Invalid agent!");
     }
-    elseif (!AccessUtils::userCanAccessAgent($agent, $user)) {
+    else if (!AccessUtils::userCanAccessAgent($agent, $user)) {
       throw new HTException("No access to this agent!");
     }
 
