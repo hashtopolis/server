@@ -8,7 +8,6 @@ use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\models\CrackerBinary;
 use Hashtopolis\dba\models\CrackerBinaryType;
 use Hashtopolis\dba\models\CrackerBinaryHashtype;
-use Hashtopolis\dba\models\HashType;
 use Hashtopolis\dba\models\AccessGroupUser;
 use Hashtopolis\inc\Util;
 use Hashtopolis\inc\defines\DDirectories;
@@ -18,6 +17,8 @@ use Hashtopolis\inc\HTException;
 use Hashtopolis\TestBase;
 use Override;
 use PDOException;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\TestWith;
 
 require_once(dirname(__FILE__) . '/../../TestBase.php');
 require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
@@ -32,6 +33,8 @@ final class CrackerUtilsTest extends TestBase {
   private ?AbstractModel $type = null;
   private ?AbstractModel $binary = null;
   private string|false $savedBackendUrl = false;
+  private ?CrackerBinaryType $crackerBinaryTypeTestCrackerutilsType = null;
+  private ?CrackerBinary $crackerBinaryTypeTestCracker = null;
 
   // Creates a CrackerBinaryType and one CrackerBinary before each test.
   // These records provide valid IDs for the "happy path" tests and a known
@@ -40,13 +43,15 @@ final class CrackerUtilsTest extends TestBase {
     parent::setUp();
     $this->savedBackendUrl = getenv('HASHTOPOLIS_BACKEND_URL');
     putenv('HASHTOPOLIS_BACKEND_URL=http://localhost:8080/api/v2');
+    $this->crackerBinaryTypeTestCrackerutilsType = new CrackerBinaryType(null, 'test-crackerutils-type', 1);
     $this->type = $this->createDatabaseObject(
       Factory::getCrackerBinaryTypeFactory(),
-      new CrackerBinaryType(null, 'test-crackerutils-type', 1)
+      $this->crackerBinaryTypeTestCrackerutilsType
     );
+    $this->crackerBinaryTypeTestCracker = new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com', 'testcracker', null, 1);
     $this->binary = $this->createDatabaseObject(
       Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com', 'testcracker', null, 1)
+      $this->crackerBinaryTypeTestCracker
     );
   }
 
@@ -65,6 +70,45 @@ final class CrackerUtilsTest extends TestBase {
     }
   }
 
+  /**
+   * Verifies that getBinaries() returns the correct array of cracker binaries when the ID
+   * matches the record created in setUp.
+   */
+  public function testGetBinariesValidIdReturnsBinaries(): void {
+    $crackerBinaryType = CrackerUtils::getBinaryType($this->type->getId());
+    $results = [
+      $this->crackerBinaryTypeTestCracker
+    ];
+    $this->assertEquals($results, CrackerUtils::getBinaries($crackerBinaryType));
+  }
+
+  /**
+   * Verifies that getBinaries() throws HTException when the ID does not match
+   * any row — the caller must handle the "binaries not found" case
+   */
+  public function testGetBinariesInvalidIdThrowsHTException(): void {
+    $this->expectException(HTException::class);
+    CrackerUtils::getBinaries(CrackerUtils::getBinaryType(99999));
+  }
+
+  /**
+   * Verifies that getBinariesTypes() contains an expected sub array of cracker binaries when the ID
+   * matches the record created in setUp.
+   */
+  public function testGetBinariesTypesValidIdReturnsBinaries(): void {
+    $crackerBinaryTypes = CrackerUtils::getBinaryTypes();
+
+    $resultsSubArrayExpected = [
+      $this->crackerBinaryTypeTestCrackerutilsType
+    ];
+
+    // checks if test objects in array in $resultsSubArrayExpected have the exact same property values 
+    // as CrackerUtils::getBinaryTypes() array
+    foreach ($resultsSubArrayExpected as $expectedObject) {
+        $this->assertContainsEquals($expectedObject, $crackerBinaryTypes);
+    }
+  }
+  
   // Verifies that getBinary() throws HTException when the ID does not match
   // any row — the caller must handle the "binary not found" case.
   public function testGetBinaryInvalidIdThrowsHTException(): void {
