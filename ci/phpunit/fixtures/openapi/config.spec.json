@@ -424,6 +424,19 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: "
                     }
                 ]
             }

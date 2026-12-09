@@ -64,6 +64,7 @@ class ModelApiPathBuilder {
     else {
       $isToMany = $isToOne = false;
       $relation = null;
+      $relationApiClassName = null;
       $isReadonly = false;
     }
 
@@ -501,14 +502,23 @@ class ModelApiPathBuilder {
 
       if (!str_contains($pattern, "relation:")) {
         $parameters[] = $this->makeIncludeParameter($class);
-      };
+      }
+      else if (!$isRelation) {
+        /**
+         * /{id}/<relationship> answers with the related API class: a to-many relationship lists the
+         * related resources with getManyResources(), a to-one relationship answers one of them with
+         * getOneResource(). The relationship route (/relationships/) reads no query parameters, it
+         * doesn't paginate yet.
+         */
+        assert($relationApiClassName !== null);
+        $relatedApi = new $relationApiClassName($container);
+        $relatedParameters = $isToMany ? $this->makeListParameters($relatedApi) : [$this->makeIncludeParameter($relatedApi)];
+        array_push($parameters, ...$relatedParameters);
+      }
     }
     else {
       if ($method == 'get') {
-        $primaryKey = array_find(call_user_func($class->getDBAclass() . '::getFeatures'), function (array $feature) {
-          return $feature["pk"] === true;
-        });
-        $exampleCursor = "{\"primary\":{\"" . ($primaryKey['alias'] ?? "id") . "\": 123}}";
+        $primaryKey = $this->primaryKeyFeature($class);
         /**
          * The /count route counts the objects matching the filters, so it takes
          * the filters but neither pagination nor include (AbstractModelAPI::count).
@@ -528,6 +538,86 @@ class ModelApiPathBuilder {
           ];
           return;
         }
+        $parameters = $this->makeListParameters($class);
+      }
+      else {
+        $parameters = [];
+      }
+    }
+    $paths[$path][$method]["parameters"] = $parameters;
+  }
+
+  /**
+   * Add the aggregate properties to an attributes schema supplied by
+   * getOpenAPIAttributesSchemaOverride(). The override replaces the
+   * feature-derived attributes, but aggregateData() still appends its fields to
+   * whatever the override describes, so they have to be part of it.
+   *
+   * An override that offers a choice of shapes carries the aggregates in every
+   * branch, since any of them can be returned with an aggregate requested.
+   *
+   * @param array<string, mixed> $schema
+   * @param array<string, mixed> $aggregateProperties
+   * @return array<string, mixed>
+   */
+  private function addAggregateProperties(array $schema, array $aggregateProperties): array {
+    if (count($aggregateProperties) === 0) {
+      return $schema;
+    }
+    if (array_key_exists("oneOf", $schema)) {
+      $schema["oneOf"] = array_map(
+        fn(array $branch) => $this->addAggregateProperties($branch, $aggregateProperties),
+        $schema["oneOf"]
+      );
+      return $schema;
+    }
+    /* Aggregates are only produced on request, so they are never required */
+    $schema["properties"] = array_merge($schema["properties"] ?? [], $aggregateProperties);
+    return $schema;
+  }
+
+  /**
+   * The "filter" query parameter, a deep object whose keys are attribute names
+   * optionally suffixed with a comparison operator.
+   */
+  private function makeFilterParameter(?array $primaryKey): array {
+    $exampleKey = ($primaryKey['alias'] ?? "id") . "__gt";
+    return [
+      "name" => "filter",
+      "in" => "query",
+      "style" => "deepObject",
+      "explode" => true,
+      "schema" => [
+        "type" => "object",
+        "additionalProperties" => [
+          "type" => "string"
+        ]
+      ],
+      "description" => "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[" . $exampleKey . "]=200`.",
+      "example" => [$exampleKey => "200"]
+    ];
+  }
+
+  /**
+   * The JSON:API "include" query parameter. The API reads it as a single comma
+   * separated value, which is exactly how "style: form, explode: false"
+   * serializes a string array: `?include=a,b`.
+   */
+  /**
+   * The primary key feature of an API class's model, for filter and cursor examples.
+   */
+  private function primaryKeyFeature($class): ?array {
+    return array_find(call_user_func($class->getDBAclass() . '::getFeatures'), fn(array $feature) => $feature["pk"] === true);
+  }
+
+  /**
+   * The query parameters of a paginated list of $class's resources. AbstractModelAPI::getManyResources()
+   * reads them, and it serves both the collection route and the to-many related-resource routes
+   * (/{id}/<relationship>) that list the related resources, so both declare them.
+   */
+  private function makeListParameters($class): array {
+    $primaryKey = $this->primaryKeyFeature($class);
+    $exampleCursor = "{\"primary\":{\"" . ($primaryKey['alias'] ?? "id") . "\": 123}}";
         $parameters = [
           [
             "name" => "page[after]",
@@ -599,70 +689,10 @@ class ModelApiPathBuilder {
             ];
           }
         }
-      }
-      else {
-        $parameters = [];
-      }
-    }
-    $paths[$path][$method]["parameters"] = $parameters;
+
+        return $parameters;
   }
 
-  /**
-   * Add the aggregate properties to an attributes schema supplied by
-   * getOpenAPIAttributesSchemaOverride(). The override replaces the
-   * feature-derived attributes, but aggregateData() still appends its fields to
-   * whatever the override describes, so they have to be part of it.
-   *
-   * An override that offers a choice of shapes carries the aggregates in every
-   * branch, since any of them can be returned with an aggregate requested.
-   *
-   * @param array<string, mixed> $schema
-   * @param array<string, mixed> $aggregateProperties
-   * @return array<string, mixed>
-   */
-  private function addAggregateProperties(array $schema, array $aggregateProperties): array {
-    if (count($aggregateProperties) === 0) {
-      return $schema;
-    }
-    if (array_key_exists("oneOf", $schema)) {
-      $schema["oneOf"] = array_map(
-        fn(array $branch) => $this->addAggregateProperties($branch, $aggregateProperties),
-        $schema["oneOf"]
-      );
-      return $schema;
-    }
-    /* Aggregates are only produced on request, so they are never required */
-    $schema["properties"] = array_merge($schema["properties"] ?? [], $aggregateProperties);
-    return $schema;
-  }
-
-  /**
-   * The "filter" query parameter, a deep object whose keys are attribute names
-   * optionally suffixed with a comparison operator.
-   */
-  private function makeFilterParameter(?array $primaryKey): array {
-    $exampleKey = ($primaryKey['alias'] ?? "id") . "__gt";
-    return [
-      "name" => "filter",
-      "in" => "query",
-      "style" => "deepObject",
-      "explode" => true,
-      "schema" => [
-        "type" => "object",
-        "additionalProperties" => [
-          "type" => "string"
-        ]
-      ],
-      "description" => "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[" . $exampleKey . "]=200`.",
-      "example" => [$exampleKey => "200"]
-    ];
-  }
-
-  /**
-   * The JSON:API "include" query parameter. The API reads it as a single comma
-   * separated value, which is exactly how "style: form, explode: false"
-   * serializes a string array: `?include=a,b`.
-   */
   /**
    * The "sort" query parameter. AbstractBaseAPI::makeOrderFilterTemplates() reads it as a
    * comma separated list, which "style: form, explode: false" serializes from a string array.
