@@ -27,6 +27,14 @@ class PreTaskAPI extends AbstractModelAPI {
     return Pretask::class;
   }
 
+  /**
+   * The server sets isMaskImport (only the mask supertask builder creates mask imports), so a create no longer
+   * has to send it. A value sent is still accepted and ignored, because clients send one today.
+   */
+  public static function getCreateDefaults(): array {
+    return [Pretask::IS_MASK_IMPORT => false];
+  }
+
   public static function getToManyRelationships(): array {
     return [
       'pretaskFiles' => [

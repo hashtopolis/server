@@ -117,6 +117,16 @@ class SpecOverrides {
           'globalPermissionGroupId',
         ],
       ],
+      'Hashlist' => [
+        self::ATTRIBUTE_DESCRIPTIONS => [
+          'hashCount' => 'Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored.',
+        ],
+      ],
+      'PreTask' => [
+        self::ATTRIBUTE_DESCRIPTIONS => [
+          'isMaskImport' => 'Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored.',
+        ],
+      ],
       'Task' => [
         self::ATTRIBUTE_DESCRIPTIONS => [
           'color' => 'Six hex digits without a leading #, or null for no color. A create or update also accepts the digits with a leading #; any other string of up to 20 characters, an empty one included, means no color, and a longer string or a value that is not a string is refused with 400. Running a pretask or supertask copies the color of the pretask unchanged, so those tasks can hold other values.',
