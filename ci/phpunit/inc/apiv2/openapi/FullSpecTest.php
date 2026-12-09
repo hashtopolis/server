@@ -211,6 +211,52 @@ final class FullSpecTest extends TestCase {
   }
 
   /**
+   * Every helper GET answers with something: a JSON:API document, or a file of the media types the
+   * helper declares with getBinaryMediaTypes(). A download (DownloadUtils::startDownload()) also
+   * answers ranges and conditional requests, which it reads from the Range and If-None-Match headers.
+   */
+  public function testHelperGetsDescribeWhatTheyAnswer(): void {
+    $paths = self::$sanitized['paths'];
+
+    foreach ($paths as $path => $operations) {
+      if (str_starts_with($path, '/api/v2/helper/') && isset($operations['get'])) {
+        $this->assertNotEmpty($operations['get']['responses']['200']['content'] ?? [], "GET $path documents a 200 without content");
+      }
+    }
+
+    $binary = 0;
+
+    foreach (ApiRegistry::HELPER_API_CLASSES as $class) {
+      $mediaTypes = $class::getBinaryMediaTypes();
+
+      if (count($mediaTypes) === 0) {
+        continue;
+      }
+
+      $get = $paths[$class::getBaseUri()]['get'];
+      $content = $get['responses']['200']['content'];
+
+      $this->assertEqualsCanonicalizing($mediaTypes, array_keys($content), "$class 200 media types");
+
+      foreach ($content as $mediaType => $body) {
+        $this->assertSame(['type' => 'string', 'format' => 'binary'], $body['schema'], "$class $mediaType");
+      }
+
+      if ($class::isDownload()) {
+        $this->assertSame(array_keys($content), array_keys($get['responses']['206']['content']), "$class 206");
+        $this->assertArrayHasKey('304', $get['responses'], $class);
+        $this->assertArrayHasKey('416', $get['responses'], $class);
+        $this->assertContains('Range', array_column($get['parameters'], 'name'), $class);
+        $this->assertContains('If-None-Match', array_column($get['parameters'], 'name'), $class);
+      }
+
+      $binary++;
+    }
+
+    $this->assertSame(3, $binary, 'getFile, getAgentBinary and getTaskProgressImage answer with files');
+  }
+
+  /**
    * AbstractModelAPI::post() validates the attributes of a create against getAllPostParameters()
    * with the same rule as helper bodies. Every <Model>Create schema has to say the same.
    */

@@ -12,6 +12,7 @@ use Hashtopolis\inc\HTException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Hashtopolis\dba\Factory;
+use Hashtopolis\inc\utils\DownloadUtils;
 use Middlewares\Utils\HttpErrorException;
 use Slim\Exception\HttpNotFoundException;
 use Slim\Exception\HttpForbiddenException;
@@ -34,6 +35,14 @@ class GetFileHelperAPI extends AbstractHelperAPI {
    */
   public static function getResponse(): null {
     return null;
+  }
+
+  public static function getBinaryMediaTypes(): array {
+    return DownloadUtils::MEDIA_TYPES;
+  }
+
+  public static function isDownload(): bool {
+    return true;
   }
 
 
