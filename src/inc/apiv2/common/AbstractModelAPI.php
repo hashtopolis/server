@@ -517,9 +517,12 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
   /**
    * Helper function to determine if $resourceRecord is a valid resource record
    * returns true if it is a valid resource record and false if it is an invalid resource record
+   *
+   * Both members are checked with isset first: reading a missing id raised a PHP warning, and
+   * where warnings are displayed (the dev image) that output went out before the error status.
    */
   final protected function validateResourceRecord(mixed $resourceRecord): bool {
-    return (isset($resourceRecord['type']) && is_numeric($resourceRecord['id']));
+    return isset($resourceRecord['type'], $resourceRecord['id']) && is_numeric($resourceRecord['id']);
   }
 
   /**
@@ -1300,8 +1303,14 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
    * @throws Exception
    */
   public function patchSingleObject(Request $request, Response $response, mixed $object, mixed $data): Response {
-    if (!$this->validateResourceRecord($data)) {
-      return ErrorHandler::errorResponse($response, "No valid resource identifier object was given as data!", 403);
+    /* The body has to name the object it changes, like the <Model>Patch schema says */
+    if (!$this->validateResourceRecord($data) || !is_array($data['attributes'] ?? null)) {
+      return ErrorHandler::errorResponse($response, "PATCH data has to be a resource object with type, a numeric id and attributes", 400);
+    }
+
+    /* JSON:API: a body naming another object than the URL is a conflict, not an update of the URL's object */
+    if ((int)$data['id'] !== $object->getId()) {
+      return ErrorHandler::errorResponse($response, "data.id (" . $data['id'] . ") does not match the id in the path (" . $object->getId() . ")", 409);
     }
 
     $attributes = $data['attributes'];
@@ -1345,7 +1354,9 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     // use doFetch to also have additional checks completed
     $object = $this->doFetch($args['id']);
 
-    $data = $request->getParsedBody()['data'];
+    $body = $request->getParsedBody();
+    $data = is_array($body) ? ($body['data'] ?? null) : null;
+
     return $this->patchSingleObject($request, $response, $object, $data);
   }
 

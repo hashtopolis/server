@@ -170,6 +170,32 @@ final class FullSpecTest extends TestCase {
   }
 
   /**
+   * AbstractModelAPI::patchOne refuses a body without data.id, and one whose id is
+   * not the object in the path. A create leaves the id to the server.
+   */
+  public function testUpdatesNameTheObjectTheyChangeAndCreatesDoNot(): void {
+    $schemas = self::$sanitized['components']['schemas'];
+    $patches = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Patch'));
+    $creates = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Create'));
+
+    $this->assertNotEmpty($patches);
+    $this->assertNotEmpty($creates);
+
+    foreach ($patches as $name) {
+      $data = $schemas[$name]['properties']['data'];
+
+      $this->assertSame(['type', 'id', 'attributes'], $data['required'], "$name has to require data.id");
+      $this->assertSame('integer', $data['properties']['id']['type'], "$name.data.id");
+    }
+
+    foreach ($creates as $name) {
+      $data = $schemas[$name]['properties']['data'];
+
+      $this->assertArrayNotHasKey('id', $data['properties'], "$name must not declare data.id");
+    }
+  }
+
+  /**
    * obj2Resource answers the primary key of the model as it comes from the
    * database, so every id is described as an integer. Covers resource objects,
    * relationship linkage, included resources and the write envelopes at once.
