@@ -44,7 +44,7 @@ if (isset($_GET['new'])) {
   Template::loadInstance("api/new");
   UI::add('pageTitle', "Create new API Group");
 }
-else if (isset($_GET['id'])) {
+elseif (isset($_GET['id'])) {
   $group = Factory::getApiGroupFactory()->get($_GET['id']);
   if ($group == null) {
     UI::printError("ERROR", "Invalid api group!");
@@ -62,7 +62,7 @@ else if (isset($_GET['id'])) {
     }
     UI::add('keys', $keys);
     UI::add('sectionConstants', USection::getConstants());
-    
+
     $section = USection::TEST;
     if (isset($_GET['section'])) {
       $section = $_GET['section'];
@@ -73,7 +73,7 @@ else if (isset($_GET['id'])) {
     }
     UI::add('currentConstants', $currentSection->getConstants());
     UI::add('currentSection', $section);
-    
+
     UI::add('group', $group);
     if ($group->getPermissions() == 'ALL') {
       UI::add('perm', 'ALL');
@@ -88,18 +88,18 @@ else if (isset($_GET['id'])) {
       }
       UI::add('perm', new DataSet($json));
     }
-    
+
     Template::loadInstance("api/detail");
     UI::add('pageTitle', "Details of API Group " . htmlentities($group->getName(), ENT_QUOTES, "UTF-8"));
   }
 }
-else if (isset($_GET['newkey'])) {
+elseif (isset($_GET['newkey'])) {
   Template::loadInstance("api/newkey");
   UI::add('users', Factory::getUserFactory()->filter([]));
   UI::add('groups', Factory::getApiGroupFactory()->filter([]));
   UI::add('pageTitle', "Create new API key");
 }
-else if (isset($_GET['keyId'])) {
+elseif (isset($_GET['keyId'])) {
   $key = Factory::getApiKeyFactory()->get($_GET['keyId']);
   if ($key == null) {
     UI::printError(UI::ERROR, "Invalid API key ID!");
@@ -124,12 +124,12 @@ else if (isset($_GET['keyId'])) {
 else {
   // determine keys and groups
   $groups = Factory::getApiGroupFactory()->filter([]);
-  
+
   $apis = array();
   foreach ($groups as $group) {
     $apis[$group->getId()] = 0;
   }
-  
+
   $allApiKeys = Factory::getApiKeyFactory()->filter([]);
   $userID = Login::getInstance()->getUserID();
   foreach ($allApiKeys as $apiKey) {
@@ -138,7 +138,7 @@ else {
       $apiKey->setAccessKey("******************************");
     }
   }
-  
+
   UI::add('keys', $allApiKeys);
   UI::add('apis', new DataSet($apis));
   UI::add('groups', $groups);
@@ -146,7 +146,3 @@ else {
 }
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

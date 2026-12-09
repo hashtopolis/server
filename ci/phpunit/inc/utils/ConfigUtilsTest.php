@@ -15,7 +15,6 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
  * has, so no fixture creation is needed and tearDown is not required.
  */
 final class ConfigUtilsTest extends TestBase {
-
   // Fetched once per test — holds the live "chunktime" Config record from DB.
   private ?Config $existingConfig = null;
 
@@ -56,7 +55,6 @@ final class ConfigUtilsTest extends TestBase {
     $sameValue = $this->existingConfig->getValue();
     // Passing the same value back — the method must detect no change and return.
     ConfigUtils::updateSingleConfig($this->existingConfig->getId(), [Config::VALUE => $sameValue]);
-    
   }
 
   // Verifies that updateSingleConfig() throws HTException when the given ID

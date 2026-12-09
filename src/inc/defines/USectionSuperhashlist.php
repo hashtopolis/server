@@ -3,11 +3,11 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionSuperhashlist extends UApi {
-  const LIST_SUPERHASHLISTS  = "listSuperhashlists";
-  const GET_SUPERHASHLIST    = "getSuperhashlist";
-  const CREATE_SUPERHASHLIST = "createSuperhashlist";
-  const DELETE_SUPERHASHLIST = "deleteSuperhashlist";
-  
+  public const LIST_SUPERHASHLISTS  = "listSuperhashlists";
+  public const GET_SUPERHASHLIST    = "getSuperhashlist";
+  public const CREATE_SUPERHASHLIST = "createSuperhashlist";
+  public const DELETE_SUPERHASHLIST = "deleteSuperhashlist";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionSuperhashlist::LIST_SUPERHASHLISTS => "List all superhashlists",

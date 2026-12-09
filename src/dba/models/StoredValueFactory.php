@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<StoredValue>
  */
 class StoredValueFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "StoredValue";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "StoredValue";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "StoredValue";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return StoredValue
    */
-  function getNullObject(): StoredValue {
+  public function getNullObject(): StoredValue {
     return new StoredValue(-1, null);
   }
-  
+
   /**
    * @param array $dict
    * @return StoredValue
    */
-  function createObjectFromDict(array $dict): StoredValue {
+  public function createObjectFromDict(array $dict): StoredValue {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

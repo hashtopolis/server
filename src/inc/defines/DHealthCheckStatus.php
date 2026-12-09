@@ -3,7 +3,7 @@
 namespace Hashtopolis\inc\defines;
 
 class DHealthCheckStatus {
-  const PENDING   = 0;
-  const COMPLETED = 1;
-  const ABORTED   = -1;
+  public const PENDING   = 0;
+  public const COMPLETED = 1;
+  public const ABORTED   = -1;
 }

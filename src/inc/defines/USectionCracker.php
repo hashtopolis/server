@@ -3,15 +3,15 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionCracker extends UApi {
-  const LIST_CRACKERS  = "listCrackers";
-  const GET_CRACKER    = "getCracker";
-  const DELETE_VERSION = "deleteVersion";
-  const DELETE_CRACKER = "deleteCracker";
-  
-  const CREATE_CRACKER = "createCracker";
-  const ADD_VERSION    = "addVersion";
-  const UPDATE_VERSION = "updateVersion";
-  
+  public const LIST_CRACKERS  = "listCrackers";
+  public const GET_CRACKER    = "getCracker";
+  public const DELETE_VERSION = "deleteVersion";
+  public const DELETE_CRACKER = "deleteCracker";
+
+  public const CREATE_CRACKER = "createCracker";
+  public const ADD_VERSION    = "addVersion";
+  public const UPDATE_VERSION = "updateVersion";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionCracker::LIST_CRACKERS => "List all crackers",

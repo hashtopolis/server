@@ -8,27 +8,27 @@ use Hashtopolis\inc\defines\DProxyTypes;
 use Hashtopolis\inc\SConfig;
 
 class HashtopolisNotificationDiscordWebhook extends HashtopolisNotification {
-  protected string     $receiver;
+  protected string $receiver;
   public static string $name = "Discord Webhook";
-  
-  function getTemplateName(): string {
+
+  public function getTemplateName(): string {
     return "notifications/discord";
   }
-  
-  function getObjects(): array {
+
+  public function getObjects(): array {
     return array();
   }
-  
+
   /**
    * @throws Exception
    */
-  function sendMessage($message, $subject = ""): bool|string {
+  public function sendMessage($message, $subject = ""): bool|string {
     $json_data = array(
       "content" => $message
     );
-    
+
     $ch = curl_init($this->receiver);
-    
+
     if (SConfig::getInstance()->getVal(DConfig::NOTIFICATIONS_PROXY_ENABLE) == 1) {
       curl_setopt($ch, CURLOPT_PROXY, SConfig::getInstance()->getVal(DConfig::NOTIFICATIONS_PROXY_SERVER));
       curl_setopt($ch, CURLOPT_PROXYPORT, SConfig::getInstance()->getVal(DConfig::NOTIFICATIONS_PROXY_PORT));
@@ -36,18 +36,18 @@ class HashtopolisNotificationDiscordWebhook extends HashtopolisNotification {
       switch (SConfig::getInstance()->getVal(DConfig::NOTIFICATIONS_PROXY_TYPE)) {
         case DProxyTypes::HTTPS:
           $type = CURLPROXY_HTTPS;
-          break;
+            break;
         case DProxyTypes::SOCKS4:
           $type = CURLPROXY_SOCKS4;
-          break;
+            break;
         case DProxyTypes::SOCKS5:
           $type = CURLPROXY_SOCKS5;
-          break;
+            break;
       }
       curl_setopt($ch, CURLOPT_PROXYTYPE, $type);
       curl_setopt($ch, CURLOPT_HTTPPROXYTUNNEL, "true");
     }
-    
+
     $make_json = json_encode($json_data);
     $ch = curl_init($this->receiver);
     curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-type: application/json'));
@@ -56,8 +56,7 @@ class HashtopolisNotificationDiscordWebhook extends HashtopolisNotification {
     curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
     curl_setopt($ch, CURLOPT_HEADER, 0);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-    
+
     return curl_exec($ch);
-    
   }
 }

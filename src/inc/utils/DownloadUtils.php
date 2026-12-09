@@ -52,7 +52,7 @@ class DownloadUtils {
       if (isset($range[1]) && $range[1] !== '' && ctype_digit($range[1])) {
         $c_end = (int)$range[1];
       }
-      else if (isset($range[1]) && $range[1] === '') {
+      elseif (isset($range[1]) && $range[1] === '') {
         $c_end = $size - 1;
       }
       else {

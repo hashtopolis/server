@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<ApiKey>
  */
 class ApiKeyFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "ApiKey";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "ApiKey";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "ApiKey";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return ApiKey
    */
-  function getNullObject(): ApiKey {
+  public function getNullObject(): ApiKey {
     return new ApiKey(-1, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return ApiKey
    */
-  function createObjectFromDict(array $dict): ApiKey {
+  public function createObjectFromDict(array $dict): ApiKey {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

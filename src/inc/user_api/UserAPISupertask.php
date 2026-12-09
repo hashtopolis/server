@@ -17,25 +17,25 @@ class UserAPISupertask extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionSupertask::LIST_SUPERTASKS:
           $this->listSupertasks($QUERY);
-          break;
+            break;
         case USectionSupertask::GET_SUPERTASK:
           $this->getSupertask($QUERY);
-          break;
+            break;
         case USectionSupertask::CREATE_SUPERTASK:
           $this->createSupertask($QUERY);
-          break;
+            break;
         case USectionSupertask::IMPORT_SUPERTASK:
           $this->importSupertask($QUERY);
-          break;
+            break;
         case USectionSupertask::SET_SUPERTASK_NAME:
           $this->setSupertaskName($QUERY);
-          break;
+            break;
         case USectionSupertask::DELETE_SUPERTASK:
           $this->deleteSupertask($QUERY);
-          break;
+            break;
         case USectionSupertask::BULK_SUPERTASK:
           $this->bulkSupertask($QUERY);
-          break;
+            break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }
@@ -44,7 +44,7 @@ class UserAPISupertask extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -56,7 +56,7 @@ class UserAPISupertask extends UserAPIBasic {
     SupertaskUtils::deleteSupertask($QUERY[UQueryTask::SUPERTASK_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -68,7 +68,7 @@ class UserAPISupertask extends UserAPIBasic {
     SupertaskUtils::renameSupertask($QUERY[UQueryTask::SUPERTASK_ID], $QUERY[UQueryTask::SUPERTASK_NAME]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -90,20 +90,20 @@ class UserAPISupertask extends UserAPIBasic {
       }
     }
     SupertaskUtils::bulkSupertask(
-      $QUERY[UQueryTask::SUPERTASK_NAME],
-      $QUERY[UQueryTask::TASK_ATTACKCMD],
-      $QUERY[UQueryTask::TASK_CPU_ONLY],
-      0,
-      $QUERY[UQueryTask::TASK_SMALL],
-      $QUERY[UQueryTask::TASK_CRACKER_TYPE],
-      $QUERY[UQueryTask::TASK_BENCHTYPE],
-      $QUERY[UQueryTask::TASK_BASEFILES],
-      $QUERY[UQueryTask::TASK_ITERFILES],
-      $this->user
+        $QUERY[UQueryTask::SUPERTASK_NAME],
+        $QUERY[UQueryTask::TASK_ATTACKCMD],
+        $QUERY[UQueryTask::TASK_CPU_ONLY],
+        0,
+        $QUERY[UQueryTask::TASK_SMALL],
+        $QUERY[UQueryTask::TASK_CRACKER_TYPE],
+        $QUERY[UQueryTask::TASK_BENCHTYPE],
+        $QUERY[UQueryTask::TASK_BASEFILES],
+        $QUERY[UQueryTask::TASK_ITERFILES],
+        $this->user
     );
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -124,18 +124,18 @@ class UserAPISupertask extends UserAPIBasic {
       }
     }
     SupertaskUtils::importSupertask(
-      $QUERY[UQueryTask::SUPERTASK_NAME],
-      $QUERY[UQueryTask::TASK_CPU_ONLY],
-      0,
-      $QUERY[UQueryTask::TASK_SMALL],
-      $QUERY[UQueryTask::TASK_OPTIMIZED],
-      $QUERY[UQueryTask::TASK_CRACKER_TYPE],
-      $QUERY[UQueryTask::MASKS],
-      $QUERY[UQueryTask::TASK_BENCHTYPE]
+        $QUERY[UQueryTask::SUPERTASK_NAME],
+        $QUERY[UQueryTask::TASK_CPU_ONLY],
+        0,
+        $QUERY[UQueryTask::TASK_SMALL],
+        $QUERY[UQueryTask::TASK_OPTIMIZED],
+        $QUERY[UQueryTask::TASK_CRACKER_TYPE],
+        $QUERY[UQueryTask::MASKS],
+        $QUERY[UQueryTask::TASK_BENCHTYPE]
     );
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -147,7 +147,7 @@ class UserAPISupertask extends UserAPIBasic {
     SupertaskUtils::createSupertask($QUERY[UQueryTask::SUPERTASK_NAME], $QUERY[UQueryTask::PRETASKS], $QUERY[UQueryTask::TASK_CRACKER_TYPE]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -158,7 +158,7 @@ class UserAPISupertask extends UserAPIBasic {
     }
     $supertask = SupertaskUtils::getSupertask($QUERY[UQueryTask::SUPERTASK_ID]);
     $pretasks = SupertaskUtils::getPretasksOfSupertask($supertask->getId());
-    
+
     $taskList = array();
     $response = [
       UResponseTask::SECTION => $QUERY[UQueryTask::SECTION],
@@ -177,7 +177,7 @@ class UserAPISupertask extends UserAPIBasic {
     $response[UResponseTask::PRETASKS] = $taskList;
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

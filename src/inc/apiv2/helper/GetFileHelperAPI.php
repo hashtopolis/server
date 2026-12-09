@@ -20,23 +20,23 @@ class GetFileHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/getFile";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [File::PERM_READ];
   }
-  
+
   /**
    * getfile is different because it returns actual binary data.
    */
   public static function getResponse(): null {
     return null;
   }
-  
-  
+
+
   /**
    * @param array $data
    * @return AbstractModel|array|null
@@ -45,7 +45,7 @@ class GetFileHelperAPI extends AbstractHelperAPI {
   public function actionPost(array $data): AbstractModel|array|null {
     throw new HttpErrorException("GetFile has no POST");
   }
-  
+
   /**
    * Resolves a file id to its File row, checking that the current user may access it and that the
    * content is actually readable on disk.
@@ -66,17 +66,17 @@ class GetFileHelperAPI extends AbstractHelperAPI {
       throw new HttpForbidden("No access to this file");
     }
     $filename = Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/" . $file->getFilename();
-    //checks below should never trigger 
+    //checks below should never trigger
     if (!file_exists($filename)) {
       throw new HttpNotFoundException($request, "File not found at filesystem");
     }
     if (!is_readable($filename)) {
       throw new HttpForbiddenException($request, "Not allowed to read file");
     }
-    
+
     return $file;
   }
-  
+
   /**
    * Description of get params for swagger.
    */
@@ -95,7 +95,7 @@ class GetFileHelperAPI extends AbstractHelperAPI {
       ]
     ];
   }
-  
+
   /**
    * Endpoint to download files
    * @param Request $request
@@ -112,16 +112,16 @@ class GetFileHelperAPI extends AbstractHelperAPI {
       throw new HttpErrorException("No File query param has been provided");
     }
     $file_id = intval($fileParam);
-    
+
     $file = $this->validateFile($request, $file_id);
     $filename = Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/" . $file->getFilename();
-    
+
     return $this->startDownload($request, $response, $filename, $file->getChecksum());
   }
-  
-  static public function register($app): void {
+
+  public static function register($app): void {
     $baseUri = GetFileHelperAPI::getBaseUri();
-    
+
     /* Allow CORS preflight requests */
     $app->options($baseUri, function (Request $request, Response $response): Response {
       return $response;

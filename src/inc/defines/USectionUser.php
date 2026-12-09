@@ -3,14 +3,14 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionUser extends UApi {
-  const LIST_USERS           = "listUsers";
-  const GET_USER             = "getUser";
-  const CREATE_USER          = "createUser";
-  const DISABLE_USER         = "disableUser";
-  const ENABLE_USER          = "enableUser";
-  const SET_USER_PASSWORD    = "setUserPassword";
-  const SET_USER_RIGHT_GROUP = "setUserRightGroup";
-  
+  public const LIST_USERS           = "listUsers";
+  public const GET_USER             = "getUser";
+  public const CREATE_USER          = "createUser";
+  public const DISABLE_USER         = "disableUser";
+  public const ENABLE_USER          = "enableUser";
+  public const SET_USER_PASSWORD    = "setUserPassword";
+  public const SET_USER_RIGHT_GROUP = "setUserRightGroup";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionUser::LIST_USERS => "List all users",

@@ -37,12 +37,12 @@ final class RequestIdentity {
    * @param User|null $user the user's complete row, when it has already been read from the database
    */
   public function __construct(
-    public readonly int $userId,
-    public readonly string $username,
-    public readonly int $rightGroupId,
-    public readonly string $scope,
-    public readonly string $aud,
-    private ?User $user = null,
+      public readonly int $userId,
+      public readonly string $username,
+      public readonly int $rightGroupId,
+      public readonly string $scope,
+      public readonly string $aud,
+      private ?User $user = null,
   ) {
   }
 

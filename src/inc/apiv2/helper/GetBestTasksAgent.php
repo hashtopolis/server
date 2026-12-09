@@ -23,20 +23,20 @@ class GetBestTasksAgent extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/getBestTasksAgent";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [Agent::PERM_READ, Task::PERM_READ];
   }
-  
+
   public static function getResponse(): string {
     return "Task[]";
   }
-  
-  
+
+
   /**
    * @param array $data
    * @return AbstractModel|array|null
@@ -45,7 +45,7 @@ class GetBestTasksAgent extends AbstractHelperAPI {
   public function actionPost(array $data): AbstractModel|array|null {
     throw new HttpErrorException("getBestTasksAgent has no POST");
   }
-  
+
   /**
    * Description of get params for swagger.
    */
@@ -64,7 +64,7 @@ class GetBestTasksAgent extends AbstractHelperAPI {
       ]
     ];
   }
-  
+
   /**
    * Endpoint to get the tasks a agent can work on
    * @param Request $request
@@ -97,17 +97,17 @@ class GetBestTasksAgent extends AbstractHelperAPI {
       $converted[] = self::obj2Resource($task);
     }
     $ret = self::createJsonResponse(data: $converted);
-    
+
     $body = $response->getBody();
     $body->write($this->ret2json($ret));
-    
+
     return $response->withStatus(200)
       ->withHeader("Content-Type", 'application/vnd.api+json;');
   }
-  
-  static public function register($app): void {
+
+  public static function register($app): void {
     $baseUri = GetBestTasksAgent::getBaseUri();
-    
+
     /* Allow CORS preflight requests */
     $app->options($baseUri, function (Request $request, Response $response): Response {
       return $response;

@@ -14,15 +14,15 @@ class SetUserPasswordHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/setUserPassword";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['POST'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [User::PERM_UPDATE];
   }
-  
+
   /**
    * userId is the id of the user of which you want to change the password.
    * password is the new password that you want to set.
@@ -33,11 +33,11 @@ class SetUserPasswordHelperAPI extends AbstractHelperAPI {
       "password" => ["type" => "str"]
     ];
   }
-  
+
   public static function getResponse(): array {
     return ["Set password" => "Success"];
   }
-  
+
   /**
    * Endpoint to set a password of an user.
    * @param $data array
@@ -48,12 +48,12 @@ class SetUserPasswordHelperAPI extends AbstractHelperAPI {
    */
   public function actionPost(array $data): AbstractModel|array|null {
     $user = self::getUser($data[User::USER_ID]);
-    
+
     /* Set user password if provided */
     UserUtils::setPassword(
-      $user->getId(),
-      $data["password"],
-      $this->getCurrentUser()
+        $user->getId(),
+        $data["password"],
+        $this->getCurrentUser()
     );
     return $this->getResponse();
   }

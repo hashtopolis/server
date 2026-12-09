@@ -75,7 +75,7 @@ if (isset($_GET['id'])) {
   if (!$agent) {
     UI::printError("ERROR", "Agent not found!");
   }
-  else if (!AccessUtils::userCanAccessAgent($agent, Login::getInstance()->getUser())) {
+  elseif (!AccessUtils::userCanAccessAgent($agent, Login::getInstance()->getUser())) {
     UI::printError("ERROR", "No access to this agent!");
   }
   else {
@@ -90,22 +90,22 @@ if (isset($_GET['id'])) {
     UI::add('agent', $agent);
     UI::add('users', Factory::getUserFactory()->filter([]));
     UI::add('pageTitle', "Agent details for " . $agent->getAgentName());
-    
+
     // load all tasks which are valid for this agent
     UI::add('allTasks', TaskUtils::getBestTask($agent, true));
-    
+
     $qF = new QueryFilter(AccessGroupAgent::AGENT_ID, $agent->getId(), "=", Factory::getAccessGroupAgentFactory());
     $jF = new JoinFilter(Factory::getAccessGroupAgentFactory(), AccessGroup::ACCESS_GROUP_ID, AccessGroupAgent::ACCESS_GROUP_ID);
     $joined = Factory::getAccessGroupFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
     UI::add('accessGroups', $joined[Factory::getAccessGroupFactory()->getModelName()]);
-    
+
     // load agent detail data
     $data = AgentUtils::getGraphData($agent, [DAgentStatsType::GPU_TEMP]);
     UI::add('deviceTemp', json_encode($data['sets']));
     UI::add('deviceTempAvailable', (sizeof($data['sets']) > 0) ? true : false);
     UI::add('deviceTempXLabels', json_encode($data['xlabels']));
     UI::add('deviceTempAxes', json_encode($data['axes']));
-    
+
     $data = AgentUtils::getGraphData($agent, [DAgentStatsType::GPU_UTIL]);
     UI::add('deviceUtil', json_encode($data['sets']));
     UI::add('deviceUtilAvailable', (sizeof($data['sets']) > 0) ? true : false);
@@ -125,10 +125,10 @@ if (isset($_GET['id'])) {
       $currentTask = $assignment->getTaskId();
     }
     UI::add('currentTask', $currentTask);
-    
+
     $qF = new QueryFilter(AgentError::AGENT_ID, $agent->getId(), "=");
     UI::add('errors', Factory::getAgentErrorFactory()->filter([Factory::FILTER => $qF]));
-    
+
     $qF = new QueryFilter(Chunk::AGENT_ID, $agent->getId(), "=");
     $oF = new OrderFilter(Chunk::DISPATCH_TIME, "DESC");
     $chunks = Factory::getChunkFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
@@ -141,13 +141,13 @@ if (isset($_GET['id'])) {
     UI::add('timeSpent', $timeSpent);
   }
 }
-else if (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_AGENT_ACCESS)) {
+elseif (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_AGENT_ACCESS)) {
   Menu::get()->setActive("agents_new");
   Template::loadInstance("agents/new");
   UI::add('pageTitle', "New Agent");
   UI::add('vouchers', Factory::getRegVoucherFactory()->filter([]));
   UI::add('agentBinaries', Factory::getAgentBinaryFactory()->filter([]));
-  
+
   $url = explode("/", $_SERVER['PHP_SELF']);
   unset($url[sizeof($url) - 1]);
   UI::add('apiUrl', Util::buildServerUrl() . implode("/", $url) . "/api/server.php");
@@ -155,7 +155,7 @@ else if (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAcc
 }
 else {
   UI::add('pageTitle', "Agents");
-  
+
   // load all agents which are in an access group the user has access to
   $qF = new ContainFilter(AccessGroupAgent::ACCESS_GROUP_ID, $accessGroupIds);
   $accessGroupAgents = Factory::getAccessGroupAgentFactory()->filter([Factory::FILTER => $qF]);
@@ -163,7 +163,7 @@ else {
   foreach ($accessGroupAgents as $accessGroupAgent) {
     $agentIds[] = $accessGroupAgent->getAgentId();
   }
-  
+
   $oF = new OrderFilter(Agent::AGENT_ID, "ASC", Factory::getAgentFactory());
   $qF = new ContainFilter(Agent::AGENT_ID, $agentIds);
   $agents = Factory::getAgentFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
@@ -181,14 +181,10 @@ else {
     }
     $agent->setDevices(implode("\n", $devices_tuple));
   }
-  
+
   UI::add('accessGroupAgents', $accessGroupAgents);
   UI::add('agents', $agents);
   UI::add('numAgents', sizeof($agents));
 }
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

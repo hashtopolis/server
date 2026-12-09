@@ -14,8 +14,8 @@ final class FeatureTypeMapperTest extends TestCase {
 
   public function testTypeLookupInt(): void {
     $this->assertSame(
-      ["type" => "integer", "type_format" => null, "type_enum" => null, "type_enum_labels" => null, "subtype" => null],
-      $this->mapper->typeLookup(['type' => 'int', 'choices' => 'unset'])
+        ["type" => "integer", "type_format" => null, "type_enum" => null, "type_enum_labels" => null, "subtype" => null],
+        $this->mapper->typeLookup(['type' => 'int', 'choices' => 'unset'])
     );
   }
 
@@ -109,24 +109,24 @@ final class FeatureTypeMapperTest extends TestCase {
   public function testMakePropertiesDictUsesAdditionalProperties(): void {
     $features = [['type' => 'dict', 'subtype' => 'int', 'choices' => 'unset', 'null' => false, 'alias' => 'stats', 'pk' => false]];
     $this->assertSame(
-      ['stats' => ['type' => 'object', 'additionalProperties' => ['type' => 'integer']]],
-      $this->mapper->makeProperties($features)
+        ['stats' => ['type' => 'object', 'additionalProperties' => ['type' => 'integer']]],
+        $this->mapper->makeProperties($features)
     );
   }
 
   public function testMakePropertiesArrayUsesItems(): void {
     $features = [['type' => 'array', 'choices' => 'unset', 'null' => false, 'alias' => 'fileIds', 'pk' => false]];
     $this->assertSame(
-      ['fileIds' => ['type' => 'array', 'items' => ['type' => 'integer']]],
-      $this->mapper->makeProperties($features)
+        ['fileIds' => ['type' => 'array', 'items' => ['type' => 'integer']]],
+        $this->mapper->makeProperties($features)
     );
   }
 
   public function testMakePropertiesStringArrayUsesStringItems(): void {
     $features = [['type' => 'array', 'subtype' => 'string', 'choices' => 'unset', 'null' => false, 'alias' => 'scopes', 'pk' => false]];
     $this->assertSame(
-      ['scopes' => ['type' => 'array', 'items' => ['type' => 'string']]],
-      $this->mapper->makeProperties($features)
+        ['scopes' => ['type' => 'array', 'items' => ['type' => 'string']]],
+        $this->mapper->makeProperties($features)
     );
   }
 

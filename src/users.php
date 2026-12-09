@@ -43,7 +43,7 @@ if (isset($_GET['new'])) {
   UI::add('groups', Factory::getRightGroupFactory()->filter([]));
   UI::add('pageTitle', "Create User");
 }
-else if (isset($_GET['id'])) {
+elseif (isset($_GET['id'])) {
   $user = Factory::getUserFactory()->get($_GET['id']);
   if ($user == null) {
     UI::printError("ERROR", "Invalid user!");
@@ -51,12 +51,12 @@ else if (isset($_GET['id'])) {
   else {
     UI::add('user', $user);
     UI::add('groups', Factory::getRightGroupFactory()->filter([]));
-    
+
     $qF = new QueryFilter(AccessGroupUser::USER_ID, $user->getId(), "=", Factory::getAccessGroupUserFactory());
     $jF = new JoinFilter(Factory::getAccessGroupUserFactory(), AccessGroup::ACCESS_GROUP_ID, AccessGroupUser::ACCESS_GROUP_ID);
     $joinedGroups = Factory::getAccessGroupFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
     UI::add('accessGroups', $joinedGroups[Factory::getAccessGroupFactory()->getModelName()]);
-    
+
     Template::loadInstance("users/detail");
     UI::add('pageTitle', "User details for " . $user->getUsername());
   }
@@ -70,14 +70,10 @@ else {
     $set->addValue('group', Factory::getRightGroupFactory()->get($entry->getRightGroupId()));
     $users[] = $set;
   }
-  
+
   UI::add('allUsers', $users);
   UI::add('numUsers', sizeof($users));
   UI::add('pageTitle', "Users");
 }
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

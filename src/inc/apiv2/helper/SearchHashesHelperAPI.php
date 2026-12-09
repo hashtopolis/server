@@ -22,15 +22,15 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/searchHashes";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['POST'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [Hashlist::PERM_READ, Hash::PERM_READ];
   }
-  
+
   public function getFormFields(): array {
     return [
       "searchData" => ["type" => "str"],  # base64 encoded search input
@@ -38,7 +38,7 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
       "isSalted" => ['type' => 'bool'],
     ];
   }
-  
+
   public static function getResponse(): array {
     return [
       ["found" => false,
@@ -112,7 +112,7 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
       ]
     ];
   }
-  
+
   /**
    * Endpoint to search for hashes in accessible hashlists.
    * @param $data array
@@ -126,17 +126,17 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
     $search = base64_decode($data['searchData'], true);
     $isSalted = $data['isSalted'];
     $separator = $data['separator'];
-    
+
     if (strlen($search) == 0) {
       throw new HttpError("Search query cannot be empty!");
     }
-    else if ($search === false || !mb_check_encoding($search, "UTF-8")) {
+    elseif ($search === false || !mb_check_encoding($search, "UTF-8")) {
       throw new HttpError("Search query is not valid base64!");
     }
-    else if ($isSalted && strlen($separator) == 0) {
+    elseif ($isSalted && strlen($separator) == 0) {
       throw new HttpError("Salt separator cannot be empty!");
     }
-    
+
     $search = str_replace("\r\n", "\n", $search);
     $search = explode("\n", $search);
     $resultEntries = array();
@@ -146,7 +146,7 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
       if (strlen($searchEntry) == 0) {
         continue;
       }
-      
+
       // test if hash contains salt
       if ($isSalted) {
         $split = explode($separator, $searchEntry);
@@ -158,9 +158,9 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
         $hash = $searchEntry;
         $salt = "";
       }
-      
+
       // TODO: add option to select if exact match or like match
-      
+
       $filters = array();
       $filters[] = new LikeFilterInsensitive(Hash::HASH, "%" . $hash . "%");
       $filters[] = new ContainFilter(Hash::HASHLIST_ID, Util::arrayOfIds($userHashlists), Factory::getHashFactory());
@@ -169,7 +169,7 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
       }
       $jF = new JoinFilter(Factory::getHashlistFactory(), Hash::HASHLIST_ID, Hashlist::HASHLIST_ID);
       $joined = Factory::getHashFactory()->filter([Factory::FILTER => $filters, Factory::JOIN => $jF]);
-      
+
       $qF1 = new LikeFilterInsensitive(Hash::PLAINTEXT, "%" . $searchEntry . "%");
       $qF2 = new ContainFilter(Hash::HASHLIST_ID, Util::arrayOfIds($userHashlists), Factory::getHashFactory());
       $joined2 = Factory::getHashFactory()->filter([Factory::FILTER => [$qF1, $qF2], Factory::JOIN => $jF]);
@@ -179,7 +179,7 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
         $joined[Factory::getHashFactory()->getModelName()][] = $joined2[Factory::getHashFactory()->getModelName()][$i];
         $joined[Factory::getHashlistFactory()->getModelName()][] = $joined2[Factory::getHashlistFactory()->getModelName()][$i];
       }
-      
+
       $resultEntry = [];
       /** @var Hash[] $hashes */
       $hashes = $joined[Factory::getHashFactory()->getModelName()];
@@ -198,7 +198,7 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
           $hashResource = self::obj2Resource($hash);
           $hashlistResource = self::obj2Resource($hashlist);
           $hashResource["attributes"]["hashlist"] = $hashlistResource["attributes"];
-          
+
           $matches[] = $hashResource;
         }
         $resultEntry["matches"] = $matches;

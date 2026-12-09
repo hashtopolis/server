@@ -89,13 +89,13 @@ class CrackerUtils {
         }
       }
       BackgroundJobUtils::enqueue(
-        DBackgroundJobType::SCAN_CRACKER,
-        [CrackerBinary::CRACKER_BINARY_ID => $binary->getId()],
-        $user
+          DBackgroundJobType::SCAN_CRACKER,
+          [CrackerBinary::CRACKER_BINARY_ID => $binary->getId()],
+          $user
       );
     });
   }
-  
+
   /**
    * Runs the given callback while holding the exclusive lock of the given
    * cracker binary, blocking until the lock is available. Serializes the
@@ -165,7 +165,7 @@ class CrackerUtils {
     $qF = new QueryFilter(CrackerBinary::CRACKER_BINARY_TYPE_ID, $cracker->getId(), "=");
     return Factory::getCrackerBinaryFactory()->filter([Factory::FILTER => $qF]);
   }
-  
+
   /**
    * @return CrackerBinaryType[]
    * @throws Exception
@@ -173,7 +173,7 @@ class CrackerUtils {
   public static function getBinaryTypes(): array {
     return Factory::getCrackerBinaryTypeFactory()->filter([]);
   }
-  
+
   /**
    * @param string $typeName
    * @return CrackerBinaryType
@@ -188,13 +188,13 @@ class CrackerUtils {
     if ($check !== null) {
       throw new HttpConflict("This binary type already exists!");
     }
-    else if (strlen($typeName) == 0) {
+    elseif (strlen($typeName) == 0) {
       throw new HttpError("Cracker name cannot be empty!");
     }
     $binaryType = new CrackerBinaryType(null, $typeName, 1);
     return Factory::getCrackerBinaryTypeFactory()->save($binaryType);
   }
-  
+
   /**
    * Creates a new cracker binary which is referenced by an external download url.
    * The server downloads a local copy of the archive into the crackers directory,
@@ -222,7 +222,7 @@ class CrackerUtils {
     CrackerUtils::validateDownloadUrl($url);
     // create the entry first, the id is needed for the filename of the local copy
     $binary = Factory::getCrackerBinaryFactory()->save(
-      new CrackerBinary(null, $binaryType->getId(), $version, $url, $name, null, $accessGroupId)
+        new CrackerBinary(null, $binaryType->getId(), $version, $url, $name, null, $accessGroupId)
     );
     try {
       CrackerUtils::storeLocalCopy($binary);
@@ -234,7 +234,7 @@ class CrackerUtils {
     CrackerUtils::enqueueScan($binary, $user);
     return $binary;
   }
-  
+
   /**
    * Creates a new cracker binary from an uploaded 7z archive. The archive is stored in
    * the crackers directory and the downloadUrl is set to the download endpoint of this
@@ -258,13 +258,13 @@ class CrackerUtils {
       throw new HttpError("Please provide all information!");
     }
     CrackerUtils::checkAccessGroup($accessGroupId, $user);
-    
+
     // determine the source of the archive and validate it
     switch ($sourceType) {
       case "inline":
         $uploadType = "paste";
         $uploadData = CrackerUtils::decodeInlineArchive($sourceData);
-        break;
+          break;
       case "import":
         $realname = str_replace(" ", "_", htmlentities(basename($sourceData), ENT_QUOTES, "UTF-8"));
         if ($sourceData != $realname) {
@@ -272,7 +272,7 @@ class CrackerUtils {
         }
         $uploadType = "import";
         $uploadData = $sourceData;
-        break;
+          break;
       case "url":
         $scheme = parse_url($sourceData, PHP_URL_SCHEME);
         if ($scheme != "http" && $scheme != "https") {
@@ -280,30 +280,30 @@ class CrackerUtils {
         }
         $uploadType = "url";
         $uploadData = $sourceData;
-        break;
+          break;
       default:
-        throw new HttpError("sourceType value '" . $sourceType . "' is not supported (choices inline, import, url");
+          throw new HttpError("sourceType value '" . $sourceType . "' is not supported (choices inline, import, url");
     }
 
     // Resolve this before storing anything so invalid server configuration cannot
     // leave a partial archive or database record behind.
     $backendBaseUrl = Util::buildBackendBaseUrl();
-    
+
     $filename = CrackerUtils::buildArchiveFilename($binaryType, $version);
-    
+
     // create the entry first with a placeholder download url, the final one
     // contains the id and can only be set once it is known
     $binary = Factory::getCrackerBinaryFactory()->save(
-      new CrackerBinary(null, $binaryType->getId(), $version, "", $name, null, $accessGroupId)
+        new CrackerBinary(null, $binaryType->getId(), $version, "", $name, null, $accessGroupId)
     );
-    
+
     $target = CrackerUtils::getCrackersPath() . $binary->getId() . '_' . $filename;
     [$success, $msg] = Util::uploadFile($target, $uploadType, $uploadData);
     if (!$success) {
       Factory::getCrackerBinaryFactory()->delete($binary);
       throw new HttpError("Failed to store the archive: " . $msg);
     }
-    
+
     if (!CrackerUtils::isSevenZipArchive($target)) {
       // in case the archive was imported, put the file back to the import directory
       if ($sourceType == "import") {
@@ -315,7 +315,7 @@ class CrackerUtils {
       Factory::getCrackerBinaryFactory()->delete($binary);
       throw new HttpError("The provided archive is not a valid 7z archive!");
     }
-    
+
     $binary = Factory::getCrackerBinaryFactory()->mset($binary, [
       CrackerBinary::DOWNLOAD_URL => $backendBaseUrl . '/api/download.php/crackerBinary/' . $binary->getId(),
       CrackerBinary::FILENAME => $filename
@@ -323,21 +323,21 @@ class CrackerUtils {
     CrackerUtils::enqueueScan($binary, $user);
     return $binary;
   }
-  
+
   /**
    * @throws Exception
    */
   public static function getCrackersPath(): string {
     return rtrim(Factory::getStoredValueFactory()->get(DDirectories::CRACKERS)->getVal(), '/') . '/';
   }
-  
+
   /**
    * @throws Exception
    */
   private static function getImportPath(): string {
     return rtrim(Factory::getStoredValueFactory()->get(DDirectories::IMPORT)->getVal(), '/') . '/';
   }
-  
+
   /**
    * Composed server-side archive filename for a locally stored cracker binary,
    * the '.7z' extension is enforced by construction.
@@ -346,7 +346,7 @@ class CrackerUtils {
     $sanitized = preg_replace('/[^A-Za-z0-9._-]/', '-', $binaryType->getTypeName() . '-' . $version) ?? '';
     return $sanitized . '.7z';
   }
-  
+
   private static function isSevenZipArchive(string $path): bool {
     $magic = "\x37\x7A\xBC\xAF\x27\x1C";
     $fp = @fopen($path, "rb");
@@ -386,7 +386,7 @@ class CrackerUtils {
     }
     return $archiveData;
   }
-  
+
   /**
    * Validates that the server is allowed to fetch the given url as the
    * download url of a cracker binary archive.
@@ -400,7 +400,7 @@ class CrackerUtils {
       throw new HttpError("Only http and https download urls are supported!");
     }
   }
-  
+
   /**
    * Downloads a local copy of the archive of a url-referenced cracker binary
    * from its download url into the crackers directory. The archive is
@@ -456,7 +456,7 @@ class CrackerUtils {
       }
     });
   }
-  
+
   /**
    * Refreshes the local copy of the archive of a url-referenced cracker binary
    * from its download url, to be called after the binary was updated in the
@@ -484,7 +484,7 @@ class CrackerUtils {
     }
     CrackerUtils::enqueueScan($binary, $user);
   }
-  
+
   /**
    * Removes the locally stored archive and any downloaded local copy of a
    * cracker binary, all of them are prefixed with the id of the binary.
@@ -498,7 +498,7 @@ class CrackerUtils {
       }
     }
   }
-  
+
   /**
    * @param int $binaryId
    * @throws HTException
@@ -523,7 +523,7 @@ class CrackerUtils {
     Factory::getCrackerBinaryFactory()->delete($binary);
     LockUtils::deleteCrackerBinaryLockFile($binary->getId());
   }
-  
+
   /**
    * @param int $binaryTypeId
    * @throws HTException
@@ -531,38 +531,38 @@ class CrackerUtils {
    */
   public static function deleteBinaryType(int $binaryTypeId): void {
     $binaryType = CrackerUtils::getBinaryType($binaryTypeId);
-    
+
     $qF = new QueryFilter(CrackerBinary::CRACKER_BINARY_TYPE_ID, $binaryType->getId(), "=");
     $binaries = Factory::getCrackerBinaryFactory()->filter([Factory::FILTER => $qF]);
     $versionIds = Util::arrayOfIds($binaries);
-    
+
     // check if there are tasks which use a binary of this type
     $qF = new ContainFilter(Task::CRACKER_BINARY_ID, $versionIds);
     $check = Factory::getTaskFactory()->filter([Factory::FILTER => $qF]);
     if (sizeof($check) > 0) {
       throw new HTException("There are tasks which use binaries of this cracker!");
     }
-    
+
     // check if there are pretasks using this type
     $qF2 = new QueryFilter(Pretask::CRACKER_BINARY_TYPE_ID, $binaryTypeId, "=");
     $check = Factory::getPretaskFactory()->filter([Factory::FILTER => $qF2]);
     if (sizeof($check) > 0) {
       throw new HTException("There are pretasks which use this cracker type!");
     }
-    
+
     // remove the archives of locally stored binaries and their scan jobs,
     // the queued scans are cancelled with their binaries
     foreach ($binaries as $binary) {
       CrackerUtils::withBinaryLock($binary->getId(), fn() => CrackerUtils::deleteLocalArchive($binary));
       CrackerUtils::deleteScanJobs($binary->getId());
     }
-    
+
     // remove the hashtype associations of the binaries of this type
     if (sizeof($versionIds) > 0) {
       $qF3 = new ContainFilter(CrackerBinaryHashtype::CRACKER_BINARY_ID, $versionIds);
       Factory::getCrackerBinaryHashtypeFactory()->massDeletion([Factory::FILTER => $qF3]);
     }
-    
+
     // delete
     Factory::getCrackerBinaryFactory()->massDeletion([Factory::FILTER => $qF]);
     Factory::getCrackerBinaryTypeFactory()->delete($binaryType);
@@ -570,7 +570,7 @@ class CrackerUtils {
       LockUtils::deleteCrackerBinaryLockFile($binaryId);
     }
   }
-  
+
   /**
    * Updates a cracker binary. When the download url of a binary which is
    * referenced by an external url is changed, the server downloads a new local
@@ -611,14 +611,13 @@ class CrackerUtils {
         CrackerBinary::BINARY_NAME => htmlentities($name, ENT_QUOTES, "UTF-8"),
         CrackerBinary::DOWNLOAD_URL => $url,
         CrackerBinary::VERSION => $version
-      ]
-    );
+      ]);
     if ($refreshLocalCopy) {
       CrackerUtils::refreshLocalCopy($binary->getId(), $previousValues, $user);
     }
     return Factory::getCrackerBinaryTypeFactory()->get($binary->getCrackerBinaryTypeId());
   }
-  
+
   /**
    * Ensures the access group exists and the user is a member of it, so binaries
    * can only be created by members of the group they are created in. Callers
@@ -632,8 +631,12 @@ class CrackerUtils {
     if ($accessGroup === null) {
       throw new HttpError("Invalid access group selected!");
     }
-    if ($user !== null && sizeof(AccessUtils::intersection(
-        array($accessGroup), AccessUtils::getAccessGroupsOfUser($user))) == 0) {
+    if (
+        $user !== null && sizeof(AccessUtils::intersection(
+            array($accessGroup),
+            AccessUtils::getAccessGroupsOfUser($user)
+        )) == 0
+    ) {
       throw new HttpError("Access group with no rights selected!");
     }
   }
@@ -677,7 +680,7 @@ class CrackerUtils {
     }
     return $binaryType;
   }
-  
+
   /**
    * @param int $binaryId
    * @return CrackerBinary
@@ -691,7 +694,7 @@ class CrackerUtils {
     }
     return $binary;
   }
-  
+
   /**
    * Returns the hashtypes which are associated with the given cracker binary,
    * i.e. the hashtypes the binary is assumed to support.
@@ -731,7 +734,7 @@ class CrackerUtils {
     // any associations at all, an empty set means the support is unknown
     return Factory::getCrackerBinaryHashtypeFactory()->filter([Factory::FILTER => $qF1], true) === null;
   }
-  
+
   /**
    * Associates a hashtype with a cracker binary.
    *
@@ -764,7 +767,7 @@ class CrackerUtils {
       throw $e;
     }
   }
-  
+
   /**
    * Removes the association of a hashtype with a cracker binary.
    *
@@ -783,7 +786,7 @@ class CrackerUtils {
     }
     Factory::getCrackerBinaryHashtypeFactory()->delete($existing);
   }
-  
+
   /**
    * Adjusts the hashtype associations of a cracker binary to exactly the given
    * list of hashtypes. Only the difference is applied: hashtypes which are

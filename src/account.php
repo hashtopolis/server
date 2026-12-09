@@ -44,7 +44,3 @@ $apiKeys = Factory::getApiKeyFactory()->filter([Factory::FILTER => $qF]);
 UI::add('keys', $apiKeys);
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

@@ -19,20 +19,20 @@ if (isset($_GET['err'])) {
     switch ($err[0]) {
       case '1':
         UI::addMessage(UI::ERROR, "Invalid form submission!");
-        break;
+          break;
       case '2':
         UI::addMessage(UI::ERROR, "You need to fill in both fields!");
-        break;
+          break;
       case '3':
         UI::addMessage(UI::ERROR, "Wrong username/password!");
-        break;
+          break;
       case '4':
         UI::addMessage(UI::ERROR, "You need to be logged in to view this! Please log in again.");
-        break;
+          break;
     }
   }
 }
-else if (isset($_GET['logout'])) {
+elseif (isset($_GET['logout'])) {
   $logout = $_GET['logout'];
   $time = substr($logout, 1);
   if (time() - $time < 10) {
@@ -47,7 +47,3 @@ if (isset($_GET['fw'])) {
 UI::add('fw', htmlentities($fw, ENT_QUOTES, "UTF-8"));
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

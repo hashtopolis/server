@@ -40,7 +40,7 @@ if (isset($_GET['new'])) {
   UI::add('newBinary', true);
   UI::add('pageTitle', "New Agent Binary");
 }
-else if (isset($_GET['edit'])) {
+elseif (isset($_GET['edit'])) {
   $bin = Factory::getAgentBinaryFactory()->get($_GET['edit']);
   if ($bin == null) {
     UI::printError("ERROR", "Invalid agent binary ID!");
@@ -52,7 +52,3 @@ else if (isset($_GET['edit'])) {
 UI::add('binaries', Factory::getAgentBinaryFactory()->filter([]));
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

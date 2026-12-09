@@ -12,21 +12,21 @@ class Lang {
   private $available;
   private $langArr;
   private $defaultLanguage = "EN-en";
-  
+
   /**
    * Constructs the language object. Language files need to be included BEFORE this constructor.
    *
    */
   public function __construct() {
     global $LANG;
-    
+
     $availableLanguages = array();
     $dir = scandir(dirname(__FILE__) . "/../lang/");
     foreach ($dir as $entry) {
       if (strlen($entry) == 0) {
         continue;
       }
-      else if ($entry[0] == '.') {
+      elseif ($entry[0] == '.') {
         continue;
       }
       include(dirname(__FILE__) . "/../lang/" . $entry);
@@ -34,11 +34,11 @@ class Lang {
     }
     $this->available = $availableLanguages;
     $this->langArr = $LANG;
-    
+
     // default language setting
     $this->array = $this->langArr[$this->defaultLanguage];
     $this->language = $this->defaultLanguage;
-    
+
     if (isset($_GET['setlang'])) {
       if (in_array($_GET['setlang'], $this->available)) {
         $this->language = $_GET['setlang'];
@@ -46,7 +46,7 @@ class Lang {
         setcookie("htp_lang", $this->language, time() + 86400);
       }
     }
-    else if (isset($_COOKIE['htp_lang'])) {
+    elseif (isset($_COOKIE['htp_lang'])) {
       if (in_array($_COOKIE['htp_lang'], $this->available)) {
         $this->language = $_COOKIE['htp_lang'];
         $this->array = $this->langArr[$this->language];
@@ -54,7 +54,7 @@ class Lang {
       }
     }
   }
-  
+
   public function render($text) {
     $matches = array();
     preg_match_all('/(___([a-zA-Z0-9\-_]+?)___)/mis', $text, $matches);
@@ -65,7 +65,7 @@ class Lang {
     }
     return $text;
   }
-  
+
   /**
    * Check if a given key is present in the current language. If strict set to false, it uses default language
    * as fallback.
@@ -78,14 +78,14 @@ class Lang {
     if (isset($this->array[$key])) {
       return true;
     }
-    else if (!$strict) {
+    elseif (!$strict) {
       if (isset($this->langArr[$this->defaultLanguage][$key])) {
         return true;
       }
     }
     return false;
   }
-  
+
   /**
    * Get a text in the selected language for a given key from the template.
    *
@@ -103,7 +103,7 @@ class Lang {
       return "___" . $key . "___";
     }
   }
-  
+
   /**
    * Get a list of all available languages.
    *
@@ -112,7 +112,7 @@ class Lang {
   public function getAvailableLanguages() {
     return $this->available;
   }
-  
+
   /**
    * Get the number of available languages.
    *
@@ -121,7 +121,7 @@ class Lang {
   public function getNumAvailableLanguages() {
     return sizeof($this->available);
   }
-  
+
   /**
    * Get the written name of a given language name.
    *
@@ -134,7 +134,7 @@ class Lang {
     }
     return false;
   }
-  
+
   /**
    * Get the name of the current language
    *
@@ -143,7 +143,7 @@ class Lang {
   public function getCurrentLanguage() {
     return $this->language;
   }
-  
+
   /**
    * Check if a given language is currently set
    *
@@ -157,7 +157,3 @@ class Lang {
     return false;
   }
 }
-
-
-
-

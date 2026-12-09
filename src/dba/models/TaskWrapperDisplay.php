@@ -36,8 +36,8 @@ class TaskWrapperDisplay extends AbstractModel {
   private ?int $hashTypeId;
   private ?string $hashTypeDescription;
   private ?string $groupName;
-  
-  function __construct(?int $taskWrapperId, ?int $taskWrapperPriority, ?int $taskWrapperMaxAgents, ?int $taskType, ?int $hashlistId, ?int $accessGroupId, ?string $taskWrapperName, ?string $displayName, ?int $taskWrapperIsArchived, ?int $cracked, ?int $taskId, ?string $taskName, ?string $color, ?string $attackCmd, ?int $chunkTime, ?int $statusTimer, ?int $keyspace, ?int $keyspaceProgress, ?int $taskPriority, ?int $taskMaxAgents, ?int $isSmall, ?int $isCpuTask, ?int $taskIsArchived, ?int $taskUsePreprocessor, ?string $hashlistName, ?int $hashCount, ?int $hashlistCracked, ?int $hashlistIsSecret, ?int $hashTypeId, ?string $hashTypeDescription, ?string $groupName) {
+
+  public function __construct(?int $taskWrapperId, ?int $taskWrapperPriority, ?int $taskWrapperMaxAgents, ?int $taskType, ?int $hashlistId, ?int $accessGroupId, ?string $taskWrapperName, ?string $displayName, ?int $taskWrapperIsArchived, ?int $cracked, ?int $taskId, ?string $taskName, ?string $color, ?string $attackCmd, ?int $chunkTime, ?int $statusTimer, ?int $keyspace, ?int $keyspaceProgress, ?int $taskPriority, ?int $taskMaxAgents, ?int $isSmall, ?int $isCpuTask, ?int $taskIsArchived, ?int $taskUsePreprocessor, ?string $hashlistName, ?int $hashCount, ?int $hashlistCracked, ?int $hashlistIsSecret, ?int $hashTypeId, ?string $hashTypeDescription, ?string $groupName) {
     $this->taskWrapperId = $taskWrapperId;
     $this->taskWrapperPriority = $taskWrapperPriority;
     $this->taskWrapperMaxAgents = $taskWrapperMaxAgents;
@@ -70,8 +70,8 @@ class TaskWrapperDisplay extends AbstractModel {
     $this->hashTypeDescription = $hashTypeDescription;
     $this->groupName = $groupName;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['taskWrapperId'] = $this->taskWrapperId;
     $dict['taskWrapperPriority'] = $this->taskWrapperPriority;
@@ -104,63 +104,63 @@ class TaskWrapperDisplay extends AbstractModel {
     $dict['hashTypeId'] = $this->hashTypeId;
     $dict['hashTypeDescription'] = $this->hashTypeDescription;
     $dict['groupName'] = $this->groupName;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['taskWrapperId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "taskWrapperId", "public" => False, "dba_mapping" => False];
-    $dict['taskWrapperPriority'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "taskWrapperPriority", "public" => False, "dba_mapping" => False];
-    $dict['taskWrapperMaxAgents'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "taskWrapperMaxAgents", "public" => False, "dba_mapping" => False];
-    $dict['taskType'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => [0 => "TaskType is Task", 1 => "TaskType is Supertask", ], "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "taskType", "public" => False, "dba_mapping" => False];
-    $dict['hashlistId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "hashlistId", "public" => False, "dba_mapping" => False];
-    $dict['accessGroupId'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "accessGroupId", "public" => False, "dba_mapping" => False];
-    $dict['taskWrapperName'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "taskWrapperName", "public" => False, "dba_mapping" => False];
-    $dict['displayName'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "displayName", "public" => False, "dba_mapping" => False];
-    $dict['taskWrapperIsArchived'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "taskWrapperIsArchived", "public" => False, "dba_mapping" => False];
-    $dict['cracked'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "cracked", "public" => False, "dba_mapping" => False];
-    $dict['taskId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "taskId", "public" => False, "dba_mapping" => False];
-    $dict['taskName'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "taskName", "public" => False, "dba_mapping" => False];
-    $dict['color'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "color", "public" => False, "dba_mapping" => False];
-    $dict['attackCmd'] = ['read_only' => False, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "attackCmd", "public" => False, "dba_mapping" => False];
-    $dict['chunkTime'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "chunkTime", "public" => False, "dba_mapping" => False];
-    $dict['statusTimer'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "statusTimer", "public" => False, "dba_mapping" => False];
-    $dict['keyspace'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "keyspace", "public" => False, "dba_mapping" => False];
-    $dict['keyspaceProgress'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "keyspaceProgress", "public" => False, "dba_mapping" => False];
-    $dict['taskPriority'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "taskPriority", "public" => False, "dba_mapping" => False];
-    $dict['taskMaxAgents'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "taskMaxAgents", "public" => False, "dba_mapping" => False];
-    $dict['isSmall'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isSmall", "public" => False, "dba_mapping" => False];
-    $dict['isCpuTask'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isCpuTask", "public" => False, "dba_mapping" => False];
-    $dict['taskIsArchived'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "taskIsArchived", "public" => False, "dba_mapping" => False];
-    $dict['taskUsePreprocessor'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "preprocessorId", "public" => False, "dba_mapping" => False];
-    $dict['hashlistName'] = ['read_only' => True, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "hashlistName", "public" => False, "dba_mapping" => False];
-    $dict['hashCount'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "hashCount", "public" => False, "dba_mapping" => False];
-    $dict['hashlistCracked'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "hashlistCracked", "public" => False, "dba_mapping" => False];
-    $dict['hashlistIsSecret'] = ['read_only' => True, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "hashlistIsSecret", "public" => False, "dba_mapping" => False];
-    $dict['hashTypeId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "hashTypeId", "public" => False, "dba_mapping" => False];
-    $dict['hashTypeDescription'] = ['read_only' => True, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "hashTypeDescription", "public" => False, "dba_mapping" => False];
-    $dict['groupName'] = ['read_only' => True, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "groupName", "public" => False, "dba_mapping" => False];
+    $dict['taskWrapperId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "taskWrapperId", "public" => false, "dba_mapping" => false];
+    $dict['taskWrapperPriority'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "taskWrapperPriority", "public" => false, "dba_mapping" => false];
+    $dict['taskWrapperMaxAgents'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "taskWrapperMaxAgents", "public" => false, "dba_mapping" => false];
+    $dict['taskType'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => [0 => "TaskType is Task", 1 => "TaskType is Supertask", ], "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "taskType", "public" => false, "dba_mapping" => false];
+    $dict['hashlistId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "hashlistId", "public" => false, "dba_mapping" => false];
+    $dict['accessGroupId'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "accessGroupId", "public" => false, "dba_mapping" => false];
+    $dict['taskWrapperName'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "taskWrapperName", "public" => false, "dba_mapping" => false];
+    $dict['displayName'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "displayName", "public" => false, "dba_mapping" => false];
+    $dict['taskWrapperIsArchived'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "taskWrapperIsArchived", "public" => false, "dba_mapping" => false];
+    $dict['cracked'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "cracked", "public" => false, "dba_mapping" => false];
+    $dict['taskId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "taskId", "public" => false, "dba_mapping" => false];
+    $dict['taskName'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "taskName", "public" => false, "dba_mapping" => false];
+    $dict['color'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "color", "public" => false, "dba_mapping" => false];
+    $dict['attackCmd'] = ['read_only' => false, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "attackCmd", "public" => false, "dba_mapping" => false];
+    $dict['chunkTime'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "chunkTime", "public" => false, "dba_mapping" => false];
+    $dict['statusTimer'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "statusTimer", "public" => false, "dba_mapping" => false];
+    $dict['keyspace'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "keyspace", "public" => false, "dba_mapping" => false];
+    $dict['keyspaceProgress'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "keyspaceProgress", "public" => false, "dba_mapping" => false];
+    $dict['taskPriority'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "taskPriority", "public" => false, "dba_mapping" => false];
+    $dict['taskMaxAgents'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "taskMaxAgents", "public" => false, "dba_mapping" => false];
+    $dict['isSmall'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isSmall", "public" => false, "dba_mapping" => false];
+    $dict['isCpuTask'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isCpuTask", "public" => false, "dba_mapping" => false];
+    $dict['taskIsArchived'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "taskIsArchived", "public" => false, "dba_mapping" => false];
+    $dict['taskUsePreprocessor'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "preprocessorId", "public" => false, "dba_mapping" => false];
+    $dict['hashlistName'] = ['read_only' => true, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "hashlistName", "public" => false, "dba_mapping" => false];
+    $dict['hashCount'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "hashCount", "public" => false, "dba_mapping" => false];
+    $dict['hashlistCracked'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "hashlistCracked", "public" => false, "dba_mapping" => false];
+    $dict['hashlistIsSecret'] = ['read_only' => true, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "hashlistIsSecret", "public" => false, "dba_mapping" => false];
+    $dict['hashTypeId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "hashTypeId", "public" => false, "dba_mapping" => false];
+    $dict['hashTypeDescription'] = ['read_only' => true, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "hashTypeDescription", "public" => false, "dba_mapping" => false];
+    $dict['groupName'] = ['read_only' => true, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "groupName", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "taskWrapperId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->taskWrapperId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->taskWrapperId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->taskWrapperId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -168,281 +168,281 @@ class TaskWrapperDisplay extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getTaskWrapperPriority(): ?int {
+
+  public function getTaskWrapperPriority(): ?int {
     return $this->taskWrapperPriority;
   }
-  
-  function setTaskWrapperPriority(?int $taskWrapperPriority): void {
+
+  public function setTaskWrapperPriority(?int $taskWrapperPriority): void {
     $this->taskWrapperPriority = $taskWrapperPriority;
   }
-  
-  function getTaskWrapperMaxAgents(): ?int {
+
+  public function getTaskWrapperMaxAgents(): ?int {
     return $this->taskWrapperMaxAgents;
   }
-  
-  function setTaskWrapperMaxAgents(?int $taskWrapperMaxAgents): void {
+
+  public function setTaskWrapperMaxAgents(?int $taskWrapperMaxAgents): void {
     $this->taskWrapperMaxAgents = $taskWrapperMaxAgents;
   }
-  
-  function getTaskType(): ?int {
+
+  public function getTaskType(): ?int {
     return $this->taskType;
   }
-  
-  function setTaskType(?int $taskType): void {
+
+  public function setTaskType(?int $taskType): void {
     $this->taskType = $taskType;
   }
-  
-  function getHashlistId(): ?int {
+
+  public function getHashlistId(): ?int {
     return $this->hashlistId;
   }
-  
-  function setHashlistId(?int $hashlistId): void {
+
+  public function setHashlistId(?int $hashlistId): void {
     $this->hashlistId = $hashlistId;
   }
-  
-  function getAccessGroupId(): ?int {
+
+  public function getAccessGroupId(): ?int {
     return $this->accessGroupId;
   }
-  
-  function setAccessGroupId(?int $accessGroupId): void {
+
+  public function setAccessGroupId(?int $accessGroupId): void {
     $this->accessGroupId = $accessGroupId;
   }
-  
-  function getTaskWrapperName(): ?string {
+
+  public function getTaskWrapperName(): ?string {
     return $this->taskWrapperName;
   }
-  
-  function setTaskWrapperName(?string $taskWrapperName): void {
+
+  public function setTaskWrapperName(?string $taskWrapperName): void {
     $this->taskWrapperName = $taskWrapperName;
   }
-  
-  function getDisplayName(): ?string {
+
+  public function getDisplayName(): ?string {
     return $this->displayName;
   }
-  
-  function setDisplayName(?string $displayName): void {
+
+  public function setDisplayName(?string $displayName): void {
     $this->displayName = $displayName;
   }
-  
-  function getTaskWrapperIsArchived(): ?int {
+
+  public function getTaskWrapperIsArchived(): ?int {
     return $this->taskWrapperIsArchived;
   }
-  
-  function setTaskWrapperIsArchived(?int $taskWrapperIsArchived): void {
+
+  public function setTaskWrapperIsArchived(?int $taskWrapperIsArchived): void {
     $this->taskWrapperIsArchived = $taskWrapperIsArchived;
   }
-  
-  function getCracked(): ?int {
+
+  public function getCracked(): ?int {
     return $this->cracked;
   }
-  
-  function setCracked(?int $cracked): void {
+
+  public function setCracked(?int $cracked): void {
     $this->cracked = $cracked;
   }
-  
-  function getTaskId(): ?int {
+
+  public function getTaskId(): ?int {
     return $this->taskId;
   }
-  
-  function setTaskId(?int $taskId): void {
+
+  public function setTaskId(?int $taskId): void {
     $this->taskId = $taskId;
   }
-  
-  function getTaskName(): ?string {
+
+  public function getTaskName(): ?string {
     return $this->taskName;
   }
-  
-  function setTaskName(?string $taskName): void {
+
+  public function setTaskName(?string $taskName): void {
     $this->taskName = $taskName;
   }
-  
-  function getColor(): ?string {
+
+  public function getColor(): ?string {
     return $this->color;
   }
-  
-  function setColor(?string $color): void {
+
+  public function setColor(?string $color): void {
     $this->color = $color;
   }
-  
-  function getAttackCmd(): ?string {
+
+  public function getAttackCmd(): ?string {
     return $this->attackCmd;
   }
-  
-  function setAttackCmd(?string $attackCmd): void {
+
+  public function setAttackCmd(?string $attackCmd): void {
     $this->attackCmd = $attackCmd;
   }
-  
-  function getChunkTime(): ?int {
+
+  public function getChunkTime(): ?int {
     return $this->chunkTime;
   }
-  
-  function setChunkTime(?int $chunkTime): void {
+
+  public function setChunkTime(?int $chunkTime): void {
     $this->chunkTime = $chunkTime;
   }
-  
-  function getStatusTimer(): ?int {
+
+  public function getStatusTimer(): ?int {
     return $this->statusTimer;
   }
-  
-  function setStatusTimer(?int $statusTimer): void {
+
+  public function setStatusTimer(?int $statusTimer): void {
     $this->statusTimer = $statusTimer;
   }
-  
-  function getKeyspace(): ?int {
+
+  public function getKeyspace(): ?int {
     return $this->keyspace;
   }
-  
-  function setKeyspace(?int $keyspace): void {
+
+  public function setKeyspace(?int $keyspace): void {
     $this->keyspace = $keyspace;
   }
-  
-  function getKeyspaceProgress(): ?int {
+
+  public function getKeyspaceProgress(): ?int {
     return $this->keyspaceProgress;
   }
-  
-  function setKeyspaceProgress(?int $keyspaceProgress): void {
+
+  public function setKeyspaceProgress(?int $keyspaceProgress): void {
     $this->keyspaceProgress = $keyspaceProgress;
   }
-  
-  function getTaskPriority(): ?int {
+
+  public function getTaskPriority(): ?int {
     return $this->taskPriority;
   }
-  
-  function setTaskPriority(?int $taskPriority): void {
+
+  public function setTaskPriority(?int $taskPriority): void {
     $this->taskPriority = $taskPriority;
   }
-  
-  function getTaskMaxAgents(): ?int {
+
+  public function getTaskMaxAgents(): ?int {
     return $this->taskMaxAgents;
   }
-  
-  function setTaskMaxAgents(?int $taskMaxAgents): void {
+
+  public function setTaskMaxAgents(?int $taskMaxAgents): void {
     $this->taskMaxAgents = $taskMaxAgents;
   }
-  
-  function getIsSmall(): ?int {
+
+  public function getIsSmall(): ?int {
     return $this->isSmall;
   }
-  
-  function setIsSmall(?int $isSmall): void {
+
+  public function setIsSmall(?int $isSmall): void {
     $this->isSmall = $isSmall;
   }
-  
-  function getIsCpuTask(): ?int {
+
+  public function getIsCpuTask(): ?int {
     return $this->isCpuTask;
   }
-  
-  function setIsCpuTask(?int $isCpuTask): void {
+
+  public function setIsCpuTask(?int $isCpuTask): void {
     $this->isCpuTask = $isCpuTask;
   }
-  
-  function getTaskIsArchived(): ?int {
+
+  public function getTaskIsArchived(): ?int {
     return $this->taskIsArchived;
   }
-  
-  function setTaskIsArchived(?int $taskIsArchived): void {
+
+  public function setTaskIsArchived(?int $taskIsArchived): void {
     $this->taskIsArchived = $taskIsArchived;
   }
-  
-  function getTaskUsePreprocessor(): ?int {
+
+  public function getTaskUsePreprocessor(): ?int {
     return $this->taskUsePreprocessor;
   }
-  
-  function setTaskUsePreprocessor(?int $taskUsePreprocessor): void {
+
+  public function setTaskUsePreprocessor(?int $taskUsePreprocessor): void {
     $this->taskUsePreprocessor = $taskUsePreprocessor;
   }
-  
-  function getHashlistName(): ?string {
+
+  public function getHashlistName(): ?string {
     return $this->hashlistName;
   }
-  
-  function setHashlistName(?string $hashlistName): void {
+
+  public function setHashlistName(?string $hashlistName): void {
     $this->hashlistName = $hashlistName;
   }
-  
-  function getHashCount(): ?int {
+
+  public function getHashCount(): ?int {
     return $this->hashCount;
   }
-  
-  function setHashCount(?int $hashCount): void {
+
+  public function setHashCount(?int $hashCount): void {
     $this->hashCount = $hashCount;
   }
-  
-  function getHashlistCracked(): ?int {
+
+  public function getHashlistCracked(): ?int {
     return $this->hashlistCracked;
   }
-  
-  function setHashlistCracked(?int $hashlistCracked): void {
+
+  public function setHashlistCracked(?int $hashlistCracked): void {
     $this->hashlistCracked = $hashlistCracked;
   }
-  
-  function getHashlistIsSecret(): ?int {
+
+  public function getHashlistIsSecret(): ?int {
     return $this->hashlistIsSecret;
   }
-  
-  function setHashlistIsSecret(?int $hashlistIsSecret): void {
+
+  public function setHashlistIsSecret(?int $hashlistIsSecret): void {
     $this->hashlistIsSecret = $hashlistIsSecret;
   }
-  
-  function getHashTypeId(): ?int {
+
+  public function getHashTypeId(): ?int {
     return $this->hashTypeId;
   }
-  
-  function setHashTypeId(?int $hashTypeId): void {
+
+  public function setHashTypeId(?int $hashTypeId): void {
     $this->hashTypeId = $hashTypeId;
   }
-  
-  function getHashTypeDescription(): ?string {
+
+  public function getHashTypeDescription(): ?string {
     return $this->hashTypeDescription;
   }
-  
-  function setHashTypeDescription(?string $hashTypeDescription): void {
+
+  public function setHashTypeDescription(?string $hashTypeDescription): void {
     $this->hashTypeDescription = $hashTypeDescription;
   }
-  
-  function getGroupName(): ?string {
+
+  public function getGroupName(): ?string {
     return $this->groupName;
   }
-  
-  function setGroupName(?string $groupName): void {
+
+  public function setGroupName(?string $groupName): void {
     $this->groupName = $groupName;
   }
-  
-  const TASK_WRAPPER_ID = "taskWrapperId";
-  const TASK_WRAPPER_PRIORITY = "taskWrapperPriority";
-  const TASK_WRAPPER_MAX_AGENTS = "taskWrapperMaxAgents";
-  const TASK_TYPE = "taskType";
-  const HASHLIST_ID = "hashlistId";
-  const ACCESS_GROUP_ID = "accessGroupId";
-  const TASK_WRAPPER_NAME = "taskWrapperName";
-  const DISPLAY_NAME = "displayName";
-  const TASK_WRAPPER_IS_ARCHIVED = "taskWrapperIsArchived";
-  const CRACKED = "cracked";
-  const TASK_ID = "taskId";
-  const TASK_NAME = "taskName";
-  const COLOR = "color";
-  const ATTACK_CMD = "attackCmd";
-  const CHUNK_TIME = "chunkTime";
-  const STATUS_TIMER = "statusTimer";
-  const KEYSPACE = "keyspace";
-  const KEYSPACE_PROGRESS = "keyspaceProgress";
-  const TASK_PRIORITY = "taskPriority";
-  const TASK_MAX_AGENTS = "taskMaxAgents";
-  const IS_SMALL = "isSmall";
-  const IS_CPU_TASK = "isCpuTask";
-  const TASK_IS_ARCHIVED = "taskIsArchived";
-  const TASK_USE_PREPROCESSOR = "taskUsePreprocessor";
-  const HASHLIST_NAME = "hashlistName";
-  const HASH_COUNT = "hashCount";
-  const HASHLIST_CRACKED = "hashlistCracked";
-  const HASHLIST_IS_SECRET = "hashlistIsSecret";
-  const HASH_TYPE_ID = "hashTypeId";
-  const HASH_TYPE_DESCRIPTION = "hashTypeDescription";
-  const GROUP_NAME = "groupName";
 
-  const PERM_CREATE = "permTaskWrapperDisplayCreate";
-  const PERM_READ = "permTaskWrapperDisplayRead";
-  const PERM_UPDATE = "permTaskWrapperDisplayUpdate";
-  const PERM_DELETE = "permTaskWrapperDisplayDelete";
+  public const TASK_WRAPPER_ID = "taskWrapperId";
+  public const TASK_WRAPPER_PRIORITY = "taskWrapperPriority";
+  public const TASK_WRAPPER_MAX_AGENTS = "taskWrapperMaxAgents";
+  public const TASK_TYPE = "taskType";
+  public const HASHLIST_ID = "hashlistId";
+  public const ACCESS_GROUP_ID = "accessGroupId";
+  public const TASK_WRAPPER_NAME = "taskWrapperName";
+  public const DISPLAY_NAME = "displayName";
+  public const TASK_WRAPPER_IS_ARCHIVED = "taskWrapperIsArchived";
+  public const CRACKED = "cracked";
+  public const TASK_ID = "taskId";
+  public const TASK_NAME = "taskName";
+  public const COLOR = "color";
+  public const ATTACK_CMD = "attackCmd";
+  public const CHUNK_TIME = "chunkTime";
+  public const STATUS_TIMER = "statusTimer";
+  public const KEYSPACE = "keyspace";
+  public const KEYSPACE_PROGRESS = "keyspaceProgress";
+  public const TASK_PRIORITY = "taskPriority";
+  public const TASK_MAX_AGENTS = "taskMaxAgents";
+  public const IS_SMALL = "isSmall";
+  public const IS_CPU_TASK = "isCpuTask";
+  public const TASK_IS_ARCHIVED = "taskIsArchived";
+  public const TASK_USE_PREPROCESSOR = "taskUsePreprocessor";
+  public const HASHLIST_NAME = "hashlistName";
+  public const HASH_COUNT = "hashCount";
+  public const HASHLIST_CRACKED = "hashlistCracked";
+  public const HASHLIST_IS_SECRET = "hashlistIsSecret";
+  public const HASH_TYPE_ID = "hashTypeId";
+  public const HASH_TYPE_DESCRIPTION = "hashTypeDescription";
+  public const GROUP_NAME = "groupName";
+
+  public const PERM_CREATE = "permTaskWrapperDisplayCreate";
+  public const PERM_READ = "permTaskWrapperDisplayRead";
+  public const PERM_UPDATE = "permTaskWrapperDisplayUpdate";
+  public const PERM_DELETE = "permTaskWrapperDisplayDelete";
 }

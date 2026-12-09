@@ -3,7 +3,7 @@
 namespace Hashtopolis\inc\defines;
 
 class UQueryConfig extends UQuery {
-  const CONFIG_ITEM  = "configItem";
-  const CONFIG_VALUE = "value";
-  const CONFIG_FORCE = "force";
+  public const CONFIG_ITEM  = "configItem";
+  public const CONFIG_VALUE = "value";
+  public const CONFIG_FORCE = "force";
 }

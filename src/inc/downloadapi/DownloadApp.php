@@ -43,36 +43,36 @@ final class DownloadApp {
 
     $errorMiddleware = $app->addErrorMiddleware(true, true, true);
     $errorMiddleware->setDefaultErrorHandler(
-      function (
+        function (
+            Request $request,
+            Throwable $exception,
+            bool $displayErrorDetails,
+            bool $logErrors,
+            bool $logErrorDetails,
+        ): ResponseInterface {
+          error_log("DownloadApi: " . $exception->getMessage());
+          $response = new Response(500);
+          $response->getBody()->write('Internal server error');
+          return $response;
+        }
+    );
+    $errorMiddleware->setErrorHandler(AuthorizationException::class, function (
         Request $request,
         Throwable $exception,
         bool $displayErrorDetails,
         bool $logErrors,
         bool $logErrorDetails,
-      ): ResponseInterface {
-        error_log("DownloadApi: " . $exception->getMessage());
-        $response = new Response(500);
-        $response->getBody()->write('Internal server error');
-        return $response;
-      }
-    );
-    $errorMiddleware->setErrorHandler(AuthorizationException::class, function (
-      Request $request,
-      Throwable $exception,
-      bool $displayErrorDetails,
-      bool $logErrors,
-      bool $logErrorDetails,
     ): ResponseInterface {
       $response = new Response(401);
       $response->getBody()->write('No access!');
       return $response;
     });
     $errorMiddleware->setErrorHandler(HttpNotFoundException::class, function (
-      Request $request,
-      Throwable $exception,
-      bool $displayErrorDetails,
-      bool $logErrors,
-      bool $logErrorDetails,
+        Request $request,
+        Throwable $exception,
+        bool $displayErrorDetails,
+        bool $logErrors,
+        bool $logErrorDetails,
     ): ResponseInterface {
       $response = new Response(404);
       $response->getBody()->write('Not found');

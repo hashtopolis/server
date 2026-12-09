@@ -31,7 +31,7 @@ class JWTBeforeHandler implements BeforeHandlerInterface {
       throw new HttpForbidden("This endpoint needs an access token, but a token of type '$type' was supplied.");
     }
 
-    if (isset ($arguments["decoded"]["aud"]) && $arguments["decoded"]["aud"] == ApiTokenAPI::API_AUD) {
+    if (isset($arguments["decoded"]["aud"]) && $arguments["decoded"]["aud"] == ApiTokenAPI::API_AUD) {
       $apiTokenId = $arguments["decoded"]["jti"];
       $token = Factory::getJwtApiKeyFactory()->get($apiTokenId);
       if ($token === null) {
@@ -45,12 +45,12 @@ class JWTBeforeHandler implements BeforeHandlerInterface {
     $decoded = $arguments["decoded"];
     $aud = $decoded["aud"] ?? "user_hashtopolis";
     $identity = self::resolveIdentity($decoded, $aud);
-    
+
     // adds the decoded userId, scope and aud to the request attributes, plus the identity built from them
     return $request->withAttribute("userId", $decoded["userId"])->withAttribute("scope", $decoded["scope"])
                     ->withAttribute("aud", $aud)->withAttribute("identity", $identity);
   }
-  
+
   /**
    * Whether the token carries the user's fields itself. Only login tokens do; API tokens live for
    * months and are always resolved against the database, as are login tokens minted before the claims
@@ -61,7 +61,7 @@ class JWTBeforeHandler implements BeforeHandlerInterface {
   private static function carriesUserClaims(array $decoded, string $aud): bool {
     return $aud !== ApiTokenAPI::API_AUD && isset($decoded["username"], $decoded["rightGroupId"]);
   }
-  
+
   /**
    * @param array<string, mixed> $decoded
    * @throws HttpForbidden when the user is deactivated (only checked when the user is read from the database)

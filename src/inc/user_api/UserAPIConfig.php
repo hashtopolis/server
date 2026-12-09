@@ -23,16 +23,16 @@ class UserAPIConfig extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionConfig::LIST_SECTIONS:
           $this->listSections($QUERY);
-          break;
+            break;
         case USectionConfig::LIST_CONFIG:
           $this->listConfig($QUERY);
-          break;
+            break;
         case USectionConfig::GET_CONFIG:
           $this->getConfig($QUERY);
-          break;
+            break;
         case USectionConfig::SET_CONFIG:
           $this->setConfig($QUERY);
-          break;
+            break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }
@@ -41,7 +41,7 @@ class UserAPIConfig extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -55,7 +55,7 @@ class UserAPIConfig extends UserAPIBasic {
     if ($value === false && $QUERY[UQueryConfig::CONFIG_FORCE] !== true) {
       throw new HTException("Unknown config item!");
     }
-    else if ($QUERY[UQueryConfig::CONFIG_FORCE] === true) {
+    elseif ($QUERY[UQueryConfig::CONFIG_FORCE] === true) {
       try {
         $config = ConfigUtils::get($QUERY[UQueryConfig::CONFIG_ITEM]);
         $config->setValue($QUERY[UQueryConfig::CONFIG_VALUE]);
@@ -75,14 +75,14 @@ class UserAPIConfig extends UserAPIBasic {
         if (!filter_var($config->getValue(), FILTER_VALIDATE_EMAIL)) {
           throw new HTException("Value must be email!");
         }
-        break;
+          break;
       case DConfigType::STRING_INPUT:
-        break;
+          break;
       case DConfigType::NUMBER_INPUT:
         if (!is_numeric($config->getValue())) {
           throw new HTException("Value must be numeric!");
         }
-        break;
+          break;
       case DConfigType::TICKBOX:
         if ($config->getValue() != '1' && $config->getValue()) {
           throw new HTException("Value most be boolean!");
@@ -94,17 +94,17 @@ class UserAPIConfig extends UserAPIBasic {
         else {
           $config->setValue('1');
         }
-        break;
+          break;
       case DConfigType::SELECT:
         if (!in_array($config->getValue(), DConfig::getSelection($config->getItem())->getKeys())) {
           throw new HTException("Value is not in selection!");
         }
-        break;
+          break;
     }
     ConfigUtils::set($config, $new);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -113,7 +113,7 @@ class UserAPIConfig extends UserAPIBasic {
     if (!isset($QUERY[UQueryConfig::CONFIG_ITEM])) {
       throw new HTException("Invalid query!");
     }
-    
+
     $value = SConfig::getInstance()->getVal($QUERY[UQueryConfig::CONFIG_ITEM]);
     if ($value === false) {
       throw new HTException("Unknown config item!");
@@ -129,17 +129,17 @@ class UserAPIConfig extends UserAPIBasic {
       case DConfigType::EMAIL:
       case DConfigType::STRING_INPUT:
         $response[UResponseConfig::CONFIG_VALUE] = $value;
-        break;
+          break;
       case DConfigType::NUMBER_INPUT:
         $response[UResponseConfig::CONFIG_VALUE] = (int)$value;
-        break;
+          break;
       case DConfigType::TICKBOX:
         $response[UResponseConfig::CONFIG_VALUE] = ($value == 1) ? true : false;
-        break;
+          break;
     }
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param mixed $QUERY
    */
@@ -160,7 +160,7 @@ class UserAPIConfig extends UserAPIBasic {
     $response[UResponseConfig::SECTIONS] = $list;
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param mixed $QUERY
    */

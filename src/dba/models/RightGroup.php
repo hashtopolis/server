@@ -8,47 +8,47 @@ class RightGroup extends AbstractModel {
   private ?int $rightGroupId;
   private ?string $groupName;
   private ?string $permissions;
-  
-  function __construct(?int $rightGroupId, ?string $groupName, ?string $permissions) {
+
+  public function __construct(?int $rightGroupId, ?string $groupName, ?string $permissions) {
     $this->rightGroupId = $rightGroupId;
     $this->groupName = $groupName;
     $this->permissions = $permissions;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['rightGroupId'] = $this->rightGroupId;
     $dict['groupName'] = $this->groupName;
     $dict['permissions'] = $this->permissions;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['rightGroupId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "rightGroupId", "public" => False, "dba_mapping" => False];
-    $dict['groupName'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "name", "public" => False, "dba_mapping" => False];
-    $dict['permissions'] = ['read_only' => False, "type" => "dict", "subtype" => "bool", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "permissions", "public" => False, "dba_mapping" => False];
+    $dict['rightGroupId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "rightGroupId", "public" => false, "dba_mapping" => false];
+    $dict['groupName'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "name", "public" => false, "dba_mapping" => false];
+    $dict['permissions'] = ['read_only' => false, "type" => "dict", "subtype" => "bool", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "permissions", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "rightGroupId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->rightGroupId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->rightGroupId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->rightGroupId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -56,29 +56,29 @@ class RightGroup extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getGroupName(): ?string {
+
+  public function getGroupName(): ?string {
     return $this->groupName;
   }
-  
-  function setGroupName(?string $groupName): void {
+
+  public function setGroupName(?string $groupName): void {
     $this->groupName = $groupName;
   }
-  
-  function getPermissions(): ?string {
+
+  public function getPermissions(): ?string {
     return $this->permissions;
   }
-  
-  function setPermissions(?string $permissions): void {
+
+  public function setPermissions(?string $permissions): void {
     $this->permissions = $permissions;
   }
-  
-  const RIGHT_GROUP_ID = "rightGroupId";
-  const GROUP_NAME = "groupName";
-  const PERMISSIONS = "permissions";
 
-  const PERM_CREATE = "permRightGroupCreate";
-  const PERM_READ = "permRightGroupRead";
-  const PERM_UPDATE = "permRightGroupUpdate";
-  const PERM_DELETE = "permRightGroupDelete";
+  public const RIGHT_GROUP_ID = "rightGroupId";
+  public const GROUP_NAME = "groupName";
+  public const PERMISSIONS = "permissions";
+
+  public const PERM_CREATE = "permRightGroupCreate";
+  public const PERM_READ = "permRightGroupRead";
+  public const PERM_UPDATE = "permRightGroupUpdate";
+  public const PERM_DELETE = "permRightGroupDelete";
 }

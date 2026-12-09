@@ -38,7 +38,3 @@ if (Login::getInstance()->isLoggedin()) {
 }
 
 header("Location: index.php?err=3" . time());
-
-
-
-

@@ -126,7 +126,3 @@ UI::add('agentTasks', $agentTasks);
 UI::add('agentChunks', $agentChunks);
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

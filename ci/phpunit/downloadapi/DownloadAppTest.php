@@ -47,23 +47,23 @@ final class DownloadAppTest extends TestBase {
     $suffix = uniqid();
 
     $this->type = $this->createDatabaseObject(
-      Factory::getCrackerBinaryTypeFactory(),
-      new CrackerBinaryType(null, 'dl-' . $suffix, 1)
+        Factory::getCrackerBinaryTypeFactory(),
+        new CrackerBinaryType(null, 'dl-' . $suffix, 1)
     );
     $this->externalBinary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com/hc.7z', 'testcracker', null, 1)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com/hc.7z', 'testcracker', null, 1)
     );
 
     // create a locally stored binary through the import source
     $this->agentToken = 'dl-test-' . uniqid();
     $agent = $this->createDatabaseObject(
-      Factory::getAgentFactory(),
-      new Agent(null, 'download-test-agent-' . $suffix, '', 0, '', '', 0, 0, 0, $this->agentToken, '', 0, '', null, 0, '')
+        Factory::getAgentFactory(),
+        new Agent(null, 'download-test-agent-' . $suffix, '', 0, '', '', 0, 0, 0, $this->agentToken, '', 0, '', null, 0, '')
     );
     $this->createDatabaseObject(
-      Factory::getAccessGroupAgentFactory(),
-      new AccessGroupAgent(null, 1, $agent->getId())
+        Factory::getAccessGroupAgentFactory(),
+        new AccessGroupAgent(null, 1, $agent->getId())
     );
 
     $importName = 'download-test-' . uniqid() . '.7z';
@@ -154,8 +154,8 @@ final class DownloadAppTest extends TestBase {
     $this->assertEquals($this->archiveContent, (string)$response->getBody());
     $this->assertEquals('application/x-7z-compressed', $response->getHeaderLine('Content-Type'));
     $this->assertEquals(
-      'attachment; filename="' . $this->localBinary->getFilename() . '"',
-      $response->getHeaderLine('Content-Disposition')
+        'attachment; filename="' . $this->localBinary->getFilename() . '"',
+        $response->getHeaderLine('Content-Disposition')
     );
     $this->assertEquals(strlen($this->archiveContent), (int)$response->getHeaderLine('Content-Length'));
   }
@@ -272,8 +272,8 @@ final class DownloadAppTest extends TestBase {
   public function testDownloadCarriesCorsHeaders(): void {
     $this->useCrossOriginSetup();
     $response = $this->runDownloadRequest(
-      $this->localBinaryUri() . '?token=' . $this->agentToken,
-      ['Origin' => 'http://localhost:4200']
+        $this->localBinaryUri() . '?token=' . $this->agentToken,
+        ['Origin' => 'http://localhost:4200']
     );
     $this->assertEquals(200, $response->getStatusCode());
     $this->assertEquals('http://localhost:4200', $response->getHeaderLine('Access-Control-Allow-Origin'));

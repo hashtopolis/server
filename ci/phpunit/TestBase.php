@@ -49,35 +49,35 @@ require_once(dirname(__FILE__) . '/../../src/inc/startup/include.php');
 
 
 class TestBase extends TestCase {
-  private array  $databaseObjects;
+  private array $databaseObjects;
   private string $savedDbType;
   /** @var array<int, array{proc: resource, docroot: string}> HTTP file servers started by serveHttpFile() */
   private array $httpFileServers = [];
   protected User $adminUser;
-  
+
   #[Override]
   protected function setUp(): void {
     parent::setUp();
-    
+
     $this->databaseObjects = [];
     $this->httpFileServers = [];
     $this->savedDbType = (string)getenv('HASHTOPOLIS_DB_TYPE');
     $this->adminUser = new User(1, 'admin', 'admin@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, 1);
-    
+
     // Avoid test warnings
     $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_HOST'] ?? 'localhost';
     $_SERVER['SERVER_PORT'] = $_SERVER['SERVER_PORT'] ?? 80;
-    
+
     \hashtopolis_clear_test_mocks();
   }
-  
+
   /**
    * @throws HTException
    */
   #[Override]
   protected function tearDown(): void {
     \hashtopolis_clear_test_mocks();
-    
+
     // shut down the HTTP file servers started by serveHttpFile()
     foreach ($this->httpFileServers as $server) {
       proc_terminate($server['proc']);
@@ -88,7 +88,7 @@ class TestBase extends TestCase {
       rmdir($server['docroot']);
     }
     $this->httpFileServers = [];
-    
+
     $numObjects = sizeof($this->databaseObjects);
     for ($i = $numObjects - 1; $i >= 0; $i--) {
       $factory = $this->databaseObjects[$i]["factory"];
@@ -112,7 +112,7 @@ class TestBase extends TestCase {
         $factory->delete($object);
       }
     }
-    
+
     // Restore the DB type environment variable so putenv() in one test
     // does not leak into the next test (affects LikeFilter etc.)
     if ($this->savedDbType !== '') {
@@ -122,58 +122,58 @@ class TestBase extends TestCase {
       putenv('HASHTOPOLIS_DB_TYPE');
     }
     StartupConfig::getInstance(true);
-    
+
     parent::tearDown();
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createChunk(Task $task, Agent $agent, int $state): Chunk {
     $chunk = $this->createDatabaseObject(
-      Factory::getChunkFactory(),
-      new Chunk(null, $task->getId(), 0, 100, $agent->getId(), time(), 0, 0, 0, $state, 0, 0)
+        Factory::getChunkFactory(),
+        new Chunk(null, $task->getId(), 0, 100, $agent->getId(), time(), 0, 0, 0, $state, 0, 0)
     );
     $this->assertTrue($chunk instanceof Chunk);
     return $chunk;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createAccessGroup(string $prefix): AccessGroup {
     $group = $this->createDatabaseObject(
-      Factory::getAccessGroupFactory(),
-      new AccessGroup(null, $prefix . '_' . uniqid())
+        Factory::getAccessGroupFactory(),
+        new AccessGroup(null, $prefix . '_' . uniqid())
     );
     $this->assertTrue($group instanceof AccessGroup);
     return $group;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createAccessGroupUser(User $user, AccessGroup $accessGroup): AccessGroupUser {
     $relation = $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $accessGroup->getId(), $user->getId())
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $accessGroup->getId(), $user->getId())
     );
     $this->assertTrue($relation instanceof AccessGroupUser);
     return $relation;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createRightGroup(): RightGroup {
     $group = $this->createDatabaseObject(
-      Factory::getRightGroupFactory(),
-      new RightGroup(null, 'phpunit-' . uniqid('', true), '[]')
+        Factory::getRightGroupFactory(),
+        new RightGroup(null, 'phpunit-' . uniqid('', true), '[]')
     );
     $this->assertTrue($group instanceof RightGroup);
     return $group;
   }
-  
+
   /**
    * @throws InternalError
    * @throws HTException
@@ -186,181 +186,181 @@ class TestBase extends TestCase {
     $this->registerDatabaseObject(Factory::getUserFactory(), $user);
     return $user;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createHashType(): HashType {
     $hashType = $this->createDatabaseObject(
-      Factory::getHashTypeFactory(),
-      new HashType(null, 'hash_type_' . uniqid(), 0, 0)
+        Factory::getHashTypeFactory(),
+        new HashType(null, 'hash_type_' . uniqid(), 0, 0)
     );
     $this->assertTrue($hashType instanceof HashType);
     return $hashType;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createHashlist(AccessGroup $group, HashType $hashType, int $isSecret = 0, int $hexSalt = 0): Hashlist {
     $hashlist = $this->createDatabaseObject(
-      Factory::getHashlistFactory(),
-      new Hashlist(null, 'hashlist_' . uniqid(), DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, $isSecret, $hexSalt, 0, $group->getId(), '', 0, 0, 0)
+        Factory::getHashlistFactory(),
+        new Hashlist(null, 'hashlist_' . uniqid(), DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, $isSecret, $hexSalt, 0, $group->getId(), '', 0, 0, 0)
     );
     $this->assertTrue($hashlist instanceof Hashlist);
     return $hashlist;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createTaskWrapper(AccessGroup $group, Hashlist $hashlist, int $taskType = DTaskTypes::NORMAL): TaskWrapper {
     $taskWrapper = $this->createDatabaseObject(
-      Factory::getTaskWrapperFactory(),
-      new TaskWrapper(null, 1, 1, $taskType, $hashlist->getId(), $group->getId(), 'wrapper_' . uniqid(), 0, 0)
+        Factory::getTaskWrapperFactory(),
+        new TaskWrapper(null, 1, 1, $taskType, $hashlist->getId(), $group->getId(), 'wrapper_' . uniqid(), 0, 0)
     );
     $this->assertTrue($taskWrapper instanceof TaskWrapper);
     return $taskWrapper;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createCrackerBinaryType(): CrackerBinaryType {
     $crackerBinaryType = $this->createDatabaseObject(
-      Factory::getCrackerBinaryTypeFactory(),
-      new CrackerBinaryType(null, 'type_' . uniqid(), 1)
+        Factory::getCrackerBinaryTypeFactory(),
+        new CrackerBinaryType(null, 'type_' . uniqid(), 1)
     );
     $this->assertTrue($crackerBinaryType instanceof CrackerBinaryType);
     return $crackerBinaryType;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createCrackerBinary(CrackerBinaryType $crackerBinaryType, int $accessGroupId = 1): CrackerBinary {
     $crackerBinary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $crackerBinaryType->getId(), '1.0.' . uniqid(), 'https://example.invalid/' . uniqid(), 'binary_' . uniqid(), null, $accessGroupId)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $crackerBinaryType->getId(), '1.0.' . uniqid(), 'https://example.invalid/' . uniqid(), 'binary_' . uniqid(), null, $accessGroupId)
     );
     $this->assertTrue($crackerBinary instanceof CrackerBinary);
     return $crackerBinary;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createTask(TaskWrapper $taskWrapper, CrackerBinary $crackerBinary, CrackerBinaryType $crackerBinaryType, ?int $usePreprocessor = null, string $preprocessorCommand = ''): Task {
     $task = $this->createDatabaseObject(
-      Factory::getTaskFactory(),
-      new Task(null, 'task_' . uniqid(), '--attack-mode 0', 60, 30, 0, 0, 1, 1, '#ffffff', 0, 0, 0, 0, $crackerBinary->getId(), $crackerBinaryType->getId(), $taskWrapper->getId(), 0, '', 0, 0, 0, $usePreprocessor ?? 0, $preprocessorCommand)
+        Factory::getTaskFactory(),
+        new Task(null, 'task_' . uniqid(), '--attack-mode 0', 60, 30, 0, 0, 1, 1, '#ffffff', 0, 0, 0, 0, $crackerBinary->getId(), $crackerBinaryType->getId(), $taskWrapper->getId(), 0, '', 0, 0, 0, $usePreprocessor ?? 0, $preprocessorCommand)
     );
     $this->assertTrue($task instanceof Task);
     return $task;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createJwtApiKey(User $user, ?int $startValid = null, ?int $endValid = null, int $isRevoked = 0, string $tokenName = "test-token"): JwtApiKey {
     $key = $this->createDatabaseObject(
-      Factory::getJwtApiKeyFactory(),
-      new JwtApiKey(null, $startValid ?? time(), $endValid ?? time() + 3600, $user->getId(), $tokenName, $isRevoked)
+        Factory::getJwtApiKeyFactory(),
+        new JwtApiKey(null, $startValid ?? time(), $endValid ?? time() + 3600, $user->getId(), $tokenName, $isRevoked)
     );
     $this->assertTrue($key instanceof JwtApiKey);
     return $key;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createHealthCheck(CrackerBinary $crackerBinary, int $status = DHealthCheckStatus::PENDING, int $checkType = DHealthCheckType::BRUTE_FORCE, int $hashtypeId = DHealthCheckMode::MD5, int $expectedCracks = 0, string $attackCmd = ''): HealthCheck {
     $check = $this->createDatabaseObject(
-      Factory::getHealthCheckFactory(),
-      new HealthCheck(null, time(), $status, $checkType, $hashtypeId, $crackerBinary->getId(), $expectedCracks, $attackCmd)
+        Factory::getHealthCheckFactory(),
+        new HealthCheck(null, time(), $status, $checkType, $hashtypeId, $crackerBinary->getId(), $expectedCracks, $attackCmd)
     );
     $this->assertTrue($check instanceof HealthCheck);
     return $check;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createHealthCheckAgent(HealthCheck $healthCheck, Agent $agent, int $status = DHealthCheckAgentStatus::PENDING, int $cracked = 0, int $numGpus = 0, int $start = 0, int $end = 0, string $errors = ''): HealthCheckAgent {
     $agentCheck = $this->createDatabaseObject(
-      Factory::getHealthCheckAgentFactory(),
-      new HealthCheckAgent(null, $healthCheck->getId(), $agent->getId(), $status, $cracked, $numGpus, $start, $end, $errors)
+        Factory::getHealthCheckAgentFactory(),
+        new HealthCheckAgent(null, $healthCheck->getId(), $agent->getId(), $status, $cracked, $numGpus, $start, $end, $errors)
     );
     $this->assertTrue($agentCheck instanceof HealthCheckAgent);
     return $agentCheck;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createFile(AccessGroup $group, int $isSecret = 0, ?string $filename = null, int $size = 0, int $fileType = 0, int $lineCount = 0): File {
     $file = $this->createDatabaseObject(
-      Factory::getFileFactory(),
-      new File(null, $filename ?? 'file_' . uniqid(), $size, $isSecret, $fileType, $group->getId(), $lineCount, null)
+        Factory::getFileFactory(),
+        new File(null, $filename ?? 'file_' . uniqid(), $size, $isSecret, $fileType, $group->getId(), $lineCount, null)
     );
     $this->assertTrue($file instanceof File);
     return $file;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createFileTask(File $file, Task $task): FileTask {
     $fileTask = $this->createDatabaseObject(
-      Factory::getFileTaskFactory(),
-      new FileTask(null, $file->getId(), $task->getId())
+        Factory::getFileTaskFactory(),
+        new FileTask(null, $file->getId(), $task->getId())
     );
     $this->assertTrue($fileTask instanceof FileTask);
     return $fileTask;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createFileDownload(int $fileId, int $status = DFileDownloadStatus::PENDING): FileDownload {
     $fileDownload = $this->createDatabaseObject(
-      Factory::getFileDownloadFactory(),
-      new FileDownload(null, time(), $fileId, $status)
+        Factory::getFileDownloadFactory(),
+        new FileDownload(null, time(), $fileId, $status)
     );
     $this->assertTrue($fileDownload instanceof FileDownload);
     return $fileDownload;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function createAgent(string $prefix, int $isTrusted = 1): Agent {
     $suffix = uniqid();
     $agent = $this->createDatabaseObject(
-      Factory::getAgentFactory(),
-      new Agent(null, $prefix . '_' . $suffix, 'uid_' . $suffix, 0, '[]', '', 0, 1, $isTrusted, 'token_' . $suffix, 'idle', time(), '127.0.0.1', null, 0, 'sig_' . $suffix)
+        Factory::getAgentFactory(),
+        new Agent(null, $prefix . '_' . $suffix, 'uid_' . $suffix, 0, '[]', '', 0, 1, $isTrusted, 'token_' . $suffix, 'idle', time(), '127.0.0.1', null, 0, 'sig_' . $suffix)
     );
     $this->assertTrue($agent instanceof Agent);
     return $agent;
   }
-  
+
   public function createTaskHelper(): array {
     $user = $this->createUser("phpunit");
     $accessGroup = $this->createAccessGroup("phpunit");
     $this->createAccessGroupUser($user, $accessGroup);
-    
+
     $hashType = $this->createHashType();
     $hashlist = $this->createHashlist($accessGroup, $hashType);
-    
+
     $taskWrapper = $this->createTaskWrapper($accessGroup, $hashlist);
-    
+
     $crackerBinaryType = $this->createCrackerBinaryType();
     $crackerBinary = $this->createCrackerBinary($crackerBinaryType);
     $task = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
-    
-    return array("user"=> $user, "accessGroup"=>$accessGroup, "hashType"=>$hashType, "hashlist"=>$hashlist, "taskWrapper"=>$taskWrapper, "crackerBinaryType"=>$crackerBinaryType, "crackerBinary"=>$crackerBinary, "task"=>$task);
+
+    return array("user" => $user, "accessGroup" => $accessGroup, "hashType" => $hashType, "hashlist" => $hashlist, "taskWrapper" => $taskWrapper, "crackerBinaryType" => $crackerBinaryType, "crackerBinary" => $crackerBinary, "task" => $task);
   }
-  
+
   /**
    * used to create an object in the database and then register it directly for deletion to be cleaned up after the test
    *
@@ -375,7 +375,7 @@ class TestBase extends TestCase {
     $this->registerDatabaseObject($factory, $obj);
     return $obj;
   }
-  
+
   /**
    * used to just register an already existing database object during the tests to be deleted at the end
    *
@@ -386,7 +386,7 @@ class TestBase extends TestCase {
   public function registerDatabaseObject(AbstractModelFactory $factory, AbstractModel $obj): void {
     $this->databaseObjects[] = ["factory" => $factory, "object" => $obj];
   }
-  
+
   /**
    * used to just register already existing database objects during the tests to be deleted at the end
    *
@@ -414,9 +414,9 @@ class TestBase extends TestCase {
     mkdir($docroot);
     file_put_contents($docroot . '/' . $filename, $content);
     $proc = proc_open(
-      ['php', '-S', $address, '-t', $docroot],
-      [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']],
-      $pipes
+        ['php', '-S', $address, '-t', $docroot],
+        [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']],
+        $pipes
     );
     // wait until the server responds
     $deadline = microtime(true) + 10;

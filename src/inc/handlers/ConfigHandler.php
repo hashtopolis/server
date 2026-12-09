@@ -13,7 +13,7 @@ class ConfigHandler implements Handler {
   public function __construct($configId = null) {
     //we need nothing to load
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {
@@ -21,24 +21,24 @@ class ConfigHandler implements Handler {
           AccessControl::getInstance()->checkPermission(DConfigAction::UPDATE_CONFIG_PERM);
           ConfigUtils::updateConfig($_POST);
           UI::addMessage(UI::SUCCESS, "Config was updated!");
-          break;
+            break;
         case DConfigAction::REBUILD_CACHE:
           AccessControl::getInstance()->checkPermission(DConfigAction::REBUILD_CACHE_PERM);
           $ret = ConfigUtils::rebuildCache();
           UI::addMessage(UI::SUCCESS, "Updated all chunks and hashlists. Corrected " . $ret[0] . " chunks and " . $ret[1] . " hashlists.");
-          break;
+            break;
         case DConfigAction::RESCAN_FILES:
           AccessControl::getInstance()->checkPermission(DConfigAction::RESCAN_FILES_PERM);
           ConfigUtils::scanFiles();
           UI::addMessage(UI::SUCCESS, "File scan was successfull, no actions required!");
-          break;
+            break;
         case DConfigAction::CLEAR_ALL:
           AccessControl::getInstance()->checkPermission(DConfigAction::CLEAR_ALL_PERM);
           ConfigUtils::clearAll(Login::getInstance()->getUser());
-          break;
+            break;
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-          break;
+            break;
       }
     }
     catch (Throwable $e) {

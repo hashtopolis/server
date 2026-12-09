@@ -12,8 +12,8 @@ class Preprocessor extends AbstractModel {
   private ?string $keyspaceCommand;
   private ?string $skipCommand;
   private ?string $limitCommand;
-  
-  function __construct(?int $preprocessorId, ?string $name, ?string $url, ?string $binaryName, ?string $keyspaceCommand, ?string $skipCommand, ?string $limitCommand) {
+
+  public function __construct(?int $preprocessorId, ?string $name, ?string $url, ?string $binaryName, ?string $keyspaceCommand, ?string $skipCommand, ?string $limitCommand) {
     $this->preprocessorId = $preprocessorId;
     $this->name = $name;
     $this->url = $url;
@@ -22,8 +22,8 @@ class Preprocessor extends AbstractModel {
     $this->skipCommand = $skipCommand;
     $this->limitCommand = $limitCommand;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['preprocessorId'] = $this->preprocessorId;
     $dict['name'] = $this->name;
@@ -32,39 +32,39 @@ class Preprocessor extends AbstractModel {
     $dict['keyspaceCommand'] = $this->keyspaceCommand;
     $dict['skipCommand'] = $this->skipCommand;
     $dict['limitCommand'] = $this->limitCommand;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['preprocessorId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "preprocessorId", "public" => False, "dba_mapping" => False];
-    $dict['name'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "name", "public" => False, "dba_mapping" => False];
-    $dict['url'] = ['read_only' => False, "type" => "str(512)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "url", "public" => False, "dba_mapping" => False];
-    $dict['binaryName'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "binaryName", "public" => False, "dba_mapping" => False];
-    $dict['keyspaceCommand'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "keyspaceCommand", "public" => False, "dba_mapping" => False];
-    $dict['skipCommand'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "skipCommand", "public" => False, "dba_mapping" => False];
-    $dict['limitCommand'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "limitCommand", "public" => False, "dba_mapping" => False];
+    $dict['preprocessorId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "preprocessorId", "public" => false, "dba_mapping" => false];
+    $dict['name'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "name", "public" => false, "dba_mapping" => false];
+    $dict['url'] = ['read_only' => false, "type" => "str(512)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "url", "public" => false, "dba_mapping" => false];
+    $dict['binaryName'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "binaryName", "public" => false, "dba_mapping" => false];
+    $dict['keyspaceCommand'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "keyspaceCommand", "public" => false, "dba_mapping" => false];
+    $dict['skipCommand'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "skipCommand", "public" => false, "dba_mapping" => false];
+    $dict['limitCommand'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "limitCommand", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "preprocessorId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->preprocessorId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->preprocessorId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->preprocessorId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -72,65 +72,65 @@ class Preprocessor extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getName(): ?string {
+
+  public function getName(): ?string {
     return $this->name;
   }
-  
-  function setName(?string $name): void {
+
+  public function setName(?string $name): void {
     $this->name = $name;
   }
-  
-  function getUrl(): ?string {
+
+  public function getUrl(): ?string {
     return $this->url;
   }
-  
-  function setUrl(?string $url): void {
+
+  public function setUrl(?string $url): void {
     $this->url = $url;
   }
-  
-  function getBinaryName(): ?string {
+
+  public function getBinaryName(): ?string {
     return $this->binaryName;
   }
-  
-  function setBinaryName(?string $binaryName): void {
+
+  public function setBinaryName(?string $binaryName): void {
     $this->binaryName = $binaryName;
   }
-  
-  function getKeyspaceCommand(): ?string {
+
+  public function getKeyspaceCommand(): ?string {
     return $this->keyspaceCommand;
   }
-  
-  function setKeyspaceCommand(?string $keyspaceCommand): void {
+
+  public function setKeyspaceCommand(?string $keyspaceCommand): void {
     $this->keyspaceCommand = $keyspaceCommand;
   }
-  
-  function getSkipCommand(): ?string {
+
+  public function getSkipCommand(): ?string {
     return $this->skipCommand;
   }
-  
-  function setSkipCommand(?string $skipCommand): void {
+
+  public function setSkipCommand(?string $skipCommand): void {
     $this->skipCommand = $skipCommand;
   }
-  
-  function getLimitCommand(): ?string {
+
+  public function getLimitCommand(): ?string {
     return $this->limitCommand;
   }
-  
-  function setLimitCommand(?string $limitCommand): void {
+
+  public function setLimitCommand(?string $limitCommand): void {
     $this->limitCommand = $limitCommand;
   }
-  
-  const PREPROCESSOR_ID = "preprocessorId";
-  const NAME = "name";
-  const URL = "url";
-  const BINARY_NAME = "binaryName";
-  const KEYSPACE_COMMAND = "keyspaceCommand";
-  const SKIP_COMMAND = "skipCommand";
-  const LIMIT_COMMAND = "limitCommand";
 
-  const PERM_CREATE = "permPreprocessorCreate";
-  const PERM_READ = "permPreprocessorRead";
-  const PERM_UPDATE = "permPreprocessorUpdate";
-  const PERM_DELETE = "permPreprocessorDelete";
+  public const PREPROCESSOR_ID = "preprocessorId";
+  public const NAME = "name";
+  public const URL = "url";
+  public const BINARY_NAME = "binaryName";
+  public const KEYSPACE_COMMAND = "keyspaceCommand";
+  public const SKIP_COMMAND = "skipCommand";
+  public const LIMIT_COMMAND = "limitCommand";
+
+  public const PERM_CREATE = "permPreprocessorCreate";
+  public const PERM_READ = "permPreprocessorRead";
+  public const PERM_UPDATE = "permPreprocessorUpdate";
+  public const PERM_DELETE = "permPreprocessorDelete";
 }

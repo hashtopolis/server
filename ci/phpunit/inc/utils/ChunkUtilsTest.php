@@ -16,7 +16,6 @@ require_once(dirname(__FILE__) . '/../../TestBase.php');
 require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
 
 final class ChunkUtilsTest extends TestBase {
-
   // Injects a fake DataSet into the SConfig singleton via Reflection,
   // so tests can control config values without touching the database.
   private function mockSConfig(array $v): void {

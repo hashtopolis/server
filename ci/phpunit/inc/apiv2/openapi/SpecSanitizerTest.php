@@ -25,20 +25,20 @@ final class SpecSanitizerTest extends TestCase {
   public function testRenamesBackslashSchemaNamesAndRewritesRefs(): void {
     $fqcn = 'Hashtopolis\\inc\\apiv2\\helper\\ThingHelperAPI';
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/helper/thing' => ['post' => [
+        ['/api/v2/helper/thing' => ['post' => [
         'responses' => ['200' => [
           'description' => 'ok',
           'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/' . $fqcn]]],
         ]],
-      ]]],
-      [$fqcn => ['type' => 'object']]
+        ]]],
+        [$fqcn => ['type' => 'object']]
     ));
 
     $this->assertArrayHasKey('ThingHelperAPI', $result['components']['schemas']);
     $this->assertArrayNotHasKey($fqcn, $result['components']['schemas']);
     $this->assertSame(
-      '#/components/schemas/ThingHelperAPI',
-      $result['paths']['/api/v2/helper/thing']['post']['responses']['200']['content']['application/json']['schema']['$ref']
+        '#/components/schemas/ThingHelperAPI',
+        $result['paths']['/api/v2/helper/thing']['post']['responses']['200']['content']['application/json']['schema']['$ref']
     );
   }
 
@@ -55,7 +55,7 @@ final class SpecSanitizerTest extends TestCase {
    */
   public function testAddsMissingPathParams(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/ui/things/{id}' => ['delete' => ['responses' => ['204' => ['description' => 'gone']]]]]
+        ['/api/v2/ui/things/{id}' => ['delete' => ['responses' => ['204' => ['description' => 'gone']]]]]
     ));
 
     $operation = $result['paths']['/api/v2/ui/things/{id}']['delete'];
@@ -71,13 +71,13 @@ final class SpecSanitizerTest extends TestCase {
 
   public function testMovesPaginationParamsToQueryAndFixesStyleCasing(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/ui/things' => ['get' => [
+        ['/api/v2/ui/things' => ['get' => [
         'parameters' => [
           ['name' => 'page[after]', 'in' => 'path', 'schema' => ['type' => 'integer']],
           ['name' => 'filter', 'in' => 'path', 'style' => 'deepobject', 'schema' => ['type' => 'object']],
         ],
         'responses' => ['200' => ['description' => 'ok']],
-      ]]]
+        ]]]
     ));
 
     $parameters = $result['paths']['/api/v2/ui/things']['get']['parameters'];
@@ -88,14 +88,14 @@ final class SpecSanitizerTest extends TestCase {
 
   public function testUnwrapsIndexedRequestBodyAndFixesRequiredString(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/helper/upload' => ['patch' => [
+        ['/api/v2/helper/upload' => ['patch' => [
         'requestBody' => [[
           'required' => 'true',
           'description' => 'binary data',
           'content' => ['application/offset+octet-stream' => ['schema' => ['type' => 'string']]],
         ]],
         'responses' => ['204' => ['description' => 'accepted']],
-      ]]]
+        ]]]
     ));
 
     $requestBody = $result['paths']['/api/v2/helper/upload']['patch']['requestBody'];
@@ -105,10 +105,10 @@ final class SpecSanitizerTest extends TestCase {
 
   public function testFillsEmptyMediaTypeObjects(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/ui/things/{id}' => ['delete' => [
+        ['/api/v2/ui/things/{id}' => ['delete' => [
         'requestBody' => ['required' => true, 'content' => ['application/json' => []]],
         'responses' => ['200' => ['description' => 'ok', 'content' => ['application/json' => []]]],
-      ]]]
+        ]]]
     ));
 
     $operation = $result['paths']['/api/v2/ui/things/{id}']['delete'];
@@ -118,42 +118,42 @@ final class SpecSanitizerTest extends TestCase {
 
   public function testWrapsSchemalessMediaTypeContent(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/helper/importFile' => ['post' => [
+        ['/api/v2/helper/importFile' => ['post' => [
         'responses' => ['201' => [
           'description' => 'created',
           'content' => ['application/pdf' => ['type' => 'string', 'format' => 'binary']],
         ]],
-      ]]]
+        ]]]
     ));
 
     $this->assertSame(
-      ['schema' => ['type' => 'string', 'format' => 'binary']],
-      $result['paths']['/api/v2/helper/importFile']['post']['responses']['201']['content']['application/pdf']
+        ['schema' => ['type' => 'string', 'format' => 'binary']],
+        $result['paths']['/api/v2/helper/importFile']['post']['responses']['201']['content']['application/pdf']
     );
   }
 
   public function testParsesEnumStringsIntoArrays(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/helper/importFile' => ['head' => [
+        ['/api/v2/helper/importFile' => ['head' => [
         'responses' => ['200' => [
           'description' => 'ok',
           'headers' => ['Tus-Resumable' => ['schema' => ['type' => 'string', 'enum' => "enum: ['1.0.0']"]]],
         ]],
-      ]]]
+        ]]]
     ));
 
     $this->assertSame(
-      ['1.0.0'],
-      $result['paths']['/api/v2/helper/importFile']['head']['responses']['200']['headers']['Tus-Resumable']['schema']['enum']
+        ['1.0.0'],
+        $result['paths']['/api/v2/helper/importFile']['head']['responses']['200']['headers']['Tus-Resumable']['schema']['enum']
     );
   }
 
   public function testEmptiesBearerAuthScopesOnOperations(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/ui/things' => ['get' => [
+        ['/api/v2/ui/things' => ['get' => [
         'security' => [['bearerAuth' => [['permission1', 'permission2']]]],
         'responses' => ['200' => ['description' => 'ok']],
-      ]]]
+        ]]]
     ));
 
     $this->assertSame([['bearerAuth' => []]], $result['paths']['/api/v2/ui/things']['get']['security']);
@@ -161,9 +161,9 @@ final class SpecSanitizerTest extends TestCase {
 
   public function testSynthesizesTagsSummaryOperationIdAndSecurity(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/helper/abortChunk' => ['post' => [
+        ['/api/v2/helper/abortChunk' => ['post' => [
         'responses' => ['200' => ['description' => 'ok']],
-      ]]]
+        ]]]
     ));
 
     $operation = $result['paths']['/api/v2/helper/abortChunk']['post'];
@@ -173,11 +173,11 @@ final class SpecSanitizerTest extends TestCase {
     $this->assertSame('Create Helpers', $operation['description']);
     $this->assertSame([['bearerAuth' => []]], $operation['security']);
     $this->assertSame(
-      [[
+        [[
         'name' => 'Helpers',
         'description' => 'Helper endpoints under `/api/v2/helper/`: actions and file transfers that do not map onto a resource collection.'
-      ]],
-      $result['tags']
+        ]],
+        $result['tags']
     );
   }
 
@@ -202,42 +202,42 @@ final class SpecSanitizerTest extends TestCase {
 
     $descriptions = array_column($result['tags'], 'description', 'name');
     $this->assertSame(
-      'Reading the resources served under `/api/v2/ui/readonlys`.',
-      $descriptions['Readonlys']
+        'Reading the resources served under `/api/v2/ui/readonlys`.',
+        $descriptions['Readonlys']
     );
     $this->assertSame(
-      'Reading and writing the resources served under `/api/v2/ui/things`.',
-      $descriptions['Things']
+        'Reading and writing the resources served under `/api/v2/ui/things`.',
+        $descriptions['Things']
     );
   }
 
   public function testAddsMissing2xxResponse(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/ui/things' => ['get' => [
+        ['/api/v2/ui/things' => ['get' => [
         'responses' => ['400' => ['description' => 'bad']],
-      ]]]
+        ]]]
     ));
 
     $this->assertSame(
-      ['description' => 'successful operation'],
-      $result['paths']['/api/v2/ui/things']['get']['responses']['200']
+        ['description' => 'successful operation'],
+        $result['paths']['/api/v2/ui/things']['get']['responses']['200']
     );
   }
 
   public function testPrunesUnreferencedSchemasIteratively(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/ui/things' => ['get' => [
+        ['/api/v2/ui/things' => ['get' => [
         'responses' => ['200' => [
           'description' => 'ok',
           'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/KeptRoot']]],
         ]],
-      ]]],
-      [
+        ]]],
+        [
         'KeptRoot' => ['type' => 'object', 'properties' => ['child' => ['$ref' => '#/components/schemas/KeptChild']]],
         'KeptChild' => ['type' => 'string'],
         'OrphanParent' => ['type' => 'object', 'properties' => ['child' => ['$ref' => '#/components/schemas/OrphanChild']]],
         'OrphanChild' => ['type' => 'string'],
-      ]
+        ]
     ));
 
     $this->assertSame(['KeptRoot', 'KeptChild'], array_keys($result['components']['schemas']));
@@ -245,13 +245,13 @@ final class SpecSanitizerTest extends TestCase {
 
   public function testEmptyPropertiesBecomeJsonObject(): void {
     $result = $this->sanitize($this->minimalSpec(
-      ['/api/v2/ui/things' => ['get' => [
+        ['/api/v2/ui/things' => ['get' => [
         'responses' => ['200' => [
           'description' => 'ok',
           'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/Empty']]],
         ]],
-      ]]],
-      ['Empty' => ['type' => 'object', 'properties' => []]]
+        ]]],
+        ['Empty' => ['type' => 'object', 'properties' => []]]
     ));
 
     $properties = $result['components']['schemas']['Empty']['properties'];

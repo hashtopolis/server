@@ -3,7 +3,7 @@
 namespace Hashtopolis\inc\defines;
 
 class UQuerySuperhashlist extends UQuery {
-  const SUPERHASHLIST_ID        = "superhashlistId";
-  const SUPERHASHLIST_NAME      = "name";
-  const SUPERHASHLIST_HASHLISTS = "hashlists";
+  public const SUPERHASHLIST_ID        = "superhashlistId";
+  public const SUPERHASHLIST_NAME      = "name";
+  public const SUPERHASHLIST_HASHLISTS = "hashlists";
 }

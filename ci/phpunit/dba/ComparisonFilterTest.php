@@ -16,25 +16,25 @@ final class ComparisonFilterTest extends TestBase {
     $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, '=');
     $this->assertEquals('hashlistId=hashTypeId', $filter->getQueryString(Factory::getHashlistFactory()));
   }
-  
+
   /** Verify table prefix is included: 'Table.col1=Table.col2'. */
   public function testWithTablePrefix(): void {
     $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, '=');
     $this->assertEquals(
-      'Hashlist.hashlistId=Hashlist.hashTypeId',
-      $filter->getQueryString(Factory::getHashlistFactory(), true)
+        'Hashlist.hashlistId=Hashlist.hashTypeId',
+        $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
-  
+
   /** Verify mapped table name (htp_User) is used in both column references. */
   public function testWithMappedTable(): void {
     $filter = new ComparisonFilter(User::USERNAME, User::EMAIL, '=');
     $this->assertEquals(
-      'htp_User.username=htp_User.email',
-      $filter->getQueryString(Factory::getUserFactory(), true)
+        'htp_User.username=htp_User.email',
+        $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
-  
+
   /** Verify all operators (!=, <, >, <=, >=) produce the correct query string. */
   public function testDifferentOperators(): void {
     $factory = Factory::getHashlistFactory();
@@ -42,37 +42,37 @@ final class ComparisonFilterTest extends TestBase {
     foreach ($ops as $op) {
       $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, $op);
       $this->assertEquals(
-        "hashlistId{$op}hashTypeId",
-        $filter->getQueryString($factory),
-        "Operator $op should produce hashlistId{$op}hashTypeId"
+          "hashlistId{$op}hashTypeId",
+          $filter->getQueryString($factory),
+          "Operator $op should produce hashlistId{$op}hashTypeId"
       );
     }
   }
-  
+
   /** Verify overrideFactory resolves columns from the override regardless of the passed factory. */
   public function testOverrideFactory(): void {
     $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, '=', Factory::getHashlistFactory());
     $this->assertEquals(
-      'hashlistId=hashTypeId',
-      $filter->getQueryString(Factory::getUserFactory())
+        'hashlistId=hashTypeId',
+        $filter->getQueryString(Factory::getUserFactory())
     );
   }
-  
+
   /** Verify overrideFactory with table prefix uses the override's table name. */
   public function testOverrideFactoryWithTable(): void {
     $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, '=', Factory::getHashlistFactory());
     $this->assertEquals(
-      'Hashlist.hashlistId=Hashlist.hashTypeId',
-      $filter->getQueryString(Factory::getUserFactory(), true)
+        'Hashlist.hashlistId=Hashlist.hashTypeId',
+        $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
-  
+
   /** Verify getHasValue returns false (comparison filters have no bound value). */
   public function testGetHasValueReturnsFalse(): void {
     $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, '=');
     $this->assertFalse($filter->getHasValue());
   }
-  
+
   /**
    * Create 3 hash types and filter where isSalted = isSlowHash.
    * 2 out of 3 rows should match.
@@ -84,17 +84,17 @@ final class ComparisonFilterTest extends TestBase {
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht1' . $testId, 5, 5));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht2' . $testId, 5, 10));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht3' . $testId, 0, 0));
-    
+
     $lF = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);
     $cF = new ComparisonFilter(HashType::IS_SALTED, HashType::IS_SLOW_HASH, '=');
     $result = Factory::getHashTypeFactory()->filter([Factory::FILTER => [$lF, $cF]]);
-    
+
     $this->assertCount(2, $result);
     foreach ($result as $ht) {
       $this->assertEquals($ht->getIsSalted(), $ht->getIsSlowHash());
     }
   }
-  
+
   /**
    * Create 3 hash types and filter where isSalted != isSlowHash.
    * Only 1 row (5 vs 10) should match.
@@ -106,17 +106,17 @@ final class ComparisonFilterTest extends TestBase {
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht1' . $testId, 5, 5));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht2' . $testId, 5, 10));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht3' . $testId, 0, 0));
-    
+
     $lF = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);
     $cF = new ComparisonFilter(HashType::IS_SALTED, HashType::IS_SLOW_HASH, '!=');
     $result = Factory::getHashTypeFactory()->filter([Factory::FILTER => [$lF, $cF]]);
-    
+
     $this->assertCount(1, $result);
     foreach ($result as $ht) {
       $this->assertNotEquals($ht->getIsSalted(), $ht->getIsSlowHash());
     }
   }
-  
+
   /**
    * Create 3 hash types and filter where isSalted > isSlowHash.
    * 2 rows (3>1, 10>0) should match.
@@ -128,17 +128,17 @@ final class ComparisonFilterTest extends TestBase {
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht1' . $testId, 3, 1));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht2' . $testId, 0, 5));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht3' . $testId, 10, 0));
-    
+
     $lF = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);
     $cF = new ComparisonFilter(HashType::IS_SALTED, HashType::IS_SLOW_HASH, '>');
     $result = Factory::getHashTypeFactory()->filter([Factory::FILTER => [$lF, $cF]]);
-    
+
     $this->assertCount(2, $result);
     foreach ($result as $ht) {
       $this->assertGreaterThan($ht->getIsSlowHash(), $ht->getIsSalted());
     }
   }
-  
+
   /**
    * Create 3 hash types and filter where isSalted < isSlowHash.
    * 2 rows (1<3, 0<10) should match.
@@ -150,17 +150,17 @@ final class ComparisonFilterTest extends TestBase {
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht1' . $testId, 1, 3));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht2' . $testId, 5, 0));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht3' . $testId, 0, 10));
-    
+
     $lF = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);
     $cF = new ComparisonFilter(HashType::IS_SALTED, HashType::IS_SLOW_HASH, '<');
     $result = Factory::getHashTypeFactory()->filter([Factory::FILTER => [$lF, $cF]]);
-    
+
     $this->assertCount(2, $result);
     foreach ($result as $ht) {
       $this->assertLessThan($ht->getIsSlowHash(), $ht->getIsSalted());
     }
   }
-  
+
   /**
    * Create 2 hash types where isSalted != isSlowHash and filter with '='.
    * No rows should match.
@@ -171,14 +171,14 @@ final class ComparisonFilterTest extends TestBase {
     $testId = uniqid();
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht1' . $testId, 1, 3));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht2' . $testId, 5, 10));
-    
+
     $lF = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);
     $cF = new ComparisonFilter(HashType::IS_SALTED, HashType::IS_SLOW_HASH, '=');
     $result = Factory::getHashTypeFactory()->filter([Factory::FILTER => [$lF, $cF]]);
-    
+
     $this->assertCount(0, $result);
   }
-  
+
   /**
    * Use columnFilter with ComparisonFilter (isSalted > isSlowHash).
    * Only IDs of the 2 matching rows should be returned.
@@ -190,11 +190,11 @@ final class ComparisonFilterTest extends TestBase {
     $ht1 = $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht1' . $testId, 50, 0));
     $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht2' . $testId, 0, 50));
     $ht3 = $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht3' . $testId, 50, 0));
-    
+
     $lF = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);
     $cF = new ComparisonFilter(HashType::IS_SALTED, HashType::IS_SLOW_HASH, '>');
     $ids = Factory::getHashTypeFactory()->columnFilter([Factory::FILTER => [$lF, $cF]], HashType::HASH_TYPE_ID);
-    
+
     $this->assertCount(2, $ids);
     $this->assertEqualsCanonicalizing([$ht1->getId(), $ht3->getId()], $ids);
   }

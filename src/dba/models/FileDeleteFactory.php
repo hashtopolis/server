@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<FileDelete>
  */
 class FileDeleteFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "FileDelete";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "FileDelete";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "FileDelete";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return FileDelete
    */
-  function getNullObject(): FileDelete {
+  public function getNullObject(): FileDelete {
     return new FileDelete(-1, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return FileDelete
    */
-  function createObjectFromDict(array $dict): FileDelete {
+  public function createObjectFromDict(array $dict): FileDelete {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

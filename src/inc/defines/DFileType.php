@@ -3,8 +3,8 @@
 namespace Hashtopolis\inc\defines;
 
 class DFileType {
-  const TEMPORARY = 100;
-  const WORDLIST  = 0;
-  const RULE      = 1;
-  const OTHER     = 2;
+  public const TEMPORARY = 100;
+  public const WORDLIST  = 0;
+  public const RULE      = 1;
+  public const OTHER     = 2;
 }

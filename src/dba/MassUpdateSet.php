@@ -5,21 +5,21 @@ namespace Hashtopolis\dba;
 class MassUpdateSet {
   private mixed $matchValue;
   private mixed $updateValue;
-  
-  function __construct(mixed $matchValue, mixed $updateValue) {
+
+  public function __construct(mixed $matchValue, mixed $updateValue) {
     $this->matchValue = $matchValue;
     $this->updateValue = $updateValue;
   }
-  
-  function getMatchValue(): mixed {
+
+  public function getMatchValue(): mixed {
     return $this->matchValue;
   }
-  
-  function getUpdateValue(): mixed {
+
+  public function getUpdateValue(): mixed {
     return $this->updateValue;
   }
-  
-  function getMassQuery($key): string {
+
+  public function getMassQuery($key): string {
     return "WHEN " . $key . " = ? THEN ? ";
   }
 }

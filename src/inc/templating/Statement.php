@@ -11,13 +11,13 @@ class Statement {
    */
   private $content; //array of statements or string
   private $setting; //settings for statement
-  
+
   public function __construct($type, $content, $setting) {
     $this->content = $content;
     $this->setting = $setting;
     $this->statementType = $type;
   }
-  
+
   /**
    * current hack and easy way to make sure we have everything we need, we just include all. As it's legacy code it will
    * be removed on refactoring to get rid of any eval code.
@@ -156,16 +156,16 @@ class Statement {
     'Hashtopolis\\inc\\UI',
     'Hashtopolis\\inc\\Util',
   ];
-  
+
   private static array $namespaces = [
     'Hashtopolis\\inc',
     'Hashtopolis\\inc\\defines',
     'Hashtopolis\\inc\\utils',
   ];
-  
+
   public function render($objects) {
     global $LANG;
-    
+
     $output = "";
     switch ($this->statementType) {
       case 'IF': //setting -> array(condition, else position)
@@ -187,7 +187,7 @@ class Statement {
             }
           }
         }
-        break;
+          break;
       case 'FOR': //setting -> array(varname, start, end)
         $start = $this->renderContent($this->setting[1], $objects);
         $end = $this->renderContent($this->setting[2], $objects);
@@ -198,7 +198,7 @@ class Statement {
           }
         }
         unset($objects[$this->setting[0]]);
-        break;
+          break;
       case 'FOREACH': //setting -> array(varname, arr [, counter])
         $arr = $this->renderContent($this->setting[1], $objects);
         $counter = 0;
@@ -215,17 +215,17 @@ class Statement {
         if (isset($this->setting[2])) {
           unset($objects[$this->setting[2]]);
         }
-        break;
+          break;
       case 'CONTENT': //setting -> nothing
         $output .= $LANG->render($this->renderContent($this->content, $objects));
-        break;
+          break;
       default:
         UI::printFatalError("Unknown Statement '" . $this->statementType . "'!");
-        break;
+          break;
     }
     return $output;
   }
-  
+
   private function renderContent($content, $objects, $inner = false) {
     $pos = 0;
     $output = "";
@@ -253,7 +253,7 @@ class Statement {
     }
     return $output;
   }
-  
+
   private function renderVariable($content, $objects, $inner = false) {
     $opencount = 1;
     $pos = 2;
@@ -266,15 +266,15 @@ class Statement {
       if ($nextOpen === false && $nextClose === false) {
         UI::printFatalError("Syntax error when parsing variable $content!");
       }
-      else if ($nextOpen === false) {
+      elseif ($nextOpen === false) {
         $opencount--;
         $pos = $nextClose + 2;
       }
-      else if ($nextClose === false) {
+      elseif ($nextClose === false) {
         $opencount++;
         $pos = $nextOpen + 2;
       }
-      else if ($nextClose < $nextOpen) {
+      elseif ($nextClose < $nextOpen) {
         $opencount--;
         $pos = $nextClose + 2;
       }
@@ -293,7 +293,7 @@ class Statement {
     }
     return array($output, $pos);
   }
-  
+
   // The functions getPrefix() and isCallable() are needed as a workaround for the templating to work with the current
   // way of namespaces
   private static function getPrefix(): string {
@@ -303,22 +303,22 @@ class Statement {
     }
     return $statements;
   }
-  
+
   private static function isCallable(string $methodString) {
     // split into class and method parts
     if (!strpos($methodString, '::')) {
       return is_callable($methodString); // global methods
     }
     [$classPart, $method] = explode('::', $methodString, 2);
-    
+
     $makeFQ = fn($cls) => '\\' . trim($cls, '\\');
-    
+
     $fqClass = $makeFQ($classPart);
     $candidate = $fqClass . '::' . $method;
     if (is_callable($candidate)) {
       return true;
     }
-    
+
     foreach (Statement::$namespaces as $ns) {
       $fqClass = $makeFQ($ns . '\\' . $classPart);
       $candidate = $fqClass . '::' . $method;
@@ -326,11 +326,11 @@ class Statement {
         return true;
       }
     }
-    
+
     // nothing matched
     return false;
   }
-  
+
   private function evalResult($value, $objects, $inner) {
     $vals = explode(".", $value);
     $varname = $vals[0];
@@ -348,7 +348,7 @@ class Statement {
         return eval(Statement::getPrefix() . "return \$objects['$varname']$calls;");
       }
     }
-    else if (isset($objects[preg_replace('/\[.*\] /', "", $value)])) {
+    elseif (isset($objects[preg_replace('/\[.*\] /', "", $value)])) {
       //is a array (this case is not very good to use, it cannot be used with inner variables)
       $varname = substr($varname, 0, strpos($varname, "["));
       if ($inner) {
@@ -358,7 +358,7 @@ class Statement {
         return eval(Statement::getPrefix() . "return \$objects['$varname'][" . str_replace($varname . "[", "", str_replace("] ", "", $value)) . "];");
       }
     }
-    else if (Statement::isCallable(preg_replace('/\(.*\)/', "", $value))) {
+    elseif (Statement::isCallable(preg_replace('/\(.*\)/', "", $value))) {
       //is a static function call
       if ($inner) {
         return "$value";
@@ -367,7 +367,7 @@ class Statement {
         return eval(Statement::getPrefix() . "return $value;");
       }
     }
-    else if (strpos($value, '$') === 0) {
+    elseif (strpos($value, '$') === 0) {
       // is a constant
       if ($inner) {
         return substr($value, 1);

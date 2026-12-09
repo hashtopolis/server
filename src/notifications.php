@@ -78,19 +78,19 @@ foreach ($notifications as $notification) {
       case DNotificationObjectType::TASK:
         $task = Factory::getTaskFactory()->get($notification->getObjectId());
         $appliedTo = "<a href='tasks.php?id=" . $task->getId() . "'>Task: " . $task->getTaskName() . " (" . $task->getId() . ")</a>";
-        break;
+          break;
       case DNotificationObjectType::HASHLIST:
         $hashlist = Factory::getHashlistFactory()->get($notification->getObjectId());
         $appliedTo = "<a href='hashlists.php?id=" . $hashlist->getId() . "'>Hashlist: " . $hashlist->getHashlistName() . " (" . $hashlist->getId() . ")</a>";
-        break;
+          break;
       case DNotificationObjectType::USER:
         $user = Factory::getUserFactory()->get($notification->getObjectId());
         $appliedTo = "User: " . $user->getUsername() . "(" . $user->getId() . ")";
-        break;
+          break;
       case DNotificationObjectType::AGENT:
         $agent = Factory::getAgentFactory()->get($notification->getObjectId());
         $appliedTo = "<a href='agents.php?id=" . $agent->getId() . "'>Agent: " . $agent->getAgentName() . " (" . $agent->getId() . ")</a>";
-        break;
+          break;
     }
   }
   $allApplies->addValue($notification->getId(), $appliedTo);
@@ -127,7 +127,3 @@ if (AccessControl::getInstance()->hasPermission(DAccessControl::USER_CONFIG_ACCE
 }
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

@@ -9,8 +9,8 @@ class PQueryUpdateInformation extends PQuery {
     }
     return true;
   }
-  
-  const DEVICES          = "devices";
-  const UID              = "uid";
-  const OPERATING_SYSTEM = "os";
+
+  public const DEVICES          = "devices";
+  public const UID              = "uid";
+  public const OPERATING_SYSTEM = "os";
 }

@@ -18,25 +18,25 @@ class UserAPIUser extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionUser::LIST_USERS:
           $this->listUsers($QUERY);
-          break;
+            break;
         case USectionUser::GET_USER:
           $this->getUser($QUERY);
-          break;
+            break;
         case USectionUser::CREATE_USER:
           $this->createUser($QUERY);
-          break;
+            break;
         case USectionUser::DISABLE_USER:
           $this->disableUser($QUERY);
-          break;
+            break;
         case USectionUser::ENABLE_USER:
           $this->enableUser($QUERY);
-          break;
+            break;
         case USectionUser::SET_USER_PASSWORD:
           $this->setUserPassword($QUERY);
-          break;
+            break;
         case USectionUser::SET_USER_RIGHT_GROUP:
           $this->setRightGroup($QUERY);
-          break;
+            break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }
@@ -45,7 +45,7 @@ class UserAPIUser extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -57,7 +57,7 @@ class UserAPIUser extends UserAPIBasic {
     UserUtils::setRights($QUERY[UQueryUser::USER_ID], $QUERY[UQueryUser::USER_RIGHT_GROUP_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -69,7 +69,7 @@ class UserAPIUser extends UserAPIBasic {
     UserUtils::setPassword($QUERY[UQueryUser::USER_ID], $QUERY[UQueryUser::USER_PASSWORD], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -81,7 +81,7 @@ class UserAPIUser extends UserAPIBasic {
     UserUtils::enableUser($QUERY[UQueryUser::USER_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -93,7 +93,7 @@ class UserAPIUser extends UserAPIBasic {
     UserUtils::disableUser($QUERY[UQueryUser::USER_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -110,14 +110,14 @@ class UserAPIUser extends UserAPIBasic {
       }
     }
     UserUtils::createUser(
-      $QUERY[UQueryUser::USER_USERNAME],
-      $QUERY[UQueryUser::USER_EMAIL],
-      $QUERY[UQueryUser::RIGHT_GROUP_ID],
-      $this->user
+        $QUERY[UQueryUser::USER_USERNAME],
+        $QUERY[UQueryUser::USER_EMAIL],
+        $QUERY[UQueryUser::RIGHT_GROUP_ID],
+        $this->user
     );
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -142,7 +142,7 @@ class UserAPIUser extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

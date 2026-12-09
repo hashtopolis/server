@@ -22,16 +22,16 @@ class UserAPISuperhashlist extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionSuperhashlist::LIST_SUPERHASHLISTS:
           $this->listSuperhashlists($QUERY);
-          break;
+            break;
         case USectionSuperhashlist::GET_SUPERHASHLIST:
           $this->getSuperhashlist($QUERY);
-          break;
+            break;
         case USectionSuperhashlist::CREATE_SUPERHASHLIST:
           $this->createSuperhashlist($QUERY);
-          break;
+            break;
         case USectionSuperhashlist::DELETE_SUPERHASHLIST:
           $this->deleteSuperhashlist($QUERY);
-          break;
+            break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }
@@ -40,7 +40,7 @@ class UserAPISuperhashlist extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -56,7 +56,7 @@ class UserAPISuperhashlist extends UserAPIBasic {
     HashlistUtils::delete($hashlist->getId(), $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -68,7 +68,7 @@ class UserAPISuperhashlist extends UserAPIBasic {
     HashlistUtils::createSuperhashlist($QUERY[UQuerySuperhashlist::SUPERHASHLIST_HASHLISTS], $QUERY[UQuerySuperhashlist::SUPERHASHLIST_NAME], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -81,7 +81,7 @@ class UserAPISuperhashlist extends UserAPIBasic {
     if ($hashlist->getFormat() != DHashlistFormat::SUPERHASHLIST) {
       throw new HTException("This is not a superhashlist!");
     }
-    else if (!AccessUtils::userCanAccessHashlists($hashlist, $this->user)) {
+    elseif (!AccessUtils::userCanAccessHashlists($hashlist, $this->user)) {
       throw new HTException("No access to this hashlist!");
     }
     $hashlists = Util::arrayOfIds(Util::checkSuperHashlist($hashlist));
@@ -104,7 +104,7 @@ class UserAPISuperhashlist extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

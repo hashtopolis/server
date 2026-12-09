@@ -46,7 +46,9 @@ class SpecSanitizer {
     // Phase 3: Walk operations for fixes
     foreach ($spec['paths'] as $path => &$pathItem) {
       foreach ($pathItem as $method => &$operation) {
-        if (!is_array($operation)) continue;
+        if (!is_array($operation)) {
+          continue;
+        }
 
         // Fix: Security requirement - bearerAuth should have empty scopes array for HTTP bearer
         if (isset($operation['security'])) {
@@ -86,14 +88,16 @@ class SpecSanitizer {
         // Fix: Walk response content
         if (isset($operation['responses'])) {
           foreach ($operation['responses'] as &$responseObj) {
-            if (!is_array($responseObj) || !isset($responseObj['content'])) continue;
+            if (!is_array($responseObj) || !isset($responseObj['content'])) {
+              continue;
+            }
             foreach ($responseObj['content'] as $mediaType => &$mediaObj) {
               // Fix: Empty media type object
               if (is_array($mediaObj) && empty($mediaObj)) {
                 $mediaObj = ["schema" => ["type" => "object"]];
               }
-              // Fix: Missing schema wrapper (has 'type' but no 'schema')
               elseif (is_array($mediaObj) && isset($mediaObj['type']) && !isset($mediaObj['schema'])) {
+                // Fix: Missing schema wrapper (has 'type' but no 'schema')
                 $mediaObj = ["schema" => $mediaObj];
               }
             }
@@ -114,7 +118,7 @@ class SpecSanitizer {
 
         // Fix: Clean backslash-prefixed tag names
         if (isset($operation['tags'])) {
-          $operation['tags'] = array_map(function($tag) {
+          $operation['tags'] = array_map(function ($tag) {
             return str_contains($tag, '\\') ? substr($tag, strrpos($tag, '\\') + 1) : $tag;
           }, $operation['tags']);
         }
@@ -122,7 +126,8 @@ class SpecSanitizer {
         if (!isset($operation['tags']) || empty($operation['tags'])) {
           if (str_starts_with($path, '/api/v2/helper/')) {
             $operation['tags'] = ['Helpers'];
-          } elseif (str_starts_with($path, '/api/v2/auth/')) {
+          }
+          elseif (str_starts_with($path, '/api/v2/auth/')) {
             $operation['tags'] = ['Authentication'];
           }
         }
@@ -162,7 +167,7 @@ class SpecSanitizer {
           $hasId = str_contains($path, '{id}');
           $isRelation = str_contains($path, '/relationships/');
           $isCount = str_ends_with($path, '/count');
-          $summary = match($method) {
+          $summary = match ($method) {
             'get' => $isCount ? "Count $tag" : ($hasId ? "Get $tag" : "List $tag"),
             'post' => $isRelation ? "Add $tag relationship" : "Create $tag",
             'patch' => "Update $tag",
@@ -178,10 +183,13 @@ class SpecSanitizer {
           $stripped = preg_replace('#^/api/v2/(ui|helper|auth)/#', '', $path);
           $parts = [];
           foreach (explode('/', $stripped) as $seg) {
-            if ($seg === '') continue;
+            if ($seg === '') {
+              continue;
+            }
             if (str_starts_with($seg, '{')) {
               $parts[] = 'By' . ucfirst(trim($seg, '{}'));
-            } else {
+            }
+            else {
               $parts[] = ucfirst($seg);
             }
           }
@@ -226,7 +234,9 @@ class SpecSanitizer {
     foreach ($spec['paths'] as $path => $pathItem) {
       foreach ($pathItem as $method => $op) {
         if (is_array($op) && isset($op['tags'])) {
-          foreach ($op['tags'] as $tag) { $tagOperations[$tag][$path][] = (string)$method; }
+          foreach ($op['tags'] as $tag) {
+            $tagOperations[$tag][$path][] = (string)$method;
+          }
         }
       }
     }
@@ -292,12 +302,17 @@ class SpecSanitizer {
   }
 
   private function collectSchemaRefs(mixed $data, array &$refs): void {
-    if (!is_array($data) && !is_object($data)) return;
-    if (is_object($data)) $data = (array)$data;
+    if (!is_array($data) && !is_object($data)) {
+      return;
+    }
+    if (is_object($data)) {
+      $data = (array)$data;
+    }
     foreach ($data as $key => $value) {
       if ($key === '$ref' && is_string($value) && str_starts_with($value, '#/components/schemas/')) {
         $refs[substr($value, strlen('#/components/schemas/'))] = true;
-      } elseif (is_array($value) || is_object($value)) {
+      }
+      elseif (is_array($value) || is_object($value)) {
         $this->collectSchemaRefs($value, $refs);
       }
     }
@@ -341,7 +356,8 @@ class SpecSanitizer {
               $merged = array_merge($merged, $item['properties']);
             }
             $value = $merged;
-          } else {
+          }
+          else {
             // Non-mergeable indexed array -> force to object
             $value = (object)$value;
             continue;
@@ -351,7 +367,8 @@ class SpecSanitizer {
 
       if (is_array($value)) {
         $value = $this->recursiveFixValues($value, $renameMap);
-      } else {
+      }
+      else {
         // Fix: $ref renaming (update references to renamed schemas)
         if ($key === '$ref' && is_string($value) && str_starts_with($value, '#/components/schemas/')) {
           $schemaName = substr($value, strlen('#/components/schemas/'));

@@ -3,9 +3,9 @@
 namespace Hashtopolis\inc\agent;
 
 class PResponseGetFile extends PResponse {
-  const FILENAME  = "filename";
-  const EXTENSION = "extension";
-  const URL       = "url";
-  const FILESIZE  = "filesize";
-  const CHECKSUM  = "checksum";
+  public const FILENAME  = "filename";
+  public const EXTENSION = "extension";
+  public const URL       = "url";
+  public const FILESIZE  = "filesize";
+  public const CHECKSUM  = "checksum";
 }

@@ -15,7 +15,6 @@ require_once(dirname(__FILE__) . '/../TestBase.php');
  * produced for unknown/missing actions (INV) and per-action errors.
  */
 final class AgentErrorHandlerTest extends TestCase {
-
   /**
    * invResponse() returns a 200 PSR-7 response (the agent API always uses HTTP 200).
    */

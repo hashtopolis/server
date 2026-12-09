@@ -24,10 +24,10 @@ class ApiUtils {
     if ($group == null) {
       throw new HTException("Invalid API group!");
     }
-    else if ($group->getPermissions() == 'ALL') {
+    elseif ($group->getPermissions() == 'ALL') {
       throw new HTException("Administrator group cannot be changed!");
     }
-    
+
     $newArr = json_decode($group->getPermissions(), true);
     $section = UApi::getSection($sectionName);
     $constants = $section->getConstants();
@@ -47,7 +47,7 @@ class ApiUtils {
     }
     Factory::getApiGroupFactory()->set($group, ApiGroup::PERMISSIONS, json_encode($newArr));
   }
-  
+
   /**
    * @param int $keyId
    * @param int $userId
@@ -64,25 +64,24 @@ class ApiUtils {
     if ($key == null) {
       throw new HTException("Invalid API key!");
     }
-    else if ($user == null) {
+    elseif ($user == null) {
       throw new HTException("Invalid user selected!");
     }
-    else if ($group == null) {
+    elseif ($group == null) {
       throw new HTException("Invalid API group selected!");
     }
-    else if (($key->getUserId() != $userId)) {
+    elseif (($key->getUserId() != $userId)) {
       throw new HTException("Can't change key owner!");
     }
-    
+
     Factory::getApiKeyFactory()->mset($key, [
         ApiKey::USER_ID => $user->getId(),
         ApiKey::API_GROUP_ID => $group->getId(),
         ApiKey::START_VALID => strtotime($startValid),
         ApiKey::END_VALID => strtotime($endValid)
-      ]
-    );
+      ]);
   }
-  
+
   /**
    * @param int $userId
    * @param int $groupId
@@ -95,21 +94,21 @@ class ApiUtils {
     if ($user == null) {
       throw new HTException("Invalid user ID!");
     }
-    else if ($group == null) {
+    elseif ($group == null) {
       throw new HTException("Invalid API group ID!");
     }
-    
+
     do {
       // generate a unique key
       $accessKey = Util::randomString(30);
       $qF = new QueryFilter(ApiKey::ACCESS_KEY, $accessKey, "=");
       $count = Factory::getApiKeyFactory()->countFilter([Factory::FILTER => $qF]);
     } while ($count > 0);
-    
+
     $key = new ApiKey(null, time(), time() + 3600 * 24 * 30, $accessKey, 0, $user->getId(), $group->getId());
     Factory::getApiKeyFactory()->save($key);
   }
-  
+
   /**
    * @param int $keyId
    * @throws HTException
@@ -122,7 +121,7 @@ class ApiUtils {
     }
     Factory::getApiKeyFactory()->delete($key);
   }
-  
+
   /**
    * @param string $name
    * @throws Exception
@@ -132,7 +131,7 @@ class ApiUtils {
     $group = new ApiGroup(null, '{}', $name);
     Factory::getApiGroupFactory()->save($group);
   }
-  
+
   /**
    * @param int $groupId
    * @throws HTException

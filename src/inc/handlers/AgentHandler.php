@@ -13,19 +13,19 @@ use Hashtopolis\inc\UI;
 
 class AgentHandler implements Handler {
   private $agent;
-  
+
   public function __construct($agentId = null) {
     if ($agentId == null) {
       $this->agent = null;
       return;
     }
-    
+
     $this->agent = Factory::getAgentFactory()->get($agentId);
     if ($this->agent == null) {
       UI::printError("FATAL", "Agent with ID $agentId not found!");
     }
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {
@@ -35,80 +35,80 @@ class AgentHandler implements Handler {
             AccessControl::getInstance()->checkPermission(DAgentAction::CLEAR_ERRORS_PERM);
           }
           AgentUtils::clearErrors($_POST['agentId'], Login::getInstance()->getUser());
-          break;
+            break;
         case DAgentAction::RENAME_AGENT:
           $agent = Factory::getAgentFactory()->get($_POST['agentId']);
           if ($agent == null || Login::getInstance()->getUserID() != $agent->getUserId()) {
             AccessControl::getInstance()->checkPermission(DAgentAction::RENAME_AGENT_PERM);
           }
           AgentUtils::rename($_POST['agentId'], $_POST['name'], Login::getInstance()->getUser());
-          break;
+            break;
         case DAgentAction::SET_OWNER:
           AccessControl::getInstance()->checkPermission(DAgentAction::SET_OWNER_PERM);
           AgentUtils::changeOwner($_POST['agentId'], $_POST['owner'], Login::getInstance()->getUser());
-          break;
+            break;
         case DAgentAction::SET_TRUSTED:
           AccessControl::getInstance()->checkPermission(DAgentAction::SET_TRUSTED_PERM);
           AgentUtils::setTrusted($_POST['agentId'], $_POST["trusted"], Login::getInstance()->getUser());
-          break;
+            break;
         case DAgentAction::SET_IGNORE:
           $agent = Factory::getAgentFactory()->get($_POST['agentId']);
           if ($agent == null || Login::getInstance()->getUserID() != $agent->getUserId()) {
             AccessControl::getInstance()->checkPermission(DAgentAction::SET_IGNORE_PERM);
           }
           AgentUtils::changeIgnoreErrors($_POST['agentId'], $_POST['ignore'], Login::getInstance()->getUser());
-          break;
+            break;
         case DAgentAction::SET_PARAMETERS:
           $agent = Factory::getAgentFactory()->get($_POST['agentId']);
           if ($agent == null || Login::getInstance()->getUserID() != $agent->getUserId()) {
             AccessControl::getInstance()->checkPermission(DAgentAction::SET_PARAMETERS_PERM);
           }
           AgentUtils::changeCmdParameters($_POST['agentId'], $_POST["cmdpars"], Login::getInstance()->getUser());
-          break;
+            break;
         case DAgentAction::SET_ACTIVE:
           $agent = Factory::getAgentFactory()->get($_POST['agentId']);
           if ($agent == null || Login::getInstance()->getUserID() != $agent->getUserId()) {
             AccessControl::getInstance()->checkPermission(DAgentAction::SET_ACTIVE_PERM);
           }
           AgentUtils::setActive($_POST['agentId'], false, Login::getInstance()->getUser(), true);
-          break;
+            break;
         case DAgentAction::DELETE_AGENT:
           AccessControl::getInstance()->checkPermission(DAgentAction::DELETE_AGENT_PERM);
           AgentUtils::delete($_POST['agentId'], Login::getInstance()->getUser());
-          break;
+            break;
         case DAgentAction::ASSIGN_AGENT:
           AccessControl::getInstance()->checkPermission(DAgentAction::ASSIGN_AGENT_PERM);
           AgentUtils::assign(intval($_POST['agentId']), intval($_POST['task']), Login::getInstance()->getUser());
-          break;
+            break;
         case DAgentAction::CREATE_VOUCHER:
           AccessControl::getInstance()->checkPermission(DAgentAction::CREATE_VOUCHER_PERM);
           AgentUtils::createVoucher($_POST["newvoucher"]);
-          break;
+            break;
         case DAgentAction::DELETE_VOUCHER:
           AccessControl::getInstance()->checkPermission(DAgentAction::DELETE_VOUCHER_PERM);
           AgentUtils::deleteVoucher($_POST['voucher']);
-          break;
+            break;
         case DAgentAction::DOWNLOAD_AGENT:
           AccessControl::getInstance()->checkPermission(DAgentAction::DOWNLOAD_AGENT_PERM);
           $this->downloadAgent($_POST['binary']);
-          break;
+            break;
         case DAgentAction::SET_CPU:
           $agent = Factory::getAgentFactory()->get($_POST['agentId']);
           if ($agent == null || Login::getInstance()->getUserID() != $agent->getUserId()) {
             AccessControl::getInstance()->checkPermission(DAgentAction::SET_CPU_PERM);
           }
           AgentUtils::setAgentCpu($_POST['agentId'], $_POST['cpuOnly'], Login::getInstance()->getUser());
-          break;
+            break;
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-          break;
+            break;
       }
     }
     catch (Throwable $e) {
       UI::addMessage(UI::ERROR, $e->getMessage());
     }
   }
-  
+
   /**
    * @param int $binaryId
    * @throws HTException

@@ -34,7 +34,7 @@ class PeriodicJobScheduler {
   private const LAST_RUN_PREFIX = "periodic_";
   /** StoredValue::STORED_VALUE_ID is a varchar(50) on MySQL, while it is a text on PostgreSQL */
   private const MAX_KEY_LENGTH = 50;
-  
+
   /**
    * Enqueues one job for every registered periodic job type whose interval has elapsed.
    * Nothing is executed here, BackgroundJobRunner::run() picks the jobs up afterwards.
@@ -64,7 +64,7 @@ class PeriodicJobScheduler {
       LockUtils::release(Lock::PERIODIC_JOBS);
     }
   }
-  
+
   /**
    * @throws Exception
    * @throws HTException
@@ -85,7 +85,7 @@ class PeriodicJobScheduler {
     // enqueued without a user, as it is triggered by the server and not by anyone
     BackgroundJobUtils::enqueue($jobType);
   }
-  
+
   /**
    * @throws Exception
    */
@@ -94,7 +94,7 @@ class PeriodicJobScheduler {
     $qF2 = new ContainFilter(BackgroundJob::STATUS, [DBackgroundJobStatus::PENDING, DBackgroundJobStatus::RUNNING]);
     return Factory::getBackgroundJobFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true) !== null;
   }
-  
+
   /**
    * Retrieves the anchor of the given job type, creating it when the job type has never
    * been scheduled before. It then starts out at 0 so the job runs on the very first pass.
@@ -114,7 +114,7 @@ class PeriodicJobScheduler {
     }
     return $entry;
   }
-  
+
   /**
    * @return string key of the StoredValue row anchoring the schedule of this job type
    * @throws HTException

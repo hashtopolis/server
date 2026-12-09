@@ -28,27 +28,27 @@ final class SpecBuilderHelperApiTest extends TestCase {
     // Raw spec keys helper components by FQCN; the sanitizer renames them.
     // A helper takes a flat body, so its request body stays application/json.
     $this->assertSame(
-      ['$ref' => '#/components/schemas/' . AbortChunkHelperAPI::class],
-      $post['requestBody']['content']['application/json']['schema']
+        ['$ref' => '#/components/schemas/' . AbortChunkHelperAPI::class],
+        $post['requestBody']['content']['application/json']['schema']
     );
     $this->assertSame(
-      ['$ref' => '#/components/schemas/' . AbortChunkHelperAPI::class . 'Response'],
-      $post['responses']['200']['content']['application/vnd.api+json']['schema']
+        ['$ref' => '#/components/schemas/' . AbortChunkHelperAPI::class . 'Response'],
+        $post['responses']['200']['content']['application/vnd.api+json']['schema']
     );
 
     // getMetaResponse puts the sample map under meta and leaves data empty
     $responseSchema = $spec['components']['schemas'][AbortChunkHelperAPI::class . 'Response'];
     $this->assertSame(['jsonapi', 'meta', 'data'], $responseSchema['required']);
     $this->assertSame(
-      ['Abort' => ['type' => 'string', 'default' => 'Success']],
-      $responseSchema['properties']['meta']['properties']
+        ['Abort' => ['type' => 'string', 'default' => 'Success']],
+        $responseSchema['properties']['meta']['properties']
     );
     $this->assertSame(0, $responseSchema['properties']['data']['maxItems']);
 
     // Errors are RFC 7807 problem documents
     $this->assertSame(
-      ['$ref' => '#/components/schemas/ErrorResponse'],
-      $post['responses']['403']['content']['application/problem+json']['schema']
+        ['$ref' => '#/components/schemas/ErrorResponse'],
+        $post['responses']['403']['content']['application/problem+json']['schema']
     );
   }
 
@@ -62,8 +62,8 @@ final class SpecBuilderHelperApiTest extends TestCase {
     $this->assertStringStartsWith('Returns a map of date -> crack count', $get['description']);
     $this->assertSame([], $get['parameters']);
     $this->assertSame(
-      ['$ref' => '#/components/schemas/' . GetCracksPerDayHelperAPI::class . 'Response'],
-      $get['responses']['200']['content']['application/vnd.api+json']['schema']
+        ['$ref' => '#/components/schemas/' . GetCracksPerDayHelperAPI::class . 'Response'],
+        $get['responses']['200']['content']['application/vnd.api+json']['schema']
     );
 
     $responseSchema = $spec['components']['schemas'][GetCracksPerDayHelperAPI::class . 'Response'];
@@ -80,16 +80,16 @@ final class SpecBuilderHelperApiTest extends TestCase {
 
     $get = $spec['paths']['/api/v2/helper/getBestTasksAgent']['get'];
     $this->assertSame(
-      ['$ref' => '#/components/schemas/' . GetBestTasksAgent::class . 'Response'],
-      $get['responses']['200']['content']['application/vnd.api+json']['schema']
+        ['$ref' => '#/components/schemas/' . GetBestTasksAgent::class . 'Response'],
+        $get['responses']['200']['content']['application/vnd.api+json']['schema']
     );
 
     $responseSchema = $spec['components']['schemas'][GetBestTasksAgent::class . 'Response'];
     $this->assertSame(['jsonapi', 'data'], $responseSchema['required']);
     $this->assertSame('array', $responseSchema['properties']['data']['type']);
     $this->assertSame(
-      ['$ref' => '#/components/schemas/TaskResourceObject'],
-      $responseSchema['properties']['data']['items']
+        ['$ref' => '#/components/schemas/TaskResourceObject'],
+        $responseSchema['properties']['data']['items']
     );
   }
 }

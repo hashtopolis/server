@@ -48,16 +48,16 @@ class FileUtils {
       if ($singleFile->getFileType() == DFileType::RULE) {
         $rules[] = $set;
       }
-      else if ($singleFile->getFileType() == DFileType::WORDLIST) {
+      elseif ($singleFile->getFileType() == DFileType::WORDLIST) {
         $wordlists[] = $set;
       }
-      else if ($singleFile->getFileType() == DFileType::OTHER) {
+      elseif ($singleFile->getFileType() == DFileType::OTHER) {
         $other[] = $set;
       }
     }
     return [$rules, $wordlists, $other];
   }
-  
+
   /**
    * @param int $fileId
    * @param int $fileType
@@ -72,7 +72,7 @@ class FileUtils {
     }
     Factory::getFileFactory()->set($file, File::FILE_TYPE, $fileType);
   }
-  
+
   /**
    * @param User $user
    * @return File[]
@@ -80,13 +80,13 @@ class FileUtils {
    */
   public static function getFiles(User $user): array {
     $accessGroupIds = Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($user));
-    
+
     $oF = new OrderFilter(File::FILE_ID, "ASC");
     $qF1 = new ContainFilter(File::ACCESS_GROUP_ID, $accessGroupIds);
     $qF2 = new QueryFilter(File::FILE_TYPE, DFileType::TEMPORARY, "<>");
     return Factory::getFileFactory()->filter([Factory::ORDER => $oF, Factory::FILTER => [$qF1, $qF2]]);
   }
-  
+
   /**
    * @param int $fileId
    * @param User $user
@@ -95,7 +95,7 @@ class FileUtils {
    */
   public static function delete(int $fileId, User $user): void {
     $file = FileUtils::getFile($fileId, $user);
-    
+
     $qF = new QueryFilter(FileTask::FILE_ID, $file->getId(), "=");
     $tasks = Factory::getFileTaskFactory()->filter([Factory::FILTER => $qF]);
     $qF = new QueryFilter(FilePretask::FILE_ID, $file->getId(), "=");
@@ -103,10 +103,10 @@ class FileUtils {
     if (sizeof($tasks) > 0) {
       throw new HTException("This file is currently used in a task!");
     }
-    else if (sizeof($pretasks) > 0) {
+    elseif (sizeof($pretasks) > 0) {
       throw new HTException("This file is currently used in a preconfigured task!");
     }
-    
+
     FileDownloadUtils::removeFile($file->getId());
     FileChecksumUtils::removePendingJobs($file->getId());
     $fileDelete = new FileDelete(null, $file->getFilename(), time());
@@ -114,7 +114,7 @@ class FileUtils {
     Factory::getFileFactory()->delete($file);
     unlink(Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/" . $file->getFilename());
   }
-  
+
   /**
    * @param string $source
    * @param array|string $file
@@ -126,12 +126,12 @@ class FileUtils {
    */
   public static function add(string $source, array|string $file, array $post, string $view): int {
     $fileCount = 0;
-    
+
     $accessGroup = Factory::getAccessGroupFactory()->get($post['accessGroupId']);
     if ($accessGroup == null) {
       throw new HttpError("Invalid access group selected!");
     }
-    
+
     switch ($source) {
       case 'inline':
         $realname = str_replace(" ", "_", htmlentities(basename($post["filename"]), ENT_QUOTES, "UTF-8"));
@@ -152,7 +152,7 @@ class FileUtils {
         else {
           throw new HttpError("Failed to copy file $realname to the right place! " . $resp[1]);
         }
-        break;
+          break;
       case "upload":
         // from http upload
         $uploaded = $file["upfile"];
@@ -163,7 +163,7 @@ class FileUtils {
           if ($realname == "") {
             continue;
           }
-          
+
           $toMove = array_map(function ($upload) use ($i) {
             return $upload[$i];
           }, $uploaded);
@@ -185,7 +185,7 @@ class FileUtils {
             throw new HttpError("Failed to copy file $realname to the right place! " . $resp[1]);
           }
         }
-        break;
+          break;
       case "import":
         // from import dir
         $imports = $post["imfile"];
@@ -216,16 +216,16 @@ class FileUtils {
             throw new HttpError("Failed to copy file $realname to the right place! " . $resp[1]);
           }
         }
-        break;
+          break;
       case "url":
         // from url
         $realname = (isset($post["filename"])) ? $post["filename"] :
           str_replace(" ", "_", htmlentities(basename($post["url"]), ENT_QUOTES, "UTF-8"));
-        
+
         if (strlen($realname) == 0) {
           throw new HttpError("Empty URL/name provided!");
         }
-        else if ($realname[0] == '.') {
+        elseif ($realname[0] == '.') {
           $realname[0] = "_";
         }
         $tmpfile = Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/" . $realname;
@@ -245,11 +245,11 @@ class FileUtils {
         else {
           throw new HttpError("Failed to copy file $realname to the right place! " . $resp[1]);
         }
-        break;
+          break;
     }
     return $fileCount;
   }
-  
+
   /**
    * @param int $fileId
    * @param int $isSecret
@@ -262,7 +262,7 @@ class FileUtils {
     $file = FileUtils::getFile($fileId, $user);
     Factory::getFileFactory()->set($file, File::IS_SECRET, $isSecret);
   }
-  
+
   /**
    * @param int $fileId
    * @param string $filename
@@ -287,18 +287,18 @@ class FileUtils {
     if (sizeof($files) > 0) {
       throw new HTException("This filename is already used!");
     }
-    
+
     if ($accessGroupId > 0) {
       $accessGroup = AccessGroupUtils::getGroup($accessGroupId);
       $file = Factory::getFileFactory()->set($file, File::ACCESS_GROUP_ID, $accessGroup->getId());
     }
-    
+
     if ($file->getFilename() == $newName) {
       return; // no name change was applied
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
-    
+
     //check where the file is used and replace the filename in all the tasks
     $qF = new QueryFilter(FileTask::FILE_ID, $file->getId(), "=", Factory::getFileTaskFactory());
     $jF = new JoinFilter(Factory::getFileTaskFactory(), Task::TASK_ID, FileTask::TASK_ID);
@@ -307,7 +307,7 @@ class FileUtils {
       /** @var $task Task */
       Factory::getTaskFactory()->set($task, Task::ATTACK_CMD, str_replace($file->getFilename(), $newName, $task->getAttackCmd()));
     }
-    
+
     //check where the file is used and replace the filename in all the preconfigured tasks
     $qF = new QueryFilter(FilePretask::FILE_ID, $file->getId(), "=", Factory::getFilePretaskFactory());
     $jF = new JoinFilter(Factory::getFilePretaskFactory(), Pretask::PRETASK_ID, FilePretask::PRETASK_ID);
@@ -316,23 +316,23 @@ class FileUtils {
       /** @var $pretask Pretask */
       Factory::getPretaskFactory()->set($pretask, Pretask::ATTACK_CMD, str_replace($file->getFilename(), $newName, $pretask->getAttackCmd()));
     }
-    
+
     $success = rename(Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/" . $file->getFilename(), Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/" . $newName);
     if (!$success) {
       Factory::getAgentFactory()->getDB()->rollback();
       throw new HTException("Failed to rename file!");
     }
-    
+
     // check if there are old deletion requests with the same name
     $qF = new QueryFilter(FileDelete::FILENAME, $newName, "=");
     Factory::getFileDeleteFactory()->massDeletion([Factory::FILTER => $qF]);
-    
+
     // the checksum is deliberately kept: renaming moves the same bytes to a new name, so the stored
     // digest still describes the content clients download
     Factory::getFileFactory()->set($file, File::FILENAME, $newName);
     Factory::getAgentFactory()->getDB()->commit();
   }
-  
+
   /**
    * @param int $fileId
    * @param User $user
@@ -343,17 +343,17 @@ class FileUtils {
   public static function getFile(int $fileId, User $user): File {
     $accessGroups = AccessUtils::getAccessGroupsOfUser($user);
     $accessGroupIds = Util::arrayOfIds($accessGroups);
-    
+
     $file = Factory::getFileFactory()->get($fileId);
     if ($file == null) {
       throw new HTException("Invalid file ID!");
     }
-    else if (!in_array($file->getAccessGroupId(), $accessGroupIds)) {
+    elseif (!in_array($file->getAccessGroupId(), $accessGroupIds)) {
       throw new HTException("No access to this file!");
     }
     return $file;
   }
-  
+
   /**
    * @param int $fileId
    * @return int the recounted number of lines of the file
@@ -376,7 +376,7 @@ class FileUtils {
     else {
       $count = Util::fileLineCount($filePath);
     }
-    
+
     if ($count == -1) {
       throw new HTException("Could not determine line count.");
     }

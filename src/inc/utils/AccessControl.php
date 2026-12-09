@@ -13,9 +13,9 @@ use Hashtopolis\inc\UI;
 class AccessControl {
   private ?User $user;
   private ?RightGroup $rightGroup = null;
-  
+
   private static ?self $instance = null;
-  
+
   /**
    * @param ?User $user
    * @param int $groupId
@@ -26,19 +26,19 @@ class AccessControl {
     if ($user != null || $groupId != 0) {
       self::$instance = new AccessControl($user, $groupId);
     }
-    else if (self::$instance == null) {
+    elseif (self::$instance == null) {
       self::$instance = new AccessControl();
     }
     return self::$instance;
   }
-  
+
   /**
    * @return ?User
    */
   public function getUser(): ?User {
     return $this->user;
   }
-  
+
   /**
    * AccessControl constructor.
    * @param $user ?User
@@ -50,11 +50,11 @@ class AccessControl {
     if ($this->user != null) {
       $this->rightGroup = Factory::getRightGroupFactory()->get($this->user->getRightGroupId());
     }
-    else if ($groupId != 0) {
+    elseif ($groupId != 0) {
       $this->rightGroup = Factory::getRightGroupFactory()->get($groupId);
     }
   }
-  
+
   /**
    * Force a reload of the permissions from the database
    * @throws Exception
@@ -64,7 +64,7 @@ class AccessControl {
       $this->rightGroup = Factory::getRightGroupFactory()->get($this->user->getRightGroupId());
     }
   }
-  
+
   /**
    * If access is not granted, permission denied page will be shown
    * @param $perm string|string[]
@@ -74,7 +74,7 @@ class AccessControl {
       UI::permissionError();
     }
   }
-  
+
   /**
    * @param $singlePerm string
    * @return bool
@@ -85,13 +85,13 @@ class AccessControl {
       if (is_array($constant) && $singlePerm == $constant[0] && $this->hasPermission($constant)) {
         return true;
       }
-      else if (!is_array($constant) && $constant == $singlePerm && $this->hasPermission($constant)) {
+      elseif (!is_array($constant) && $constant == $singlePerm && $this->hasPermission($constant)) {
         return true;
       }
     }
     return false;
   }
-  
+
   /**
    * @param $perm string|string[]
    * @return bool true if access is granted
@@ -100,13 +100,13 @@ class AccessControl {
     if ($perm == DAccessControl::PUBLIC_ACCESS) {
       return true;
     }
-    else if ($perm == DAccessControl::LOGIN_ACCESS && Login::getInstance()->isLoggedin()) {
+    elseif ($perm == DAccessControl::LOGIN_ACCESS && Login::getInstance()->isLoggedin()) {
       return true;
     }
-    else if ($this->rightGroup == null) {
+    elseif ($this->rightGroup == null) {
       return false;
     }
-    else if ($this->rightGroup->getPermissions() == 'ALL') {
+    elseif ($this->rightGroup->getPermissions() == 'ALL') {
       return true; // ALL denotes admin permissions which are independent of which access variables exactly exist
     }
     if (!is_array($perm)) {

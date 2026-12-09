@@ -35,39 +35,39 @@ use Slim\Psr7\Response;
 final class CheckClientVersionAction implements AgentAction {
     use AgentResponseTrait;
 
-    public function __invoke(Request $request, Response $response): ResponseInterface {
-        $body = $request->getParsedBody();
-        if (!is_array($body)) {
-            $body = [];
-        }
+  public function __invoke(Request $request, Response $response): ResponseInterface {
+      $body = $request->getParsedBody();
+    if (!is_array($body)) {
+        $body = [];
+    }
 
-        if (!isset($body[PQuery::TOKEN]) || !isset($body[PQueryCheckClientVersion::VERSION]) || !isset($body[PQueryCheckClientVersion::TYPE])) {
-            return $this->error($response, PActions::CHECK_CLIENT_VERSION, 'Invalid version check query!');
-        }
+    if (!isset($body[PQuery::TOKEN]) || !isset($body[PQueryCheckClientVersion::VERSION]) || !isset($body[PQueryCheckClientVersion::TYPE])) {
+        return $this->error($response, PActions::CHECK_CLIENT_VERSION, 'Invalid version check query!');
+    }
 
-        /** @var Agent $agent */
-        $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
+      /** @var Agent $agent */
+      $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
 
-        $version = $body[PQueryCheckClientVersion::VERSION];
-        $type = $body[PQueryCheckClientVersion::TYPE];
+      $version = $body[PQueryCheckClientVersion::VERSION];
+      $type = $body[PQueryCheckClientVersion::TYPE];
 
-        $qF = new QueryFilter(AgentBinary::BINARY_TYPE, $type, '=');
-        $result = Factory::getAgentBinaryFactory()->filter([Factory::FILTER => $qF], true);
-        if ($result === null) {
-            DServerLog::log(DServerLog::WARNING, 'Agent ' . $agent->getId() . ' sent unknown client type: ' . $type);
-            return $this->error($response, PActions::CHECK_CLIENT_VERSION, 'Type not found!');
-        }
+      $qF = new QueryFilter(AgentBinary::BINARY_TYPE, $type, '=');
+      $result = Factory::getAgentBinaryFactory()->filter([Factory::FILTER => $qF], true);
+    if ($result === null) {
+        DServerLog::log(DServerLog::WARNING, 'Agent ' . $agent->getId() . ' sent unknown client type: ' . $type);
+        return $this->error($response, PActions::CHECK_CLIENT_VERSION, 'Type not found!');
+    }
 
-        $agent = $this->updateAgent($agent, PActions::CHECK_CLIENT_VERSION);
-        if (Comparator::greaterThan($result->getVersion(), $version)) {
-            DServerLog::log(DServerLog::DEBUG, 'Agent ' . $agent->getId() . ' got notified about client update');
-            return $this->success($response, PActions::CHECK_CLIENT_VERSION, [
-                PResponseClientUpdate::VERSION => PValuesUpdateVersion::NEW_VERSION,
-                PResponseClientUpdate::URL     => Util::buildServerUrl() . SConfig::getInstance()->getVal(DConfig::BASE_URL) . '/agents.php?download=' . $result->getId(),
-            ]);
-        }
+      $agent = $this->updateAgent($agent, PActions::CHECK_CLIENT_VERSION);
+    if (Comparator::greaterThan($result->getVersion(), $version)) {
+        DServerLog::log(DServerLog::DEBUG, 'Agent ' . $agent->getId() . ' got notified about client update');
         return $this->success($response, PActions::CHECK_CLIENT_VERSION, [
-            PResponseClientUpdate::VERSION => PValuesUpdateVersion::UP_TO_DATE,
+            PResponseClientUpdate::VERSION => PValuesUpdateVersion::NEW_VERSION,
+            PResponseClientUpdate::URL     => Util::buildServerUrl() . SConfig::getInstance()->getVal(DConfig::BASE_URL) . '/agents.php?download=' . $result->getId(),
         ]);
     }
+      return $this->success($response, PActions::CHECK_CLIENT_VERSION, [
+          PResponseClientUpdate::VERSION => PValuesUpdateVersion::UP_TO_DATE,
+      ]);
+  }
 }

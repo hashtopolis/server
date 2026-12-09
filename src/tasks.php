@@ -87,21 +87,21 @@ if (isset($_GET['id'])) {
   UI::add('task', $task);
   $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
   UI::add('taskWrapper', $taskWrapper);
-  
+
   $fileInfo = Util::getFileInfo($task, AccessUtils::getAccessGroupsOfUser(Login::getInstance()->getUser()));
   if ($fileInfo[4]) {
     UI::printError("ERROR", "No access to this task!");
   }
-  
+
   $hashlist = Factory::getHashlistFactory()->get($taskWrapper->getHashlistId());
   if (!AccessUtils::userCanAccessHashlists($hashlist, Login::getInstance()->getUser())) {
     UI::printError("ERROR", "No access to this task!");
   }
-  
+
   UI::add('hashlist', $hashlist);
   $hashtype = Factory::getHashTypeFactory()->get($hashlist->getHashtypeId());
   UI::add('hashtype', $hashtype);
-  
+
   $isActive = 0;
   $activeChunks = [];
   $activeChunksIds = new DataSet();
@@ -125,7 +125,7 @@ if (isset($_GET['id'])) {
   }
   UI::add('isActive', $isActive);
   UI::add('currentSpeed', $currentSpeed);
-  
+
   $agentsBench = new DataSet();
   $agentsProgress = new DataSet();
   $agentsSpent = new DataSet();
@@ -138,7 +138,7 @@ if (isset($_GET['id'])) {
     $agentsSpent->addValue($assignment->getAgentId(), 0);
     $agentsCracked->addValue($assignment->getAgentId(), 0);
   }
-  
+
   $cProgress = 0;
   $chunkIntervals = [];
   $qF = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
@@ -165,7 +165,7 @@ if (isset($_GET['id'])) {
   UI::add('agentsSpent', $agentsSpent);
   UI::add('agentsCracked', $agentsCracked);
   UI::add('cProgress', $cProgress);
-  
+
   $timeChunks = $chunks;
   usort($timeChunks, ["Hashtopolis\inc\Util", "compareChunksTime"]);
   $timeSpent = 0;
@@ -175,25 +175,25 @@ if (isset($_GET['id'])) {
       $timeSpent += $c->getSolveTime() - $c->getDispatchTime();
       $current = $c->getSolveTime();
     }
-    else if ($c->getSolveTime() > $current) {
+    elseif ($c->getSolveTime() > $current) {
       $timeSpent += $c->getSolveTime() - $current;
       $current = $c->getSolveTime();
     }
   }
   UI::add('timeSpent', $timeSpent);
-  
+
   if ($task->getKeyspace() != 0 && ($cProgress / $task->getKeyspace()) != 0) {
     UI::add('timeLeft', round($timeSpent / ($cProgress / $task->getKeyspace()) - $timeSpent));
   }
   else {
     UI::add('timeLeft', -1);
   }
-  
+
   $qF = new QueryFilter(FileTask::TASK_ID, $task->getId(), "=", Factory::getFileTaskFactory());
   $jF = new JoinFilter(Factory::getFileTaskFactory(), FileTask::FILE_ID, File::FILE_ID);
   $joinedFiles = Factory::getFileFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
   UI::add('attachedFiles', $joinedFiles[Factory::getFileFactory()->getModelName()]);
-  
+
   $jF = new JoinFilter(Factory::getAssignmentFactory(), Assignment::AGENT_ID, Agent::AGENT_ID);
   $qF = new QueryFilter(Assignment::TASK_ID, $task->getId(), "=", Factory::getAssignmentFactory());
   $joinedAgents = Factory::getAgentFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
@@ -206,7 +206,7 @@ if (isset($_GET['id'])) {
   UI::add('activeAgents', $activeAgents);
   UI::add('agentsBench', $agentsBench);
   UI::add('agentsSpeed', $agentsSpeed);
-  
+
   $assignAgents = array();
   $qF = new QueryFilter(AccessGroupAgent::ACCESS_GROUP_ID, $hashlist->getAccessGroupId(), "=", Factory::getAccessGroupAgentFactory());
   $jF = new JoinFilter(Factory::getAccessGroupAgentFactory(), AccessGroupAgent::AGENT_ID, Agent::AGENT_ID);
@@ -217,10 +217,10 @@ if (isset($_GET['id'])) {
     }
   }
   UI::add('assignAgents', $assignAgents);
-  
+
   $qF = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
   UI::add('numChunks', Factory::getChunkFactory()->countFilter([Factory::FILTER => $qF]));
-  
+
   UI::add('showAllAgents', false);
   if (isset($_GET['allagents'])) {
     UI::add('showAllAgents', true);
@@ -252,9 +252,9 @@ if (isset($_GET['id'])) {
     UI::add('agentObjects', $agentObjects);
     UI::add('allAgentsSpent', $allAgentsSpent);
   }
-  
+
   UI::add('activeChunks', $activeChunksIds);
-  
+
   if (isset($_GET['all'])) {
     if ($_GET['all'] == 1) {
       //  show last 100
@@ -263,10 +263,10 @@ if (isset($_GET['id'])) {
       $oF = new OrderFilter(Chunk::SOLVE_TIME, "DESC LIMIT 100");
       UI::add('chunks', Factory::getChunkFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]));
     }
-    else if ($_GET['all'] == 2) {
+    elseif ($_GET['all'] == 2) {
       UI::add('chunkFilter', 2);
       //  show all, page by page
-      
+
       if (!isset($_GET['pagesize'])) {
         $chunkPageSize = 100;
       }
@@ -283,13 +283,13 @@ if (isset($_GET['id'])) {
       $limit = $page * $chunkPageSize;
       $oFp = new OrderFilter(Chunk::SOLVE_TIME, "DESC LIMIT $chunkPageSize OFFSET $limit", Factory::getChunkFactory());
       UI::add('chunksPageTitle', "All chunks (page " . ($page + 1) . ")");
-      
+
       $qF = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
       $oF = new OrderFilter(Chunk::SOLVE_TIME, "DESC");
-      
+
       $numEntries = Factory::getChunkFactory()->countFilter([Factory::FILTER => $qF]);
       UI::add('maxpage', floor($numEntries / $chunkPageSize));
-      
+
       UI::add('chunks', Factory::getChunkFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => [$oF, $oFp]]));
       UI::add('activeChunks', $activeChunksIds);
     }
@@ -304,7 +304,7 @@ if (isset($_GET['id'])) {
     UI::add('chunkFilter', 0);
     UI::add('chunks', $activeChunks);
   }
-  
+
   if ($task->getUsePreprocessor()) {
     try {
       UI::add('preprocessor', PreprocessorUtils::getPreprocessor($task->getUsePreprocessor()));
@@ -313,7 +313,7 @@ if (isset($_GET['id'])) {
       UI::printError("ERROR", "Failed to load preprocessor!");
     }
   }
-  
+
   $agents = Factory::getAgentFactory()->filter([]);
   $fullAgents = new DataSet();
   foreach ($agents as $agent) {
@@ -321,7 +321,7 @@ if (isset($_GET['id'])) {
   }
   UI::add('fullAgents', $fullAgents);
   UI::add('pageTitle', "Task details for " . $task->getTaskName());
-  
+
   // load graph data
   $data = Util::getSpeedDataSet($task->getId(), 50, 0, $task->getStatusTimer());
   if (sizeof($data) > 0) {
@@ -344,7 +344,7 @@ if (isset($_GET['id'])) {
   }
   UI::add('taskGraph', (sizeof($data) > 0) ? 1 : 0);
 }
-else if (isset($_GET['new'])) {
+elseif (isset($_GET['new'])) {
   AccessControl::getInstance()->checkPermission(array_merge(DAccessControl::RUN_TASK_ACCESS, DAccessControl::CREATE_TASK_ACCESS));
   Template::loadInstance("tasks/new");
   Menu::get()->setActive("tasks_new");
@@ -355,7 +355,7 @@ else if (isset($_GET['new'])) {
   $copy = null;
   if (isset($_GET["copy"])) {
     AccessControl::getInstance()->checkPermission(DAccessControl::CREATE_TASK_ACCESS); // enforce additional permission for this
-    
+
     //copied from a task
     $copy = Factory::getTaskFactory()->get($_GET['copy']);
     if ($copy != null) {
@@ -375,7 +375,7 @@ else if (isset($_GET['new'])) {
       }
     }
   }
-  else if (isset($_GET["copyPre"])) {
+  elseif (isset($_GET["copyPre"])) {
     //copied from a task
     $copy = Factory::getPretaskFactory()->get($_GET['copyPre']);
     if ($copy != null) {
@@ -391,15 +391,15 @@ else if (isset($_GET['new'])) {
   if (strpos($copy->getAttackCmd(), SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) ?? "") === false) {
     $copy->setAttackCmd(SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . " " . $copy->getAttackCmd());
   }
-  
+
   UI::add('accessGroups', AccessUtils::getAccessGroupsOfUser(Login::getInstance()->getUser()));
   $accessGroupIds = Util::arrayOfIds(UI::get('accessGroups'));
-  
+
   UI::add('orig', $orig);
   UI::add('copy', $copy);
   UI::add('origType', $origType);
   UI::add('hashlistId', $hashlistId);
-  
+
   $lists = array();
   $res = HashlistUtils::getHashlists(Login::getInstance()->getUser());
   foreach ($res as $list) {
@@ -416,24 +416,24 @@ else if (isset($_GET['new'])) {
     $lists[] = $set;
   }
   UI::add('lists', $lists);
-  
+
   $oF = new OrderFilter(Preprocessor::NAME, "ASC");
   $preprocessors = Factory::getPreprocessorFactory()->filter([Factory::ORDER => $oF]);
   UI::add('preprocessors', $preprocessors);
-  
+
   $origFiles = array();
   if ($origType == 1) {
     $origFiles = Util::arrayOfIds(TaskUtils::getFilesOfTask($origTask));
   }
-  else if ($origType == 2) {
+  elseif ($origType == 2) {
     $origFiles = Util::arrayOfIds(TaskUtils::getFilesOfPretask($origTask));
   }
-  
+
   $arr = FileUtils::loadFilesByCategory(Login::getInstance()->getUser(), $origFiles);
   UI::add('wordlists', $arr[1]);
   UI::add('rules', $arr[0]);
   UI::add('other', $arr[2]);
-  
+
   $oF = new OrderFilter(CrackerBinary::CRACKER_BINARY_ID, "DESC");
   UI::add('binaries', Factory::getCrackerBinaryTypeFactory()->filter([]));
   $versions = Factory::getCrackerBinaryFactory()->filter([Factory::ORDER => $oF]);
@@ -457,7 +457,3 @@ else {
 }
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

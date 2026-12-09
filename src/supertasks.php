@@ -52,19 +52,19 @@ if (isset($_GET['create']) && $_GET['create'] == "new" && AccessControl::getInst
   UI::add('crackerBinaryTypes', Factory::getCrackerBinaryTypeFactory()->filter([]));
   UI::add('pageTitle', "Create Supertask");
 }
-else if (isset($_GET['create']) && $_GET['create'] == "import" && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_SUPERTASK_ACCESS)) {
+elseif (isset($_GET['create']) && $_GET['create'] == "import" && AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_SUPERTASK_ACCESS)) {
   Menu::get()->setActive("tasks_superimport");
   Template::loadInstance("supertasks/import");
-  
+
   $arr = FileUtils::loadFilesByCategory(Login::getInstance()->getUser(), []);
   UI::add('wordlists', $arr[1]);
   UI::add('rules', $arr[0]);
   UI::add('other', $arr[2]);
-  
+
   UI::add('crackerBinaryTypes', Factory::getCrackerBinaryTypeFactory()->filter([]));
   UI::add('pageTitle', "Import Supertask from Masks");
 }
-else if (isset($_GET['id']) && isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::RUN_TASK_ACCESS)) {
+elseif (isset($_GET['id']) && isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAccessControl::RUN_TASK_ACCESS)) {
   Template::loadInstance("supertasks/new");
   $supertask = Factory::getSupertaskFactory()->get($_GET['id']);
   UI::add('orig', $supertask->getId());
@@ -75,7 +75,7 @@ else if (isset($_GET['id']) && isset($_GET['new']) && AccessControl::getInstance
   UI::add('versions', $versions);
   UI::add('pageTitle', "Issue Supertask");
 }
-else if (isset($_GET['id'])) {
+elseif (isset($_GET['id'])) {
   Template::loadInstance("supertasks/detail");
   $supertask = Factory::getSupertaskFactory()->get($_GET['id']);
   if ($supertask == null) {
@@ -87,24 +87,24 @@ else if (isset($_GET['id'])) {
   UI::add('tasks', $tasks[Factory::getPretaskFactory()->getModelName()]);
   UI::add('supertask', $supertask);
   UI::add('pageTitle', "Supertask details for " . $supertask->getSupertaskName());
-  
+
   $pretasks = $tasks[Factory::getPretaskFactory()->getModelName()];
   $pretaskIds = Util::arrayOfIds($pretasks);
-  
-  $qF1 = new ContainFilter(Pretask::PRETASK_ID, $pretaskIds,null, true);
+
+  $qF1 = new ContainFilter(Pretask::PRETASK_ID, $pretaskIds, null, true);
   $allOtherPretasks = Factory::getPretaskFactory()->filter([Factory::FILTER => $qF1]);
   UI::add('allOtherPretasks', $allOtherPretasks);
-  
+
   $allPretasks = Factory::getPretaskFactory()->filter([]);
   $allPretasksIds = Util::arrayOfIds($allPretasks);
   $pretaskAuxiliaryKeyspace = new DataSet();
   //  retrieve per pretask: an array containing line counts of the files associated with that pretask
   foreach ($allPretasksIds as $pretaskId) {
-    $qF1 = new QueryFilter(FilePretask::PRETASK_ID, $pretaskId,"=", Factory::getFilePretaskFactory());
+    $qF1 = new QueryFilter(FilePretask::PRETASK_ID, $pretaskId, "=", Factory::getFilePretaskFactory());
     $jF1 = new JoinFilter(Factory::getFilePretaskFactory(), File::FILE_ID, FilePretask::FILE_ID);
     $files = Factory::getFileFactory()->filter([Factory::FILTER => $qF1, Factory::JOIN => $jF1]);
     $files = $files[Factory::getFileFactory()->getModelName()];
-    
+
     $lineCountProduct = 1;
     foreach ($files as $file) {
       $lineCount = $file->getLineCount();
@@ -116,7 +116,7 @@ else if (isset($_GET['id'])) {
   }
   // auxiliary keyspace is the keyspace formed by the product of the line counts of the files linked to a pretask
   UI::add('pretaskAuxiliaryKeyspace', $pretaskAuxiliaryKeyspace);
-  
+
   $benchmarka0 = 0;
   $benchmarka3 = 0;
   if (isset($_POST['benchmarka0'])) {
@@ -125,7 +125,7 @@ else if (isset($_GET['id'])) {
   if (isset($_POST['benchmarka3'])) {
     $benchmarka3 = $_POST['benchmarka3'];
   }
-  
+
   if (isset($_GET['benchmarka0'])) {
     $benchmarka0 = $_GET['benchmarka0'];
   }
@@ -145,7 +145,6 @@ else {
     $joinedTasks = Factory::getPretaskFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF, Factory::ORDER => $oF]);
     $tasks = $joinedTasks[Factory::getPretaskFactory()->getModelName()];
     $supertaskTasks->addValue($supertask->getId(), $tasks);
-    
   }
   UI::add('tasks', $supertaskTasks);
   UI::add('supertasks', $supertasks);
@@ -153,7 +152,3 @@ else {
 }
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

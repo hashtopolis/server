@@ -19,16 +19,16 @@ class UserAPIAccount extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionAccount::GET_INFORMATION:
           $this->getInformation($QUERY);
-          break;
+            break;
         case USectionAccount::SET_EMAIL:
           $this->setEmail($QUERY);
-          break;
+            break;
         case USectionAccount::SET_SESSION_LENGTH:
           $this->setSessionLenght($QUERY);
-          break;
+            break;
         case USectionAccount::CHANGE_PASSWORD:
           $this->changePassword($QUERY);
-          break;
+            break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }
@@ -37,7 +37,7 @@ class UserAPIAccount extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -49,7 +49,7 @@ class UserAPIAccount extends UserAPIBasic {
     AccountUtils::changePassword($QUERY[UQueryAccount::OLD_PASS], $QUERY[UQueryAccount::NEW_PASS], $QUERY[UQueryAccount::NEW_PASS], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -61,7 +61,7 @@ class UserAPIAccount extends UserAPIBasic {
     AccountUtils::updateSessionLifetime($QUERY[UQueryAccount::SESSION_LENGTH], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -73,7 +73,7 @@ class UserAPIAccount extends UserAPIBasic {
     AccountUtils::setEmail($QUERY[UQueryAccount::EMAIL], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    */

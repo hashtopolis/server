@@ -16,12 +16,12 @@ require_once(dirname(__FILE__) . '/../../TestBase.php');
 final class UserUtilsTest extends TestBase {
   protected function setUp(): void {
     parent::setUp();
-    
+
     $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_HOST'] ?? 'localhost';
     $_SERVER['SERVER_PORT'] = $_SERVER['SERVER_PORT'] ?? 80;
     \hashtopolis_clear_test_mocks();
   }
-  
+
   /**
    * @throws InternalError
    * @throws HTException
@@ -31,7 +31,7 @@ final class UserUtilsTest extends TestBase {
   public function testCreateUserDoesNotCallSendMailWhenMailIsNotConfigured(): void {
     $mailCallCount = 0;
     $username = $this->uniqueUsername('mail_disabled');
-    
+
     \hashtopolis_set_test_mock('Hashtopolis\\inc\\is_file', static function ($path): bool {
       return false;
     });
@@ -39,14 +39,14 @@ final class UserUtilsTest extends TestBase {
       $mailCallCount++;
       return true;
     });
-    
+
     $createdUser = UserUtils::createUser($username, $username . '@example.com', $this->createRightGroup()->getId(), $this->adminUser);
     $this->registerDatabaseObject(Factory::getUserFactory(), $createdUser);
-    
+
     $this->assertSame($username, $createdUser->getUsername());
     $this->assertSame(0, $mailCallCount);
   }
-  
+
   /**
    * @throws InternalError
    * @throws HTException
@@ -56,7 +56,7 @@ final class UserUtilsTest extends TestBase {
   public function testCreateUserCallsSendMailWhenMailIsConfigured(): void {
     $mailCalls = [];
     $username = $this->uniqueUsername('mail_enabled');
-    
+
     \hashtopolis_set_test_mock('Hashtopolis\\inc\\is_file', static function ($path): bool {
       return true;
     });
@@ -64,15 +64,15 @@ final class UserUtilsTest extends TestBase {
       $mailCalls[] = [$to, $subject, $message, $additionalHeaders, $additionalParams];
       return true;
     });
-    
+
     $createdUser = UserUtils::createUser($username, $username . '@example.com', $this->createRightGroup()->getId(), $this->adminUser);
     $this->registerDatabaseObject(Factory::getUserFactory(), $createdUser);
-    
+
     $this->assertCount(1, $mailCalls);
     $this->assertSame($username . '@example.com', $mailCalls[0][0]);
     $this->assertSame('Account at ' . APP_NAME, $mailCalls[0][1]);
   }
-  
+
   /**
    * @throws HTException
    * @throws HttpError
@@ -81,7 +81,7 @@ final class UserUtilsTest extends TestBase {
   public function testCreateUserThrowsWhenConfiguredSendMailFails(): void {
     $mailCallCount = 0;
     $username = $this->uniqueUsername('mail_failure');
-    
+
     \hashtopolis_set_test_mock('Hashtopolis\\inc\\is_file', static function ($path): bool {
       return true;
     });
@@ -89,7 +89,7 @@ final class UserUtilsTest extends TestBase {
       $mailCallCount++;
       return false;
     });
-    
+
     $this->expectException(InternalError::class);
     try {
       $createdUser = UserUtils::createUser($username, $username . '@example.com', $this->createRightGroup()->getId(), $this->adminUser);
@@ -100,7 +100,7 @@ final class UserUtilsTest extends TestBase {
       $this->registerDatabaseObject(Factory::getUserFactory(), Factory::getUserFactory()->filter([Factory::FILTER => new QueryFilter(User::USERNAME, $username, "=")], true));
     }
   }
-  
+
   /**
    * @throws InternalError
    * @throws HttpError
@@ -108,11 +108,11 @@ final class UserUtilsTest extends TestBase {
    */
   public function testCreateUserRejectsASessionLifetimeBelowTheMinimum(): void {
     $username = $this->uniqueUsername('short_lifetime');
-    
+
     $this->expectException(HTException::class);
     UserUtils::createUser($username, $username . '@example.com', $this->createRightGroup()->getId(), $this->adminUser, true, RefreshTokenUtils::MIN_LIFETIME_SECONDS - 1);
   }
-  
+
   private function uniqueUsername(string $prefix): string {
     return $prefix . '_' . uniqid();
   }

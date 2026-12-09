@@ -74,13 +74,17 @@ class FeatureTypeMapper {
     return array_map(function ($value) {
       if (is_int($value)) {
         $type = "integer";
-      } elseif (is_float($value)) {
+      }
+      elseif (is_float($value)) {
         $type = "number";
-      } elseif (is_bool($value)) {
+      }
+      elseif (is_bool($value)) {
         $type = "boolean";
-      } elseif (is_array($value) || is_object($value)) {
+      }
+      elseif (is_array($value) || is_object($value)) {
         $type = "object";
-      } else {
+      }
+      else {
         $type = "string";
       }
       return [
@@ -123,7 +127,8 @@ class FeatureTypeMapper {
           $oneOfItems[] = ["type" => "null"];
         }
         $propertyVal[$feature['alias']] = ["oneOf" => $oneOfItems];
-      } else {
+      }
+      else {
         $propertyVal[$feature['alias']]["type"] = $isNullable ? [$ret["type"], "null"] : $ret["type"];
         if ($ret["type_format"] !== null) {
           $propertyVal[$feature['alias']]["format"] = $ret["type_format"];
@@ -135,7 +140,8 @@ class FeatureTypeMapper {
       if ($ret["subtype"] !== null) {
         if ($ret["type"] === "object") {
           $propertyVal[$feature['alias']]["additionalProperties"]["type"] = $ret["subtype"];
-        } else {
+        }
+        else {
           $propertyVal[$feature['alias']]["items"]["type"] = $ret["subtype"];
         }
       }

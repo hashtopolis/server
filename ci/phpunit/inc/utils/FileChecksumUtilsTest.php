@@ -308,8 +308,8 @@ final class FileChecksumUtilsTest extends TestBase {
 
   public function testToReprDigestEncodesTheDigestAsRfc9530ByteSequence(): void {
     $this->assertSame(
-      'blake3=:rxNJufX5oaagQE3qNtzJSZvLJcmtwRK3zJqTyuQfMmI=:',
-      FileChecksumUtils::toReprDigest(self::EMPTY_CHECKSUM)
+        'blake3=:rxNJufX5oaagQE3qNtzJSZvLJcmtwRK3zJqTyuQfMmI=:',
+        FileChecksumUtils::toReprDigest(self::EMPTY_CHECKSUM)
     );
   }
 

@@ -14,7 +14,7 @@ class Util {
     if ($obj == null) {
       return null;
     }
-    else if (class_exists($to_class)) {
+    elseif (class_exists($to_class)) {
       $obj_in = serialize($obj);
       $obj_in_split = explode(":", $obj_in);
       unset($obj_in_split[0]);
@@ -27,7 +27,7 @@ class Util {
       return null;
     }
   }
-  
+
   /**
    * Used to create the full select string of a table query
    * @param string $table

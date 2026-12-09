@@ -3,7 +3,7 @@
 namespace Hashtopolis\inc\defines;
 
 abstract class UQuery { // include only generalized query values
-  const SECTION    = "section";
-  const REQUEST    = "request";
-  const ACCESS_KEY = "accessKey";
+  public const SECTION    = "section";
+  public const REQUEST    = "request";
+  public const ACCESS_KEY = "accessKey";
 }

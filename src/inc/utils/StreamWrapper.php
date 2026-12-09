@@ -8,4 +8,3 @@ enum StreamWrapper: string
   case Xz = 'compress.lzma://';
   case Zstd = 'compress.zstd://';
 }
-

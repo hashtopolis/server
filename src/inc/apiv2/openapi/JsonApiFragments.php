@@ -199,8 +199,8 @@ class JsonApiFragments {
       "type" => "object",
       "required" => ["jsonapi", "meta", "data"],
       "properties" => array_merge(
-        $this->makeJsonApiHeader(),
-        [
+          $this->makeJsonApiHeader(),
+          [
           "meta" => [
             "type" => "object",
             "required" => ["count"],
@@ -223,7 +223,7 @@ class JsonApiFragments {
             "maxItems" => 0,
             "description" => "Always empty: the count is reported under meta."
           ]
-        ]
+          ]
       )
     ];
   }
@@ -281,8 +281,8 @@ class JsonApiFragments {
       "type" => "object",
       "required" => ["jsonapi", "meta", "data"],
       "properties" => array_merge(
-        $this->makeJsonApiHeader(),
-        [
+          $this->makeJsonApiHeader(),
+          [
           "meta" => $metaSchema,
           "data" => [
             "type" => "array",
@@ -292,7 +292,7 @@ class JsonApiFragments {
             "maxItems" => 0,
             "description" => "Always empty: a helper answers with meta only."
           ]
-        ]
+          ]
       )
     ];
   }
@@ -311,8 +311,8 @@ class JsonApiFragments {
       "type" => "object",
       "required" => ["jsonapi", "data"],
       "properties" => array_merge(
-        $this->makeJsonApiHeader(),
-        ["data" => $data]
+          $this->makeJsonApiHeader(),
+          ["data" => $data]
       )
     ];
   }
@@ -401,7 +401,7 @@ class JsonApiFragments {
             $description = "GET many request to retrieve multiple objects.";
           }
         }
-        break;
+          break;
       case "post":
         if ($isRelation) {
           if ($singleObject) {
@@ -415,7 +415,7 @@ class JsonApiFragments {
           $description = "POST request to create a new object. The request must contain the resource record as data with the attributes of the new object."
             . "To add relationships, a relationships object can be added with the resource records of the relations that are part of this object.";
         }
-        break;
+          break;
       case "patch":
         if ($isRelation) {
           if ($singleObject) {

@@ -12,8 +12,8 @@ namespace Hashtopolis\inc\defines;
  */
 class DTokenType {
   /** Authorises resource requests. Carried by both the login token and API tokens. */
-  const ACCESS = "access";
+  public const ACCESS = "access";
 
   /** Authorises renewing a session, and nothing else. */
-  const REFRESH = "refresh";
+  public const REFRESH = "refresh";
 }

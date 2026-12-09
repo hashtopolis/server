@@ -3,12 +3,12 @@
 namespace Hashtopolis\inc\defines;
 
 class UResponseGroup extends UResponse {
-  const GROUPS      = "groups";
-  const GROUPS_ID   = "groupId";
-  const GROUPS_NAME = "name";
-  
-  const GROUP_ID   = "groupId";
-  const GROUP_NAME = "name";
-  const USERS      = "users";
-  const AGENTS     = "agents";
+  public const GROUPS      = "groups";
+  public const GROUPS_ID   = "groupId";
+  public const GROUPS_NAME = "name";
+
+  public const GROUP_ID   = "groupId";
+  public const GROUP_NAME = "name";
+  public const USERS      = "users";
+  public const AGENTS     = "agents";
 }

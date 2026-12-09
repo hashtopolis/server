@@ -36,12 +36,12 @@ final class SpecBuilderModelApiTest extends TestCase {
 
     // the readonly relationship documents no mutation operations
     $this->assertSame(
-      ['get'],
-      array_keys($spec['paths']['/api/v2/ui/hashtypes/{id}/relationships/crackerBinaries'])
+        ['get'],
+        array_keys($spec['paths']['/api/v2/ui/hashtypes/{id}/relationships/crackerBinaries'])
     );
     $this->assertSame(
-      ['get'],
-      array_keys($spec['paths']['/api/v2/ui/hashtypes/{id}/crackerBinaries'])
+        ['get'],
+        array_keys($spec['paths']['/api/v2/ui/hashtypes/{id}/crackerBinaries'])
     );
 
     // the resource identifiers carry the resource type of the related API
@@ -60,8 +60,8 @@ final class SpecBuilderModelApiTest extends TestCase {
     $this->assertSame(['description', 'isSalted', 'isSlowHash'], $attributes['required']);
     $this->assertSame(['type' => 'boolean'], $attributes['properties']['isSalted']);
     $this->assertSame(
-      ['type' => 'string', 'const' => 'hashType'],
-      $response['properties']['data']['properties']['type']
+        ['type' => 'string', 'const' => 'hashType'],
+        $response['properties']['data']['properties']['type']
     );
   }
 
@@ -80,18 +80,18 @@ final class SpecBuilderModelApiTest extends TestCase {
     $mediaType = 'application/vnd.api+json';
     $relatedGet = $spec['paths']['/api/v2/ui/configs/{id}/configSection']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/ConfigSectionResponse',
-      $relatedGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/ConfigSectionResponse',
+        $relatedGet['content'][$mediaType]['schema']['$ref']
     );
     $relationshipGet = $spec['paths']['/api/v2/ui/configs/{id}/relationships/configSection']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/ConfigRelationConfigSectionGetResponse',
-      $relationshipGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/ConfigRelationConfigSectionGetResponse',
+        $relationshipGet['content'][$mediaType]['schema']['$ref']
     );
     $linkage = $spec['components']['schemas']['ConfigRelationConfigSectionGetResponse']['properties']['data'];
     $this->assertSame(
-      ['type' => 'string', 'const' => 'configSection'],
-      $linkage['oneOf'][0]['properties']['type']
+        ['type' => 'string', 'const' => 'configSection'],
+        $linkage['oneOf'][0]['properties']['type']
     );
     $this->assertSame(['type' => 'null'], $linkage['oneOf'][1]);
 
@@ -102,8 +102,8 @@ final class SpecBuilderModelApiTest extends TestCase {
     // toOne relationship linkage: resource identifier with const type, nullable
     $configSection = $response['properties']['data']['properties']['relationships']['properties']['configSection'];
     $this->assertSame(
-      ['type' => 'string', 'const' => 'configSection'],
-      $configSection['properties']['data']['oneOf'][0]['properties']['type']
+        ['type' => 'string', 'const' => 'configSection'],
+        $configSection['properties']['data']['oneOf'][0]['properties']['type']
     );
     $this->assertSame(['type' => 'null'], $configSection['properties']['data']['oneOf'][1]);
   }
@@ -113,8 +113,8 @@ final class SpecBuilderModelApiTest extends TestCase {
     // The related API classes are seeded on the class mapper only, so their
     // own routes are not part of the spec but relationship resolution works.
     $spec = (new SpecBuilder())->buildForApiClasses(
-      [CrackerBinaryTypeAPI::class],
-      [CrackerBinaryAPI::class, TaskAPI::class]
+        [CrackerBinaryTypeAPI::class],
+        [CrackerBinaryAPI::class, TaskAPI::class]
     );
 
     $this->assertMatchesJsonFixture($spec, 'crackerbinarytype.spec.json');
@@ -134,23 +134,23 @@ final class SpecBuilderModelApiTest extends TestCase {
     $mediaType = 'application/vnd.api+json';
     $crackerVersionsGet = $spec['paths']['/api/v2/ui/crackertypes/{id}/crackerVersions']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/CrackerBinaryListResponse',
-      $crackerVersionsGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/CrackerBinaryListResponse',
+        $crackerVersionsGet['content'][$mediaType]['schema']['$ref']
     );
     $tasksGet = $spec['paths']['/api/v2/ui/crackertypes/{id}/tasks']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/TaskListResponse',
-      $tasksGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/TaskListResponse',
+        $tasksGet['content'][$mediaType]['schema']['$ref']
     );
     $crackerVersionsLinkageGet = $spec['paths']['/api/v2/ui/crackertypes/{id}/relationships/crackerVersions']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/CrackerBinaryTypeRelationCrackerVersionsGetResponse',
-      $crackerVersionsLinkageGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/CrackerBinaryTypeRelationCrackerVersionsGetResponse',
+        $crackerVersionsLinkageGet['content'][$mediaType]['schema']['$ref']
     );
     $tasksLinkageGet = $spec['paths']['/api/v2/ui/crackertypes/{id}/relationships/tasks']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/CrackerBinaryTypeRelationTasksGetResponse',
-      $tasksLinkageGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/CrackerBinaryTypeRelationTasksGetResponse',
+        $tasksLinkageGet['content'][$mediaType]['schema']['$ref']
     );
 
     // the resource identifiers carry the resource type of the related API
@@ -166,8 +166,8 @@ final class SpecBuilderModelApiTest extends TestCase {
     $included = $response['properties']['included']['items'];
     $this->assertSame(['propertyName' => 'type'], $included['discriminator']);
     $this->assertSame(
-      ['crackerBinary', 'task'],
-      array_map(fn($branch) => $branch['properties']['type']['const'], $included['oneOf'])
+        ['crackerBinary', 'task'],
+        array_map(fn($branch) => $branch['properties']['type']['const'], $included['oneOf'])
     );
   }
 
@@ -180,8 +180,8 @@ final class SpecBuilderModelApiTest extends TestCase {
    */
   public function testCrackerBinarySpec(): void {
     $spec = (new SpecBuilder())->buildForApiClasses(
-      [CrackerBinaryAPI::class],
-      [TaskAPI::class, HashTypeAPI::class, CrackerBinaryTypeAPI::class, AccessGroupAPI::class]
+        [CrackerBinaryAPI::class],
+        [TaskAPI::class, HashTypeAPI::class, CrackerBinaryTypeAPI::class, AccessGroupAPI::class]
     );
 
     $this->assertMatchesJsonFixture($spec, 'crackerbinary.spec.json');
@@ -207,42 +207,42 @@ final class SpecBuilderModelApiTest extends TestCase {
     $mediaType = 'application/vnd.api+json';
     $tasksGet = $spec['paths']['/api/v2/ui/crackers/{id}/tasks']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/TaskListResponse',
-      $tasksGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/TaskListResponse',
+        $tasksGet['content'][$mediaType]['schema']['$ref']
     );
     $hashtypesGet = $spec['paths']['/api/v2/ui/crackers/{id}/hashtypes']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/HashTypeListResponse',
-      $hashtypesGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/HashTypeListResponse',
+        $hashtypesGet['content'][$mediaType]['schema']['$ref']
     );
     $crackerBinaryTypeGet = $spec['paths']['/api/v2/ui/crackers/{id}/crackerBinaryType']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/CrackerBinaryTypeResponse',
-      $crackerBinaryTypeGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/CrackerBinaryTypeResponse',
+        $crackerBinaryTypeGet['content'][$mediaType]['schema']['$ref']
     );
 
     // the relationship routes answer with the per-relation linkage
     $hashtypesLinkageGet = $spec['paths']['/api/v2/ui/crackers/{id}/relationships/hashtypes']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/CrackerBinaryRelationHashtypesGetResponse',
-      $hashtypesLinkageGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/CrackerBinaryRelationHashtypesGetResponse',
+        $hashtypesLinkageGet['content'][$mediaType]['schema']['$ref']
     );
     $crackerBinaryTypeLinkageGet = $spec['paths']['/api/v2/ui/crackers/{id}/relationships/crackerBinaryType']['get']['responses']['200'];
     $this->assertSame(
-      '#/components/schemas/CrackerBinaryRelationCrackerBinaryTypeGetResponse',
-      $crackerBinaryTypeLinkageGet['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/CrackerBinaryRelationCrackerBinaryTypeGetResponse',
+        $crackerBinaryTypeLinkageGet['content'][$mediaType]['schema']['$ref']
     );
 
     // the write requests carry the per-relation resource identifiers
     $tasksPost = $spec['paths']['/api/v2/ui/crackers/{id}/relationships/tasks']['post']['requestBody'];
     $this->assertSame(
-      '#/components/schemas/CrackerBinaryRelationTasks',
-      $tasksPost['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/CrackerBinaryRelationTasks',
+        $tasksPost['content'][$mediaType]['schema']['$ref']
     );
     $hashtypesPost = $spec['paths']['/api/v2/ui/crackers/{id}/relationships/hashtypes']['post']['requestBody'];
     $this->assertSame(
-      '#/components/schemas/CrackerBinaryRelationHashtypes',
-      $hashtypesPost['content'][$mediaType]['schema']['$ref']
+        '#/components/schemas/CrackerBinaryRelationHashtypes',
+        $hashtypesPost['content'][$mediaType]['schema']['$ref']
     );
 
     // the identifiers carry the resource type of the related API class, not
@@ -261,8 +261,8 @@ final class SpecBuilderModelApiTest extends TestCase {
    */
   public function testUserSpecAppliesTheConfiguredAttributeCorrections(): void {
     $spec = (new SpecBuilder(SpecOverrides::defaults()))->buildForApiClasses(
-      [UserAPI::class, ApiTokenAPI::class],
-      [GlobalPermissionGroupAPI::class, AccessGroupAPI::class]
+        [UserAPI::class, ApiTokenAPI::class],
+        [GlobalPermissionGroupAPI::class, AccessGroupAPI::class]
     );
 
     $attributes = $spec['components']['schemas']['UserResponse']['properties']['data']['properties']['attributes'];
@@ -284,8 +284,8 @@ final class SpecBuilderModelApiTest extends TestCase {
    */
   public function testAttributeCorrectionsAreOptIn(): void {
     $spec = (new SpecBuilder(new SpecOverrides()))->buildForApiClasses(
-      [UserAPI::class, ApiTokenAPI::class],
-      [GlobalPermissionGroupAPI::class, AccessGroupAPI::class]
+        [UserAPI::class, ApiTokenAPI::class],
+        [GlobalPermissionGroupAPI::class, AccessGroupAPI::class]
     );
 
     $attributes = $spec['components']['schemas']['UserResponse']['properties']['data']['properties']['attributes'];

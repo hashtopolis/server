@@ -71,7 +71,7 @@ else {
   if ($view == 'dict') {
     UI::add('fileType', "Wordlists");
   }
-  else if ($view == 'rule') {
+  elseif ($view == 'rule') {
     UI::add('fileType', "Rules");
   }
   UI::add('files', Factory::getFileFactory()->filter([Factory::FILTER => [$qF1, $qF2], Factory::ORDER => $oF]));
@@ -88,7 +88,3 @@ else {
 UI::add('view', $view);
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

@@ -21,8 +21,8 @@ class Agent extends AbstractModel {
   private ?int $userId;
   private ?int $cpuOnly;
   private ?string $clientSignature;
-  
-  function __construct(?int $agentId, ?string $agentName, ?string $uid, ?int $os, ?string $devices, ?string $cmdPars, ?int $ignoreErrors, ?int $isActive, ?int $isTrusted, ?string $token, ?string $lastAct, ?int $lastTime, ?string $lastIp, ?int $userId, ?int $cpuOnly, ?string $clientSignature) {
+
+  public function __construct(?int $agentId, ?string $agentName, ?string $uid, ?int $os, ?string $devices, ?string $cmdPars, ?int $ignoreErrors, ?int $isActive, ?int $isTrusted, ?string $token, ?string $lastAct, ?int $lastTime, ?string $lastIp, ?int $userId, ?int $cpuOnly, ?string $clientSignature) {
     $this->agentId = $agentId;
     $this->agentName = $agentName;
     $this->uid = $uid;
@@ -40,8 +40,8 @@ class Agent extends AbstractModel {
     $this->cpuOnly = $cpuOnly;
     $this->clientSignature = $clientSignature;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['agentId'] = $this->agentId;
     $dict['agentName'] = $this->agentName;
@@ -59,48 +59,48 @@ class Agent extends AbstractModel {
     $dict['userId'] = $this->userId;
     $dict['cpuOnly'] = $this->cpuOnly;
     $dict['clientSignature'] = $this->clientSignature;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['agentId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "agentId", "public" => False, "dba_mapping" => False];
-    $dict['agentName'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "agentName", "public" => False, "dba_mapping" => False];
-    $dict['uid'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "uid", "public" => False, "dba_mapping" => False];
-    $dict['os'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => [0 => "Linux", 1 => "Windows", 2 => "macOS", ], "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "os", "public" => False, "dba_mapping" => False];
-    $dict['devices'] = ['read_only' => True, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "devices", "public" => False, "dba_mapping" => False];
-    $dict['cmdPars'] = ['read_only' => False, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "cmdPars", "public" => False, "dba_mapping" => False];
-    $dict['ignoreErrors'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => [0 => "Deactivate agent on error", 1 => "Keep agent running, but save errors", 2 => "Keep agent running and discard errors", ], "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "ignoreErrors", "public" => False, "dba_mapping" => False];
-    $dict['isActive'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isActive", "public" => False, "dba_mapping" => False];
-    $dict['isTrusted'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isTrusted", "public" => False, "dba_mapping" => False];
-    $dict['token'] = ['read_only' => True, "type" => "str(30)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "token", "public" => False, "dba_mapping" => False];
-    $dict['lastAct'] = ['read_only' => True, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "lastAct", "public" => False, "dba_mapping" => False];
-    $dict['lastTime'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "lastTime", "public" => False, "dba_mapping" => False];
-    $dict['lastIp'] = ['read_only' => True, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "lastIp", "public" => False, "dba_mapping" => False];
-    $dict['userId'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "userId", "public" => False, "dba_mapping" => False];
-    $dict['cpuOnly'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "cpuOnly", "public" => False, "dba_mapping" => False];
-    $dict['clientSignature'] = ['read_only' => True, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "clientSignature", "public" => False, "dba_mapping" => False];
+    $dict['agentId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "agentId", "public" => false, "dba_mapping" => false];
+    $dict['agentName'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "agentName", "public" => false, "dba_mapping" => false];
+    $dict['uid'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "uid", "public" => false, "dba_mapping" => false];
+    $dict['os'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => [0 => "Linux", 1 => "Windows", 2 => "macOS", ], "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "os", "public" => false, "dba_mapping" => false];
+    $dict['devices'] = ['read_only' => true, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "devices", "public" => false, "dba_mapping" => false];
+    $dict['cmdPars'] = ['read_only' => false, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "cmdPars", "public" => false, "dba_mapping" => false];
+    $dict['ignoreErrors'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => [0 => "Deactivate agent on error", 1 => "Keep agent running, but save errors", 2 => "Keep agent running and discard errors", ], "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "ignoreErrors", "public" => false, "dba_mapping" => false];
+    $dict['isActive'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isActive", "public" => false, "dba_mapping" => false];
+    $dict['isTrusted'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isTrusted", "public" => false, "dba_mapping" => false];
+    $dict['token'] = ['read_only' => true, "type" => "str(30)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "token", "public" => false, "dba_mapping" => false];
+    $dict['lastAct'] = ['read_only' => true, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "lastAct", "public" => false, "dba_mapping" => false];
+    $dict['lastTime'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "lastTime", "public" => false, "dba_mapping" => false];
+    $dict['lastIp'] = ['read_only' => true, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "lastIp", "public" => false, "dba_mapping" => false];
+    $dict['userId'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "userId", "public" => false, "dba_mapping" => false];
+    $dict['cpuOnly'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "cpuOnly", "public" => false, "dba_mapping" => false];
+    $dict['clientSignature'] = ['read_only' => true, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "clientSignature", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "agentId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->agentId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->agentId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->agentId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -108,146 +108,146 @@ class Agent extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getAgentName(): ?string {
+
+  public function getAgentName(): ?string {
     return $this->agentName;
   }
-  
-  function setAgentName(?string $agentName): void {
+
+  public function setAgentName(?string $agentName): void {
     $this->agentName = $agentName;
   }
-  
-  function getUid(): ?string {
+
+  public function getUid(): ?string {
     return $this->uid;
   }
-  
-  function setUid(?string $uid): void {
+
+  public function setUid(?string $uid): void {
     $this->uid = $uid;
   }
-  
-  function getOs(): ?int {
+
+  public function getOs(): ?int {
     return $this->os;
   }
-  
-  function setOs(?int $os): void {
+
+  public function setOs(?int $os): void {
     $this->os = $os;
   }
-  
-  function getDevices(): ?string {
+
+  public function getDevices(): ?string {
     return $this->devices;
   }
-  
-  function setDevices(?string $devices): void {
+
+  public function setDevices(?string $devices): void {
     $this->devices = $devices;
   }
-  
-  function getCmdPars(): ?string {
+
+  public function getCmdPars(): ?string {
     return $this->cmdPars;
   }
-  
-  function setCmdPars(?string $cmdPars): void {
+
+  public function setCmdPars(?string $cmdPars): void {
     $this->cmdPars = $cmdPars;
   }
-  
-  function getIgnoreErrors(): ?int {
+
+  public function getIgnoreErrors(): ?int {
     return $this->ignoreErrors;
   }
-  
-  function setIgnoreErrors(?int $ignoreErrors): void {
+
+  public function setIgnoreErrors(?int $ignoreErrors): void {
     $this->ignoreErrors = $ignoreErrors;
   }
-  
-  function getIsActive(): ?int {
+
+  public function getIsActive(): ?int {
     return $this->isActive;
   }
-  
-  function setIsActive(?int $isActive): void {
+
+  public function setIsActive(?int $isActive): void {
     $this->isActive = $isActive;
   }
-  
-  function getIsTrusted(): ?int {
+
+  public function getIsTrusted(): ?int {
     return $this->isTrusted;
   }
-  
-  function setIsTrusted(?int $isTrusted): void {
+
+  public function setIsTrusted(?int $isTrusted): void {
     $this->isTrusted = $isTrusted;
   }
-  
-  function getToken(): ?string {
+
+  public function getToken(): ?string {
     return $this->token;
   }
-  
-  function setToken(?string $token): void {
+
+  public function setToken(?string $token): void {
     $this->token = $token;
   }
-  
-  function getLastAct(): ?string {
+
+  public function getLastAct(): ?string {
     return $this->lastAct;
   }
-  
-  function setLastAct(?string $lastAct): void {
+
+  public function setLastAct(?string $lastAct): void {
     $this->lastAct = $lastAct;
   }
-  
-  function getLastTime(): ?int {
+
+  public function getLastTime(): ?int {
     return $this->lastTime;
   }
-  
-  function setLastTime(?int $lastTime): void {
+
+  public function setLastTime(?int $lastTime): void {
     $this->lastTime = $lastTime;
   }
-  
-  function getLastIp(): ?string {
+
+  public function getLastIp(): ?string {
     return $this->lastIp;
   }
-  
-  function setLastIp(?string $lastIp): void {
+
+  public function setLastIp(?string $lastIp): void {
     $this->lastIp = $lastIp;
   }
-  
-  function getUserId(): ?int {
+
+  public function getUserId(): ?int {
     return $this->userId;
   }
-  
-  function setUserId(?int $userId): void {
+
+  public function setUserId(?int $userId): void {
     $this->userId = $userId;
   }
-  
-  function getCpuOnly(): ?int {
+
+  public function getCpuOnly(): ?int {
     return $this->cpuOnly;
   }
-  
-  function setCpuOnly(?int $cpuOnly): void {
+
+  public function setCpuOnly(?int $cpuOnly): void {
     $this->cpuOnly = $cpuOnly;
   }
-  
-  function getClientSignature(): ?string {
+
+  public function getClientSignature(): ?string {
     return $this->clientSignature;
   }
-  
-  function setClientSignature(?string $clientSignature): void {
+
+  public function setClientSignature(?string $clientSignature): void {
     $this->clientSignature = $clientSignature;
   }
-  
-  const AGENT_ID = "agentId";
-  const AGENT_NAME = "agentName";
-  const UID = "uid";
-  const OS = "os";
-  const DEVICES = "devices";
-  const CMD_PARS = "cmdPars";
-  const IGNORE_ERRORS = "ignoreErrors";
-  const IS_ACTIVE = "isActive";
-  const IS_TRUSTED = "isTrusted";
-  const TOKEN = "token";
-  const LAST_ACT = "lastAct";
-  const LAST_TIME = "lastTime";
-  const LAST_IP = "lastIp";
-  const USER_ID = "userId";
-  const CPU_ONLY = "cpuOnly";
-  const CLIENT_SIGNATURE = "clientSignature";
 
-  const PERM_CREATE = "permAgentCreate";
-  const PERM_READ = "permAgentRead";
-  const PERM_UPDATE = "permAgentUpdate";
-  const PERM_DELETE = "permAgentDelete";
+  public const AGENT_ID = "agentId";
+  public const AGENT_NAME = "agentName";
+  public const UID = "uid";
+  public const OS = "os";
+  public const DEVICES = "devices";
+  public const CMD_PARS = "cmdPars";
+  public const IGNORE_ERRORS = "ignoreErrors";
+  public const IS_ACTIVE = "isActive";
+  public const IS_TRUSTED = "isTrusted";
+  public const TOKEN = "token";
+  public const LAST_ACT = "lastAct";
+  public const LAST_TIME = "lastTime";
+  public const LAST_IP = "lastIp";
+  public const USER_ID = "userId";
+  public const CPU_ONLY = "cpuOnly";
+  public const CLIENT_SIGNATURE = "clientSignature";
+
+  public const PERM_CREATE = "permAgentCreate";
+  public const PERM_READ = "permAgentRead";
+  public const PERM_UPDATE = "permAgentUpdate";
+  public const PERM_DELETE = "permAgentDelete";
 }

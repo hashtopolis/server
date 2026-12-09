@@ -7,18 +7,18 @@ class QueryFilterWithNull extends Filter {
   private mixed $value;
   private string $operator;
   private bool $matchNull;
-  
+
   private ?AbstractModelFactory $overrideFactory;
-  
-  function __construct(string $key, mixed $value, string $operator, bool $matchNull, $overrideFactory = null) {
+
+  public function __construct(string $key, mixed $value, string $operator, bool $matchNull, $overrideFactory = null) {
     $this->key = $key;
     $this->value = $value;
     $this->operator = $operator;
     $this->overrideFactory = $overrideFactory;
     $this->matchNull = $matchNull;
   }
-  
-  function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
+
+  public function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
     if ($this->overrideFactory != null) {
       $factory = $this->overrideFactory;
     }
@@ -26,7 +26,7 @@ class QueryFilterWithNull extends Filter {
     if ($includeTable) {
       $table = $factory->getMappedModelTable() . ".";
     }
-    
+
     if ($this->value === null) {
       if ($this->operator == '<>') {
         return $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->key) . " IS NOT NULL ";
@@ -38,15 +38,15 @@ class QueryFilterWithNull extends Filter {
     }
     return "(" . $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->key) . $this->operator . "? OR " . $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->key) . " IS NOT NULL)";
   }
-  
-  function getValue(): mixed {
+
+  public function getValue(): mixed {
     if ($this->value === null) {
       return null;
     }
     return $this->value;
   }
-  
-  function getHasValue(): bool {
+
+  public function getHasValue(): bool {
     if ($this->value === null) {
       return false;
     }

@@ -11,17 +11,17 @@ final class StartupDataTest extends TestBase {
   private static ?array $setupJson     = null;
   private static ?array $hashtypesJson = null;
   private static ?array $sqlConfigMap  = null;
-  
+
   private function getSetupJson(): array {
     if (self::$setupJson === null) {
       self::$setupJson = json_decode(
-        file_get_contents(__DIR__ . '/../../../src/inc/startup/setup.json'),
-        true
+          file_get_contents(__DIR__ . '/../../../src/inc/startup/setup.json'),
+          true
       );
     }
     return self::$setupJson;
   }
-  
+
   private function getHashtypesJson(): array {
     if (self::$hashtypesJson === null) {
       $content = file_get_contents(__DIR__ . '/../../../src/inc/startup/hashtypes.json');
@@ -29,7 +29,7 @@ final class StartupDataTest extends TestBase {
     }
     return self::$hashtypesJson;
   }
-  
+
   /**
    * hacky way of parsing the existing sql and extract the inserts to compare
    * can be removed when we can drop the comparison test, currently we use it to avoid regressions and duplicate
@@ -41,12 +41,12 @@ final class StartupDataTest extends TestBase {
     if (self::$sqlConfigMap !== null) {
       return self::$sqlConfigMap;
     }
-    
+
     $sql = file_get_contents(__DIR__ . '/../../../src/migrations/mysql/20260619090219_initial.sql');
     // Find the INSERT line and extract the values portion between the first ( and the final ); that ends the statement
     preg_match("/^INSERT INTO `Config` VALUES (.+);$/m", $sql, $m);
     $valuesStr = $m[1];
-    
+
     self::$sqlConfigMap = [];
     $len = strlen($valuesStr);
     $i = 0;
@@ -59,7 +59,7 @@ final class StartupDataTest extends TestBase {
         break;
       }
       $i++; // skip '('
-      
+
       // Parse configId
       $configId = '';
       while ($i < $len && ctype_digit($valuesStr[$i])) {
@@ -70,7 +70,7 @@ final class StartupDataTest extends TestBase {
         break;
       }
       $i++; // skip ','
-      
+
       // Parse configSectionId
       $configSectionId = '';
       while ($i < $len && ctype_digit($valuesStr[$i])) {
@@ -81,7 +81,7 @@ final class StartupDataTest extends TestBase {
         break;
       }
       $i++; // skip ','
-      
+
       // Parse item (single-quoted string with possible escape sequences)
       if ($i >= $len || $valuesStr[$i] !== "'") {
         break;
@@ -102,12 +102,12 @@ final class StartupDataTest extends TestBase {
           $i++;
         }
       }
-      
+
       if ($i >= $len || $valuesStr[$i] !== ',') {
         break;
       }
       $i++; // skip ','
-      
+
       // Parse value (single-quoted string with possible escape sequences)
       if ($i >= $len || $valuesStr[$i] !== "'") {
         break;
@@ -128,16 +128,16 @@ final class StartupDataTest extends TestBase {
           $i++;
         }
       }
-      
+
       if ($i >= $len || $valuesStr[$i] !== ')') {
         break;
       }
       $i++; // skip ')'
-      
+
       $cid = (int)$configId;
       $unquotedItem = stripcslashes($item);
       self::$sqlConfigMap[$unquotedItem] = $cid;
-      
+
       // skip optional ',' separator
       if ($i < $len && $valuesStr[$i] === ',') {
         $i++;
@@ -151,10 +151,10 @@ final class StartupDataTest extends TestBase {
         break;
       }
     }
-    
+
     return self::$sqlConfigMap;
   }
-  
+
   /**
    * setup.json is valid JSON.
    */
@@ -163,7 +163,7 @@ final class StartupDataTest extends TestBase {
     $this->assertArrayHasKey('Config', $data);
     $this->assertArrayHasKey('ConfigSection', $data);
   }
-  
+
   /**
    * Each top-level key in setup.json maps to a registered factory's getModelName().
    */
@@ -184,7 +184,7 @@ final class StartupDataTest extends TestBase {
       $this->assertArrayHasKey($modelName, $data, "setup.json missing key $modelName");
     }
   }
-  
+
   /**
    * Every configId in setup.json Config entries matches the configId for the
    * same item in the SQL migration file.
@@ -194,21 +194,23 @@ final class StartupDataTest extends TestBase {
   public function testSetupJsonConfigIdsMatchSql(): void {
     $data = $this->getSetupJson();
     $sqlMap = $this->getSqlConfigMap();
-    
+
     foreach ($data['Config'] as $entry) {
       $item = $entry['item'];
       $jsonId = $entry['configId'];
       $this->assertArrayHasKey(
-        $item, $sqlMap,
-        "Item '$item' in setup.json not found in SQL migration"
+          $item,
+          $sqlMap,
+          "Item '$item' in setup.json not found in SQL migration"
       );
       $this->assertEquals(
-        $sqlMap[$item], $jsonId,
-        "configId mismatch for item '$item': JSON has $jsonId, SQL has {$sqlMap[$item]}"
+          $sqlMap[$item],
+          $jsonId,
+          "configId mismatch for item '$item': JSON has $jsonId, SQL has {$sqlMap[$item]}"
       );
     }
   }
-  
+
   /**
    * Every configSectionId used by Config entries has a matching entry in ConfigSection.
    */
@@ -218,12 +220,13 @@ final class StartupDataTest extends TestBase {
     $usedIds = array_unique(array_map(fn($c) => $c['configSectionId'], $data['Config']));
     foreach ($usedIds as $usedId) {
       $this->assertContains(
-        $usedId, $sectionIds,
-        "Config entry references configSectionId $usedId but no ConfigSection with that ID exists"
+          $usedId,
+          $sectionIds,
+          "Config entry references configSectionId $usedId but no ConfigSection with that ID exists"
       );
     }
   }
-  
+
   /**
    * hashtypes.json is valid JSON and contains an array.
    */
@@ -231,7 +234,7 @@ final class StartupDataTest extends TestBase {
     $data = $this->getHashtypesJson();
     $this->assertNotEmpty($data);
   }
-  
+
   /**
    * Every entry in hashtypes.json has all required fields.
    */
@@ -248,7 +251,7 @@ final class StartupDataTest extends TestBase {
       $this->assertIsInt($entry['isSlowHash'], "Entry $i isSlowHash is not int");
     }
   }
-  
+
   /**
    * No duplicate hashTypeId values in hashtypes.json.
    */
@@ -257,11 +260,12 @@ final class StartupDataTest extends TestBase {
     $ids = array_map(fn($e) => $e['hashTypeId'], $data);
     $uniqueIds = array_unique($ids);
     $this->assertCount(
-      count($ids), $uniqueIds,
-      'Duplicate hashTypeId values found in hashtypes.json'
+        count($ids),
+        $uniqueIds,
+        'Duplicate hashTypeId values found in hashtypes.json'
     );
   }
-  
+
   /**
    * No entry in hashtypes.json has an empty description.
    */
@@ -269,8 +273,8 @@ final class StartupDataTest extends TestBase {
     $data = $this->getHashtypesJson();
     foreach ($data as $i => $entry) {
       $this->assertNotEmpty(
-        trim($entry['description']),
-        "Entry $i (hashTypeId {$entry['hashTypeId']}) has an empty description"
+          trim($entry['description']),
+          "Entry $i (hashTypeId {$entry['hashTypeId']}) has an empty description"
       );
     }
   }

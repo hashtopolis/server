@@ -51,7 +51,7 @@ if (isset($_GET['hashlist'])) {
   if ($list == null) {
     UI::printError("ERROR", "Invalid hashlist!");
   }
-  else if (!AccessUtils::userCanAccessHashlists([$list], Login::getInstance()->getUser())) {
+  elseif (!AccessUtils::userCanAccessHashlists([$list], Login::getInstance()->getUser())) {
     UI::printError("ERROR", "No access to these hashes!");
   }
   UI::add('list', $list);
@@ -84,7 +84,7 @@ if (isset($_GET['hashlist'])) {
   $srcId = $list->getId();
   UI::add('pageTitle', "Hashes of Hashlist " . $list->getHashlistName());
 }
-else if (isset($_GET['chunk'])) {
+elseif (isset($_GET['chunk'])) {
   $jF1 = new JoinFilter(Factory::getTaskFactory(), Task::TASK_ID, Chunk::TASK_ID, Factory::getChunkFactory());
   $qF = new QueryFilter(Chunk::CHUNK_ID, $_GET['chunk'], "=", Factory::getChunkFactory());
   $joined = Factory::getChunkFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF1]);
@@ -107,18 +107,18 @@ else if (isset($_GET['chunk'])) {
     }
     $binaryFormat = true;
   }
-  
+
   if (!AccessUtils::userCanAccessHashlists($hashlists, Login::getInstance()->getUser())) {
     UI::printError("ERROR", "No access to these hashes!");
   }
-  
+
   $queryFilters[] = new QueryFilter(Hash::CHUNK_ID, $chunk->getId(), "=");
   $src = "chunk";
   UI::add('chunk', $chunk);
   $srcId = $chunk->getId();
   UI::add('pageTitle', "Hashes of Chunk " . $chunk->getId());
 }
-else if (isset($_GET['task'])) {
+elseif (isset($_GET['task'])) {
   $task = Factory::getTaskFactory()->get($_GET['task']);
   if ($task == null) {
     UI::printError("ERROR", "Invalid task!");
@@ -136,11 +136,11 @@ else if (isset($_GET['task'])) {
     }
     $hashClass = HashBinary::class;
   }
-  
+
   if (!AccessUtils::userCanAccessHashlists($hashlists, Login::getInstance()->getUser())) {
     UI::printError("ERROR", "No access to these hashes!");
   }
-  
+
   $qF = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
   $chunks = Factory::getChunkFactory()->filter([Factory::FILTER => $qF]);
   $chunkIds = array();
@@ -192,7 +192,7 @@ UI::add('filters', $filtersSet);
 if ($filter == "cracked") {
   $queryFilters[] = new QueryFilter(Hash::IS_CRACKED, 1, "=");
 }
-else if ($filter == "uncracked") {
+elseif ($filter == "uncracked") {
   $queryFilters[] = new QueryFilter(Hash::IS_CRACKED, 0, "=");
 }
 
@@ -237,7 +237,7 @@ foreach ($hashes as $hash) {
     if (!$binaryFormat) {
       $output .= htmlentities($hash->getHash(), ENT_QUOTES, "UTF-8");
     }
-    else if ($binaryFormat && $isWpa) {
+    elseif ($binaryFormat && $isWpa) {
       /** @var $hash HashBinary */
       $output .= htmlentities($hash->getEssid(), ENT_QUOTES, "UTF-8");
     }
@@ -253,13 +253,13 @@ foreach ($hashes as $hash) {
       }
     }
   }
-  else if ($displaying == "hash") {
+  elseif ($displaying == "hash") {
     $output .= $hash->getHash();
     if (!$binaryFormat && strlen($hash->getSalt() ?? '') > 0) {
       $output .= ":" . htmlentities($hash->getSalt(), ENT_QUOTES, "UTF-8");
     }
   }
-  else if ($displaying == "plain") {
+  elseif ($displaying == "plain") {
     if ($hash->getIsCracked() == 1) {
       $output .= htmlentities($hash->getPlaintext(), ENT_QUOTES, "UTF-8");
     }
@@ -275,7 +275,3 @@ foreach ($hashes as $hash) {
 UI::add('output', $output);
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

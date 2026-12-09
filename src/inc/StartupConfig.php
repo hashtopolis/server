@@ -4,12 +4,12 @@ namespace Hashtopolis\inc;
 
 class StartupConfig {
   private static ?StartupConfig $instance = null;
-  
+
   private array $directories;
   private array $db_properties;
   private array $peppers;
   private array $refresh_token;
-  
+
   /**
    * The choice here is to define the possible keys for config settings only private and only allow to
    * retrieve them via specific getter functions for each. This way we really enforce developers to only
@@ -23,17 +23,17 @@ class StartupConfig {
   private const DIRECTORY_CONFIG = "config";
   private const DIRECTORY_TUS    = "tus";
   private const DIRECTORY_CRACKERS = "crackers";
-  
+
   private const REFRESH_TOKEN_COOKIE_SECURE  = "cookieSecure";
   private const REFRESH_TOKEN_COOKIE_SAMESITE = "cookieSameSite";
-  
+
   private const DB_PROPERTY_TYPE   = "type";
   private const DB_PROPERTY_USER   = "user";
   private const DB_PROPERTY_PASS   = "pass";
   private const DB_PROPERTY_DB     = "db";
   private const DB_PROPERTY_SERVER = "server";
   private const DB_PROPERTY_PORT   = "port";
-  
+
   /**
    * @param bool $force
    * @return StartupConfig
@@ -44,14 +44,14 @@ class StartupConfig {
     }
     return self::$instance;
   }
-  
+
   /**
    * Force reloading the startup config
    */
   public static function reload(): void {
     StartupConfig::getInstance(true);
   }
-  
+
   public function __construct() {
     // set all default values for the docker environment
     $this->directories = [
@@ -62,7 +62,7 @@ class StartupConfig {
       "tus" => "/var/tmp/tus/",
       "crackers" => "/usr/local/share/hashtopolis/crackers",
     ];
-    
+
     $this->db_properties = [
       self::DB_PROPERTY_TYPE => "",
       self::DB_PROPERTY_USER => "",
@@ -71,9 +71,9 @@ class StartupConfig {
       self::DB_PROPERTY_SERVER => "",
       self::DB_PROPERTY_PORT => "0",
     ];
-    
+
     $this->peppers = ["", "", "", ""];
-    
+
     /* How long a refresh token lives is not here: that is the maxSessionLength runtime setting, so an
        administrator can change it from the interface. What remains are the two cookie attributes,
        which describe how the deployment is served rather than what anyone prefers, and which would
@@ -86,7 +86,7 @@ class StartupConfig {
          genuinely different domain needs None, which in turn only works on a Secure cookie. */
       self::REFRESH_TOKEN_COOKIE_SAMESITE => "Strict",
     ];
-    
+
     // this is a legacy check for old setups (through manual install) where some settings were stored in the conf.php
     if (file_exists(dirname(__FILE__) . "/conf.php")) {
       $this->loadLegacyConfig();
@@ -94,7 +94,7 @@ class StartupConfig {
     else {
       $this->loadEnv();
     }
-    
+
     // at this point a config.json MUST exist (either from migration from legacy setup or from docker startup
     // we still test for existence, just in case
     if (file_exists($this->getDirectoryConfig() . "/config.json")) {
@@ -104,7 +104,7 @@ class StartupConfig {
       }
     }
   }
-  
+
   /**
    * Loads the required config values from the environment variables
    *
@@ -115,14 +115,14 @@ class StartupConfig {
     $this->db_properties[self::DB_PROPERTY_PASS] = getenv('HASHTOPOLIS_DB_PASS');
     $this->db_properties[self::DB_PROPERTY_SERVER] = getenv('HASHTOPOLIS_DB_HOST');
     $this->db_properties[self::DB_PROPERTY_DB] = getenv('HASHTOPOLIS_DB_DATABASE');
-    
+
     if (getenv('HASHTOPOLIS_DB_TYPE') !== false) {
       $this->db_properties[self::DB_PROPERTY_TYPE] = getenv('HASHTOPOLIS_DB_TYPE');
     }
     else {
       $this->db_properties[self::DB_PROPERTY_TYPE] = "mysql";
     }
-    
+
     if (getenv('HASHTOPOLIS_DB_PORT') !== false) {
       $this->db_properties[self::DB_PROPERTY_PORT] = getenv('HASHTOPOLIS_DB_PORT');
     }
@@ -130,13 +130,13 @@ class StartupConfig {
       switch ($this->db_properties[self::DB_PROPERTY_TYPE]) {
         case 'mysql':
           $this->db_properties[self::DB_PROPERTY_PORT] = '3306';
-          break;
+            break;
         case 'postgres':
           $this->db_properties[self::DB_PROPERTY_PORT] = '5432';
-          break;
+            break;
       }
     }
-    
+
     // update from env if set
     if (getenv('HASHTOPOLIS_FILES_PATH') !== false) {
       $this->directories[self::DIRECTORY_FILES] = getenv('HASHTOPOLIS_FILES_PATH');
@@ -156,7 +156,7 @@ class StartupConfig {
     if (getenv('HASHTOPOLIS_CRACKERS_PATH') !== false) {
       $this->directories[self::DIRECTORY_CRACKERS] = getenv('HASHTOPOLIS_CRACKERS_PATH');
     }
-    
+
     /* Only needed to overrule the automatic detection, for instance behind a proxy which terminates TLS
        without announcing it through X-Forwarded-Proto. */
     $cookieSecure = self::readOptionalEnv('HASHTOPOLIS_REFRESH_COOKIE_SECURE');
@@ -167,7 +167,7 @@ class StartupConfig {
       $this->refresh_token[self::REFRESH_TOKEN_COOKIE_SAMESITE] = self::readOptionalEnv('HASHTOPOLIS_REFRESH_COOKIE_SAMESITE');
     }
   }
-  
+
   /**
    * Reads an optional setting, treating a variable that is present but empty as one that was never
    * set.
@@ -187,10 +187,10 @@ class StartupConfig {
       return null;
     }
     $value = trim($value);
-    
+
     return $value === "" ? null : $value;
   }
-  
+
   /**
    * @return void
    * @deprecated
@@ -201,11 +201,11 @@ class StartupConfig {
    */
   private function loadLegacyConfig(): void {
     $CONN = [];  // make analyzer happy, the $CONN MUST be set in the old style conf.php file
-    
+
     // this is either an existing setup, or a new setup without docker
     include(dirname(__FILE__) . "/conf.php");
     /** @var array{user: string, pass: string, db: string, server: string, port: string} $CONN */
-    
+
     // check if directories is set, otherwise set the defaults for it
     if (!isset($DIRECTORIES)) {
       $this->directories = [
@@ -223,7 +223,7 @@ class StartupConfig {
         $this->directories[self::DIRECTORY_CRACKERS] = dirname(__FILE__) . "/../crackers/";
       }
     }
-    
+
     // extract old database settings format
     $this->db_properties[self::DB_PROPERTY_TYPE] = "mysql"; // old setups can only by mysql
     $this->db_properties[self::DB_PROPERTY_USER] = $CONN['user'];
@@ -231,97 +231,97 @@ class StartupConfig {
     $this->db_properties[self::DB_PROPERTY_DB] = $CONN['db'];
     $this->db_properties[self::DB_PROPERTY_SERVER] = $CONN['server'];
     $this->db_properties[self::DB_PROPERTY_PORT] = $CONN['port'];
-    
+
     // if a pepper is set from an older version, we have to save it to the new file location
     if (isset($PEPPER) && !file_exists($this->directories['config'] . "/config.json")) {
       file_put_contents($this->directories['config'] . "/config.json", json_encode(array('PEPPER' => $PEPPER)));
     }
   }
-  
+
   public function getDirectories(): array {
     return $this->directories;
   }
-  
+
   public function getDirectoryFiles(): string {
     return $this->directories[self::DIRECTORY_FILES];
   }
-  
+
   public function getDirectoryImport(): string {
     return $this->directories[self::DIRECTORY_IMPORT];
   }
-  
+
   public function getDirectoryLog(): string {
     return $this->directories[self::DIRECTORY_LOG];
   }
-  
+
   public function getDirectoryConfig(): string {
     return $this->directories[self::DIRECTORY_CONFIG];
   }
-  
+
   public function getDirectoryTus(): string {
     return $this->directories[self::DIRECTORY_TUS];
   }
-  
+
   public function getDirectoryCrackers(): string {
     return $this->directories[self::DIRECTORY_CRACKERS];
   }
-  
+
   public function getDatabaseType(): string {
     return $this->db_properties[self::DB_PROPERTY_TYPE];
   }
-  
+
   public function getDatabaseUser(): string {
     return $this->db_properties[self::DB_PROPERTY_USER];
   }
-  
+
   public function getDatabasePassword(): string {
     return $this->db_properties[self::DB_PROPERTY_PASS];
   }
-  
+
   public function getDatabaseDB(): string {
     return $this->db_properties[self::DB_PROPERTY_DB];
   }
-  
+
   public function getDatabaseServer(): string {
     return $this->db_properties[self::DB_PROPERTY_SERVER];
   }
-  
+
   public function getDatabasePort(): string {
     return $this->db_properties[self::DB_PROPERTY_PORT];
   }
-  
+
   /**
    * @return bool|null null when the Secure flag should follow the scheme of the incoming request
    */
   public function getRefreshCookieSecure(): ?bool {
     return $this->refresh_token[self::REFRESH_TOKEN_COOKIE_SECURE];
   }
-  
+
   public function getRefreshCookieSameSite(): string {
     return $this->refresh_token[self::REFRESH_TOKEN_COOKIE_SAMESITE];
   }
-  
+
   public function getPepper(int $index): string {
     if ($index < 0 || $index >= count($this->peppers)) {
       return "";
     }
     return $this->peppers[$index];
   }
-  
+
   public function getVersion(): string {
     return "v1.2.0+dev";
   }
-  
+
   public function getBuild(): string {
     return "repository";
   }
-  
+
   public function getHost(): string {
     $host = @$_SERVER['SERVER_NAME'];
     if ($host === null) {
       $host = "";
     }
-    
+
     return $host;
   }
 }

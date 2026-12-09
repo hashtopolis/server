@@ -20,7 +20,6 @@ use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Hashtopolis\inc\utils\SupertaskUtils;
 
-
 /**
  * @extends AbstractModelAPI<Supertask>
  */
@@ -28,45 +27,45 @@ class SupertaskAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/supertasks";
   }
-  
+
   public static function getDBAclass(): string {
     return Supertask::class;
   }
-  
+
   public static function getToManyRelationships(): array {
     return [
       'pretasks' => [
         'key' => Supertask::SUPERTASK_ID,
-        
+
         'junctionTableType' => SupertaskPretask::class,
         'junctionTableFilterField' => SupertaskPretask::SUPERTASK_ID,
         'junctionTableJoinField' => SupertaskPretask::PRETASK_ID,
-        
+
         'relationType' => Pretask::class,
         'relationKey' => Pretask::PRETASK_ID,
       ],
     ];
   }
-  
+
   public function getFormFields(): array {
     return [
       "pretasks" => ['type' => 'array', 'subtype' => 'int']
     ];
   }
-  
+
   /**
    * @throws HttpError
    */
   protected function createObject(array $data): int {
     /* Use quirk on 'pretasks' since this is casted to DB representation  */
     $supertask = SupertaskUtils::createSupertask(
-      $data[Supertask::SUPERTASK_NAME],
-      $this->db2json($this->getFeatures()['pretasks'], $data["pretasks"]),
-      (int)$data["crackerBinaryTypeId"]
+        $data[Supertask::SUPERTASK_NAME],
+        $this->db2json($this->getFeatures()['pretasks'], $data["pretasks"]),
+        (int)$data["crackerBinaryTypeId"]
     );
     return $supertask->getId();
   }
-  
+
   /**
    * Replaces the pretasks of the supertask with the given list, i.e. pretasks
    * given in the list but not associated yet are added and associations which
@@ -102,13 +101,13 @@ class SupertaskAPI extends AbstractModelAPI {
     $compare_ids = static function ($a, $b) {
       return ($a->getId() - $b->getId());
     };
-    
+
     $toAddPretasks = array_udiff($wantedPretasks, $currentPretasks, $compare_ids);
     $toRemovePretasks = array_udiff($currentPretasks, $wantedPretasks, $compare_ids);
-    
+
     $factory = $this->getFactory();
     $factory->getDB()->beginTransaction(); //start transaction to be able roll back
-    
+
     // Update models
     // The resulting pretask list was validated as a whole above, so the single
     // pretask consistency checks of the utils are skipped here.
@@ -118,7 +117,7 @@ class SupertaskAPI extends AbstractModelAPI {
     foreach ($toRemovePretasks as $pretask) {
       SupertaskUtils::removePretaskFromSupertask($id, $pretask->getId(), false);
     }
-    
+
     if (!$factory->getDB()->commit()) {
       throw new HttpError("Was not able to update to many relationship");
     }
@@ -139,7 +138,7 @@ class SupertaskAPI extends AbstractModelAPI {
     }
     return [SupertaskPretask::PRIORITY => $relationItem->getPriority()];
   }
-  
+
   /**
    * Pretasks of a supertask must all be of the same cracker binary type, so
    * adding a pretask of a different type than the ones already associated is

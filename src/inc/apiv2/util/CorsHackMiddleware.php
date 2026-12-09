@@ -5,10 +5,8 @@ namespace Hashtopolis\inc\apiv2\util;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface as RequestHandler;
 use Psr\Http\Message\ServerRequestInterface as Request;
-
 use Slim\Psr7\Response;
 use Slim\Routing\RouteContext;
-
 use Hashtopolis\inc\apiv2\error\HttpForbidden;
 
 /* This middleware will append the response header Access-Control-Allow-Methods with all allowed methods */
@@ -24,10 +22,10 @@ class CorsHackMiddleware implements MiddlewareInterface {
     self::resolveAllowedOrigin($request);
 
     $response = $handler->handle($request);
-    
+
     return CorsHackMiddleware::addCORSHeaders($request, $response);
   }
-  
+
   /**
    * @throws HttpForbidden
    */
@@ -35,15 +33,15 @@ class CorsHackMiddleware implements MiddlewareInterface {
     $routeContext = RouteContext::fromRequest($request);
     $routingResults = $routeContext->getRoutingResults();
     $methods = $routingResults->getAllowedMethods();
-    
+
     $requestHeaders = $request->getHeaderLine('Access-Control-Request-Headers');
 
-    $response = CorsHackMiddleware::CheckCORS($request, $response);
-    
+    $response = CorsHackMiddleware::checkCors($request, $response);
+
     $response = $response->withHeader('Access-Control-Allow-Methods', implode(',', $methods));
     return $response->withHeader('Access-Control-Allow-Headers', $requestHeaders);
   }
-  
+
   /**
    * Decides which origin, if any, the response may be shared with.
    *
@@ -58,7 +56,7 @@ class CorsHackMiddleware implements MiddlewareInterface {
    *
    * @throws HttpForbidden when an origin is supplied that the deployment does not recognise
    */
-  public static function CheckCORS($request, $response): Response {
+  public static function checkCors($request, $response): Response {
     $allowedOrigin = self::resolveAllowedOrigin($request);
 
     return $allowedOrigin === null

@@ -8,47 +8,47 @@ class Supertask extends AbstractModel {
   private ?int $supertaskId;
   private ?string $supertaskName;
   private ?int $crackerBinaryTypeId;
-  
-  function __construct(?int $supertaskId, ?string $supertaskName, ?int $crackerBinaryTypeId) {
+
+  public function __construct(?int $supertaskId, ?string $supertaskName, ?int $crackerBinaryTypeId) {
     $this->supertaskId = $supertaskId;
     $this->supertaskName = $supertaskName;
     $this->crackerBinaryTypeId = $crackerBinaryTypeId;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['supertaskId'] = $this->supertaskId;
     $dict['supertaskName'] = $this->supertaskName;
     $dict['crackerBinaryTypeId'] = $this->crackerBinaryTypeId;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['supertaskId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "supertaskId", "public" => False, "dba_mapping" => False];
-    $dict['supertaskName'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "supertaskName", "public" => False, "dba_mapping" => False];
-    $dict['crackerBinaryTypeId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "crackerBinaryTypeId", "public" => False, "dba_mapping" => False];
+    $dict['supertaskId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "supertaskId", "public" => false, "dba_mapping" => false];
+    $dict['supertaskName'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "supertaskName", "public" => false, "dba_mapping" => false];
+    $dict['crackerBinaryTypeId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "crackerBinaryTypeId", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "supertaskId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->supertaskId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->supertaskId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->supertaskId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -56,29 +56,29 @@ class Supertask extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getSupertaskName(): ?string {
+
+  public function getSupertaskName(): ?string {
     return $this->supertaskName;
   }
-  
-  function setSupertaskName(?string $supertaskName): void {
+
+  public function setSupertaskName(?string $supertaskName): void {
     $this->supertaskName = $supertaskName;
   }
-  
-  function getCrackerBinaryTypeId(): ?int {
+
+  public function getCrackerBinaryTypeId(): ?int {
     return $this->crackerBinaryTypeId;
   }
-  
-  function setCrackerBinaryTypeId(?int $crackerBinaryTypeId): void {
+
+  public function setCrackerBinaryTypeId(?int $crackerBinaryTypeId): void {
     $this->crackerBinaryTypeId = $crackerBinaryTypeId;
   }
-  
-  const SUPERTASK_ID = "supertaskId";
-  const SUPERTASK_NAME = "supertaskName";
-  const CRACKER_BINARY_TYPE_ID = "crackerBinaryTypeId";
 
-  const PERM_CREATE = "permSupertaskCreate";
-  const PERM_READ = "permSupertaskRead";
-  const PERM_UPDATE = "permSupertaskUpdate";
-  const PERM_DELETE = "permSupertaskDelete";
+  public const SUPERTASK_ID = "supertaskId";
+  public const SUPERTASK_NAME = "supertaskName";
+  public const CRACKER_BINARY_TYPE_ID = "crackerBinaryTypeId";
+
+  public const PERM_CREATE = "permSupertaskCreate";
+  public const PERM_READ = "permSupertaskRead";
+  public const PERM_UPDATE = "permSupertaskUpdate";
+  public const PERM_DELETE = "permSupertaskDelete";
 }

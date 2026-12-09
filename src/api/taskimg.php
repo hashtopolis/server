@@ -37,7 +37,7 @@ if (isset($_GET['task'])) {
     die("Inconsistency on task!");
   }
 }
-else if (isset($_GET['supertask'])) {
+elseif (isset($_GET['supertask'])) {
   $taskWrapper = Factory::getTaskWrapperFactory()->get($_GET['supertask']);
   if ($taskWrapper == null) {
     die("Invalid task wrapper!");
@@ -81,10 +81,10 @@ if ($taskWrapper->getTaskType() == DTaskTypes::SUPERTASK && isset($_GET['superta
     if ($cracked > 0) {
       imagefilledrectangle($image, $i * $size[0] / $numTasks, 0, ($i + 1) * $size[0] / $numTasks, $size[1] - 1, $green);
     }
-    else if ($tasks[$i]->getKeyspace() > 0 && $progress >= $tasks[$i]->getKeyspace()) {
+    elseif ($tasks[$i]->getKeyspace() > 0 && $progress >= $tasks[$i]->getKeyspace()) {
       imagefilledrectangle($image, $i * $size[0] / $numTasks, 0, ($i + 1) * $size[0] / $numTasks, $size[1] - 1, $blue);
     }
-    else if ($tasks[$i]->getKeyspace() > 0 && $progress > 0) {
+    elseif ($tasks[$i]->getKeyspace() > 0 && $progress > 0) {
       imagefilledrectangle($image, $i * $size[0] / $numTasks, 0, ($i + 1) * $size[0] / $numTasks, $size[1] - 1, $yellow);
     }
     else {
@@ -96,7 +96,7 @@ else {
   $progress = $task->getKeyspaceProgress();
   $keyspace = max($task->getKeyspace(), 1);
   $taskId = $task->getId();
-  
+
   //load chunks
   $qF = new QueryFilter(Task::TASK_ID, $task->getId(), "=");
   $chunks = Factory::getChunkFactory()->filter([Factory::FILTER => $qF]);
@@ -108,16 +108,16 @@ else {
     $end = floor(($size[0] - 1) * ($chunk->getSkip() + $chunk->getLength()) / $keyspace) - 1;
     //division by 10000 is required because rprogress is saved in percents with two decimals
     $current = floor(($size[0] - 1) * ($chunk->getSkip() + $chunk->getLength() * $chunk->getProgress() / 10000) / $keyspace) - 1;
-    
+
     if ($current > $end) {
       $current = $end;
     }
-    
+
     if ($end - $start < 3) {
       if (in_array($chunk->getState(), DHashcatStatus::ABORTED_STATES, true)) {
         imagefilledrectangle($image, $start, 0, $end, $size[1] - 1, $red);
       }
-      else if ($chunk->getCracked() > 0) {
+      elseif ($chunk->getCracked() > 0) {
         imagefilledrectangle($image, $start, 0, $end, $size[1] - 1, $green);
       }
       else {
@@ -145,7 +145,3 @@ else {
 header("Content-type: image/png");
 header("Cache-Control: no-cache");
 imagepng($image);
-
-
-
-

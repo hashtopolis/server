@@ -54,8 +54,8 @@ final class RouteIntrospectorTest extends TestCase {
     });
 
     $this->assertSame(
-      ['/api/v2/ui/things/{id}/count', '/api/v2/helper/abortChunk'],
-      array_keys($targets)
+        ['/api/v2/ui/things/{id}/count', '/api/v2/helper/abortChunk'],
+        array_keys($targets)
     );
   }
 
@@ -90,12 +90,12 @@ final class RouteIntrospectorTest extends TestCase {
     });
 
     $this->assertSame(
-      [
+        [
         '/api/v2/ui/things/{id}/tasks',
         '/api/v2/ui/things/{id}/hashtypes',
         '/api/v2/ui/things/{id}/relationships/hashtypes',
-      ],
-      array_keys($targets)
+        ],
+        array_keys($targets)
     );
   }
 

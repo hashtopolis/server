@@ -19,25 +19,25 @@ class UserAPIFile extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionFile::LIST_FILES:
           $this->listFiles($QUERY);
-          break;
+            break;
         case USectionFile::GET_FILE:
           $this->getFile($QUERY);
-          break;
+            break;
         case USectionFile::ADD_FILE:
           $this->addFile($QUERY);
-          break;
+            break;
         case USectionFile::RENAME_FILE:
           $this->renameFile($QUERY);
-          break;
+            break;
         case USectionFile::SET_SECRET:
           $this->setSecret($QUERY);
-          break;
+            break;
         case USectionFile::DELETE_FILE:
           $this->deleteFile($QUERY);
-          break;
+            break;
         case USectionFile::SET_FILE_TYPE:
           $this->setFileType($QUERY);
-          break;
+            break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }
@@ -46,7 +46,7 @@ class UserAPIFile extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -58,7 +58,7 @@ class UserAPIFile extends UserAPIBasic {
     FileUtils::setFileType($QUERY[UQueryFile::FILE_ID], $QUERY[UQueryFile::FILE_TYPE], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -70,7 +70,7 @@ class UserAPIFile extends UserAPIBasic {
     FileUtils::delete($QUERY[UQueryFile::FILE_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -82,7 +82,7 @@ class UserAPIFile extends UserAPIBasic {
     FileUtils::switchSecret($QUERY[UQueryFile::FILE_ID], ($QUERY[UQueryFile::SET_SECRET]) ? 1 : 0, $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -94,7 +94,7 @@ class UserAPIFile extends UserAPIBasic {
     FileUtils::saveChanges($QUERY[UQueryFile::FILE_ID], $QUERY[UQueryFile::FILENAME], 0, $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -114,32 +114,32 @@ class UserAPIFile extends UserAPIBasic {
     switch ($QUERY[UQueryFile::FILE_TYPE]) {
       case DFileType::WORDLIST:
         $type = 'dict';
-        break;
+          break;
       case DFileType::RULE:
         $type = 'rule';
-        break;
+          break;
       case DFileType::OTHER:
         $type = 'other';
-        break;
+          break;
       default:
-        throw new HTException("Invalid file type!");
+          throw new HTException("Invalid file type!");
     }
     switch ($QUERY[UQueryFile::SOURCE]) {
       case 'url':
         FileUtils::add('url', [], ['url' => $QUERY[UQueryFile::DATA], 'accessGroupId' => $QUERY[UQueryFile::ACCESS_GROUP_ID]], $type);
-        break;
+          break;
       case 'import':
         FileUtils::add('import', [], ['imfile' => [$QUERY[UQueryFile::DATA]], 'accessGroupId' => $QUERY[UQueryFile::ACCESS_GROUP_ID]], $type);
-        break;
+          break;
       case 'inline':
         FileUtils::add('inline', [], ['filename' => $QUERY[UQueryFile::FILENAME], 'data' => base64_decode($QUERY[UQueryFile::DATA]), 'accessGroupId' => $QUERY[UQueryFile::ACCESS_GROUP_ID]], $type);
-        break;
+          break;
       default:
-        throw new HTException("Invalid source!");
+          throw new HTException("Invalid source!");
     }
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -162,7 +162,7 @@ class UserAPIFile extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

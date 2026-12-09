@@ -22,8 +22,8 @@ final class FullSpecTest extends TestCase {
     // Round-trip through JSON so stdClass values become arrays and the walk
     // below only has to deal with arrays.
     self::$sanitized = json_decode(
-      json_encode((new SpecSanitizer())->sanitize(self::$raw), JSON_THROW_ON_ERROR),
-      true
+        json_encode((new SpecSanitizer())->sanitize(self::$raw), JSON_THROW_ON_ERROR),
+        true
     );
   }
 
@@ -44,9 +44,9 @@ final class FullSpecTest extends TestCase {
       $this->assertSame('https://github.com/hashtopolis/server', $spec['info']['contact']['url'], $variant);
       $this->assertSame('GPL-3.0', $spec['info']['license']['name'], $variant);
       $this->assertSame(
-        'https://github.com/hashtopolis/server/blob/master/LICENSE.txt',
-        $spec['info']['license']['url'],
-        $variant
+          'https://github.com/hashtopolis/server/blob/master/LICENSE.txt',
+          $spec['info']['license']['url'],
+          $variant
       );
     }
   }
@@ -145,9 +145,9 @@ final class FullSpecTest extends TestCase {
         }
         if (isset($operation['requestBody']['content'])) {
           $this->assertSame(
-            ['application/vnd.api+json'],
-            array_keys($operation['requestBody']['content']),
-            "$method $path request body"
+              ['application/vnd.api+json'],
+              array_keys($operation['requestBody']['content']),
+              "$method $path request body"
           );
         }
       }
@@ -163,9 +163,9 @@ final class FullSpecTest extends TestCase {
     $this->assertArrayHasKey('self', $data['properties']['links']['properties']);
     $this->assertArrayHasKey('userMembers', $data['properties']['relationships']['properties']);
     $this->assertArrayNotHasKey(
-      'relationships',
-      self::$sanitized['components']['schemas']['AccessGroupResponse']['properties'],
-      'relationships belong to the resource object, not to the document'
+        'relationships',
+        self::$sanitized['components']['schemas']['AccessGroupResponse']['properties'],
+        'relationships belong to the resource object, not to the document'
     );
   }
 
@@ -201,8 +201,8 @@ final class FullSpecTest extends TestCase {
   public function testCountRouteReportsTheCountUnderMeta(): void {
     $get = self::$sanitized['paths']['/api/v2/ui/accessgroups/count']['get'];
     $this->assertSame(
-      '#/components/schemas/AccessGroupCountResponse',
-      $get['responses']['200']['content']['application/vnd.api+json']['schema']['$ref']
+        '#/components/schemas/AccessGroupCountResponse',
+        $get['responses']['200']['content']['application/vnd.api+json']['schema']['$ref']
     );
     $countSchema = self::$sanitized['components']['schemas']['AccessGroupCountResponse'];
     $this->assertArrayHasKey('count', $countSchema['properties']['meta']['properties']);
@@ -216,8 +216,8 @@ final class FullSpecTest extends TestCase {
 
     // Config attributes use the schema override (oneOf over config value types)
     $this->assertArrayHasKey(
-      'oneOf',
-      $schemas['ConfigResponse']['properties']['data']['properties']['attributes']
+        'oneOf',
+        $schemas['ConfigResponse']['properties']['data']['properties']['attributes']
     );
 
     // Nullable integer field rendered as 3.1 type array
@@ -228,15 +228,15 @@ final class FullSpecTest extends TestCase {
     $this->assertSame(0, $agentAttributes['ignoreErrors']['oneOf'][0]['const']);
     $this->assertArrayHasKey('title', $agentAttributes['ignoreErrors']['oneOf'][0]);
     $this->assertSame(
-      [0 => 'Linux', 1 => 'Windows', 2 => 'macOS'],
-      array_column($agentAttributes['os']['oneOf'], 'title', 'const')
+        [0 => 'Linux', 1 => 'Windows', 2 => 'macOS'],
+        array_column($agentAttributes['os']['oneOf'], 'title', 'const')
     );
 
     // A string enum names its values the same way
     $notificationSetting = $schemas['NotificationSettingResponse']['properties']['data']['properties']['attributes'];
     $this->assertContains(
-      'taskComplete',
-      array_column($notificationSetting['properties']['action']['oneOf'], 'const')
+        'taskComplete',
+        array_column($notificationSetting['properties']['action']['oneOf'], 'const')
     );
 
     // A notification not tied to an object reports objectId as null, so the
@@ -246,31 +246,31 @@ final class FullSpecTest extends TestCase {
 
     // Multi-expandable models get a discriminated union in "included"
     $this->assertSame(
-      ['propertyName' => 'type'],
-      $schemas['AgentResponse']['properties']['included']['items']['discriminator']
+        ['propertyName' => 'type'],
+        $schemas['AgentResponse']['properties']['included']['items']['discriminator']
     );
 
     // A GET helper answers with the resource objects of the model it returns
     // inside the slim helper envelope: jsonapi and data, no links and no meta
     $this->assertSame(
-      '#/components/schemas/GetUserPermissionHelperAPIResponse',
-      self::$sanitized['paths']['/api/v2/helper/getUserPermission']['get']['responses']['200']['content']['application/vnd.api+json']['schema']['$ref']
+        '#/components/schemas/GetUserPermissionHelperAPIResponse',
+        self::$sanitized['paths']['/api/v2/helper/getUserPermission']['get']['responses']['200']['content']['application/vnd.api+json']['schema']['$ref']
     );
     $userPermissionResponse = $schemas['GetUserPermissionHelperAPIResponse'];
     $this->assertSame(['jsonapi', 'data'], $userPermissionResponse['required']);
     $this->assertSame(
-      ['$ref' => '#/components/schemas/GlobalPermissionGroupResourceObject'],
-      $userPermissionResponse['properties']['data']
+        ['$ref' => '#/components/schemas/GlobalPermissionGroupResourceObject'],
+        $userPermissionResponse['properties']['data']
     );
 
     // currentUser PATCH answers 204 No Content, so it has no 200 body
     $this->assertSame(
-      ['description' => 'No content'],
-      self::$sanitized['paths']['/api/v2/helper/currentUser']['patch']['responses']['204']
+        ['description' => 'No content'],
+        self::$sanitized['paths']['/api/v2/helper/currentUser']['patch']['responses']['204']
     );
     $this->assertArrayNotHasKey(
-      '200',
-      self::$sanitized['paths']['/api/v2/helper/currentUser']['patch']['responses']
+        '200',
+        self::$sanitized['paths']['/api/v2/helper/currentUser']['patch']['responses']
     );
   }
 
@@ -318,9 +318,9 @@ final class FullSpecTest extends TestCase {
     foreach (['raw' => self::$raw, 'sanitized' => self::$sanitized] as $variant => $spec) {
       foreach (array_keys($spec['components']['schemas']) as $name) {
         $this->assertDoesNotMatchRegularExpression(
-          '/Relation(GetResponse)?$/',
-          $name,
-          "Schema without a relation name in $variant spec: $name"
+            '/Relation(GetResponse)?$/',
+            $name,
+            "Schema without a relation name in $variant spec: $name"
         );
       }
     }
@@ -330,7 +330,8 @@ final class FullSpecTest extends TestCase {
     foreach ($data as $key => $value) {
       if ($key === '$ref' && is_string($value)) {
         $refs[] = $value;
-      } elseif (is_array($value)) {
+      }
+      elseif (is_array($value)) {
         $this->collectRefs($value, $refs);
       }
     }

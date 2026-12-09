@@ -37,7 +37,7 @@ class UserUtils {
   public static function getUsers(): array {
     return Factory::getUserFactory()->filter([]);
   }
-  
+
   /**
    * @param int $userId
    * @param User $adminUser
@@ -49,10 +49,10 @@ class UserUtils {
     if ($user->getId() == $adminUser->getId()) {
       throw new HTException("You cannot delete yourself!");
     }
-    
+
     $payload = new DataSet(array(DPayloadKeys::USER => $user));
     NotificationHandler::checkNotifications(DNotificationType::USER_DELETED, $payload);
-    
+
     $qF = new QueryFilter(NotificationSetting::OBJECT_ID, $user->getId(), "=");
     $notifications = Factory::getNotificationSettingFactory()->filter([Factory::FILTER => $qF]);
     foreach ($notifications as $notification) {
@@ -60,7 +60,7 @@ class UserUtils {
         Factory::getNotificationSettingFactory()->delete($notification);
       }
     }
-    
+
     $qF = new QueryFilter(Agent::USER_ID, $user->getId(), "=");
     $uS = new UpdateSet(Agent::USER_ID, null);
     Factory::getAgentFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
@@ -73,7 +73,7 @@ class UserUtils {
     $qF = new QueryFilter(JwtApiKey::USER_ID, $user->getId(), "=");
     $uS1 = new UpdateSet(JwtApiKey::IS_REVOKED, 1);
     $uS2 = new UpdateSet(JwtApiKey::USER_ID, null);
-    
+
     // Revoke all of the API keys of the user
     Factory::getJwtApiKeyFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => [$uS1, $uS2]]);
     $qF = new QueryFilter(BackgroundJob::USER_ID, $user->getId(), "=");
@@ -81,7 +81,7 @@ class UserUtils {
     Factory::getBackgroundJobFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
     Factory::getUserFactory()->delete($user);
   }
-  
+
   /**
    * @param string $username
    * @param string $email
@@ -103,7 +103,7 @@ class UserUtils {
     $newSalt = Util::randomString(20);
     $newPass = Util::randomString(10);
     $newHash = Encryption::passwordHash($newPass, $newSalt);
-    
+
     $tmpl = new Template("email/forgot");
     $tmplPlain = new Template("email/forgot.plain");
     $obj = array('username' => $user->getUsername(), 'password' => $newPass);
@@ -115,7 +115,7 @@ class UserUtils {
       throw new HTException("Password reset failed because of an error when sending the email! Please check if PHP is able to send emails.");
     }
   }
-  
+
   /**
    * @param int $userId
    * @throws HTException
@@ -125,7 +125,7 @@ class UserUtils {
     $user = UserUtils::getUser($userId);
     Factory::getUserFactory()->set($user, User::IS_VALID, 1);
   }
-  
+
   /**
    * @param int $userId
    * @param User $adminUser
@@ -137,14 +137,14 @@ class UserUtils {
     if ($user->getId() == $adminUser->getId()) {
       throw new HTException("You cannot disable yourself!");
     }
-    
+
     $qF = new QueryFilter(Session::USER_ID, $user->getId(), "=");
     $uS = new UpdateSet(Session::IS_OPEN, "0");
     Factory::getSessionFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
     RefreshTokenUtils::revokeAllForUser($user->getId());
     Factory::getUserFactory()->set($user, User::IS_VALID, 0);
   }
-  
+
   /**
    * @param int $userId
    * @param int $groupId
@@ -160,7 +160,7 @@ class UserUtils {
     }
     Factory::getUserFactory()->set($user, User::RIGHT_GROUP_ID, $group->getId());
   }
-  
+
   /**
    * Changes the password for a given user after validating the old password and new password requirements.
    *
@@ -184,23 +184,23 @@ class UserUtils {
     if (!Encryption::passwordVerify($oldPassword, $user->getPasswordSalt(), $user->getPasswordHash())) {
       throw new HttpError("Your old password is wrong!");
     }
-    else if (strlen($newPassword) < 4) {
+    elseif (strlen($newPassword) < 4) {
       throw new HttpError("Your password is too short!");
     }
-    else if ($newPassword != $confirmPassword) {
+    elseif ($newPassword != $confirmPassword) {
       throw new HttpError("Your new passwords do not match!");
     }
-    else if ($newPassword == $oldPassword) {
+    elseif ($newPassword == $oldPassword) {
       throw new HttpError("Your new password is the same as the old one!");
     }
     $newSalt = Util::randomString(20);
     $newHash = Encryption::passwordHash($newPassword, $newSalt);
-    
+
     Factory::getUserFactory()->mset($user, [User::PASSWORD_HASH => $newHash, User::PASSWORD_SALT => $newSalt, User::IS_COMPUTED_PASSWORD => 0]);
     // The old password can no longer be used to log in, so sessions resting on it should not survive either
     RefreshTokenUtils::revokeAllForUser($user->getId());
   }
-  
+
   /**
    * @param int $userId
    * @param string $password
@@ -213,17 +213,17 @@ class UserUtils {
     if ($user->getId() == $adminUser->getId()) {
       throw new HTException("To change your own password go to your settings!");
     }
-    else if (strlen($password) == 0) {
+    elseif (strlen($password) == 0) {
       throw new HTException("Password cannot be of zero length!");
     }
-    
+
     $newSalt = Util::randomString(20);
     $newHash = Encryption::passwordHash($password, $newSalt);
-    
+
     Factory::getUserFactory()->mset($user, [User::PASSWORD_HASH => $newHash, User::PASSWORD_SALT => $newSalt, User::IS_COMPUTED_PASSWORD => 0]);
     RefreshTokenUtils::revokeAllForUser($user->getId());
   }
-  
+
   /**
    * @param string $username
    * @param string $email
@@ -244,7 +244,7 @@ class UserUtils {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) == 0) {
       throw new HttpError("Invalid email address!");
     }
-    else if (strlen($username) < 2) {
+    elseif (strlen($username) < 2) {
       throw new HttpError("Username is too short!");
     }
     AccountUtils::validateSessionLifetime($session_lifetime);
@@ -258,30 +258,30 @@ class UserUtils {
     $newHash = Encryption::passwordHash($newPass, $newSalt);
     $user = new User(null, $username, $email, $newHash, $newSalt, $isValid ? 1 : 0, 1, 0, time(), $session_lifetime, $group->getId());
     Factory::getUserFactory()->save($user);
-    
+
     // add user to default group
     $group = AccessUtils::getOrCreateDefaultAccessGroup();
     $groupMember = new AccessGroupUser(null, $group->getId(), $user->getId());
     Factory::getAccessGroupUserFactory()->save($groupMember);
-    
+
     // send email with generated password to user email
     $tmpl = new Template("email/creation");
     $tmplPlain = new Template("email/creation.plain");
     $obj = array('username' => $username, 'password' => $newPass, 'url' => Util::buildServerUrl() . SConfig::getInstance()->getVal(DConfig::BASE_URL));
-    
+
     $subject = "Account at " . APP_NAME;
     if (Util::isMailConfigured() && !Util::sendMail($email, $subject, $tmpl->render($obj), $tmplPlain->render($obj))) {
       throw new InternalError("User account created but unable to send mail to user with subject: " . $subject);
     }
-    
+
     // create log entry and check if notification sending is needed
     Util::createLogEntry("User", $adminUser->getId(), DLogEntry::INFO, "New User created: " . $user->getUsername());
     $payload = new DataSet(array(DPayloadKeys::USER => $user));
     NotificationHandler::checkNotifications(DNotificationType::USER_CREATED, $payload);
-    
+
     return $user;
   }
-  
+
   /**
    * @param int $userId
    * @return User

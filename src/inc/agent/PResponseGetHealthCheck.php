@@ -3,9 +3,9 @@
 namespace Hashtopolis\inc\agent;
 
 class PResponseGetHealthCheck extends PResponse {
-  const ATTACK            = "attack";
-  const CRACKER_BINARY_ID = "crackerBinaryId";
-  const HASHES            = "hashes";
-  const CHECK_ID          = "checkId";
-  const HASHLIST_ALIAS    = "hashlistAlias";
+  public const ATTACK            = "attack";
+  public const CRACKER_BINARY_ID = "crackerBinaryId";
+  public const HASHES            = "hashes";
+  public const CHECK_ID          = "checkId";
+  public const HASHLIST_ALIAS    = "hashlistAlias";
 }

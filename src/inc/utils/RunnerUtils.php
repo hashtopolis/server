@@ -23,7 +23,7 @@ class RunnerUtils {
       throw new HTException("There maybe was trouble starting the runner: [" . implode(", ", $out) . "]");
     }
   }
-  
+
   /**
    * Get the status of the runner service
    * @param bool $exception
@@ -45,7 +45,7 @@ class RunnerUtils {
     }
     return $out[0];
   }
-  
+
   /**
    * Stop the runner service
    * @throws HTException
@@ -58,7 +58,7 @@ class RunnerUtils {
     $out = [];
     exec("cd '$dir' && python3 runner.zip stop", $out);
   }
-  
+
   /**
    * Tests if the multicast feature is available in terms of having python3 installed and having the python zip to execute
    * @return boolean
@@ -72,12 +72,12 @@ class RunnerUtils {
     if (!file_exists($path)) {
       return false;
     }
-    else if (!file_exists($uftp)) {
+    elseif (!file_exists($uftp)) {
       return false;
     }
     return true;
   }
-  
+
   /**
    * Returns to the directory of the runner
    * @return string

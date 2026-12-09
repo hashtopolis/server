@@ -11,11 +11,11 @@ namespace Hashtopolis\inc\defines;
  * a single source of truth.
  */
 class DTaskStatus {
-  const INIT      = 0;
-  const RUNNING   = 1;
-  const IDLE      = 2;
-  const COMPLETED = 3;
-  const SKIPPED   = 4;
+  public const INIT      = 0;
+  public const RUNNING   = 1;
+  public const IDLE      = 2;
+  public const COMPLETED = 3;
+  public const SKIPPED   = 4;
 
   /**
    * Status value => label, in the form expected by the 'choices' entry of a

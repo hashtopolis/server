@@ -1,4 +1,6 @@
-<?php /** @noinspection PhpMissingBreakStatementInspection */
+<?php
+
+/** @noinspection PhpMissingBreakStatementInspection */
 
 namespace Hashtopolis\inc\utils;
 
@@ -47,46 +49,46 @@ class SupertaskUtils {
     if ($crackerBinaryType == null) {
       throw new HTException("Invalid cracker type ID!");
     }
-    else if (!str_contains($command, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
+    elseif (!str_contains($command, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS))) {
       throw new HTException("Command line must contain hashlist alias (" . SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . ")!");
     }
-    else if (Util::containsBlacklistedChars($command)) {
+    elseif (Util::containsBlacklistedChars($command)) {
       throw new HTException("The command must contain no blacklisted characters!");
     }
-    else if (sizeof($iterfiles) == 0) {
+    elseif (sizeof($iterfiles) == 0) {
       throw new HTException("At least one file needs to be selected to iterate over!");
     }
-    else if (!str_contains($command, "FILE")) {
+    elseif (!str_contains($command, "FILE")) {
       throw new HTException("No placeholder (FILE) for the iteration!");
     }
-    
+
     $basefilesChecked = [];
     foreach ($basefiles as $basefile) {
       $file = Factory::getFileFactory()->get($basefile);
       if ($file == null) {
         throw new HTException("Invalid file selected!");
       }
-      else if (!AccessUtils::userCanAccessFile($file, $user)) {
+      elseif (!AccessUtils::userCanAccessFile($file, $user)) {
         throw new HTException("For at least one file you don't have enough access rights!");
       }
       $basefilesChecked[] = $file;
     }
-    
+
     $iterfilesChecked = [];
     foreach ($iterfiles as $iterfile) {
       $file = Factory::getFileFactory()->get($iterfile);
       if ($file == null) {
         throw new HTException("Invalid file selected!");
       }
-      else if (!AccessUtils::userCanAccessFile($file, $user)) {
+      elseif (!AccessUtils::userCanAccessFile($file, $user)) {
         throw new HTException("For at least one file you don't have enough access rights!");
       }
       $iterfilesChecked[] = $file;
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $pretasks = SupertaskUtils::createIterationPretasks($command, $name, $basefilesChecked, $iterfilesChecked, $isSmall, $maxAgents, $isCpuOnly, $crackerBinaryType, $benchtype);
-    
+
     $supertask = new Supertask(null, $name, $crackerBinaryTypeId);
     $supertask = Factory::getSupertaskFactory()->save($supertask);
     foreach ($pretasks as $preTask) {
@@ -96,7 +98,7 @@ class SupertaskUtils {
     Factory::getAgentFactory()->getDB()->commit();
     return $supertask;
   }
-  
+
   /**
    * @param string $command
    * @param string $name
@@ -117,24 +119,24 @@ class SupertaskUtils {
     foreach ($iterfiles as $iterfile) {
       $cmd = str_replace('FILE', $iterfile->getFilename(), $command);
       $preTaskName = $name . " + " . $iterfile->getFilename();
-      
+
       $pretask = new Pretask(
-        null,
-        $preTaskName,
-        $cmd,
-        SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
-        SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
-        "",
-        $isSmall,
-        $isCpuOnly,
-        $benchtype,
-        $priority,
-        $maxAgents,
-        0,
-        $crackerBinaryType->getId()
+          null,
+          $preTaskName,
+          $cmd,
+          SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
+          SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
+          "",
+          $isSmall,
+          $isCpuOnly,
+          $benchtype,
+          $priority,
+          $maxAgents,
+          0,
+          $crackerBinaryType->getId()
       );
       $pretask = Factory::getPretaskFactory()->save($pretask);
-      
+
       // save files
       $pretaskFiles = [];
       foreach ($basefiles as $basefile) {
@@ -142,13 +144,13 @@ class SupertaskUtils {
       }
       $pretaskFiles[] = new FilePretask(null, $iterfile->getId(), $pretask->getId());
       Factory::getFilePretaskFactory()->massSave($pretaskFiles);
-      
+
       $preTasks[] = $pretask;
       $priority--;
     }
     return $preTasks;
   }
-  
+
   /**
    * @param int $supertaskId
    * @param string $newName
@@ -159,7 +161,7 @@ class SupertaskUtils {
     $supertask = SupertaskUtils::getSupertask($supertaskId);
     Factory::getSupertaskFactory()->set($supertask, Supertask::SUPERTASK_NAME, $newName);
   }
-  
+
   /**
    * @param int $supertaskId
    * @throws HTException
@@ -168,25 +170,25 @@ class SupertaskUtils {
   public static function deleteSupertask(int $supertaskId): void {
     $supertask = SupertaskUtils::getSupertask($supertaskId);
     Factory::getAgentFactory()->getDB()->beginTransaction();
-    
+
     $qF = new QueryFilter(SupertaskPretask::SUPERTASK_ID, $supertask->getId(), "=", Factory::getSupertaskPretaskFactory());
     $jF = new JoinFilter(Factory::getSupertaskPretaskFactory(), Pretask::PRETASK_ID, SupertaskPretask::PRETASK_ID);
     $joinedTasks = Factory::getPretaskFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
-    
+
     Factory::getSupertaskPretaskFactory()->massDeletion([Factory::FILTER => $qF]);
     /** @var Pretask[] $pretasks */
     $pretasks = $joinedTasks[Factory::getPretaskFactory()->getModelName()];
-    
+
     foreach ($pretasks as $pretask) {
       if ($pretask->getIsMaskImport() == 1) {
         Factory::getPretaskFactory()->delete($pretask);
       }
     }
-    
+
     Factory::getSupertaskFactory()->delete($supertask);
     Factory::getAgentFactory()->getDB()->commit();
   }
-  
+
   /**
    * @param int $taskWrapperId
    * @return Task[]
@@ -197,7 +199,7 @@ class SupertaskUtils {
     $oF = new OrderFilter(Task::PRIORITY, "DESC");
     return Factory::getTaskFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
   }
-  
+
   /**
    * @param int $taskWrapperId
    * @param User $user
@@ -210,12 +212,12 @@ class SupertaskUtils {
     if ($supertask == null) {
       throw new HTException("Invalid taskwrapper ID!");
     }
-    else if (!AccessUtils::userCanAccessTask($supertask, $user)) {
+    elseif (!AccessUtils::userCanAccessTask($supertask, $user)) {
       throw new HTException("No access to this task!");
     }
     return $supertask;
   }
-  
+
   /**
    * @return Supertask[]
    * @throws Exception
@@ -224,7 +226,7 @@ class SupertaskUtils {
     $oF = new OrderFilter(Supertask::SUPERTASK_ID, "ASC");
     return Factory::getSupertaskFactory()->filter([Factory::ORDER => $oF]);
   }
-  
+
   /**
    * @param int $supertaskId
    * @return Pretask[]
@@ -237,7 +239,7 @@ class SupertaskUtils {
     $joined = Factory::getPretaskFactory()->filter([Factory::ORDER => $oF, Factory::JOIN => $jF, Factory::FILTER => $qF]);
     return $joined[Factory::getPretaskFactory()->getModelName()];
   }
-  
+
   /**
    * @param int $supertaskId
    * @return Supertask
@@ -251,7 +253,7 @@ class SupertaskUtils {
     }
     return $supertask;
   }
-  
+
   /**
    * @param int $supertaskId
    * @param int $hashlistId
@@ -269,14 +271,14 @@ class SupertaskUtils {
     if ($hashlist == null) {
       throw new HTException("Invalid hashlist ID!");
     }
-    else if ($hashlist->getIsArchived()) {
+    elseif ($hashlist->getIsArchived()) {
       throw new HTException("Supertask cannot be applied to an archived hashlist!");
     }
     $cracker = Factory::getCrackerBinaryFactory()->get($crackerId);
     if ($cracker == null) {
       throw new HTException("Invalid cracker ID!");
     }
-    else if (!AccessUtils::userCanAccessCrackerBinary($cracker, $user)) {
+    elseif (!AccessUtils::userCanAccessCrackerBinary($cracker, $user)) {
       throw new HTException("You have no access to this cracker binary!");
     }
     $qF = new QueryFilter(SupertaskPretask::SUPERTASK_ID, $supertask->getId(), "=", Factory::getSupertaskPretaskFactory());
@@ -299,9 +301,9 @@ class SupertaskUtils {
       $hashtypeId = $hashlist->getHashTypeId();
       throw new HttpError("The selected cracker binary (" . $cracker->getId() . ") does not support the hash type ($hashtypeId) of the given hashlist!");
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
-    
+
     $wrapperPriority = 0;
     $wrapperMaxAgents = 0;
     foreach ($pretasks as $pretask) {
@@ -310,36 +312,36 @@ class SupertaskUtils {
         $wrapperPriority = $priority;
       }
     }
-    
+
     $taskWrapper = new TaskWrapper(null, $wrapperPriority, $wrapperMaxAgents, DTaskTypes::SUPERTASK, $hashlist->getId(), $hashlist->getAccessGroupId(), $supertask->getSupertaskName(), 0, 0);
     $taskWrapper = Factory::getTaskWrapperFactory()->save($taskWrapper);
-    
+
     foreach ($pretasks as $pretask) {
       $task = new Task(
-        null,
-        $pretask->getTaskName(),
-        $pretask->getAttackCmd(),
-        $pretask->getChunkTime(),
-        $pretask->getStatusTimer(),
-        0,
-        0,
-        $supertaskPretasks[$pretask->getId()]->getPriority(),
-        $pretask->getMaxAgents(),
-        $pretask->getColor(),
-        $pretask->getIsSmall(),
-        $pretask->getIsCpuTask(),
-        $pretask->getUseNewBench(),
-        0,
-        $cracker->getId(),
-        $cracker->getCrackerBinaryTypeId(),
-        $taskWrapper->getId(),
-        0,
-        '',
-        0,
-        0,
-        0,
-        0,
-        ''
+          null,
+          $pretask->getTaskName(),
+          $pretask->getAttackCmd(),
+          $pretask->getChunkTime(),
+          $pretask->getStatusTimer(),
+          0,
+          0,
+          $supertaskPretasks[$pretask->getId()]->getPriority(),
+          $pretask->getMaxAgents(),
+          $pretask->getColor(),
+          $pretask->getIsSmall(),
+          $pretask->getIsCpuTask(),
+          $pretask->getUseNewBench(),
+          0,
+          $cracker->getId(),
+          $cracker->getCrackerBinaryTypeId(),
+          $taskWrapper->getId(),
+          0,
+          '',
+          0,
+          0,
+          0,
+          0,
+          ''
       );
       if ($hashlist->getHexSalt() == 1 && !str_contains($task->getAttackCmd(), "--hex-salt")) {
         $task->setAttackCmd("--hex-salt " . $task->getAttackCmd());
@@ -347,10 +349,10 @@ class SupertaskUtils {
       $task = Factory::getTaskFactory()->save($task);
       TaskUtils::copyPretaskFiles($pretask, $task);
     }
-    
+
     Factory::getAgentFactory()->getDB()->commit();
   }
-  
+
   /**
    * @param string $name
    * @param int[] $pretasks
@@ -378,23 +380,23 @@ class SupertaskUtils {
       }
       $tasks[] = $pretask;
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $supertask = new Supertask(null, $name, $crackerBinaryTypeId);
     $supertask = Factory::getSupertaskFactory()->save($supertask);
-    
+
     foreach ($tasks as $pretask) {
       $supertaskPretask = new SupertaskPretask(null, $supertask->getId(), $pretask->getId(), $pretask->getPriority());
       Factory::getSupertaskPretaskFactory()->save($supertaskPretask);
     }
-    
+
     Factory::getAgentFactory()->getDB()->commit();
     return Factory::getSupertaskFactory()->get($supertask->getId());
   }
-  
+
   /**
    * Check that all given pretasks are of the same cracker binary type.
-   * 
+   *
    * @param Pretask[] $pretasks
    * @throws HttpError
    */
@@ -411,7 +413,7 @@ class SupertaskUtils {
       }
     }
   }
-  
+
   /**
    * @param string $name
    * @param boolean $isCpuOnly
@@ -437,10 +439,10 @@ class SupertaskUtils {
     if (sizeof($masks) == 0) {
       throw new HTException("No valid masks found!");
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $pretasks = SupertaskUtils::createImportPretasks($masks, $isSmall, $maxAgents, $isCpuOnly, $crackerBinaryType, $useOptimized, $benchtype);
-    
+
     $supertask = new Supertask(null, $name, $crackerBinaryTypeId);
     $supertask = Factory::getSupertaskFactory()->save($supertask);
     foreach ($pretasks as $preTask) {
@@ -450,7 +452,7 @@ class SupertaskUtils {
     Factory::getAgentFactory()->getDB()->commit();
     return $supertask;
   }
-  
+
   /**
    * @param array $masks
    * @param bool $isSmall
@@ -472,20 +474,28 @@ class SupertaskUtils {
       switch (sizeof($mask)) {
         case 9:
           $cmd = " -8 " . $mask[7] . $cmd;
+          // no break
         case 8:
           $cmd = " -7 " . $mask[6] . $cmd;
+          // no break
         case 7:
           $cmd = " -6 " . $mask[5] . $cmd;
+          // no break
         case 6:
           $cmd = " -5 " . $mask[4] . $cmd;
+          // no break
         case 5:
           $cmd = " -4 " . $mask[3] . $cmd;
+          // no break
         case 4:
           $cmd = " -3 " . $mask[2] . $cmd;
+          // no break
         case 3:
           $cmd = " -2 " . $mask[1] . $cmd;
+          // no break
         case 2:
           $cmd = " -1 " . $mask[0] . $cmd;
+          // no break
         case 1:
           $cmd .= " $pattern";
       }
@@ -497,21 +507,21 @@ class SupertaskUtils {
       $preTaskName = $pattern;
       $preTaskName = str_replace("COMMA_PLACEHOLDER", "\\,", $preTaskName);
       $preTaskName = str_replace("HASH_PLACEHOLDER", "\\#", $preTaskName);
-      
+
       $pretask = new Pretask(
-        null,
-        $preTaskName,
-        SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . " -a 3 " . $cmd,
-        SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
-        SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
-        "",
-        $isSmall,
-        $isCpu,
-        $newBench,
-        $priority,
-        $maxAgents,
-        1,
-        $crackerBinaryType->getId()
+          null,
+          $preTaskName,
+          SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . " -a 3 " . $cmd,
+          SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
+          SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
+          "",
+          $isSmall,
+          $isCpu,
+          $newBench,
+          $priority,
+          $maxAgents,
+          1,
+          $crackerBinaryType->getId()
       );
       $pretask = Factory::getPretaskFactory()->save($pretask);
       $preTasks[] = $pretask;
@@ -519,7 +529,7 @@ class SupertaskUtils {
     }
     return $preTasks;
   }
-  
+
   /**
    * @param array $masks
    */
@@ -542,7 +552,7 @@ class SupertaskUtils {
       $masks[$i] = $mask;
     }
   }
-  
+
   /**
    * @param int $supertaskId
    * @param int $pretaskId
@@ -565,14 +575,14 @@ class SupertaskUtils {
       throw new HttpError("Cannot remove the last pretask ($pretaskId) from supertask ($supertaskId), a supertask must contain at least one pretask!");
     }
     Factory::getSupertaskPretaskFactory()->delete($supertaskPretask);
-    
+
     // check if the preconfigured task was from an import. in this case also delete it
     $pretask = PretaskUtils::getPretask($pretaskId);
     if ($pretask->getIsMaskImport() == 1) {
       PretaskUtils::deletePretask($pretaskId);
     }
   }
-  
+
   /**
    * @param int $supertaskId
    * @param int $pretaskId

@@ -22,12 +22,12 @@ final class PreprocessorUtilsTest extends TestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->preprocessor = PreprocessorUtils::addPreprocessor(
-      'test_pp_' . uniqid(),
-      'test_binary_' . uniqid(),
-      'https://example.com/test.zip',
-      '--keyspace',
-      '--skip',
-      '--limit'
+        'test_pp_' . uniqid(),
+        'test_binary_' . uniqid(),
+        'https://example.com/test.zip',
+        '--keyspace',
+        '--skip',
+        '--limit'
     );
   }
 
@@ -44,12 +44,12 @@ final class PreprocessorUtilsTest extends TestBase {
   private function createPreprocessor(string $suffix = ''): Preprocessor {
     $suffix = $suffix ?: uniqid();
     $pp = PreprocessorUtils::addPreprocessor(
-      'tmp_pp_' . $suffix,
-      'tmp_binary_' . $suffix,
-      'https://example.com/' . $suffix . '.zip',
-      '--ks',
-      '--sk',
-      '--lm'
+        'tmp_pp_' . $suffix,
+        'tmp_binary_' . $suffix,
+        'https://example.com/' . $suffix . '.zip',
+        '--ks',
+        '--sk',
+        '--lm'
     );
     $this->registerDatabaseObject(Factory::getPreprocessorFactory(), $pp);
     return $pp;
@@ -75,10 +75,12 @@ final class PreprocessorUtilsTest extends TestBase {
 
   public function testAddPreprocessorConvertsEmptyCommandsToNull(): void {
     $pp = PreprocessorUtils::addPreprocessor(
-      'add_null_cmds_' . uniqid(),
-      'binary_null',
-      'https://example.com/null.zip',
-      '', '', ''
+        'add_null_cmds_' . uniqid(),
+        'binary_null',
+        'https://example.com/null.zip',
+        '',
+        '',
+        ''
     );
     $this->registerDatabaseObject(Factory::getPreprocessorFactory(), $pp);
 
@@ -90,10 +92,12 @@ final class PreprocessorUtilsTest extends TestBase {
   public function testAddPreprocessorThrowsForDuplicateName(): void {
     $this->expectException(HttpConflict::class);
     PreprocessorUtils::addPreprocessor(
-      $this->preprocessor->getName(),
-      'binary_dup',
-      'https://example.com/dup.zip',
-      '', '', ''
+        $this->preprocessor->getName(),
+        'binary_dup',
+        'https://example.com/dup.zip',
+        '',
+        '',
+        ''
     );
   }
 
@@ -120,24 +124,36 @@ final class PreprocessorUtilsTest extends TestBase {
   public function testAddPreprocessorThrowsForBlacklistedKeyspace(): void {
     $this->expectException(HttpError::class);
     PreprocessorUtils::addPreprocessor(
-      'name', 'binary', 'https://example.com/b.zip',
-      '--keyspace;rm', '--skip', '--limit'
+        'name',
+        'binary',
+        'https://example.com/b.zip',
+        '--keyspace;rm',
+        '--skip',
+        '--limit'
     );
   }
 
   public function testAddPreprocessorThrowsForBlacklistedSkip(): void {
     $this->expectException(HttpError::class);
     PreprocessorUtils::addPreprocessor(
-      'name', 'binary', 'https://example.com/b.zip',
-      '--keyspace', '--skip$test', '--limit'
+        'name',
+        'binary',
+        'https://example.com/b.zip',
+        '--keyspace',
+        '--skip$test',
+        '--limit'
     );
   }
 
   public function testAddPreprocessorThrowsForBlacklistedLimit(): void {
     $this->expectException(HttpError::class);
     PreprocessorUtils::addPreprocessor(
-      'name', 'binary', 'https://example.com/b.zip',
-      '--keyspace', '--skip', '--limit&test&'
+        'name',
+        'binary',
+        'https://example.com/b.zip',
+        '--keyspace',
+        '--skip',
+        '--limit&test&'
     );
   }
 
@@ -174,12 +190,33 @@ final class PreprocessorUtilsTest extends TestBase {
     $crackerBinary = $this->createCrackerBinary($crackerBinaryType);
     $taskWrapper = $this->createTaskWrapper($this->createAccessGroup('del_pp'), $hashlist);
     $this->createDatabaseObject(
-      Factory::getTaskFactory(),
-      new Task(
-        null, 'task_with_pp_' . uniqid(), '--attack-mode 0', 60, 30, 0, 0, 1, 1,
-        '#ffffff', 0, 0, 0, 0, $crackerBinary->getId(), $crackerBinaryType->getId(),
-        $taskWrapper->getId(), 0, '', 0, 0, 0, $pp->getId(), ''
-      )
+        Factory::getTaskFactory(),
+        new Task(
+            null,
+            'task_with_pp_' . uniqid(),
+            '--attack-mode 0',
+            60,
+            30,
+            0,
+            0,
+            1,
+            1,
+            '#ffffff',
+            0,
+            0,
+            0,
+            0,
+            $crackerBinary->getId(),
+            $crackerBinaryType->getId(),
+            $taskWrapper->getId(),
+            0,
+            '',
+            0,
+            0,
+            0,
+            $pp->getId(),
+            ''
+        )
     );
 
     $this->expectException(HttpError::class);
@@ -264,8 +301,13 @@ final class PreprocessorUtilsTest extends TestBase {
     $newUrl = 'https://example.com/full.zip';
 
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), $newName, $newBinary, $newUrl,
-      '--ks', '--sk', '--lm'
+        $this->preprocessor->getId(),
+        $newName,
+        $newBinary,
+        $newUrl,
+        '--ks',
+        '--sk',
+        '--lm'
     );
 
     $updated = Factory::getPreprocessorFactory()->get($this->preprocessor->getId());
@@ -282,72 +324,116 @@ final class PreprocessorUtilsTest extends TestBase {
 
     $this->expectException(HTException::class);
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), $other->getName(),
-      'binary', 'https://example.com/f.zip',
-      '', '', ''
+        $this->preprocessor->getId(),
+        $other->getName(),
+        'binary',
+        'https://example.com/f.zip',
+        '',
+        '',
+        ''
     );
   }
 
   public function testEditPreprocessorThrowsForEmptyName(): void {
     $this->expectException(HTException::class);
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), '', 'binary', 'https://example.com/f.zip',
-      '', '', ''
+        $this->preprocessor->getId(),
+        '',
+        'binary',
+        'https://example.com/f.zip',
+        '',
+        '',
+        ''
     );
   }
 
   public function testEditPreprocessorThrowsForEmptyBinaryName(): void {
     $this->expectException(HTException::class);
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), 'name' . uniqid(), '', 'https://example.com/f.zip',
-      '', '', ''
+        $this->preprocessor->getId(),
+        'name' . uniqid(),
+        '',
+        'https://example.com/f.zip',
+        '',
+        '',
+        ''
     );
   }
 
   public function testEditPreprocessorThrowsForEmptyUrl(): void {
     $this->expectException(HTException::class);
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), 'name' . uniqid(), 'binary', '',
-      '', '', ''
+        $this->preprocessor->getId(),
+        'name' . uniqid(),
+        'binary',
+        '',
+        '',
+        '',
+        ''
     );
   }
 
   public function testEditPreprocessorThrowsForBlacklistedBinaryName(): void {
     $this->expectException(HTException::class);
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), 'name' . uniqid(), 'bad|binary', 'https://example.com/f.zip',
-      '', '', ''
+        $this->preprocessor->getId(),
+        'name' . uniqid(),
+        'bad|binary',
+        'https://example.com/f.zip',
+        '',
+        '',
+        ''
     );
   }
 
   public function testEditPreprocessorThrowsForBlacklistedKeyspace(): void {
     $this->expectException(HTException::class);
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), 'name' . uniqid(), 'binary', 'https://example.com/f.zip',
-      'keyspace;rm', '', ''
+        $this->preprocessor->getId(),
+        'name' . uniqid(),
+        'binary',
+        'https://example.com/f.zip',
+        'keyspace;rm',
+        '',
+        ''
     );
   }
 
   public function testEditPreprocessorThrowsForBlacklistedSkip(): void {
     $this->expectException(HTException::class);
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), 'name' . uniqid(), 'binary', 'https://example.com/f.zip',
-      '', 'skip$test', ''
+        $this->preprocessor->getId(),
+        'name' . uniqid(),
+        'binary',
+        'https://example.com/f.zip',
+        '',
+        'skip$test',
+        ''
     );
   }
 
   public function testEditPreprocessorThrowsForBlacklistedLimit(): void {
     $this->expectException(HTException::class);
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), 'name' . uniqid(), 'binary', 'https://example.com/f.zip',
-      '', '', 'limit`test`'
+        $this->preprocessor->getId(),
+        'name' . uniqid(),
+        'binary',
+        'https://example.com/f.zip',
+        '',
+        '',
+        'limit`test`'
     );
   }
 
   public function testEditPreprocessorConvertsEmptyCommandsToNull(): void {
     PreprocessorUtils::editPreprocessor(
-      $this->preprocessor->getId(), 'name' . uniqid(), 'binary', 'https://example.com/f.zip',
-      '', '', ''
+        $this->preprocessor->getId(),
+        'name' . uniqid(),
+        'binary',
+        'https://example.com/f.zip',
+        '',
+        '',
+        ''
     );
 
     $updated = Factory::getPreprocessorFactory()->get($this->preprocessor->getId());

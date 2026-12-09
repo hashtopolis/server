@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 date_default_timezone_set("UTC");
@@ -55,7 +56,7 @@ $container->set("HttpBasicAuthentication", function (ContainerInterface $contain
     "error" => function ($response, $arguments) {
       return ErrorHandler::errorResponse($response, $arguments["message"], 401);
     },
-    "authenticator" => new HashtopolisAuthenticator,
+    "authenticator" => new HashtopolisAuthenticator(),
     "before" => function ($request, $arguments) {
       return $request->withAttribute("user", $arguments["user"]);
     }
@@ -77,15 +78,15 @@ $container->set("JwtAuthentication", function (ContainerInterface $container) {
   ]);
 });
 
-/* 
+/*
  * SLIM framework middleware requires specific order to ensure middleware layers are executed in correct order.
- * Also see https://www.slimframework.com/docs/v4/concepts/middleware.html for details. 
- * 
- * When you run the Slim application, the Request object traverses the middleware structure from the outside in. 
- * They first enter the outer-most middleware, then the next outer-most middleware, (and so on), until they ultimately 
- * arrive at the Slim application itself. After the Slim application dispatches the appropriate route, the resultant Response 
- * object exits the Slim application and traverses the middleware structure from the inside out. Ultimately, a final Response 
- * object exits the outer-most middleware, is serialized into a raw HTTP response, and is returned to the HTTP client. 
+ * Also see https://www.slimframework.com/docs/v4/concepts/middleware.html for details.
+ *
+ * When you run the Slim application, the Request object traverses the middleware structure from the outside in.
+ * They first enter the outer-most middleware, then the next outer-most middleware, (and so on), until they ultimately
+ * arrive at the Slim application itself. After the Slim application dispatches the appropriate route, the resultant Response
+ * object exits the Slim application and traverses the middleware structure from the inside out. Ultimately, a final Response
+ * object exits the outer-most middleware, is serialized into a raw HTTP response, and is returned to the HTTP client.
  */
 $app = AppFactory::create();
 
@@ -95,9 +96,8 @@ $app->add("HttpBasicAuthentication");
 $app->add("JwtAuthentication");
 $app->add(new TokenAsParameterMiddleware());
 $app->add((new DeflateEncoder())->contentType(
-  '/^(image\/svg\\+xml|text\/.*|application\/json|"application\/vnd\.api+json)(;.*)?$/'
-)
-);
+    '/^(image\/svg\\+xml|text\/.*|application\/json|"application\/vnd\.api+json)(;.*)?$/'
+));
 $app->add(new ContentLengthMiddleware());       // NOTE: Add any middleware which may modify the response body before adding the ContentLengthMiddleware
 
 $app->add(new CorsHackMiddleware());            // NOTE: The RoutingMiddleware should be added after our CORS middleware so routing is performed first
@@ -107,12 +107,13 @@ $errorHandler = $errorMiddleware->getDefaultErrorHandler();
 $errorHandler->forceContentType('application/json');
 
 $customErrorHandler = function (
-  Request $request,
-  Throwable $exception,
-  bool $displayErrorDetails,
-  bool $logErrors,
-  bool $logErrorDetails) use ($app) {
-  
+    Request $request,
+    Throwable $exception,
+    bool $displayErrorDetails,
+    bool $logErrors,
+    bool $logErrorDetails
+) use ($app) {
+
   $response = $app->getResponseFactory()->createResponse();
   /* An unrecognised Origin is itself reported by throwing, so decorating the error response can throw
      a second time. Answering the original error without CORS headers is the right outcome: the browser
@@ -123,7 +124,7 @@ $customErrorHandler = function (
   catch (Throwable $corsException) {
     error_log($corsException->getMessage());
   }
-  
+
   //Quirk to handle HTExceptions without status code, this can be removed when all HTExceptions have been migrated
   error_log($exception->getMessage());
   $code = $exception->getCode();
@@ -141,18 +142,19 @@ $customErrorHandler = function (
       $msg = $previous->getMessage();
     }
   }
-  
+
   return ErrorHandler::errorResponse($response, $msg, $code);
 };
 $errorMiddleware->setDefaultErrorHandler($customErrorHandler);
 $app->addRoutingMiddleware(); //Routing middleware has to be added after the default error handler
 $errorMiddlewareMethodNotAllowed = $app->addErrorMiddleware(true, true, true);
 $errorMiddlewareMethodNotAllowed->setErrorHandler(HttpMethodNotAllowedException::class, function (
-  Request $request,
-  Throwable $exception,
-  bool $displayErrorDetails,
-  bool $logErrors,
-  bool $logErrorDetails) use ($app) {
+    Request $request,
+    Throwable $exception,
+    bool $displayErrorDetails,
+    bool $logErrors,
+    bool $logErrorDetails
+) use ($app) {
   $response = $app->getResponseFactory()->createResponse();
   return ErrorHandler::errorResponse($response, $exception->getMessage(), 405);
 });

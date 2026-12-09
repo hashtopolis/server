@@ -45,20 +45,20 @@ final class AccessGroupUtilsTest extends TestBase {
     $this->secondAgent = $this->createAgent('agent_two');
 
     $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $this->firstGroup->getId(), $this->firstUser->getId())
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $this->firstGroup->getId(), $this->firstUser->getId())
     );
     $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $this->secondGroup->getId(), $this->secondUser->getId())
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $this->secondGroup->getId(), $this->secondUser->getId())
     );
     $this->createDatabaseObject(
-      Factory::getAccessGroupAgentFactory(),
-      new AccessGroupAgent(null, $this->firstGroup->getId(), $this->firstAgent->getId())
+        Factory::getAccessGroupAgentFactory(),
+        new AccessGroupAgent(null, $this->firstGroup->getId(), $this->firstAgent->getId())
     );
     $this->createDatabaseObject(
-      Factory::getAccessGroupAgentFactory(),
-      new AccessGroupAgent(null, $this->secondGroup->getId(), $this->secondAgent->getId())
+        Factory::getAccessGroupAgentFactory(),
+        new AccessGroupAgent(null, $this->secondGroup->getId(), $this->secondAgent->getId())
     );
   }
 
@@ -86,8 +86,8 @@ final class AccessGroupUtilsTest extends TestBase {
   public function testGetGroupsReturnsAtLeastCreatedGroups(): void {
     $groups = AccessGroupUtils::getGroups();
     $groupIds = array_map(
-      fn (AccessGroup $group) => $group->getId(),
-      $groups
+        fn (AccessGroup $group) => $group->getId(),
+        $groups
     );
 
     $this->assertContains($this->firstGroup->getId(), $groupIds);
@@ -255,12 +255,12 @@ final class AccessGroupUtilsTest extends TestBase {
     $groupToDelete = $this->createAccessGroup('delete_group_');
 
     $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $groupToDelete->getId(), $this->firstUser->getId()),
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $groupToDelete->getId(), $this->firstUser->getId()),
     );
     $this->createDatabaseObject(
-      Factory::getAccessGroupAgentFactory(),
-      new AccessGroupAgent(null, $groupToDelete->getId(), $this->firstAgent->getId()),
+        Factory::getAccessGroupAgentFactory(),
+        new AccessGroupAgent(null, $groupToDelete->getId(), $this->firstAgent->getId()),
     );
 
     $hashType = $this->createHashType();
@@ -268,8 +268,8 @@ final class AccessGroupUtilsTest extends TestBase {
     $taskWrapper = $this->createTaskWrapper($groupToDelete, $hashlist);
     $file = $this->createFile($groupToDelete);
     $crackerBinary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, 1, '1.0.0', 'http://example.com/hc.7z', 'delgroup-cracker', null, $groupToDelete->getId())
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, 1, '1.0.0', 'http://example.com/hc.7z', 'delgroup-cracker', null, $groupToDelete->getId())
     );
 
     AccessGroupUtils::deleteGroup($groupToDelete->getId());

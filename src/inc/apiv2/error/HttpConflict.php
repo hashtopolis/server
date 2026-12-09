@@ -1,6 +1,7 @@
 <?php
 
 namespace Hashtopolis\inc\apiv2\error;
+
 use Exception;
 
 class HttpConflict extends Exception {

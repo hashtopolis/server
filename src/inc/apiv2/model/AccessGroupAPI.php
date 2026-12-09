@@ -14,7 +14,6 @@ use Hashtopolis\dba\models\User;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Hashtopolis\inc\HTException;
 
-
 /**
  * @extends AbstractModelAPI<AccessGroup>
  */
@@ -22,42 +21,42 @@ class AccessGroupAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/accessgroups";
   }
-  
+
   public static function getDBAclass(): string {
     return AccessGroup::class;
   }
-  
+
   public static function getToManyRelationships(): array {
     return [
       'userMembers' => [
         'key' => AccessGroup::ACCESS_GROUP_ID,
-        
+
         'junctionTableType' => AccessGroupUser::class,
         'junctionTableFilterField' => AccessGroupUser::ACCESS_GROUP_ID,
         'junctionTableJoinField' => AccessGroupUser::USER_ID,
-        
+
         'relationType' => User::class,
         'relationKey' => User::USER_ID,
       ],
       'agentMembers' => [
         'key' => AccessGroup::ACCESS_GROUP_ID,
-        
+
         'junctionTableType' => AccessGroupAgent::class,
         'junctionTableFilterField' => AccessGroupAgent::ACCESS_GROUP_ID,
         'junctionTableJoinField' => AccessGroupAgent::AGENT_ID,
-        
+
         'relationType' => Agent::class,
         'relationKey' => Agent::AGENT_ID,
       ],
     ];
   }
-  
+
   protected function getUpdateHandlers($id, $current_user): array {
     return [
       AccessGroup::GROUP_NAME => fn($value) => AccessGroupUtils::rename($id, $value),
     ];
   }
-  
+
   /**
    * @param array $data
    * @return int
@@ -68,7 +67,7 @@ class AccessGroupAPI extends AbstractModelAPI {
     $object = AccessGroupUtils::createGroup($data[AccessGroup::GROUP_NAME]);
     return $object->getId();
   }
-  
+
   /**
    * @param AccessGroup $object
    * @throws HTException
@@ -77,4 +76,3 @@ class AccessGroupAPI extends AbstractModelAPI {
     AccessGroupUtils::deleteGroup($object->getId());
   }
 }
-

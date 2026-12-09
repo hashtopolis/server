@@ -3,15 +3,15 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionFile extends UApi {
-  const LIST_FILES = "listFiles";
-  const GET_FILE   = "getFile";
-  const ADD_FILE   = "addFile";
-  
-  const RENAME_FILE   = "renameFile";
-  const SET_SECRET    = "setSecret";
-  const DELETE_FILE   = "deleteFile";
-  const SET_FILE_TYPE = "setFileType";
-  
+  public const LIST_FILES = "listFiles";
+  public const GET_FILE   = "getFile";
+  public const ADD_FILE   = "addFile";
+
+  public const RENAME_FILE   = "renameFile";
+  public const SET_SECRET    = "setSecret";
+  public const DELETE_FILE   = "deleteFile";
+  public const SET_FILE_TYPE = "setFileType";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionFile::LIST_FILES => "List all files",

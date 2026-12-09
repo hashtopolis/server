@@ -38,17 +38,17 @@ use Random\RandomException;
  */
 class RefreshTokenUtils {
   /** Number of random bytes in a token; the token string is this hex-encoded, so twice as long. */
-  const TOKEN_BYTES = 32;
+  public const TOKEN_BYTES = 32;
 
   /** Used when maxSessionLength holds nothing usable; matches the value the setting is seeded with. */
-  const FALLBACK_LIFETIME_HOURS = 48;
-  
+  public const FALLBACK_LIFETIME_HOURS = 48;
+
   /**
    * Shortest session lifetime a user may choose, in seconds. It matches the lifetime of an access
    * token: the client only refreshes once its access token runs out, so a refresh token living any
    * shorter would already be gone by then and end every session after this long, active or not.
    */
-  const MIN_LIFETIME_SECONDS = 2 * 3600;
+  public const MIN_LIFETIME_SECONDS = 2 * 3600;
 
   /**
    * How long a newly issued refresh token for the given user lives, in seconds.
@@ -95,7 +95,7 @@ class RefreshTokenUtils {
   public static function hashToken(string $plain): string {
     return hash("sha256", $plain);
   }
-  
+
   /**
    * Issues a new refresh token for a user.
    *
@@ -107,24 +107,24 @@ class RefreshTokenUtils {
    */
   public static function issue(User $user, ?string $familyId = null): string {
     self::purgeExpired($user->getId());
-    
+
     $plain = bin2hex(random_bytes(self::TOKEN_BYTES));
     $now = time();
     $token = new RefreshToken(
-      null,
-      $user->getId(),
-      self::hashToken($plain),
-      $familyId ?? bin2hex(random_bytes(16)),
-      $now,
-      $now + self::lifetimeSeconds($user),
-      null,
-      0
+        null,
+        $user->getId(),
+        self::hashToken($plain),
+        $familyId ?? bin2hex(random_bytes(16)),
+        $now,
+        $now + self::lifetimeSeconds($user),
+        null,
+        0
     );
     Factory::getRefreshTokenFactory()->save($token);
-    
+
     return $plain;
   }
-  
+
   /**
    * Exchanges a refresh token for its successor.
    *
@@ -143,17 +143,17 @@ class RefreshTokenUtils {
     if ($token === null) {
       throw new HttpUnauthorized("Refresh token is not valid");
     }
-    
+
     $now = time();
     if ($token->getEndValid() < $now) {
       throw new HttpUnauthorized("Refresh token has expired");
     }
-    
+
     if (!self::claim($token, $now)) {
       // Somebody else consumed the token first, so this is the second use of a single-use token
       self::resolveLostClaim($plain);
     }
-    
+
     $user = Factory::getUserFactory()->get($token->getUserId());
     if ($user === null) {
       self::revokeFamily($token->getFamilyId());
@@ -163,13 +163,13 @@ class RefreshTokenUtils {
       self::revokeFamily($token->getFamilyId());
       throw new HttpForbidden("Cannot log in. Please contact your administrator for further information");
     }
-    
+
     return [
       "user" => $user,
       "token" => self::issue($user, $token->getFamilyId()),
     ];
   }
-  
+
   /**
    * Marks a token as consumed, but only while it is still unused and unrevoked.
    *
@@ -185,15 +185,15 @@ class RefreshTokenUtils {
    */
   private static function claim(RefreshToken $token, int $now): bool {
     return Factory::getRefreshTokenFactory()->compareAndSet(
-      $token,
-      [
+        $token,
+        [
         new QueryFilter(RefreshToken::USED_AT, null, "="),
         new QueryFilter(RefreshToken::IS_REVOKED, 0, "=")
-      ],
-      [new UpdateSet(RefreshToken::USED_AT, $now)]
+        ],
+        [new UpdateSet(RefreshToken::USED_AT, $now)]
     );
   }
-  
+
   /**
    * Decides what losing the claim means, from the state the winner left behind.
    *
@@ -210,19 +210,19 @@ class RefreshTokenUtils {
     if ($current === null || $current->getIsRevoked() == 1) {
       throw new HttpUnauthorized("Refresh token has been revoked");
     }
-    
+
     /* The token was already exchanged, so somebody else is holding a copy of it. There is no way to
        tell the legitimate holder from the attacker, so the whole session goes. */
     self::revokeFamily($current->getFamilyId());
     Util::createLogEntry(
-      DLogEntryIssuer::USER,
-      (string)$current->getUserId(),
-      DLogEntry::WARN,
-      "Refresh token replay detected, all sessions of this login have been revoked!"
+        DLogEntryIssuer::USER,
+        (string)$current->getUserId(),
+        DLogEntry::WARN,
+        "Refresh token replay detected, all sessions of this login have been revoked!"
     );
     throw new HttpUnauthorized("Refresh token has already been used");
   }
-  
+
   /**
    * Ends the session a token belongs to. Used on logout; unknown tokens are ignored so that logging
    * out twice is not an error.
@@ -237,7 +237,7 @@ class RefreshTokenUtils {
     }
     self::revokeFamily($token->getFamilyId());
   }
-  
+
   /**
    * Revokes every token belonging to one login session, current and past rotations alike.
    *
@@ -250,7 +250,7 @@ class RefreshTokenUtils {
       Factory::UPDATE => [new UpdateSet(RefreshToken::IS_REVOKED, 1)]
     ]);
   }
-  
+
   /**
    * Revokes all sessions of a user, logging them out everywhere. Call this whenever the user's
    * credentials or validity change.
@@ -264,7 +264,7 @@ class RefreshTokenUtils {
       Factory::UPDATE => [new UpdateSet(RefreshToken::IS_REVOKED, 1)]
     ]);
   }
-  
+
   /**
    * Removes every token of a user. Unlike revoking, this leaves nothing behind, which is what user
    * deletion needs since the tokens reference the user row.
@@ -277,7 +277,7 @@ class RefreshTokenUtils {
       Factory::FILTER => [new QueryFilter(RefreshToken::USER_ID, $userId, "=")]
     ]);
   }
-  
+
   /**
    * Drops tokens which can no longer be exchanged, keeping the table from growing without bound.
    * Revoked tokens are kept until they expire so that a replay is still recognised as such.
@@ -293,7 +293,7 @@ class RefreshTokenUtils {
     }
     return Factory::getRefreshTokenFactory()->massDeletion([Factory::FILTER => $filters])->rowCount();
   }
-  
+
   /**
    * @param string $plain the token string as presented by the client
    * @return RefreshToken|null

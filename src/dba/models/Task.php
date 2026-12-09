@@ -29,8 +29,8 @@ class Task extends AbstractModel {
   private ?int $forcePipe;
   private ?int $usePreprocessor;
   private ?string $preprocessorCommand;
-  
-  function __construct(?int $taskId, ?string $taskName, ?string $attackCmd, ?int $chunkTime, ?int $statusTimer, ?int $keyspace, ?int $keyspaceProgress, ?int $priority, ?int $maxAgents, ?string $color, ?int $isSmall, ?int $isCpuTask, ?int $useNewBench, ?int $skipKeyspace, ?int $crackerBinaryId, ?int $crackerBinaryTypeId, ?int $taskWrapperId, ?int $isArchived, ?string $notes, ?int $staticChunks, ?int $chunkSize, ?int $forcePipe, ?int $usePreprocessor, ?string $preprocessorCommand) {
+
+  public function __construct(?int $taskId, ?string $taskName, ?string $attackCmd, ?int $chunkTime, ?int $statusTimer, ?int $keyspace, ?int $keyspaceProgress, ?int $priority, ?int $maxAgents, ?string $color, ?int $isSmall, ?int $isCpuTask, ?int $useNewBench, ?int $skipKeyspace, ?int $crackerBinaryId, ?int $crackerBinaryTypeId, ?int $taskWrapperId, ?int $isArchived, ?string $notes, ?int $staticChunks, ?int $chunkSize, ?int $forcePipe, ?int $usePreprocessor, ?string $preprocessorCommand) {
     $this->taskId = $taskId;
     $this->taskName = $taskName;
     $this->attackCmd = $attackCmd;
@@ -56,8 +56,8 @@ class Task extends AbstractModel {
     $this->usePreprocessor = $usePreprocessor;
     $this->preprocessorCommand = $preprocessorCommand;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['taskId'] = $this->taskId;
     $dict['taskName'] = $this->taskName;
@@ -83,56 +83,56 @@ class Task extends AbstractModel {
     $dict['forcePipe'] = $this->forcePipe;
     $dict['usePreprocessor'] = $this->usePreprocessor;
     $dict['preprocessorCommand'] = $this->preprocessorCommand;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['taskId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "taskId", "public" => False, "dba_mapping" => False];
-    $dict['taskName'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "taskName", "public" => False, "dba_mapping" => False];
-    $dict['attackCmd'] = ['read_only' => False, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "attackCmd", "public" => False, "dba_mapping" => False];
-    $dict['chunkTime'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "chunkTime", "public" => False, "dba_mapping" => False];
-    $dict['statusTimer'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "statusTimer", "public" => False, "dba_mapping" => False];
-    $dict['keyspace'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "keyspace", "public" => False, "dba_mapping" => False];
-    $dict['keyspaceProgress'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "keyspaceProgress", "public" => False, "dba_mapping" => False];
-    $dict['priority'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "priority", "public" => False, "dba_mapping" => False];
-    $dict['maxAgents'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "maxAgents", "public" => False, "dba_mapping" => False];
-    $dict['color'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "color", "public" => False, "dba_mapping" => False];
-    $dict['isSmall'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isSmall", "public" => False, "dba_mapping" => False];
-    $dict['isCpuTask'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isCpuTask", "public" => False, "dba_mapping" => False];
-    $dict['useNewBench'] = ['read_only' => True, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "useNewBench", "public" => False, "dba_mapping" => False];
-    $dict['skipKeyspace'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "skipKeyspace", "public" => False, "dba_mapping" => False];
-    $dict['crackerBinaryId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "crackerBinaryId", "public" => False, "dba_mapping" => False];
-    $dict['crackerBinaryTypeId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "crackerBinaryTypeId", "public" => False, "dba_mapping" => False];
-    $dict['taskWrapperId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "taskWrapperId", "public" => False, "dba_mapping" => False];
-    $dict['isArchived'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isArchived", "public" => False, "dba_mapping" => False];
-    $dict['notes'] = ['read_only' => False, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "notes", "public" => False, "dba_mapping" => False];
-    $dict['staticChunks'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "staticChunks", "public" => False, "dba_mapping" => False];
-    $dict['chunkSize'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "chunkSize", "public" => False, "dba_mapping" => False];
-    $dict['forcePipe'] = ['read_only' => True, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "forcePipe", "public" => False, "dba_mapping" => False];
-    $dict['usePreprocessor'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "preprocessorId", "public" => False, "dba_mapping" => False];
-    $dict['preprocessorCommand'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "preprocessorCommand", "public" => False, "dba_mapping" => False];
+    $dict['taskId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "taskId", "public" => false, "dba_mapping" => false];
+    $dict['taskName'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "taskName", "public" => false, "dba_mapping" => false];
+    $dict['attackCmd'] = ['read_only' => false, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "attackCmd", "public" => false, "dba_mapping" => false];
+    $dict['chunkTime'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "chunkTime", "public" => false, "dba_mapping" => false];
+    $dict['statusTimer'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "statusTimer", "public" => false, "dba_mapping" => false];
+    $dict['keyspace'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "keyspace", "public" => false, "dba_mapping" => false];
+    $dict['keyspaceProgress'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "keyspaceProgress", "public" => false, "dba_mapping" => false];
+    $dict['priority'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "priority", "public" => false, "dba_mapping" => false];
+    $dict['maxAgents'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "maxAgents", "public" => false, "dba_mapping" => false];
+    $dict['color'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "color", "public" => false, "dba_mapping" => false];
+    $dict['isSmall'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isSmall", "public" => false, "dba_mapping" => false];
+    $dict['isCpuTask'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isCpuTask", "public" => false, "dba_mapping" => false];
+    $dict['useNewBench'] = ['read_only' => true, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "useNewBench", "public" => false, "dba_mapping" => false];
+    $dict['skipKeyspace'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "skipKeyspace", "public" => false, "dba_mapping" => false];
+    $dict['crackerBinaryId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "crackerBinaryId", "public" => false, "dba_mapping" => false];
+    $dict['crackerBinaryTypeId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "crackerBinaryTypeId", "public" => false, "dba_mapping" => false];
+    $dict['taskWrapperId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "taskWrapperId", "public" => false, "dba_mapping" => false];
+    $dict['isArchived'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isArchived", "public" => false, "dba_mapping" => false];
+    $dict['notes'] = ['read_only' => false, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "notes", "public" => false, "dba_mapping" => false];
+    $dict['staticChunks'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "staticChunks", "public" => false, "dba_mapping" => false];
+    $dict['chunkSize'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "chunkSize", "public" => false, "dba_mapping" => false];
+    $dict['forcePipe'] = ['read_only' => true, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "forcePipe", "public" => false, "dba_mapping" => false];
+    $dict['usePreprocessor'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "preprocessorId", "public" => false, "dba_mapping" => false];
+    $dict['preprocessorCommand'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "preprocessorCommand", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "taskId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->taskId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->taskId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->taskId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -140,218 +140,218 @@ class Task extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getTaskName(): ?string {
+
+  public function getTaskName(): ?string {
     return $this->taskName;
   }
-  
-  function setTaskName(?string $taskName): void {
+
+  public function setTaskName(?string $taskName): void {
     $this->taskName = $taskName;
   }
-  
-  function getAttackCmd(): ?string {
+
+  public function getAttackCmd(): ?string {
     return $this->attackCmd;
   }
-  
-  function setAttackCmd(?string $attackCmd): void {
+
+  public function setAttackCmd(?string $attackCmd): void {
     $this->attackCmd = $attackCmd;
   }
-  
-  function getChunkTime(): ?int {
+
+  public function getChunkTime(): ?int {
     return $this->chunkTime;
   }
-  
-  function setChunkTime(?int $chunkTime): void {
+
+  public function setChunkTime(?int $chunkTime): void {
     $this->chunkTime = $chunkTime;
   }
-  
-  function getStatusTimer(): ?int {
+
+  public function getStatusTimer(): ?int {
     return $this->statusTimer;
   }
-  
-  function setStatusTimer(?int $statusTimer): void {
+
+  public function setStatusTimer(?int $statusTimer): void {
     $this->statusTimer = $statusTimer;
   }
-  
-  function getKeyspace(): ?int {
+
+  public function getKeyspace(): ?int {
     return $this->keyspace;
   }
-  
-  function setKeyspace(?int $keyspace): void {
+
+  public function setKeyspace(?int $keyspace): void {
     $this->keyspace = $keyspace;
   }
-  
-  function getKeyspaceProgress(): ?int {
+
+  public function getKeyspaceProgress(): ?int {
     return $this->keyspaceProgress;
   }
-  
-  function setKeyspaceProgress(?int $keyspaceProgress): void {
+
+  public function setKeyspaceProgress(?int $keyspaceProgress): void {
     $this->keyspaceProgress = $keyspaceProgress;
   }
-  
-  function getPriority(): ?int {
+
+  public function getPriority(): ?int {
     return $this->priority;
   }
-  
-  function setPriority(?int $priority): void {
+
+  public function setPriority(?int $priority): void {
     $this->priority = $priority;
   }
-  
-  function getMaxAgents(): ?int {
+
+  public function getMaxAgents(): ?int {
     return $this->maxAgents;
   }
-  
-  function setMaxAgents(?int $maxAgents): void {
+
+  public function setMaxAgents(?int $maxAgents): void {
     $this->maxAgents = $maxAgents;
   }
-  
-  function getColor(): ?string {
+
+  public function getColor(): ?string {
     return $this->color;
   }
-  
-  function setColor(?string $color): void {
+
+  public function setColor(?string $color): void {
     $this->color = $color;
   }
-  
-  function getIsSmall(): ?int {
+
+  public function getIsSmall(): ?int {
     return $this->isSmall;
   }
-  
-  function setIsSmall(?int $isSmall): void {
+
+  public function setIsSmall(?int $isSmall): void {
     $this->isSmall = $isSmall;
   }
-  
-  function getIsCpuTask(): ?int {
+
+  public function getIsCpuTask(): ?int {
     return $this->isCpuTask;
   }
-  
-  function setIsCpuTask(?int $isCpuTask): void {
+
+  public function setIsCpuTask(?int $isCpuTask): void {
     $this->isCpuTask = $isCpuTask;
   }
-  
-  function getUseNewBench(): ?int {
+
+  public function getUseNewBench(): ?int {
     return $this->useNewBench;
   }
-  
-  function setUseNewBench(?int $useNewBench): void {
+
+  public function setUseNewBench(?int $useNewBench): void {
     $this->useNewBench = $useNewBench;
   }
-  
-  function getSkipKeyspace(): ?int {
+
+  public function getSkipKeyspace(): ?int {
     return $this->skipKeyspace;
   }
-  
-  function setSkipKeyspace(?int $skipKeyspace): void {
+
+  public function setSkipKeyspace(?int $skipKeyspace): void {
     $this->skipKeyspace = $skipKeyspace;
   }
-  
-  function getCrackerBinaryId(): ?int {
+
+  public function getCrackerBinaryId(): ?int {
     return $this->crackerBinaryId;
   }
-  
-  function setCrackerBinaryId(?int $crackerBinaryId): void {
+
+  public function setCrackerBinaryId(?int $crackerBinaryId): void {
     $this->crackerBinaryId = $crackerBinaryId;
   }
-  
-  function getCrackerBinaryTypeId(): ?int {
+
+  public function getCrackerBinaryTypeId(): ?int {
     return $this->crackerBinaryTypeId;
   }
-  
-  function setCrackerBinaryTypeId(?int $crackerBinaryTypeId): void {
+
+  public function setCrackerBinaryTypeId(?int $crackerBinaryTypeId): void {
     $this->crackerBinaryTypeId = $crackerBinaryTypeId;
   }
-  
-  function getTaskWrapperId(): ?int {
+
+  public function getTaskWrapperId(): ?int {
     return $this->taskWrapperId;
   }
-  
-  function setTaskWrapperId(?int $taskWrapperId): void {
+
+  public function setTaskWrapperId(?int $taskWrapperId): void {
     $this->taskWrapperId = $taskWrapperId;
   }
-  
-  function getIsArchived(): ?int {
+
+  public function getIsArchived(): ?int {
     return $this->isArchived;
   }
-  
-  function setIsArchived(?int $isArchived): void {
+
+  public function setIsArchived(?int $isArchived): void {
     $this->isArchived = $isArchived;
   }
-  
-  function getNotes(): ?string {
+
+  public function getNotes(): ?string {
     return $this->notes;
   }
-  
-  function setNotes(?string $notes): void {
+
+  public function setNotes(?string $notes): void {
     $this->notes = $notes;
   }
-  
-  function getStaticChunks(): ?int {
+
+  public function getStaticChunks(): ?int {
     return $this->staticChunks;
   }
-  
-  function setStaticChunks(?int $staticChunks): void {
+
+  public function setStaticChunks(?int $staticChunks): void {
     $this->staticChunks = $staticChunks;
   }
-  
-  function getChunkSize(): ?int {
+
+  public function getChunkSize(): ?int {
     return $this->chunkSize;
   }
-  
-  function setChunkSize(?int $chunkSize): void {
+
+  public function setChunkSize(?int $chunkSize): void {
     $this->chunkSize = $chunkSize;
   }
-  
-  function getForcePipe(): ?int {
+
+  public function getForcePipe(): ?int {
     return $this->forcePipe;
   }
-  
-  function setForcePipe(?int $forcePipe): void {
+
+  public function setForcePipe(?int $forcePipe): void {
     $this->forcePipe = $forcePipe;
   }
-  
-  function getUsePreprocessor(): ?int {
+
+  public function getUsePreprocessor(): ?int {
     return $this->usePreprocessor;
   }
-  
-  function setUsePreprocessor(?int $usePreprocessor): void {
+
+  public function setUsePreprocessor(?int $usePreprocessor): void {
     $this->usePreprocessor = $usePreprocessor;
   }
-  
-  function getPreprocessorCommand(): ?string {
+
+  public function getPreprocessorCommand(): ?string {
     return $this->preprocessorCommand;
   }
-  
-  function setPreprocessorCommand(?string $preprocessorCommand): void {
+
+  public function setPreprocessorCommand(?string $preprocessorCommand): void {
     $this->preprocessorCommand = $preprocessorCommand;
   }
-  
-  const TASK_ID = "taskId";
-  const TASK_NAME = "taskName";
-  const ATTACK_CMD = "attackCmd";
-  const CHUNK_TIME = "chunkTime";
-  const STATUS_TIMER = "statusTimer";
-  const KEYSPACE = "keyspace";
-  const KEYSPACE_PROGRESS = "keyspaceProgress";
-  const PRIORITY = "priority";
-  const MAX_AGENTS = "maxAgents";
-  const COLOR = "color";
-  const IS_SMALL = "isSmall";
-  const IS_CPU_TASK = "isCpuTask";
-  const USE_NEW_BENCH = "useNewBench";
-  const SKIP_KEYSPACE = "skipKeyspace";
-  const CRACKER_BINARY_ID = "crackerBinaryId";
-  const CRACKER_BINARY_TYPE_ID = "crackerBinaryTypeId";
-  const TASK_WRAPPER_ID = "taskWrapperId";
-  const IS_ARCHIVED = "isArchived";
-  const NOTES = "notes";
-  const STATIC_CHUNKS = "staticChunks";
-  const CHUNK_SIZE = "chunkSize";
-  const FORCE_PIPE = "forcePipe";
-  const USE_PREPROCESSOR = "usePreprocessor";
-  const PREPROCESSOR_COMMAND = "preprocessorCommand";
 
-  const PERM_CREATE = "permTaskCreate";
-  const PERM_READ = "permTaskRead";
-  const PERM_UPDATE = "permTaskUpdate";
-  const PERM_DELETE = "permTaskDelete";
+  public const TASK_ID = "taskId";
+  public const TASK_NAME = "taskName";
+  public const ATTACK_CMD = "attackCmd";
+  public const CHUNK_TIME = "chunkTime";
+  public const STATUS_TIMER = "statusTimer";
+  public const KEYSPACE = "keyspace";
+  public const KEYSPACE_PROGRESS = "keyspaceProgress";
+  public const PRIORITY = "priority";
+  public const MAX_AGENTS = "maxAgents";
+  public const COLOR = "color";
+  public const IS_SMALL = "isSmall";
+  public const IS_CPU_TASK = "isCpuTask";
+  public const USE_NEW_BENCH = "useNewBench";
+  public const SKIP_KEYSPACE = "skipKeyspace";
+  public const CRACKER_BINARY_ID = "crackerBinaryId";
+  public const CRACKER_BINARY_TYPE_ID = "crackerBinaryTypeId";
+  public const TASK_WRAPPER_ID = "taskWrapperId";
+  public const IS_ARCHIVED = "isArchived";
+  public const NOTES = "notes";
+  public const STATIC_CHUNKS = "staticChunks";
+  public const CHUNK_SIZE = "chunkSize";
+  public const FORCE_PIPE = "forcePipe";
+  public const USE_PREPROCESSOR = "usePreprocessor";
+  public const PREPROCESSOR_COMMAND = "preprocessorCommand";
+
+  public const PERM_CREATE = "permTaskCreate";
+  public const PERM_READ = "permTaskRead";
+  public const PERM_UPDATE = "permTaskUpdate";
+  public const PERM_DELETE = "permTaskDelete";
 }

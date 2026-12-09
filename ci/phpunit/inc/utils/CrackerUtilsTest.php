@@ -28,7 +28,6 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
  * TestBase::tearDown() cleans them up in reverse registration order (binary before type).
  */
 final class CrackerUtilsTest extends TestBase {
-
   private ?AbstractModel $type = null;
   private ?AbstractModel $binary = null;
   private string|false $savedBackendUrl = false;
@@ -41,12 +40,12 @@ final class CrackerUtilsTest extends TestBase {
     $this->savedBackendUrl = getenv('HASHTOPOLIS_BACKEND_URL');
     putenv('HASHTOPOLIS_BACKEND_URL=http://localhost:8080/api/v2');
     $this->type = $this->createDatabaseObject(
-      Factory::getCrackerBinaryTypeFactory(),
-      new CrackerBinaryType(null, 'test-crackerutils-type', 1)
+        Factory::getCrackerBinaryTypeFactory(),
+        new CrackerBinaryType(null, 'test-crackerutils-type', 1)
     );
     $this->binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com', 'testcracker', null, 1)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com', 'testcracker', null, 1)
     );
   }
 
@@ -201,8 +200,8 @@ final class CrackerUtilsTest extends TestBase {
 
     $this->assertEquals('test-crackerutils-type-7.2.7.7z', $b->getFilename());
     $this->assertEquals(
-      Util::buildBackendBaseUrl() . '/api/download.php/crackerBinary/' . $b->getId(),
-      $b->getDownloadUrl()
+        Util::buildBackendBaseUrl() . '/api/download.php/crackerBinary/' . $b->getId(),
+        $b->getDownloadUrl()
     );
     $archive = CrackerUtils::getCrackersPath() . $b->getId() . '_' . $b->getFilename();
     $this->assertFileExists($archive);
@@ -241,8 +240,8 @@ final class CrackerUtilsTest extends TestBase {
       $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $b);
 
       $this->assertEquals(
-        'https://example.com/hashtopolis/api/download.php/crackerBinary/' . $b->getId(),
-        $b->getDownloadUrl()
+          'https://example.com/hashtopolis/api/download.php/crackerBinary/' . $b->getId(),
+          $b->getDownloadUrl()
       );
 
       unlink(CrackerUtils::getCrackersPath() . $b->getId() . '_' . $b->getFilename());
@@ -289,8 +288,8 @@ final class CrackerUtilsTest extends TestBase {
   // problematic in file names.
   public function testCreateBinaryFromUploadSanitizesFilename(): void {
     $type = $this->createDatabaseObject(
-      Factory::getCrackerBinaryTypeFactory(),
-      new CrackerBinaryType(null, 'weird cracker name!', 1)
+        Factory::getCrackerBinaryTypeFactory(),
+        new CrackerBinaryType(null, 'weird cracker name!', 1)
     );
     $b = CrackerUtils::createBinaryFromUpload('7.2.7', 'testcracker', $type->getId(), 'inline', base64_encode(self::SEVEN_ZIP_MAGIC), 1);
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $b);
@@ -411,8 +410,8 @@ final class CrackerUtilsTest extends TestBase {
   // downloaded from the download url of an externally referenced binary.
   public function testDeleteBinaryRemovesDownloadedLocalCopy(): void {
     $binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '3.0.0', 'http://example.com/cracker.7z', 'testcracker', null, 1)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->type->getId(), '3.0.0', 'http://example.com/cracker.7z', 'testcracker', null, 1)
     );
     $copy = CrackerUtils::getCrackersPath() . $binary->getId() . '_test-crackerutils-type-3.0.0.7z';
     file_put_contents($copy, self::SEVEN_ZIP_MAGIC . 'downloaded-local-copy');
@@ -427,8 +426,8 @@ final class CrackerUtilsTest extends TestBase {
   // binaries of the type.
   public function testDeleteBinaryTypeRemovesLocalArchives(): void {
     $type = $this->createDatabaseObject(
-      Factory::getCrackerBinaryTypeFactory(),
-      new CrackerBinaryType(null, 'type2-' . uniqid(), 1)
+        Factory::getCrackerBinaryTypeFactory(),
+        new CrackerBinaryType(null, 'type2-' . uniqid(), 1)
     );
     $name = 'test-archive-' . uniqid() . '.7z';
     file_put_contents($this->getImportPath() . $name, self::SEVEN_ZIP_MAGIC . 'to-be-deleted');
@@ -484,8 +483,8 @@ final class CrackerUtilsTest extends TestBase {
   // update back so nothing is changed and the previous copy is kept.
   public function testUpdateBinaryUrlChangeRollsBackOnFailedDownload(): void {
     $binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://127.0.0.1:1/original.7z', 'testcracker', null, 1)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://127.0.0.1:1/original.7z', 'testcracker', null, 1)
     );
     $copy = CrackerUtils::getCrackersPath() . $binary->getId() . '_test-crackerutils-type-1.0.0.7z';
     file_put_contents($copy, self::SEVEN_ZIP_MAGIC . 'previous-local-copy');
@@ -528,8 +527,8 @@ final class CrackerUtilsTest extends TestBase {
   // not re-download the local copy, the copy tracks the download url.
   public function testUpdateBinaryUnchangedUrlKeepsLocalCopy(): void {
     $binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://127.0.0.1:1/unreachable.7z', 'testcracker', null, 1)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://127.0.0.1:1/unreachable.7z', 'testcracker', null, 1)
     );
     $copy = CrackerUtils::getCrackersPath() . $binary->getId() . '_test-crackerutils-type-1.0.0.7z';
     file_put_contents($copy, self::SEVEN_ZIP_MAGIC . 'kept-local-copy');
@@ -562,8 +561,8 @@ final class CrackerUtilsTest extends TestBase {
     }
 
     $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $group->getId(), $user->getId())
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $group->getId(), $user->getId())
     );
     $binary = CrackerUtils::createBinary('1.0.0', 'testcracker', $url, $this->type->getId(), $group->getId(), $user);
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
@@ -581,8 +580,15 @@ final class CrackerUtilsTest extends TestBase {
     $archivesBefore = glob($archivePattern) ?: [];
 
     try {
-      CrackerUtils::createBinaryFromUpload('1.0.0', 'testcracker', $this->type->getId(), 'inline',
-        base64_encode(self::SEVEN_ZIP_MAGIC . 'content'), $group->getId(), $user);
+      CrackerUtils::createBinaryFromUpload(
+          '1.0.0',
+          'testcracker',
+          $this->type->getId(),
+          'inline',
+          base64_encode(self::SEVEN_ZIP_MAGIC . 'content'),
+          $group->getId(),
+          $user
+      );
       $this->fail('Expected HttpError when the user is not a member of the access group');
     }
     catch (HttpError $e) {
@@ -591,11 +597,18 @@ final class CrackerUtilsTest extends TestBase {
     $this->assertSame($archivesBefore, glob($archivePattern) ?: []);
 
     $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $group->getId(), $user->getId())
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $group->getId(), $user->getId())
     );
-    $binary = CrackerUtils::createBinaryFromUpload('1.0.0', 'testcracker', $this->type->getId(), 'inline',
-      base64_encode(self::SEVEN_ZIP_MAGIC . 'content'), $group->getId(), $user);
+    $binary = CrackerUtils::createBinaryFromUpload(
+        '1.0.0',
+        'testcracker',
+        $this->type->getId(),
+        'inline',
+        base64_encode(self::SEVEN_ZIP_MAGIC . 'content'),
+        $group->getId(),
+        $user
+    );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->assertEquals($group->getId(), $binary->getAccessGroupId());
     unlink(CrackerUtils::getCrackersPath() . $binary->getId() . '_' . $binary->getFilename());
@@ -619,12 +632,12 @@ final class CrackerUtilsTest extends TestBase {
     $group2 = $this->createAccessGroup('ag-crackerutils-move-2');
     $user = $this->createUser('crackerutils-move-user');
     $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $group1->getId(), $user->getId())
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $group1->getId(), $user->getId())
     );
     $binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com/hc.7z', 'testcracker', null, $group1->getId())
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com/hc.7z', 'testcracker', null, $group1->getId())
     );
 
     // the user is not a member of the new group
@@ -638,8 +651,8 @@ final class CrackerUtilsTest extends TestBase {
 
     $otherUser = $this->createUser('crackerutils-move-user-2');
     $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $group2->getId(), $otherUser->getId())
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $group2->getId(), $otherUser->getId())
     );
     // the other user is not a member of the current group of the binary
     try {
@@ -659,12 +672,12 @@ final class CrackerUtilsTest extends TestBase {
     $group2 = $this->createAccessGroup('ag-crackerutils-move-ok-2');
     $user = $this->createUser('crackerutils-move-ok-user');
     $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $group1->getId(), $user->getId())
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $group1->getId(), $user->getId())
     );
     $this->createDatabaseObject(
-      Factory::getAccessGroupUserFactory(),
-      new AccessGroupUser(null, $group2->getId(), $user->getId())
+        Factory::getAccessGroupUserFactory(),
+        new AccessGroupUser(null, $group2->getId(), $user->getId())
     );
     $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'move-content');
     $binary = CrackerUtils::createBinary('1.0.0', 'testcracker', $url, $this->type->getId(), $group1->getId());
@@ -685,8 +698,8 @@ final class CrackerUtilsTest extends TestBase {
     $type = Factory::getCrackerBinaryTypeFactory()->filter([Factory::FILTER => $qF], true);
     if ($type === null) {
       $type = $this->createDatabaseObject(
-        Factory::getCrackerBinaryTypeFactory(),
-        new CrackerBinaryType(null, CrackerUtils::HASHCAT_BINARY_TYPE, 1)
+          Factory::getCrackerBinaryTypeFactory(),
+          new CrackerBinaryType(null, CrackerUtils::HASHCAT_BINARY_TYPE, 1)
       );
     }
     return $type;
@@ -697,8 +710,13 @@ final class CrackerUtilsTest extends TestBase {
    */
   private function pendingScanJobCount(int $binaryId): int {
     $count = 0;
-    foreach (Factory::getBackgroundJobFactory()->filter([Factory::FILTER => new QueryFilter(
-      \Hashtopolis\dba\models\BackgroundJob::JOB_TYPE, 'scan_cracker', "=")]) as $job) {
+    foreach (
+        Factory::getBackgroundJobFactory()->filter([Factory::FILTER => new QueryFilter(
+            \Hashtopolis\dba\models\BackgroundJob::JOB_TYPE,
+            'scan_cracker',
+            "="
+        )]) as $job
+    ) {
       $payload = json_decode($job->getPayload() ?? "{}", true);
       if (($payload[CrackerBinary::CRACKER_BINARY_ID] ?? null) === $binaryId && $job->getStatus() == 0) {
         $count++;
@@ -712,8 +730,13 @@ final class CrackerUtilsTest extends TestBase {
    * binaries is left behind.
    */
   private function cleanupScanJobs(int $binaryId): void {
-    foreach (Factory::getBackgroundJobFactory()->filter([Factory::FILTER => new QueryFilter(
-      \Hashtopolis\dba\models\BackgroundJob::JOB_TYPE, 'scan_cracker', "=")]) as $job) {
+    foreach (
+        Factory::getBackgroundJobFactory()->filter([Factory::FILTER => new QueryFilter(
+            \Hashtopolis\dba\models\BackgroundJob::JOB_TYPE,
+            'scan_cracker',
+            "="
+        )]) as $job
+    ) {
       $payload = json_decode($job->getPayload() ?? "{}", true);
       if (($payload[CrackerBinary::CRACKER_BINARY_ID] ?? null) === $binaryId) {
         Factory::getBackgroundJobFactory()->delete($job);
@@ -841,7 +864,7 @@ final class CrackerUtilsTest extends TestBase {
 
     $this->expectException(PDOException::class);
     Factory::getCrackerBinaryHashtypeFactory()->save(
-      new CrackerBinaryHashtype(null, $this->binary->getId(), $hashtype->getId())
+        new CrackerBinaryHashtype(null, $this->binary->getId(), $hashtype->getId())
     );
   }
 
@@ -898,7 +921,8 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::addHashtypeToBinary($this->binary->getId(), $hashtype2->getId());
 
     [$added, $removed] = CrackerUtils::setHashtypesOfBinary(
-      $this->binary->getId(), [$hashtype1->getId(), $hashtype2->getId()]
+        $this->binary->getId(),
+        [$hashtype1->getId(), $hashtype2->getId()]
     );
 
     $this->assertSame(0, $added);
@@ -912,8 +936,8 @@ final class CrackerUtilsTest extends TestBase {
     $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'checked-content');
     // binaries of the test are registered for cleanup on tearDown
     $binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->hashcatType()->getId(), '1.0.0', $url, 'testcracker', null, 1)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->hashcatType()->getId(), '1.0.0', $url, 'testcracker', null, 1)
     );
 
     CrackerUtils::checkCrackerBinary($binary->getId());
@@ -928,8 +952,8 @@ final class CrackerUtilsTest extends TestBase {
   public function testCheckCrackerBinaryNonHashcatKeepsAssociations(): void {
     $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'checked-content');
     $binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '1.0.0', $url, 'testcracker', null, 1)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->type->getId(), '1.0.0', $url, 'testcracker', null, 1)
     );
     $hashtype = $this->createHashType();
     CrackerUtils::addHashtypeToBinary($binary->getId(), $hashtype->getId());
@@ -963,8 +987,8 @@ final class CrackerUtilsTest extends TestBase {
     $content = self::SEVEN_ZIP_MAGIC . 'locked-content';
     $url = $this->serveHttpFile('cracker.7z', $content);
     $binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '4.0.0', $url, 'testcracker', null, 1)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->type->getId(), '4.0.0', $url, 'testcracker', null, 1)
     );
     $target = CrackerUtils::getCrackersPath() . $binary->getId() . '_test-crackerutils-type-4.0.0.7z';
     $holdSeconds = 1.5;
@@ -1004,8 +1028,8 @@ final class CrackerUtilsTest extends TestBase {
   public function testDeleteBinaryRemovesLockFile(): void {
     $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'lock-file-content');
     $binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '5.0.0', $url, 'testcracker', null, 1)
+        Factory::getCrackerBinaryFactory(),
+        new CrackerBinary(null, $this->type->getId(), '5.0.0', $url, 'testcracker', null, 1)
     );
     CrackerUtils::storeLocalCopy($binary);
     $lockFile = dirname(__FILE__) . '/../../../../src/inc/utils/locks/' . Lock::CRACKER_BINARY . $binary->getId();

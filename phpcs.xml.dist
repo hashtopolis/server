@@ -57,5 +57,4 @@
     <!-- frozen / generated code -->
     <exclude-pattern>*/src/install/updates/*</exclude-pattern>
     <exclude-pattern>*/src/dba/models/_sqlx_migrations*.php</exclude-pattern>
-    <exclude-pattern>*/src/dba/models/generator.php</exclude-pattern>
 </ruleset>

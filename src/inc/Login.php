@@ -12,6 +12,7 @@ use Hashtopolis\inc\defines\DLogEntryIssuer;
 use Hashtopolis\inc\defines\DNotificationType;
 use Hashtopolis\inc\defines\DPayloadKeys;
 use Hashtopolis\inc\handlers\NotificationHandler;
+
 use function PHPUnit\Framework\assertNotNull;
 
 /**
@@ -20,16 +21,16 @@ use function PHPUnit\Framework\assertNotNull;
  * @author Sein
  */
 class Login {
-  private ?User    $user    = null;
-  private bool     $valid   = false;
+  private ?User $user    = null;
+  private bool $valid   = false;
   private ?Session $session = null;
-  
+
   private static ?Login $instance = null;
-  
+
   public function setUser(User $user): void {
     $this->user = $user;
   }
-  
+
   /**
    * Get an instance of the Login class
    * @return ?Login
@@ -40,7 +41,7 @@ class Login {
     }
     return self::$instance;
   }
-  
+
   /**
    * Creates a Login-Instance and checks automatically if there is a session
    * running. It updates the session lifetime again up to the session limit.
@@ -71,14 +72,14 @@ class Login {
       }
     }
   }
-  
+
   /**
    * Returns true if the user currently is loggedin with a valid session
    */
   public function isLoggedin(): bool {
     return $this->valid;
   }
-  
+
   /**
    * Logs the current user out and closes his session
    * @throws Exception
@@ -91,7 +92,7 @@ class Login {
     $this->valid = false;
     setcookie("session", false, time() - 600);
   }
-  
+
   /**
    * Returns the uID of the currently logged in user, if the user is not logged
    * in, the uID will be -1
@@ -102,14 +103,14 @@ class Login {
     }
     return $this->user->getId();
   }
-  
+
   public function getUser(): ?User {
     if (!$this->valid) {
       return null;
     }
     return $this->user;
   }
-  
+
   /**
    * Executes a login with given username and password (plain)
    *
@@ -124,28 +125,28 @@ class Login {
       return false;
     }
     $filter = new QueryFilter(User::USERNAME, $username, "=");
-    
+
     $check = Factory::getUserFactory()->filter([Factory::FILTER => $filter]);
     if ($check === null || sizeof($check) == 0) {
       return false;
     }
     $user = $check[0];
-    
+
     if ($user->getIsValid() != 1) {
       return false;
     }
-    else if (!Encryption::passwordVerify($password, $user->getPasswordSalt(), $user->getPasswordHash())) {
+    elseif (!Encryption::passwordVerify($password, $user->getPasswordSalt(), $user->getPasswordHash())) {
       Util::createLogEntry(DLogEntryIssuer::USER, $user->getId(), DLogEntry::WARN, "Failed login attempt due to wrong password!");
-      
+
       $payload = new DataSet(array(DPayloadKeys::USER => $user));
       NotificationHandler::checkNotifications(DNotificationType::USER_LOGIN_FAILED, $payload);
       return false;
     }
     $this->user = $user;
     /****** End check password ******/
-    
+
     // At this point the user is authenticated successfully, so the session can be created.
-    
+
     /****** Create session ******/
     $startTime = time();
     $session = new Session(null, $this->user->getId(), $startTime, $startTime, 1, $this->user->getSessionLifetime(), "");
@@ -156,14 +157,10 @@ class Login {
     $sessionKey = Encryption::sessionHash($session->getId(), $startTime, $user->getEmail());
     Factory::getSessionFactory()->set($session, Session::SESSION_KEY, $sessionKey);
     $this->user = Factory::getUserFactory()->set($this->user, User::LAST_LOGIN_DATE, time());
-    
+
     $this->valid = true;
     Util::createLogEntry(DLogEntryIssuer::USER, $user->getId(), DLogEntry::INFO, "Successful login!");
     setcookie("session", "$sessionKey", time() + $this->user->getSessionLifetime(), "", "", false, true);
     return true;
   }
 }
-
-
-
-

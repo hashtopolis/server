@@ -25,82 +25,82 @@ class UserAPITask extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionTask::LIST_TASKS:
           $this->listTasks($QUERY);
-          break;
+            break;
         case USectionTask::GET_TASK:
           $this->getTask($QUERY);
-          break;
+            break;
         case USectionTask::LIST_SUBTASKS:
           $this->listSubtasks($QUERY);
-          break;
+            break;
         case USectionTask::GET_CHUNK:
           $this->getChunk($QUERY);
-          break;
+            break;
         case USectionTask::CREATE_TASK:
           $this->createTask($QUERY);
-          break;
+            break;
         case USectionTask::RUN_PRETASK:
           $this->runPretask($QUERY);
-          break;
+            break;
         case USectionTask::RUN_SUPERTASK:
           $this->runSupertask($QUERY);
-          break;
+            break;
         case USectionTask::SET_TASK_PRIORITY:
           $this->setTaskPriority($QUERY);
-          break;
+            break;
         case USectionTask::SET_TASK_TOP_PRIORITY:
           $this->setTaskPriority($QUERY, true);
-          break;
+            break;
         case USectionTask::SET_SUPERTASK_PRIORITY:
           $this->setSuperTaskPriority($QUERY);
-          break;
+            break;
         case USectionTask::SET_SUPERTASK_TOP_PRIORITY:
           $this->setSuperTaskPriority($QUERY, true);
-          break;
+            break;
         case USectionTask::SET_TASK_NAME:
           $this->setTaskName($QUERY);
-          break;
+            break;
         case USectionTask::SET_TASK_COLOR:
           $this->setTaskColor($QUERY);
-          break;
+            break;
         case USectionTask::SET_TASK_CPU_ONLY:
           $this->setCpuTask($QUERY);
-          break;
+            break;
         case USectionTask::SET_TASK_SMALL:
           $this->setSmallTask($QUERY);
-          break;
+            break;
         case USectionTask::SET_TASK_MAX_AGENTS:
           $this->setTaskMaxAgents($QUERY);
-          break;
+            break;
         case USectionTask::SET_SUPERTASK_MAX_AGENTS:
           $this->setSuperTaskMaxAgents($QUERY);
-          break;
+            break;
         case USectionTask::TASK_UNASSIGN_AGENT:
           $this->unassignAgent($QUERY);
-          break;
+            break;
         case USectionTask::TASK_ASSIGN_AGENT:
           $this->assignAgent($QUERY);
-          break;
+            break;
         case USectionTask::DELETE_TASK:
           $this->deleteTask($QUERY);
-          break;
+            break;
         case USectionTask::PURGE_TASK:
           $this->purgeTask($QUERY);
-          break;
+            break;
         case USectionTask::SET_SUPERTASK_NAME:
           $this->setSupertaskName($QUERY);
-          break;
+            break;
         case USectionTask::DELETE_SUPERTASK:
           $this->deleteSupertask($QUERY);
-          break;
+            break;
         case USectionTask::ARCHIVE_TASK:
           $this->archiveTask($QUERY);
-          break;
+            break;
         case USectionTask::ARCHIVE_SUPERTASK:
           $this->archiveSupertask($QUERY);
-          break;
+            break;
         case USectionTask::GET_CRACKED:
           $this->getCracked($QUERY);
-          break;
+            break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }
@@ -109,7 +109,7 @@ class UserAPITask extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param $QUERY
    * @throws HTException
@@ -127,7 +127,7 @@ class UserAPITask extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -139,7 +139,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::archiveSupertask($QUERY[UQueryTask::SUPERTASK_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -151,7 +151,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::archiveTask($QUERY[UQueryTask::TASK_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -163,7 +163,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::deleteSupertask($QUERY[UQueryTask::SUPERTASK_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -175,7 +175,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::renameSupertask($QUERY[UQueryTask::SUPERTASK_ID], $QUERY[UQueryTask::SUPERTASK_NAME], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -187,7 +187,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::purgeTask($QUERY[UQueryTask::TASK_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -199,7 +199,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::delete($QUERY[UQueryTask::TASK_ID], $this->user, true);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -211,7 +211,7 @@ class UserAPITask extends UserAPIBasic {
     AgentUtils::assign($QUERY[UQueryTask::AGENT_ID], 0, $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -223,7 +223,7 @@ class UserAPITask extends UserAPIBasic {
     AgentUtils::assign($QUERY[UQueryTask::AGENT_ID], $QUERY[UQueryTask::TASK_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -235,7 +235,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::setTaskMaxAgents($QUERY[UQueryTask::TASK_ID], $QUERY[UQueryTask::TASK_MAX_AGENTS], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -247,7 +247,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::setSuperTaskMaxAgents($QUERY[UQueryTask::SUPERTASK_ID], $QUERY[UQueryTask::SUPERTASK_MAX_AGENTS], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -259,7 +259,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::setSmallTask($QUERY[UQueryTask::TASK_ID], $QUERY[UQueryTask::TASK_SMALL], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -271,7 +271,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::setCpuTask($QUERY[UQueryTask::TASK_ID], $QUERY[UQueryTask::TASK_CPU_ONLY], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -283,7 +283,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::updateColor($QUERY[UQueryTask::TASK_ID], $QUERY[UQueryTask::TASK_COLOR], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -295,7 +295,7 @@ class UserAPITask extends UserAPIBasic {
     TaskUtils::rename($QUERY[UQueryTask::TASK_ID], $QUERY[UQueryTask::TASK_NAME], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @param bool $topPriority
@@ -316,7 +316,7 @@ class UserAPITask extends UserAPIBasic {
     }
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @param bool $topPriority
@@ -341,7 +341,7 @@ class UserAPITask extends UserAPIBasic {
     }
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -353,7 +353,7 @@ class UserAPITask extends UserAPIBasic {
     SupertaskUtils::runSupertask($QUERY[UQueryTask::SUPERTASK_ID], $QUERY[UQueryTask::TASK_HASHLIST], $QUERY[UQueryTask::TASK_CRACKER_VERSION], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -365,7 +365,7 @@ class UserAPITask extends UserAPIBasic {
     PretaskUtils::runPretask($QUERY[UQueryTask::PRETASK_ID], $QUERY[UQueryTask::TASK_HASHLIST], $QUERY[UQueryTask::TASK_NAME], $QUERY[UQueryTask::TASK_CRACKER_VERSION], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -393,33 +393,32 @@ class UserAPITask extends UserAPIBasic {
       }
     }
     $task = TaskUtils::createTask(
-      $QUERY[UQueryTask::TASK_HASHLIST],
-      $QUERY[UQueryTask::TASK_NAME],
-      $QUERY[UQueryTask::TASK_ATTACKCMD],
-      $QUERY[UQueryTask::TASK_CHUNKSIZE],
-      $QUERY[UQueryTask::TASK_STATUS],
-      $QUERY[UQueryTask::TASK_BENCHTYPE],
-      $QUERY[UQueryTask::TASK_COLOR],
-      $QUERY[UQueryTask::TASK_CPU_ONLY],
-      $QUERY[UQueryTask::TASK_SMALL],
-      $QUERY[UQueryTask::TASK_PREPROCESSOR],
-      $QUERY[UQueryTask::TASK_PREPROCESSOR_COMMAND],
-      $QUERY[UQueryTask::TASK_SKIP],
-      (isset($QUERY[UQueryTask::TASK_PRIORITY])) ? intval($QUERY[UQueryTask::TASK_PRIORITY]) : 0,
-      (isset($QUERY[UQueryTask::TASK_MAX_AGENTS])) ? intval($QUERY[UQueryTask::TASK_MAX_AGENTS]) : 0,
-      $QUERY[UQueryTask::TASK_FILES],
-      $QUERY[UQueryTask::TASK_CRACKER_VERSION],
-      $this->user
+        $QUERY[UQueryTask::TASK_HASHLIST],
+        $QUERY[UQueryTask::TASK_NAME],
+        $QUERY[UQueryTask::TASK_ATTACKCMD],
+        $QUERY[UQueryTask::TASK_CHUNKSIZE],
+        $QUERY[UQueryTask::TASK_STATUS],
+        $QUERY[UQueryTask::TASK_BENCHTYPE],
+        $QUERY[UQueryTask::TASK_COLOR],
+        $QUERY[UQueryTask::TASK_CPU_ONLY],
+        $QUERY[UQueryTask::TASK_SMALL],
+        $QUERY[UQueryTask::TASK_PREPROCESSOR],
+        $QUERY[UQueryTask::TASK_PREPROCESSOR_COMMAND],
+        $QUERY[UQueryTask::TASK_SKIP],
+        (isset($QUERY[UQueryTask::TASK_PRIORITY])) ? intval($QUERY[UQueryTask::TASK_PRIORITY]) : 0,
+        (isset($QUERY[UQueryTask::TASK_MAX_AGENTS])) ? intval($QUERY[UQueryTask::TASK_MAX_AGENTS]) : 0,
+        $QUERY[UQueryTask::TASK_FILES],
+        $QUERY[UQueryTask::TASK_CRACKER_VERSION],
+        $this->user
     );
     $this->sendResponse(array(
         UResponseTask::SECTION => $QUERY[UQuery::SECTION],
         UResponseTask::REQUEST => $QUERY[UQuery::REQUEST],
         UResponseTask::RESPONSE => UValues::OK,
         UResponseTask::TASK_ID => (int)$task->getId()
-      )
-    );
+      ));
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -429,7 +428,7 @@ class UserAPITask extends UserAPIBasic {
       throw new HTException("Invalid query!");
     }
     $chunk = TaskUtils::getChunk($QUERY[UQueryTask::CHUNK_ID], $this->user);
-    
+
     $response = [
       UResponseTask::SECTION => $QUERY[UQueryTask::SECTION],
       UResponseTask::REQUEST => $QUERY[UQueryTask::REQUEST],
@@ -449,7 +448,7 @@ class UserAPITask extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -460,7 +459,7 @@ class UserAPITask extends UserAPIBasic {
     }
     $supertask = SupertaskUtils::getRunningSupertask($QUERY[UQueryTask::SUPERTASK_ID], $this->user);
     $subtasks = SupertaskUtils::getRunningSubtasks($supertask->getId());
-    
+
     $taskList = array();
     $response = [
       UResponseTask::SECTION => $QUERY[UQueryTask::SECTION],
@@ -477,7 +476,7 @@ class UserAPITask extends UserAPIBasic {
     $response[UResponseTask::SUBTASKS] = $taskList;
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -489,7 +488,7 @@ class UserAPITask extends UserAPIBasic {
     $task = TaskUtils::getTask($QUERY[UQueryTask::TASK_ID], $this->user);
     $taskWrapper = TaskUtils::getTaskWrapper($task->getTaskWrapperId(), $this->user);
     $hashlist = HashlistUtils::getHashlist($taskWrapper->getHashlistId());
-    
+
     $url = explode("/", $_SERVER['PHP_SELF']);
     unset($url[sizeof($url) - 1]);
     $response = [
@@ -517,7 +516,7 @@ class UserAPITask extends UserAPIBasic {
       UResponseTask::TASK_PREPROCESSOR_ID => ($task->getUsePreprocessor() > 0) ? $task->getUsePreprocessor() : 0,
       UResponseTask::TASK_PREPROCESSOR_COMMAND => ($task->getUsePreprocessor() > 0) ? $task->getPreprocessorCommand() : ''
     ];
-    
+
     $files = TaskUtils::getFilesOfTask($task);
     $arr = [];
     foreach ($files as $file) {
@@ -528,7 +527,7 @@ class UserAPITask extends UserAPIBasic {
       ];
     }
     $response[UResponseTask::TASK_FILES] = $arr;
-    
+
     $chunks = TaskUtils::getChunks($task->getId());
     $speed = 0;
     $searched = 0;
@@ -543,7 +542,7 @@ class UserAPITask extends UserAPIBasic {
     $response[UResponseTask::TASK_SPEED] = (int)$speed;
     $response[UResponseTask::TASK_SEARCHED] = (int)$searched;
     $response[UResponseTask::TASK_CHUNKS] = $chunkIds;
-    
+
     $assignments = TaskUtils::getAssignments($task->getId());
     $arr = [];
     foreach ($assignments as $assignment) {
@@ -560,13 +559,13 @@ class UserAPITask extends UserAPIBasic {
         UResponseTask::TASK_AGENTS_SPEED => (int)$speed
       ];
     }
-    
+
     $response[UResponseTask::TASK_AGENTS] = $arr;
     $response[UResponseTask::IS_COMPLETE] = (bool)TaskUtils::isFinished($task);
     $response[UResponseTask::WORK_POSSIBLE] = (bool)(TaskUtils::isFinished($task) || $hashlist->getCracked() >= $hashlist->getHashCount());
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

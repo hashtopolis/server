@@ -33,11 +33,16 @@ class NotificationUtils {
     if ($user == null) {
       $user = Login::getInstance()->getUser();
     }
-    return self::createNotificationSetting($actionType, $notification, $receiver, $post, $user,
-      fn(string|array $perm): bool => AccessControl::getInstance()->hasPermission($perm)
+    return self::createNotificationSetting(
+        $actionType,
+        $notification,
+        $receiver,
+        $post,
+        $user,
+        fn(string|array $perm): bool => AccessControl::getInstance()->hasPermission($perm)
     );
   }
-  
+
   /**
    * @param string $actionType one of DNotificationType
    * @param string $notification name of the HashtopolisNotification to send through
@@ -57,13 +62,13 @@ class NotificationUtils {
     if (!isset(HashtopolisNotification::getInstances()[$notification])) {
       throw new HttpError("This notification is not available!");
     }
-    else if (!in_array($actionType, DNotificationType::getAll())) {
+    elseif (!in_array($actionType, DNotificationType::getAll())) {
       throw new HttpError("This actionType is not available!");
     }
-    else if (strlen($receiver) == 0) {
+    elseif (strlen($receiver) == 0) {
       throw new HttpError("You need to fill in a receiver!");
     }
-    else if (!$hasPermission(DNotificationType::getRequiredPermission($actionType))) {
+    elseif (!$hasPermission(DNotificationType::getRequiredPermission($actionType))) {
       throw new HttpError("You are not allowed to use this action type!");
     }
     $objectId = null;
@@ -76,34 +81,34 @@ class NotificationUtils {
           break;
         }
         $objectId = UserUtils::getUser($post['users'])->getId();
-        break;
+          break;
       case DNotificationObjectType::AGENT:
         if ($post['agents'] == "ALL") {
           break;
         }
         $agent = AgentUtils::getAgent($post['agents']);
         $objectId = $agent->getId();
-        break;
+          break;
       case DNotificationObjectType::HASHLIST:
         if ($post['hashlists'] == "ALL") {
           break;
         }
         $hashlist = HashlistUtils::getHashlist($post['hashlists']);
         $objectId = $hashlist->getId();
-        break;
+          break;
       case DNotificationObjectType::TASK:
         if ($post['tasks'] == "ALL") {
           break;
         }
         $task = TaskUtils::getTask($post['tasks'], $user);
         $objectId = $task->getId();
-        break;
+          break;
     }
-    
+
     $notificationSetting = new NotificationSetting(null, $actionType, $objectId, $notification, $user->getId(), $receiver, 1);
     return Factory::getNotificationSettingFactory()->save($notificationSetting);
   }
-  
+
   /**
    * @param int $notification
    * @param boolean $isActive
@@ -130,7 +135,7 @@ class NotificationUtils {
     }
     Factory::getNotificationSettingFactory()->update($notification);
   }
-  
+
   /**
    * @param int $notification
    * @param User $user
@@ -144,7 +149,7 @@ class NotificationUtils {
     }
     Factory::getNotificationSettingFactory()->delete($notification);
   }
-  
+
   /**
    * @param int $notification
    * @return NotificationSetting

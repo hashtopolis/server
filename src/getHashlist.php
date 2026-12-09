@@ -30,7 +30,7 @@ $agent = Factory::getAgentFactory()->filter([Factory::FILTER => $qF], true);
 if (!$agent) {
   die("No access!");
 }
-else if (!isset($_GET['hashlists'])) {
+elseif (!isset($_GET['hashlists'])) {
   die("No hashlists set!");
 }
 $qF = new ContainFilter(Hashlist::HASHLIST_ID, explode(",", $_GET['hashlists']));
@@ -73,7 +73,7 @@ switch ($format) {
         else {
           $current = Factory::getHashFactory()->filter([Factory::FILTER => [$qF1, $qF2], Factory::ORDER => $oF]);
         }
-        
+
         $output = "";
         $count += sizeof($current);
         foreach ($current as $entry) {
@@ -84,11 +84,11 @@ switch ($format) {
           $output .= $lineDelimiter;
         }
         echo $output;
-        
+
         $limit += $size;
       } while (sizeof($current) > 0);
     }
-    break;
+      break;
   case DHashlistFormat::BINARY:
   case DHashlistFormat::WPA:
     header_remove("Content-Type");
@@ -104,7 +104,7 @@ switch ($format) {
       }
     }
     echo $output;
-    break;
+      break;
 }
 
 if ($count == 0) {
