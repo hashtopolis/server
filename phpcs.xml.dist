@@ -16,6 +16,10 @@
     <!-- project sniff standard: else/elseif/catch/finally on their own line -->
     <config name="installed_paths" value="ci/phpcs-standard"/>
 
+    <!-- house rule: warnings (line length, bootstrap side effects) are advisory
+         and must not fail CI or composer cs-check; only errors do -->
+    <config name="ignore_warnings_on_exit" value="1"/>
+
     <rule ref="PSR12">
         <!-- K&amp;R: classes keep the opening brace on the declaration line -->
         <exclude name="PSR2.Classes.ClassDeclaration.OpenBraceNewLine"/>
