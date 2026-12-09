@@ -275,3 +275,15 @@ overrides:
     rules:
       content-type: off
       400-response-code: off
+
+  # The file helpers answer the file itself, not a JSON:API document, and the spec
+  # declares the media types they send (AbstractHelperAPI::getBinaryMediaTypes()).
+  # getFile and getAgentBinary stream the file with DownloadUtils::startDownload()
+  # (DownloadUtils::MEDIA_TYPES, also in a 206 for a byte range), getTaskProgressImage
+  # answers a PNG. Restored once these helpers answer JSON instead.
+  - files:
+      - "**#/paths/~1api~1v2~1helper~1getFile"
+      - "**#/paths/~1api~1v2~1helper~1getAgentBinary"
+      - "**#/paths/~1api~1v2~1helper~1getTaskProgressImage"
+    rules:
+      content-type: off

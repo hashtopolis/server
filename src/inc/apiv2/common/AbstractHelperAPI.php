@@ -46,6 +46,22 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
     return [];
   }
 
+  /**
+   * The media types of a helper that answers a GET with a file instead of a JSON:API document, empty
+   * for the others. The spec describes its 200 response as binary content of these types.
+   */
+  public static function getBinaryMediaTypes(): array {
+    return [];
+  }
+
+  /**
+   * Whether the helper answers through startDownload(), which also serves a byte range (206, or 416
+   * for a range outside the file) and answers 304 when If-None-Match carries the file's ETag.
+   */
+  public static function isDownload(): bool {
+    return false;
+  }
+
   public function getParamsSwagger(): array {
     return [];
   }

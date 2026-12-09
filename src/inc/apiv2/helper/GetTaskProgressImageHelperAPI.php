@@ -35,10 +35,14 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
   }
 
   /**
-   * getfile is different because it returns actual binary data.
+   * getTaskProgressImage is different because it returns actual binary data.
    */
   public static function getResponse(): null {
     return null;
+  }
+
+  public static function getBinaryMediaTypes(): array {
+    return ["image/png"];
   }
 
 
@@ -65,7 +69,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
         ],
         "required" => false,
         "example" => 1,
-        "description" => "The ID of the supertask where you want to create the progress image of."
+        "description" => "The ID of the supertask to draw the progress of. Give either supertask or task; without both the request is refused."
       ],
       [
         "in" => "query",
@@ -76,7 +80,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
         ],
         "required" => false,
         "example" => 1,
-        "description" => "The ID of the task where you want to create the progress image of."
+        "description" => "The ID of the task to draw the progress of. Give either task or supertask; without both the request is refused."
       ]
     ];
   }
