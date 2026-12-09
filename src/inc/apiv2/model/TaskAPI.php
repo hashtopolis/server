@@ -289,7 +289,7 @@ class TaskAPI extends AbstractModelAPI {
       $data[Task::CHUNK_TIME],
       $data[Task::STATUS_TIMER],
       $data[Task::USE_NEW_BENCH] ? 'speed' : 'runtime',
-      $data[Task::COLOR],
+      $data[Task::COLOR] ?? null,
       $data[Task::IS_CPU_TASK],
       $data[Task::IS_SMALL],
       $data[Task::USE_PREPROCESSOR],
@@ -325,7 +325,8 @@ class TaskAPI extends AbstractModelAPI {
       Task::IS_CPU_TASK => fn($value) => TaskUtils::setCpuTask($id, $value, $current_user),
       Task::CHUNK_TIME => fn($value) => TaskUtils::changeChunkTime($id, $value, $current_user),
       Task::ATTACK_CMD => fn($value) => TaskUtils::changeAttackCmd($id, $value, $current_user),
-      Task::PREPROCESSOR_COMMAND => fn($value) => TaskUtils::changePreprocessorCmd($id, $value, $current_user)
+      Task::PREPROCESSOR_COMMAND => fn($value) => TaskUtils::changePreprocessorCmd($id, $value, $current_user),
+      Task::COLOR => fn($value) => TaskUtils::updateColor($id, $value, $current_user)
     ];
   }
 }
