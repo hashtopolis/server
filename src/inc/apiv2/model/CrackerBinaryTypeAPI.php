@@ -48,15 +48,6 @@ class CrackerBinaryTypeAPI extends AbstractModelAPI {
     ];
   }
 
-  public function getAllPostParameters(array $features): array {
-
-    //for documentation purposes isChunkingAvailable has to be removed
-    // because it is currently not settable by the user and not fully supported yet
-    $features = parent::getAllPostParameters($features);
-    unset($features[CrackerBinaryType::IS_CHUNKING_AVAILABLE]);
-    return $features;
-  }
-
   /**
    * The type name is validated on a patch the same way as on creation, it
    * has to be lower case.

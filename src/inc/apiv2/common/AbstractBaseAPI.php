@@ -1176,7 +1176,10 @@ abstract class AbstractBaseAPI {
     }
   }
 
-  //function for automatic swagger doc generation
+  /**
+   * The features a create request works with. AbstractModelAPI::post() validates the attributes
+   * against them and the <Model>Create schema documents them, so an override changes both.
+   */
   public function getAllPostParameters(array $features): array {
     return array_filter($features, function ($value) {
       return $value['protected'] == false;

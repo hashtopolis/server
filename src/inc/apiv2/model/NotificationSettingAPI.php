@@ -62,6 +62,15 @@ class NotificationSettingAPI extends AbstractModelAPI {
     return $object->getUserId() == $this->getCurrentUser()->getId();
   }
 
+  /**
+   * isActive is optional on creation: a new notification is active unless the body says otherwise.
+   */
+  public function getAllPostParameters(array $features): array {
+    $features = parent::getAllPostParameters($features);
+    $features[NotificationSetting::IS_ACTIVE]['null'] = true;
+    return $features;
+  }
+
   public function getFormFields(): array {
     return ['actionFilter' => ['type' => 'str(256)']];
   }
@@ -94,7 +103,7 @@ class NotificationSettingAPI extends AbstractModelAPI {
       $dummyPost,
       $this->getCurrentUser(),
       fn(string|array $perm): bool => $this->hasLegacyPermission($perm),
-      $data[NotificationSetting::IS_ACTIVE],
+      $data[NotificationSetting::IS_ACTIVE] ?? true,
     );
     return $notification->getId();
   }
