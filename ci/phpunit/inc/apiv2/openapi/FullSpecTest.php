@@ -3,9 +3,12 @@
 namespace Hashtopolis\inc\apiv2\openapi;
 
 use DI\Container;
+use Hashtopolis\inc\apiv2\common\AbstractBaseAPI;
+use Hashtopolis\inc\apiv2\common\AbstractHelperAPI;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Hashtopolis\inc\apiv2\common\ApiRegistry;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 /**
  * Structural invariants of the full spec generated from all registered API
@@ -167,6 +170,44 @@ final class FullSpecTest extends TestCase {
       self::$sanitized['components']['schemas']['AccessGroupResponse']['properties'],
       'relationships belong to the resource object, not to the document'
     );
+  }
+
+  /**
+   * A helper body is checked by AbstractBaseAPI::validateParameters(): unknown keys are refused
+   * and every key that is not nullable is required. Its schema has to say the same, for every
+   * helper, so generated clients don't send bodies the API rejects.
+   */
+  public function testHelperBodiesStateWhatValidationEnforces(): void {
+    $schemas = self::$sanitized['components']['schemas'];
+    $helpers = [];
+
+    foreach (ApiRegistry::allApiClasses() as $class) {
+      if (is_subclass_of($class, AbstractHelperAPI::class)) {
+        $helpers[(new ReflectionClass($class))->getShortName()] = $class;
+      }
+    }
+
+    $checked = 0;
+
+    foreach (self::$sanitized['paths'] as $path => $operations) {
+      $ref = $operations['post']['requestBody']['content']['application/json']['schema']['$ref'] ?? null;
+
+      if (!str_starts_with($path, '/api/v2/helper/') || $ref === null) {
+        continue;
+      }
+
+      $name = substr($ref, strlen('#/components/schemas/'));
+      $features = (new ReflectionClass($helpers[$name]))->newInstanceWithoutConstructor()->getAliasedFeatures();
+      $body = $schemas[$name];
+
+      $this->assertFalse($body['additionalProperties'], "$name body allows unknown keys");
+      $this->assertEqualsCanonicalizing(AbstractBaseAPI::validParameterKeys($features), array_keys($body['properties']), "$name body properties");
+      $this->assertEqualsCanonicalizing(AbstractBaseAPI::requiredParameterKeys($features), $body['required'] ?? [], "$name body required keys");
+
+      $checked++;
+    }
+
+    $this->assertGreaterThan(20, $checked);
   }
 
   /**

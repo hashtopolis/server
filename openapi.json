@@ -85513,7 +85513,11 @@
                     "chunkId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "chunkId"
+                ]
             },
             "AbortChunkHelperAPIResponse": {
                 "type": "object",
@@ -85572,7 +85576,12 @@
                     "taskId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "agentId",
+                    "taskId"
+                ]
             },
             "AssignAgentHelperAPIResponse": {
                 "type": "object",
@@ -85658,7 +85667,19 @@
                             "type": "integer"
                         }
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "name",
+                    "isCpu",
+                    "isSmall",
+                    "crackerBinaryTypeId",
+                    "benchtype",
+                    "command",
+                    "maxAgents",
+                    "basefiles",
+                    "iterfiles"
+                ]
             },
             "ChangeOwnPasswordHelperAPI": {
                 "type": "object",
@@ -85672,7 +85693,13 @@
                     "confirmPassword": {
                         "type": "string"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "oldPassword",
+                    "newPassword",
+                    "confirmPassword"
+                ]
             },
             "ChangeOwnPasswordHelperAPIResponse": {
                 "type": "object",
@@ -85734,7 +85761,12 @@
                     "name": {
                         "type": "string"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "hashlistIds",
+                    "name"
+                ]
             },
             "CreateSupertaskHelperAPI": {
                 "type": "object",
@@ -85748,7 +85780,13 @@
                     "crackerVersionId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "supertaskTemplateId",
+                    "hashlistId",
+                    "crackerVersionId"
+                ]
             },
             "CurrentUserHelperAPIResponse": {
                 "type": "object",
@@ -85789,7 +85827,11 @@
                     "hashlistId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "hashlistId"
+                ]
             },
             "ExportLeftHashesHelperAPI": {
                 "type": "object",
@@ -85797,7 +85839,11 @@
                     "hashlistId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "hashlistId"
+                ]
             },
             "ExportWordlistHelperAPI": {
                 "type": "object",
@@ -85805,7 +85851,11 @@
                     "hashlistId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "hashlistId"
+                ]
             },
             "GetAccessGroupsHelperAPIResponse": {
                 "type": "object",
@@ -86243,18 +86293,45 @@
                         "type": "integer"
                     },
                     "sourceType": {
-                        "type": "string"
+                        "oneOf": [
+                            {
+                                "const": "paste",
+                                "title": "Paste",
+                                "type": "string"
+                            },
+                            {
+                                "const": "import",
+                                "title": "Import",
+                                "type": "string"
+                            },
+                            {
+                                "const": "url",
+                                "title": "URL",
+                                "type": "string"
+                            }
+                        ]
                     },
                     "sourceData": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "The base64 encoded hashes for sourceType paste, a file name in the import directory for import, a URL for url"
                     },
                     "separator": {
                         "type": "string"
                     },
                     "overwrite": {
-                        "type": "integer"
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "hashlistId",
+                    "sourceType",
+                    "sourceData",
+                    "separator"
+                ]
             },
             "ImportCrackedHashesHelperAPIResponse": {
                 "type": "object",
@@ -86330,7 +86407,8 @@
             },
             "ImportFileHelperAPI": {
                 "type": "object",
-                "properties": {}
+                "properties": {},
+                "additionalProperties": false
             },
             "ImportFileHelperAPIResponse": {
                 "type": "object",
@@ -86411,7 +86489,18 @@
                     "maxAgents": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "name",
+                    "isCpu",
+                    "isSmall",
+                    "optimized",
+                    "crackerBinaryTypeId",
+                    "benchtype",
+                    "masks",
+                    "maxAgents"
+                ]
             },
             "PurgeTaskHelperAPI": {
                 "type": "object",
@@ -86419,7 +86508,11 @@
                     "taskId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "taskId"
+                ]
             },
             "PurgeTaskHelperAPIResponse": {
                 "type": "object",
@@ -86471,7 +86564,8 @@
             },
             "RebuildChunkCacheHelperAPI": {
                 "type": "object",
-                "properties": {}
+                "properties": {},
+                "additionalProperties": false
             },
             "RebuildChunkCacheHelperAPIResponse": {
                 "type": "object",
@@ -86527,7 +86621,11 @@
                     "fileId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "fileId"
+                ]
             },
             "RecountFileLinesHelperAPI": {
                 "type": "object",
@@ -86535,7 +86633,11 @@
                     "fileId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "fileId"
+                ]
             },
             "RescanCrackerBinaryHelperAPI": {
                 "type": "object",
@@ -86543,11 +86645,16 @@
                     "crackerBinaryId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "crackerBinaryId"
+                ]
             },
             "RescanGlobalFilesHelperAPI": {
                 "type": "object",
-                "properties": {}
+                "properties": {},
+                "additionalProperties": false
             },
             "RescanGlobalFilesHelperAPIResponse": {
                 "type": "object",
@@ -86603,7 +86710,11 @@
                     "chunkId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "chunkId"
+                ]
             },
             "ResetChunkHelperAPIResponse": {
                 "type": "object",
@@ -86662,7 +86773,12 @@
                     "username": {
                         "type": "string"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "email",
+                    "username"
+                ]
             },
             "ResetUserPasswordHelperAPIResponse": {
                 "type": "object",
@@ -86716,7 +86832,8 @@
                 "type": "object",
                 "properties": {
                     "searchData": {
-                        "type": "string"
+                        "type": "string",
+                        "contentEncoding": "base64"
                     },
                     "separator": {
                         "type": "string"
@@ -86724,7 +86841,13 @@
                     "isSalted": {
                         "type": "boolean"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "searchData",
+                    "separator",
+                    "isSalted"
+                ]
             },
             "SearchHashesHelperAPIResponse": {
                 "type": "object",
@@ -86857,7 +86980,12 @@
                     "password": {
                         "type": "string"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "userId",
+                    "password"
+                ]
             },
             "SetUserPasswordHelperAPIResponse": {
                 "type": "object",
@@ -86913,7 +87041,11 @@
                     "agentId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "agentId"
+                ]
             },
             "UnassignAgentHelperAPIResponse": {
                 "type": "object",
