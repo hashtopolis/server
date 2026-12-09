@@ -544,6 +544,91 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"userId\": 123}}` -> `eyJwcmltYXJ5Ijp7InVzZXJJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"userId\": 123}}` -> `eyJwcmltYXJ5Ijp7InVzZXJJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[userId__gt]=200`.",
+                        "example": {
+                            "userId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "globalPermissionGroup",
+                                    "accessGroups"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: globalPermissionGroup, accessGroups",
+                        "example": [
+                            "globalPermissionGroup",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get AccessGroups",
@@ -955,6 +1040,113 @@
                             "type": "integer",
                             "format": "int32",
                             "example": 10
+                        }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"agentId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFnZW50SWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"agentId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFnZW50SWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[agentId__gt]=200`.",
+                        "example": {
+                            "agentId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "user",
+                                    "accessGroups",
+                                    "agentStats",
+                                    "agentErrors",
+                                    "chunks",
+                                    "tasks",
+                                    "assignments"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: user, accessGroups, agentStats, agentErrors, chunks, tasks, assignments",
+                        "example": [
+                            "user",
+                            "accessGroups"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: agent: crackingTime",
+                        "example": {
+                            "aggregate[agent]": "crackingTime"
                         }
                     }
                 ],
@@ -2029,6 +2221,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "globalPermissionGroup",
+                                    "accessGroups"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: globalPermissionGroup, accessGroups",
+                        "example": [
+                            "globalPermissionGroup",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get Agents",
@@ -2275,6 +2488,91 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"accessGroupId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFjY2Vzc0dyb3VwSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"accessGroupId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFjY2Vzc0dyb3VwSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[accessGroupId__gt]=200`.",
+                        "example": {
+                            "accessGroupId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "userMembers",
+                                    "agentMembers"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: userMembers, agentMembers",
+                        "example": [
+                            "userMembers",
+                            "agentMembers"
+                        ]
                     }
                 ],
                 "summary": "Get Agents",
@@ -2687,6 +2985,83 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"agentStatId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFnZW50U3RhdElkIjogMTIzfX0=`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"agentStatId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFnZW50U3RhdElkIjogMTIzfX0=`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[agentStatId__gt]=200`.",
+                        "example": {
+                            "agentStatId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: "
                     }
                 ],
                 "summary": "Get Agents",
@@ -3099,6 +3474,89 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"agentErrorId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFnZW50RXJyb3JJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"agentErrorId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFnZW50RXJyb3JJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[agentErrorId__gt]=200`.",
+                        "example": {
+                            "agentErrorId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "task"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: task",
+                        "example": [
+                            "task"
+                        ]
                     }
                 ],
                 "summary": "Get Agents",
@@ -3511,6 +3969,91 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"chunkId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImNodW5rSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"chunkId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImNodW5rSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[chunkId__gt]=200`.",
+                        "example": {
+                            "chunkId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "agent",
+                                    "task"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: agent, task",
+                        "example": [
+                            "agent",
+                            "task"
+                        ]
                     }
                 ],
                 "summary": "Get Agents",
@@ -3923,6 +4466,112 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[taskId__gt]=200`.",
+                        "example": {
+                            "taskId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: task: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
+                        "example": {
+                            "aggregate[task]": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
+                        }
                     }
                 ],
                 "summary": "Get Agents",
@@ -4334,6 +4983,108 @@
                             "type": "integer",
                             "format": "int32",
                             "example": 10
+                        }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"assignmentId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFzc2lnbm1lbnRJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"assignmentId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFzc2lnbm1lbnRJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[assignmentId__gt]=200`.",
+                        "example": {
+                            "assignmentId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "agent",
+                                    "task"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: agent, task",
+                        "example": [
+                            "agent",
+                            "task"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: assignment: crackingTime, cracked, currentSpeed, currentChunkId, searched",
+                        "example": {
+                            "aggregate[assignment]": "crackingTime,cracked,currentSpeed,currentChunkId,searched"
                         }
                     }
                 ],
@@ -5484,6 +6235,32 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "user",
+                                    "accessGroups",
+                                    "agentStats",
+                                    "agentErrors",
+                                    "chunks",
+                                    "tasks",
+                                    "assignments"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: user, accessGroups, agentStats, agentErrors, chunks, tasks, assignments",
+                        "example": [
+                            "user",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get AgentAssignments",
@@ -5730,6 +6507,31 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
                     }
                 ],
                 "summary": "Get AgentAssignments",
@@ -7233,6 +8035,31 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
                     }
                 ],
                 "summary": "Get AgentErrors",
@@ -8544,6 +9371,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "globalPermissionGroup",
+                                    "accessGroups"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: globalPermissionGroup, accessGroups",
+                        "example": [
+                            "globalPermissionGroup",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get ApiTokens",
@@ -9346,6 +10194,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "globalPermissionGroup",
+                                    "accessGroups"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: globalPermissionGroup, accessGroups",
+                        "example": [
+                            "globalPermissionGroup",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get BackgroundJobs",
@@ -9986,6 +10855,32 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "user",
+                                    "accessGroups",
+                                    "agentStats",
+                                    "agentErrors",
+                                    "chunks",
+                                    "tasks",
+                                    "assignments"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: user, accessGroups, agentStats, agentErrors, chunks, tasks, assignments",
+                        "example": [
+                            "user",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get Chunks",
@@ -10232,6 +11127,31 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
                     }
                 ],
                 "summary": "Get Chunks",
@@ -10900,6 +11820,19 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: "
                     }
                 ],
                 "summary": "Get Configs",
@@ -12105,6 +13038,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerVersions",
+                                    "tasks"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerVersions, tasks",
+                        "example": [
+                            "crackerVersions",
+                            "tasks"
+                        ]
                     }
                 ],
                 "summary": "Get CrackerBinarys",
@@ -12351,6 +13305,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "userMembers",
+                                    "agentMembers"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: userMembers, agentMembers",
+                        "example": [
+                            "userMembers",
+                            "agentMembers"
+                        ]
                     }
                 ],
                 "summary": "Get CrackerBinarys",
@@ -12596,6 +13571,112 @@
                             "type": "integer",
                             "format": "int32",
                             "example": 10
+                        }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[taskId__gt]=200`.",
+                        "example": {
+                            "taskId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: task: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
+                        "example": {
+                            "aggregate[task]": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
                         }
                     }
                 ],
@@ -13009,6 +14090,89 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"hashTypeId\": 123}}` -> `eyJwcmltYXJ5Ijp7Imhhc2hUeXBlSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"hashTypeId\": 123}}` -> `eyJwcmltYXJ5Ijp7Imhhc2hUeXBlSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[hashTypeId__gt]=200`.",
+                        "example": {
+                            "hashTypeId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinaries"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinaries",
+                        "example": [
+                            "crackerBinaries"
+                        ]
                     }
                 ],
                 "summary": "Get CrackerBinarys",
@@ -14138,6 +15302,93 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"crackerBinaryId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImNyYWNrZXJCaW5hcnlJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"crackerBinaryId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImNyYWNrZXJCaW5hcnlJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[crackerBinaryId__gt]=200`.",
+                        "example": {
+                            "crackerBinaryId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinaryType",
+                                    "accessGroup",
+                                    "tasks",
+                                    "hashtypes"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinaryType, accessGroup, tasks, hashtypes",
+                        "example": [
+                            "crackerBinaryType",
+                            "accessGroup"
+                        ]
                     }
                 ],
                 "summary": "Get CrackerBinaryTypes",
@@ -14549,6 +15800,112 @@
                             "type": "integer",
                             "format": "int32",
                             "example": 10
+                        }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[taskId__gt]=200`.",
+                        "example": {
+                            "taskId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: task: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
+                        "example": {
+                            "aggregate[task]": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
                         }
                     }
                 ],
@@ -15675,6 +17032,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "userMembers",
+                                    "agentMembers"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: userMembers, agentMembers",
+                        "example": [
+                            "userMembers",
+                            "agentMembers"
+                        ]
                     }
                 ],
                 "summary": "Get Files",
@@ -16632,6 +18010,91 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"userId\": 123}}` -> `eyJwcmltYXJ5Ijp7InVzZXJJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"userId\": 123}}` -> `eyJwcmltYXJ5Ijp7InVzZXJJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[userId__gt]=200`.",
+                        "example": {
+                            "userId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "globalPermissionGroup",
+                                    "accessGroups"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: globalPermissionGroup, accessGroups",
+                        "example": [
+                            "globalPermissionGroup",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get GlobalPermissionGroups",
@@ -17533,6 +18996,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "agent",
+                                    "task"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: agent, task",
+                        "example": [
+                            "agent",
+                            "task"
+                        ]
                     }
                 ],
                 "summary": "Get Hashs",
@@ -17779,6 +19263,30 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "accessGroup",
+                                    "hashType",
+                                    "hashes",
+                                    "hashlists",
+                                    "tasks"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: accessGroup, hashType, hashes, hashlists, tasks",
+                        "example": [
+                            "accessGroup",
+                            "hashType"
+                        ]
                     }
                 ],
                 "summary": "Get Hashs",
@@ -18580,6 +20088,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "userMembers",
+                                    "agentMembers"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: userMembers, agentMembers",
+                        "example": [
+                            "userMembers",
+                            "agentMembers"
+                        ]
                     }
                 ],
                 "summary": "Get Hashlists",
@@ -18826,6 +20355,25 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinaries"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinaries",
+                        "example": [
+                            "crackerBinaries"
+                        ]
                     }
                 ],
                 "summary": "Get Hashlists",
@@ -19072,6 +20620,91 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"hashId\": 123}}` -> `eyJwcmltYXJ5Ijp7Imhhc2hJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"hashId\": 123}}` -> `eyJwcmltYXJ5Ijp7Imhhc2hJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[hashId__gt]=200`.",
+                        "example": {
+                            "hashId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "chunk",
+                                    "hashlist"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: chunk, hashlist",
+                        "example": [
+                            "chunk",
+                            "hashlist"
+                        ]
                     }
                 ],
                 "summary": "Get Hashlists",
@@ -19484,6 +21117,94 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"hashlistId\": 123}}` -> `eyJwcmltYXJ5Ijp7Imhhc2hsaXN0SWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"hashlistId\": 123}}` -> `eyJwcmltYXJ5Ijp7Imhhc2hsaXN0SWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[hashlistId__gt]=200`.",
+                        "example": {
+                            "hashlistId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "accessGroup",
+                                    "hashType",
+                                    "hashes",
+                                    "hashlists",
+                                    "tasks"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: accessGroup, hashType, hashes, hashlists, tasks",
+                        "example": [
+                            "accessGroup",
+                            "hashType"
+                        ]
                     }
                 ],
                 "summary": "Get Hashlists",
@@ -19895,6 +21616,112 @@
                             "type": "integer",
                             "format": "int32",
                             "example": 10
+                        }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[taskId__gt]=200`.",
+                        "example": {
+                            "taskId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: task: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
+                        "example": {
+                            "aggregate[task]": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
                         }
                     }
                 ],
@@ -21024,6 +22851,93 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"crackerBinaryId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImNyYWNrZXJCaW5hcnlJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"crackerBinaryId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImNyYWNrZXJCaW5hcnlJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[crackerBinaryId__gt]=200`.",
+                        "example": {
+                            "crackerBinaryId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinaryType",
+                                    "accessGroup",
+                                    "tasks",
+                                    "hashtypes"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinaryType, accessGroup, tasks, hashtypes",
+                        "example": [
+                            "crackerBinaryType",
+                            "accessGroup"
+                        ]
                     }
                 ],
                 "summary": "Get HashTypes",
@@ -21671,6 +23585,32 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "user",
+                                    "accessGroups",
+                                    "agentStats",
+                                    "agentErrors",
+                                    "chunks",
+                                    "tasks",
+                                    "assignments"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: user, accessGroups, agentStats, agentErrors, chunks, tasks, assignments",
+                        "example": [
+                            "user",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get HealthCheckAgents",
@@ -21917,6 +23857,28 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "hashType",
+                                    "healthCheckAgents"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, hashType, healthCheckAgents",
+                        "example": [
+                            "crackerBinary",
+                            "hashType"
+                        ]
                     }
                 ],
                 "summary": "Get HealthCheckAgents",
@@ -22716,6 +24678,29 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinaryType",
+                                    "accessGroup",
+                                    "tasks",
+                                    "hashtypes"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinaryType, accessGroup, tasks, hashtypes",
+                        "example": [
+                            "crackerBinaryType",
+                            "accessGroup"
+                        ]
                     }
                 ],
                 "summary": "Get HealthChecks",
@@ -22962,6 +24947,25 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinaries"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinaries",
+                        "example": [
+                            "crackerBinaries"
+                        ]
                     }
                 ],
                 "summary": "Get HealthChecks",
@@ -23208,6 +25212,91 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"healthCheckAgentId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImhlYWx0aENoZWNrQWdlbnRJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"healthCheckAgentId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImhlYWx0aENoZWNrQWdlbnRJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[healthCheckAgentId__gt]=200`.",
+                        "example": {
+                            "healthCheckAgentId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "agent",
+                                    "healthCheck"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: agent, healthCheck",
+                        "example": [
+                            "agent",
+                            "healthCheck"
+                        ]
                     }
                 ],
                 "summary": "Get HealthChecks",
@@ -24646,6 +26735,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "globalPermissionGroup",
+                                    "accessGroups"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: globalPermissionGroup, accessGroups",
+                        "example": [
+                            "globalPermissionGroup",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get NotificationSettings",
@@ -26319,6 +28429,89 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"fileId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImZpbGVJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"fileId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImZpbGVJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[fileId__gt]=200`.",
+                        "example": {
+                            "fileId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "accessGroup"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: accessGroup",
+                        "example": [
+                            "accessGroup"
+                        ]
                     }
                 ],
                 "summary": "Get PreTasks",
@@ -27220,6 +29413,32 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "user",
+                                    "accessGroups",
+                                    "agentStats",
+                                    "agentErrors",
+                                    "chunks",
+                                    "tasks",
+                                    "assignments"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: user, accessGroups, agentStats, agentErrors, chunks, tasks, assignments",
+                        "example": [
+                            "user",
+                            "accessGroups"
+                        ]
                     }
                 ],
                 "summary": "Get Speeds",
@@ -27466,6 +29685,31 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
                     }
                 ],
                 "summary": "Get Speeds",
@@ -28278,6 +30522,106 @@
                             "type": "integer",
                             "format": "int32",
                             "example": 10
+                        }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"pretaskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InByZXRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"pretaskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InByZXRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[pretaskId__gt]=200`.",
+                        "example": {
+                            "pretaskId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "pretaskFiles"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: pretaskFiles",
+                        "example": [
+                            "pretaskFiles"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: pretask: auxiliaryKeyspace",
+                        "example": {
+                            "aggregate[pretask]": "auxiliaryKeyspace"
                         }
                     }
                 ],
@@ -29911,6 +32255,29 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinaryType",
+                                    "accessGroup",
+                                    "tasks",
+                                    "hashtypes"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinaryType, accessGroup, tasks, hashtypes",
+                        "example": [
+                            "crackerBinaryType",
+                            "accessGroup"
+                        ]
                     }
                 ],
                 "summary": "Get Tasks",
@@ -30157,6 +32524,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerVersions",
+                                    "tasks"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerVersions, tasks",
+                        "example": [
+                            "crackerVersions",
+                            "tasks"
+                        ]
                     }
                 ],
                 "summary": "Get Tasks",
@@ -30403,6 +32791,30 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "accessGroup",
+                                    "hashType",
+                                    "hashes",
+                                    "hashlists",
+                                    "tasks"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: accessGroup, hashType, hashes, hashlists, tasks",
+                        "example": [
+                            "accessGroup",
+                            "hashType"
+                        ]
                     }
                 ],
                 "summary": "Get Tasks",
@@ -30648,6 +33060,113 @@
                             "type": "integer",
                             "format": "int32",
                             "example": 10
+                        }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"agentId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFnZW50SWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"agentId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFnZW50SWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[agentId__gt]=200`.",
+                        "example": {
+                            "agentId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "user",
+                                    "accessGroups",
+                                    "agentStats",
+                                    "agentErrors",
+                                    "chunks",
+                                    "tasks",
+                                    "assignments"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: user, accessGroups, agentStats, agentErrors, chunks, tasks, assignments",
+                        "example": [
+                            "user",
+                            "accessGroups"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: agent: crackingTime",
+                        "example": {
+                            "aggregate[agent]": "crackingTime"
                         }
                     }
                 ],
@@ -31061,6 +33580,89 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"fileId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImZpbGVJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"fileId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImZpbGVJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[fileId__gt]=200`.",
+                        "example": {
+                            "fileId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "accessGroup"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: accessGroup",
+                        "example": [
+                            "accessGroup"
+                        ]
                     }
                 ],
                 "summary": "Get Tasks",
@@ -31473,6 +34075,91 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"speedId\": 123}}` -> `eyJwcmltYXJ5Ijp7InNwZWVkSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"speedId\": 123}}` -> `eyJwcmltYXJ5Ijp7InNwZWVkSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[speedId__gt]=200`.",
+                        "example": {
+                            "speedId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "agent",
+                                    "task"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: agent, task",
+                        "example": [
+                            "agent",
+                            "task"
+                        ]
                     }
                 ],
                 "summary": "Get Tasks",
@@ -32531,6 +35218,27 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "userMembers",
+                                    "agentMembers"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: userMembers, agentMembers",
+                        "example": [
+                            "userMembers",
+                            "agentMembers"
+                        ]
                     }
                 ],
                 "summary": "Get TaskWrappers",
@@ -32777,6 +35485,30 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "accessGroup",
+                                    "hashType",
+                                    "hashes",
+                                    "hashlists",
+                                    "tasks"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: accessGroup, hashType, hashes, hashlists, tasks",
+                        "example": [
+                            "accessGroup",
+                            "hashType"
+                        ]
                     }
                 ],
                 "summary": "Get TaskWrappers",
@@ -33023,6 +35755,25 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinaries"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinaries",
+                        "example": [
+                            "crackerBinaries"
+                        ]
                     }
                 ],
                 "summary": "Get TaskWrappers",
@@ -33269,6 +36020,31 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
                     }
                 ],
                 "summary": "Get TaskWrappers",
@@ -33426,6 +36202,112 @@
                             "type": "integer",
                             "format": "int32",
                             "example": 10
+                        }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[taskId__gt]=200`.",
+                        "example": {
+                            "taskId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: task: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
+                        "example": {
+                            "aggregate[task]": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
                         }
                     }
                 ],
@@ -34093,6 +36975,112 @@
                             "type": "integer",
                             "format": "int32",
                             "example": 10
+                        }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"taskId\": 123}}` -> `eyJwcmltYXJ5Ijp7InRhc2tJZCI6IDEyM319`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[taskId__gt]=200`.",
+                        "example": {
+                            "taskId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "crackerBinary",
+                                    "crackerBinaryType",
+                                    "hashlist",
+                                    "assignedAgents",
+                                    "files",
+                                    "speeds"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: crackerBinary, crackerBinaryType, hashlist, assignedAgents, files, speeds",
+                        "example": [
+                            "crackerBinary",
+                            "crackerBinaryType"
+                        ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "required": false,
+                        "description": "Aggregated fields to include by type (comma separated values). Possible options: task: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
+                        "example": {
+                            "aggregate[task]": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
                         }
                     }
                 ],
@@ -34802,6 +37790,25 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "userMembers"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: userMembers",
+                        "example": [
+                            "userMembers"
+                        ]
                     }
                 ],
                 "summary": "Get Users",
@@ -35048,6 +38055,91 @@
                             "format": "int32",
                             "example": 10
                         }
+                    },
+                    {
+                        "name": "page[after]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"accessGroupId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFjY2Vzc0dyb3VwSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[before]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+                        },
+                        "description": "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.\n            \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`\n            \n\nExample: `{\"primary\":{\"accessGroupId\": 123}}` -> `eyJwcmltYXJ5Ijp7ImFjY2Vzc0dyb3VwSWQiOiAxMjN9fQ==`"
+                    },
+                    {
+                        "name": "page[size]",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1
+                        },
+                        "description": "Amount of data to retrieve inside a single page"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Filters results using a query. Every key is an attribute name optionally suffixed with a comparison operator, e.g. `filter[accessGroupId__gt]=200`.",
+                        "example": {
+                            "accessGroupId__gt": "200"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
+                        "name": "include",
+                        "in": "query",
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "userMembers",
+                                    "agentMembers"
+                                ]
+                            }
+                        },
+                        "description": "Relationships to include in the response, comma seperated. Possible options: userMembers, agentMembers",
+                        "example": [
+                            "userMembers",
+                            "agentMembers"
+                        ]
                     }
                 ],
                 "summary": "Get Users",
