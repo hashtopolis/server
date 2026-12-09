@@ -12,6 +12,15 @@ APIV2 = get_hashtopolis_uri() + '/api/v2'
 class TaskColorTest(BaseTest):
     model_class = Task
 
+    def _delete_after_test(self, url):
+        """Delete what a raw request created; a DELETE carries no body, so no Content-Type either."""
+        def delete():
+            r = requests.delete(url, headers={'Authorization': f'Bearer {get_bearer_token()}'})
+            # 404: already deleted with its parent, e.g. a task with the test hashlist
+            self.assertIn(r.status_code, (200, 204, 404), f'cleanup of {url} failed: {r.text}')
+
+        self.addCleanup(delete)
+
     def _headers(self):
         return {'Authorization': f'Bearer {get_bearer_token()}', 'Content-Type': 'application/vnd.api+json'}
 
@@ -33,7 +42,7 @@ class TaskColorTest(BaseTest):
         r = requests.post(f'{APIV2}/ui/tasks', headers=self._headers(), data=json.dumps(body))
 
         if r.status_code == 201:
-            self.addCleanup(requests.delete, f"{APIV2}/ui/tasks/{r.json()['data']['id']}", headers=self._headers())
+            self._delete_after_test(f"{APIV2}/ui/tasks/{r.json()['data']['id']}")
 
         self.assertEqual(r.status_code, 201, r.text)
         self.assertIsNone(r.json()['data']['attributes']['color'])
