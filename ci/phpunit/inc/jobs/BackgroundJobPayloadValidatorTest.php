@@ -37,8 +37,8 @@ final class BackgroundJobPayloadValidatorTest extends TestBase {
    */
   public function testValidPayloadPasses(): void {
     BackgroundJobPayloadValidator::validate(
-        ['fileId' => 123, 'note' => 'abc'],
-        ['fileId' => new JobPayloadField(JobPayloadField::TYPE_INT)]
+      ['fileId' => 123, 'note' => 'abc'],
+      ['fileId' => new JobPayloadField(JobPayloadField::TYPE_INT)]
     );
     $this->expectNotToPerformAssertions();
   }
@@ -57,8 +57,8 @@ final class BackgroundJobPayloadValidatorTest extends TestBase {
    */
   public function testMissingOptionalKeyPasses(): void {
     BackgroundJobPayloadValidator::validate(
-        ['fileId' => 123],
-        [
+      ['fileId' => 123],
+      [
         'fileId' => new JobPayloadField(JobPayloadField::TYPE_INT),
         'note' => new JobPayloadField(JobPayloadField::TYPE_STRING, false),
         ]
@@ -73,8 +73,8 @@ final class BackgroundJobPayloadValidatorTest extends TestBase {
     $this->expectException(HTException::class);
     $this->expectExceptionMessage("Invalid type for payload key 'note', expected string!");
     BackgroundJobPayloadValidator::validate(
-        ['note' => null],
-        ['note' => new JobPayloadField(JobPayloadField::TYPE_STRING, false)]
+      ['note' => null],
+      ['note' => new JobPayloadField(JobPayloadField::TYPE_STRING, false)]
     );
   }
 
@@ -83,8 +83,8 @@ final class BackgroundJobPayloadValidatorTest extends TestBase {
    */
   public function testUndeclaredKeysAreIgnored(): void {
     BackgroundJobPayloadValidator::validate(
-        ['fileId' => 123, 'unknown' => 'whatever'],
-        ['fileId' => new JobPayloadField(JobPayloadField::TYPE_INT)]
+      ['fileId' => 123, 'unknown' => 'whatever'],
+      ['fileId' => new JobPayloadField(JobPayloadField::TYPE_INT)]
     );
     $this->expectNotToPerformAssertions();
   }

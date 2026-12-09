@@ -187,18 +187,18 @@ class UserAPIPretask extends UserAPIBasic {
       $maxAgents = 0;
     }
     PretaskUtils::createPretask(
-        $QUERY[UQueryTask::TASK_NAME],
-        $QUERY[UQueryTask::TASK_ATTACKCMD],
-        $QUERY[UQueryTask::TASK_CHUNKSIZE],
-        $QUERY[UQueryTask::TASK_STATUS],
-        $QUERY[UQueryTask::TASK_COLOR],
-        ($QUERY[UQueryTask::TASK_CPU_ONLY]) ? 1 : 0,
-        ($QUERY[UQueryTask::TASK_SMALL]) ? 1 : 0,
-        ($QUERY[UQueryTask::TASK_BENCHTYPE] == 'speed') ? 1 : 0,
-        $QUERY[UQueryTask::TASK_FILES],
-        $QUERY[UQueryTask::TASK_CRACKER_TYPE],
-        $maxAgents,
-        $priority
+      $QUERY[UQueryTask::TASK_NAME],
+      $QUERY[UQueryTask::TASK_ATTACKCMD],
+      $QUERY[UQueryTask::TASK_CHUNKSIZE],
+      $QUERY[UQueryTask::TASK_STATUS],
+      $QUERY[UQueryTask::TASK_COLOR],
+      ($QUERY[UQueryTask::TASK_CPU_ONLY]) ? 1 : 0,
+      ($QUERY[UQueryTask::TASK_SMALL]) ? 1 : 0,
+      ($QUERY[UQueryTask::TASK_BENCHTYPE] == 'speed') ? 1 : 0,
+      $QUERY[UQueryTask::TASK_FILES],
+      $QUERY[UQueryTask::TASK_CRACKER_TYPE],
+      $maxAgents,
+      $priority
     );
     $this->sendSuccessResponse($QUERY);
   }

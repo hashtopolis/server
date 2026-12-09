@@ -189,13 +189,13 @@ class UserAPIHashlist extends UserAPIBasic {
       throw new HTException("Invalid query!");
     }
     $arr = HashlistUtils::processZap(
-        $QUERY[UQueryHashlist::HASHLIST_ID],
-        $QUERY[UQueryHashlist::HASHLIST_SEPARATOR],
-        'paste',
-        ['hashfield' => base64_decode($QUERY[UQueryHashlist::HASHLIST_DATA])],
-        [],
-        $this->user,
-        false
+      $QUERY[UQueryHashlist::HASHLIST_ID],
+      $QUERY[UQueryHashlist::HASHLIST_SEPARATOR],
+      'paste',
+      ['hashfield' => base64_decode($QUERY[UQueryHashlist::HASHLIST_DATA])],
+      [],
+      $this->user,
+      false
     );
     $response = [
       UResponseHashlist::SECTION => $QUERY[UQueryHashlist::SECTION],
@@ -271,21 +271,21 @@ class UserAPIHashlist extends UserAPIBasic {
       }
     }
     $hashlist = HashlistUtils::createHashlist(
-        $QUERY[UQueryHashlist::HASHLIST_NAME],
-        $QUERY[UQueryHashlist::HASHLIST_IS_SALTED],
-        $QUERY[UQueryHashlist::HASHLIST_IS_SECRET],
-        $QUERY[UQueryHashlist::HASHLIST_HEX_SALTED],
-        $QUERY[UQueryHashlist::HASHLIST_SEPARATOR],
-        $QUERY[UQueryHashlist::HASHLIST_FORMAT],
-        $QUERY[UQueryHashlist::HASHLIST_HASHTYPE_ID],
-        $QUERY[UQueryHashlist::HASHLIST_SEPARATOR],
-        $QUERY[UQueryHashlist::HASHLIST_ACCESS_GROUP_ID],
-        "paste",
-        ['hashfield' => base64_decode($QUERY[UQueryHashlist::HASHLIST_DATA])],
-        [],
-        $this->user,
-        $QUERY[UQueryHashlist::HASHLIST_USE_BRAIN],
-        $QUERY[UQueryHashlist::HASHLIST_BRAIN_FEATURES]
+      $QUERY[UQueryHashlist::HASHLIST_NAME],
+      $QUERY[UQueryHashlist::HASHLIST_IS_SALTED],
+      $QUERY[UQueryHashlist::HASHLIST_IS_SECRET],
+      $QUERY[UQueryHashlist::HASHLIST_HEX_SALTED],
+      $QUERY[UQueryHashlist::HASHLIST_SEPARATOR],
+      $QUERY[UQueryHashlist::HASHLIST_FORMAT],
+      $QUERY[UQueryHashlist::HASHLIST_HASHTYPE_ID],
+      $QUERY[UQueryHashlist::HASHLIST_SEPARATOR],
+      $QUERY[UQueryHashlist::HASHLIST_ACCESS_GROUP_ID],
+      "paste",
+      ['hashfield' => base64_decode($QUERY[UQueryHashlist::HASHLIST_DATA])],
+      [],
+      $this->user,
+      $QUERY[UQueryHashlist::HASHLIST_USE_BRAIN],
+      $QUERY[UQueryHashlist::HASHLIST_BRAIN_FEATURES]
     );
     $this->sendResponse(array(
         UResponseHashlist::SECTION => $QUERY[UQuery::SECTION],

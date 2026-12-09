@@ -36,8 +36,8 @@ final class CrackerScanUtilsTest extends TestBase {
     $modeIds = array_keys($modes);
     sort($modeIds);
     $this->assertSame(
-        [0, 20, 500, 1000, 2100, 2600, 3200, 5800, 8300, 10900, 11300, 18400, 22000, 34810],
-        $modeIds
+      [0, 20, 500, 1000, 2100, 2600, 3200, 5800, 8300, 10900, 11300, 18400, 22000, 34810],
+      $modeIds
     );
   }
 
@@ -120,8 +120,8 @@ final class CrackerScanUtilsTest extends TestBase {
     $modeIds = array_keys($modes);
     sort($modeIds);
     $this->assertSame(
-        [0, 20, 500, 1000, 2100, 2600, 3200, 5800, 8300, 10900, 11300, 18400, 22000, 34810],
-        $modeIds
+      [0, 20, 500, 1000, 2100, 2600, 3200, 5800, 8300, 10900, 11300, 18400, 22000, 34810],
+      $modeIds
     );
   }
 
@@ -232,13 +232,13 @@ final class CrackerScanUtilsTest extends TestBase {
   // ships 'hashcat64.bin' or 'hashcat32.bin' is accepted as well.
   public function testBinaryCandidates(): void {
     $this->assertSame(
-        ['hashcat.bin', 'hashcat64.bin', 'hashcat32.bin'],
-        CrackerScanUtils::binaryCandidates('hashcat')
+      ['hashcat.bin', 'hashcat64.bin', 'hashcat32.bin'],
+      CrackerScanUtils::binaryCandidates('hashcat')
     );
     // a name which already carries the bitness is a base name of its own
     $this->assertSame(
-        ['hashcat64.bin', 'hashcat6464.bin', 'hashcat6432.bin'],
-        CrackerScanUtils::binaryCandidates('hashcat64')
+      ['hashcat64.bin', 'hashcat6464.bin', 'hashcat6432.bin'],
+      CrackerScanUtils::binaryCandidates('hashcat64')
     );
   }
 
@@ -256,12 +256,12 @@ final class CrackerScanUtilsTest extends TestBase {
   // filenames which are checked directly, they are never used as a pattern.
   public function testBinaryCandidatesKeepsGlobMetacharactersLiteral(): void {
     $this->assertSame(
-        ['hash*cat.bin', 'hash*cat64.bin', 'hash*cat32.bin'],
-        CrackerScanUtils::binaryCandidates('hash*cat')
+      ['hash*cat.bin', 'hash*cat64.bin', 'hash*cat32.bin'],
+      CrackerScanUtils::binaryCandidates('hash*cat')
     );
     $this->assertSame(
-        ['hash[0-9]cat.bin', 'hash[0-9]cat64.bin', 'hash[0-9]cat32.bin'],
-        CrackerScanUtils::binaryCandidates('hash[0-9]cat')
+      ['hash[0-9]cat.bin', 'hash[0-9]cat64.bin', 'hash[0-9]cat32.bin'],
+      CrackerScanUtils::binaryCandidates('hash[0-9]cat')
     );
   }
 }

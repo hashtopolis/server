@@ -46,15 +46,15 @@ final class AgentApiApp {
 
       $errorMiddleware = $app->addErrorMiddleware(true, true, true);
       $errorMiddleware->setDefaultErrorHandler(
-          function (
-              Request $request,
-              Throwable $exception,
-              bool $displayErrorDetails,
-              bool $logErrors,
-              bool $logErrorDetails,
-          ): ResponseInterface {
-              return AgentErrorHandler::invResponse();
-          },
+        function (
+          Request $request,
+          Throwable $exception,
+          bool $displayErrorDetails,
+          bool $logErrors,
+          bool $logErrorDetails,
+        ): ResponseInterface {
+            return AgentErrorHandler::invResponse();
+        },
       );
       $app->addRoutingMiddleware();
 

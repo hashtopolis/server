@@ -79,18 +79,18 @@ class ChunkUtils {
         return ChunkUtils::createNewChunk($task, $assignment);
       }
       $newChunk = new Chunk(
-          null,
-          $task->getId(),
-          $chunk->getCheckpoint(),
-          $chunk->getLength() + $chunk->getSkip() - $chunk->getCheckpoint(),
-          $assignment->getAgentId(),
-          time(),
-          0,
-          $chunk->getCheckpoint(),
-          $initialProgress,
-          DHashcatStatus::INIT,
-          0,
-          0
+        null,
+        $task->getId(),
+        $chunk->getCheckpoint(),
+        $chunk->getLength() + $chunk->getSkip() - $chunk->getCheckpoint(),
+        $assignment->getAgentId(),
+        time(),
+        0,
+        $chunk->getCheckpoint(),
+        $initialProgress,
+        DHashcatStatus::INIT,
+        0,
+        0
       );
       $newChunk = Factory::getChunkFactory()->save($newChunk);
       $chunk = Factory::getChunkFactory()->mset($chunk, [

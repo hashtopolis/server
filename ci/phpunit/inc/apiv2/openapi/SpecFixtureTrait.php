@@ -25,9 +25,9 @@ trait SpecFixtureTrait {
 
     $this->assertFileExists($fixtureFile, "Missing fixture '$fixtureName'; generate it by running the tests with UPDATE_OPENAPI_FIXTURES=1.");
     $this->assertSame(
-        file_get_contents($fixtureFile),
-        $actualJson,
-        "Generated spec differs from fixture '$fixtureName'. If the change is intended, regenerate with UPDATE_OPENAPI_FIXTURES=1."
+      file_get_contents($fixtureFile),
+      $actualJson,
+      "Generated spec differs from fixture '$fixtureName'. If the change is intended, regenerate with UPDATE_OPENAPI_FIXTURES=1."
     );
   }
 }

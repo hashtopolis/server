@@ -93,10 +93,10 @@ class AgentAssignmentAPI extends AbstractModelAPI {
    */
   protected function createObject(array $data): int {
     $assignment = AgentUtils::assign(
-        $data[Assignment::AGENT_ID],
-        $data[Assignment::TASK_ID],
-        $this->getCurrentUser(),
-        $data[Assignment::BENCHMARK]
+      $data[Assignment::AGENT_ID],
+      $data[Assignment::TASK_ID],
+      $this->getCurrentUser(),
+      $data[Assignment::BENCHMARK]
     );
 
     assert($assignment !== null);

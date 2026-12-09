@@ -411,8 +411,8 @@ final class CorsHackMiddlewareTest extends TestCase {
    */
   public function testDuplicateEntriesEchoASingleOrigin(): void {
     $this->assertSame(
-        "https://app.example.com",
-        $this->decide(null, "https://app.example.com,https://app.example.com", null, "https://app.example.com")
+      "https://app.example.com",
+      $this->decide(null, "https://app.example.com,https://app.example.com", null, "https://app.example.com")
     );
   }
 

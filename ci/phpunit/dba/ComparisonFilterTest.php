@@ -21,8 +21,8 @@ final class ComparisonFilterTest extends TestBase {
   public function testWithTablePrefix(): void {
     $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, '=');
     $this->assertEquals(
-        'Hashlist.hashlistId=Hashlist.hashTypeId',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.hashlistId=Hashlist.hashTypeId',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -30,8 +30,8 @@ final class ComparisonFilterTest extends TestBase {
   public function testWithMappedTable(): void {
     $filter = new ComparisonFilter(User::USERNAME, User::EMAIL, '=');
     $this->assertEquals(
-        'htp_User.username=htp_User.email',
-        $filter->getQueryString(Factory::getUserFactory(), true)
+      'htp_User.username=htp_User.email',
+      $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
 
@@ -42,9 +42,9 @@ final class ComparisonFilterTest extends TestBase {
     foreach ($ops as $op) {
       $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, $op);
       $this->assertEquals(
-          "hashlistId{$op}hashTypeId",
-          $filter->getQueryString($factory),
-          "Operator $op should produce hashlistId{$op}hashTypeId"
+        "hashlistId{$op}hashTypeId",
+        $filter->getQueryString($factory),
+        "Operator $op should produce hashlistId{$op}hashTypeId"
       );
     }
   }
@@ -53,8 +53,8 @@ final class ComparisonFilterTest extends TestBase {
   public function testOverrideFactory(): void {
     $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, '=', Factory::getHashlistFactory());
     $this->assertEquals(
-        'hashlistId=hashTypeId',
-        $filter->getQueryString(Factory::getUserFactory())
+      'hashlistId=hashTypeId',
+      $filter->getQueryString(Factory::getUserFactory())
     );
   }
 
@@ -62,8 +62,8 @@ final class ComparisonFilterTest extends TestBase {
   public function testOverrideFactoryWithTable(): void {
     $filter = new ComparisonFilter(Hashlist::HASHLIST_ID, Hashlist::HASH_TYPE_ID, '=', Factory::getHashlistFactory());
     $this->assertEquals(
-        'Hashlist.hashlistId=Hashlist.hashTypeId',
-        $filter->getQueryString(Factory::getUserFactory(), true)
+      'Hashlist.hashlistId=Hashlist.hashTypeId',
+      $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
 

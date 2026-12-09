@@ -86,21 +86,21 @@ class HashlistHandler implements Handler {
         case DHashlistAction::CREATE_HASHLIST:
           AccessControl::getInstance()->checkPermission(DHashlistAction::CREATE_HASHLIST_PERM);
           $hashlist = HashlistUtils::createHashlist(
-              $_POST['name'],
-              (isset($_POST["salted"]) && intval($_POST["salted"]) == 1) ? true : false,
-              (isset($_POST["secret"]) && intval($_POST["secret"]) == 1) ? true : false,
-              (isset($_POST["hexsalted"]) && intval($_POST["hexsalted"]) == 1) ? true : false,
-              $_POST['separator'],
-              $_POST['format'],
-              $_POST['hashtype'],
-              $_POST['separator'],
-              $_POST['accessGroupId'],
-              $_POST['source'],
-              $_POST,
-              $_FILES,
-              AccessControl::getInstance()->getUser(),
-              (isset($_POST["useBrain"]) && intval($_POST["useBrain"]) == 1) ? 1 : 0,
-              (isset($_POST['brain-features'])) ? intval($_POST['brain-features']) : 0
+            $_POST['name'],
+            (isset($_POST["salted"]) && intval($_POST["salted"]) == 1) ? true : false,
+            (isset($_POST["secret"]) && intval($_POST["secret"]) == 1) ? true : false,
+            (isset($_POST["hexsalted"]) && intval($_POST["hexsalted"]) == 1) ? true : false,
+            $_POST['separator'],
+            $_POST['format'],
+            $_POST['hashtype'],
+            $_POST['separator'],
+            $_POST['accessGroupId'],
+            $_POST['source'],
+            $_POST,
+            $_FILES,
+            AccessControl::getInstance()->getUser(),
+            (isset($_POST["useBrain"]) && intval($_POST["useBrain"]) == 1) ? 1 : 0,
+            (isset($_POST['brain-features'])) ? intval($_POST['brain-features']) : 0
           );
           header("Location: hashlists.php?id=" . $hashlist->getId());
           die();

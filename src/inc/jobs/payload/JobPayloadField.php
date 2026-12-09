@@ -10,8 +10,8 @@ final class JobPayloadField {
   public const TYPE_ARRAY = 'array';
 
   public function __construct(
-      public readonly string $type,
-      public readonly bool $required = true,
+    public readonly string $type,
+    public readonly bool $required = true,
   ) {
   }
 

@@ -22,12 +22,12 @@ class ExistsFilter extends Filter {
    * )
    */
   public function __construct(
-      AbstractModelFactory $subqueryFactory,
-      string $subqueryMatchKey,
-      string $outerMatchKey,
-      array $filters = [],
-      ?QueryFilter $baseFilter = null,
-      bool $inverse = false
+    AbstractModelFactory $subqueryFactory,
+    string $subqueryMatchKey,
+    string $outerMatchKey,
+    array $filters = [],
+    ?QueryFilter $baseFilter = null,
+    bool $inverse = false
   ) {
     /** @var Filter[] $filters */
     $this->subqueryFactory = $subqueryFactory;

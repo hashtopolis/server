@@ -49,11 +49,11 @@ class HashTypeAPI extends AbstractModelAPI {
    */
   protected function createObject(array $data): int {
     $hashtype = HashtypeUtils::addHashtype(
-        $data[HashType::HASH_TYPE_ID],
-        $data[HashType::DESCRIPTION],
-        $data[HashType::IS_SALTED],
-        $data[HashType::IS_SLOW_HASH],
-        $this->getCurrentUser()
+      $data[HashType::HASH_TYPE_ID],
+      $data[HashType::DESCRIPTION],
+      $data[HashType::IS_SALTED],
+      $data[HashType::IS_SLOW_HASH],
+      $this->getCurrentUser()
     );
 
     return $hashtype->getId();

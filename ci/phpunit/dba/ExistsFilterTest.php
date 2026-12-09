@@ -18,13 +18,13 @@ final class ExistsFilterTest extends TestBase {
    */
   public function testBasicExists(): void {
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID
     );
     $this->assertEquals(
-        'EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId)',
-        $filter->getQueryString(Factory::getAccessGroupFactory())
+      'EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId)',
+      $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
 
@@ -34,16 +34,16 @@ final class ExistsFilterTest extends TestBase {
    */
   public function testNotExists(): void {
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [],
-        null,
-        true
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [],
+      null,
+      true
     );
     $this->assertEquals(
-        'NOT EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId)',
-        $filter->getQueryString(Factory::getAccessGroupFactory())
+      'NOT EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId)',
+      $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
 
@@ -54,14 +54,14 @@ final class ExistsFilterTest extends TestBase {
   public function testExistsWithSubqueryFilter(): void {
     $subFilter = new QueryFilter(File::SIZE, 100, '>');
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [$subFilter]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [$subFilter]
     );
     $this->assertEquals(
-        'EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId AND File.size>?)',
-        $filter->getQueryString(Factory::getAccessGroupFactory())
+      'EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId AND File.size>?)',
+      $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
 
@@ -73,14 +73,14 @@ final class ExistsFilterTest extends TestBase {
     $subFilter1 = new QueryFilter(File::SIZE, 100, '>');
     $subFilter2 = new QueryFilter(File::IS_SECRET, 1, '=');
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [$subFilter1, $subFilter2]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [$subFilter1, $subFilter2]
     );
     $this->assertEquals(
-        'EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId AND File.size>? AND File.isSecret=?)',
-        $filter->getQueryString(Factory::getAccessGroupFactory())
+      'EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId AND File.size>? AND File.isSecret=?)',
+      $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
 
@@ -91,15 +91,15 @@ final class ExistsFilterTest extends TestBase {
   public function testExistsWithBaseFilter(): void {
     $baseFilter = new QueryFilter(AccessGroup::ACCESS_GROUP_ID, null, '=');
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [],
-        $baseFilter
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [],
+      $baseFilter
     );
     $this->assertEquals(
-        '(EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId) OR AccessGroup.accessGroupId IS NULL )',
-        $filter->getQueryString(Factory::getAccessGroupFactory())
+      '(EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId) OR AccessGroup.accessGroupId IS NULL )',
+      $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
 
@@ -111,15 +111,15 @@ final class ExistsFilterTest extends TestBase {
     $subFilter = new QueryFilter(File::SIZE, 100, '>');
     $baseFilter = new QueryFilter(AccessGroup::ACCESS_GROUP_ID, null, '=');
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [$subFilter],
-        $baseFilter
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [$subFilter],
+      $baseFilter
     );
     $this->assertEquals(
-        '(EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId AND File.size>?) OR AccessGroup.accessGroupId IS NULL )',
-        $filter->getQueryString(Factory::getAccessGroupFactory())
+      '(EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId AND File.size>?) OR AccessGroup.accessGroupId IS NULL )',
+      $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
 
@@ -129,13 +129,13 @@ final class ExistsFilterTest extends TestBase {
    */
   public function testExistsWithMappedTable(): void {
     $filter = new ExistsFilter(
-        Factory::getUserFactory(),
-        User::USER_ID,
-        AccessGroupUser::USER_ID
+      Factory::getUserFactory(),
+      User::USER_ID,
+      AccessGroupUser::USER_ID
     );
     $this->assertEquals(
-        'EXISTS (SELECT 1 FROM htp_User WHERE htp_User.userId=AccessGroupUser.userId)',
-        $filter->getQueryString(Factory::getAccessGroupUserFactory())
+      'EXISTS (SELECT 1 FROM htp_User WHERE htp_User.userId=AccessGroupUser.userId)',
+      $filter->getQueryString(Factory::getAccessGroupUserFactory())
     );
   }
 
@@ -146,9 +146,9 @@ final class ExistsFilterTest extends TestBase {
    */
   public function testGetValueNoFilters(): void {
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID
     );
     $this->assertSame([], $filter->getValue());
   }
@@ -159,10 +159,10 @@ final class ExistsFilterTest extends TestBase {
   public function testGetValueWithQueryFilter(): void {
     $subFilter = new QueryFilter(File::SIZE, 100, '>');
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [$subFilter]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [$subFilter]
     );
     $this->assertSame([100], $filter->getValue());
   }
@@ -173,10 +173,10 @@ final class ExistsFilterTest extends TestBase {
   public function testGetValueWithContainFilter(): void {
     $subFilter = new ContainFilter(File::ACCESS_GROUP_ID, [1, 2, 3]);
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [$subFilter]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [$subFilter]
     );
     $this->assertSame([1, 2, 3], $filter->getValue());
   }
@@ -188,10 +188,10 @@ final class ExistsFilterTest extends TestBase {
     $subFilter1 = new QueryFilter(File::SIZE, 100, '>');
     $subFilter2 = new QueryFilter(File::IS_SECRET, 1, '=');
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [$subFilter1, $subFilter2]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [$subFilter1, $subFilter2]
     );
     $this->assertSame([100, 1], $filter->getValue());
   }
@@ -203,10 +203,10 @@ final class ExistsFilterTest extends TestBase {
     $subFilter1 = new QueryFilter(File::SIZE, 100, '>');
     $subFilter2 = new QueryFilter(File::IS_SECRET, null, '=');
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [$subFilter1, $subFilter2]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [$subFilter1, $subFilter2]
     );
     $this->assertSame([100], $filter->getValue());
   }
@@ -216,9 +216,9 @@ final class ExistsFilterTest extends TestBase {
    */
   public function testGetHasValueNoFilters(): void {
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID
     );
     $this->assertFalse($filter->getHasValue());
   }
@@ -229,10 +229,10 @@ final class ExistsFilterTest extends TestBase {
   public function testGetHasValueTrue(): void {
     $subFilter = new QueryFilter(File::SIZE, 100, '>');
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [$subFilter]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [$subFilter]
     );
     $this->assertTrue($filter->getHasValue());
   }
@@ -243,10 +243,10 @@ final class ExistsFilterTest extends TestBase {
   public function testGetHasValueWithOnlyValuelessFilters(): void {
     $subFilter = new QueryFilter(File::IS_SECRET, null, '=');
     $filter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [$subFilter]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [$subFilter]
     );
     $this->assertFalse($filter->getHasValue());
   }
@@ -264,9 +264,9 @@ final class ExistsFilterTest extends TestBase {
     $this->createFile($ag1, 0, 'file_' . $testId, 10);
 
     $existsFilter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
@@ -288,12 +288,12 @@ final class ExistsFilterTest extends TestBase {
     $this->createFile($ag1, 0, 'file_' . $testId, 10);
 
     $notExists = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [],
-        null,
-        true
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [],
+      null,
+      true
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $notExists]]);
@@ -316,10 +316,10 @@ final class ExistsFilterTest extends TestBase {
     $this->createFile($ag2, 0, 'large_' . $testId, 100);
 
     $existsFilter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [new QueryFilter(File::SIZE, 50, '>')]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [new QueryFilter(File::SIZE, 50, '>')]
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
@@ -343,10 +343,10 @@ final class ExistsFilterTest extends TestBase {
     $this->createFile($ag2, 1, 'large_' . $testId, 100);
 
     $existsFilter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [new QueryFilter(File::SIZE, 50, '>'), new QueryFilter(File::IS_SECRET, 1, '=')]
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [new QueryFilter(File::SIZE, 50, '>'), new QueryFilter(File::IS_SECRET, 1, '=')]
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
@@ -367,9 +367,9 @@ final class ExistsFilterTest extends TestBase {
     $this->createAccessGroup('ag2_' . $testId);
 
     $existsFilter = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
@@ -389,12 +389,12 @@ final class ExistsFilterTest extends TestBase {
     $this->createAccessGroup('ag2_' . $testId);
 
     $notExists = new ExistsFilter(
-        Factory::getFileFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        [],
-        null,
-        true
+      Factory::getFileFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      [],
+      null,
+      true
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $notExists]]);
@@ -418,10 +418,10 @@ final class ExistsFilterTest extends TestBase {
     $this->createAccessGroupUser($user1, $group);
 
     $existsFilter = new ExistsFilter(
-        Factory::getAccessGroupUserFactory(),
-        AccessGroupUser::USER_ID,
-        User::USER_ID,
-        [new QueryFilter(AccessGroupUser::ACCESS_GROUP_ID, $group->getId(), '=')]
+      Factory::getAccessGroupUserFactory(),
+      AccessGroupUser::USER_ID,
+      User::USER_ID,
+      [new QueryFilter(AccessGroupUser::ACCESS_GROUP_ID, $group->getId(), '=')]
     );
     $qF = new LikeFilter(User::USERNAME, '%' . $testId . '%', Factory::getUserFactory());
     $result = Factory::getUserFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
@@ -445,12 +445,12 @@ final class ExistsFilterTest extends TestBase {
     $this->createAccessGroupUser($user1, $group);
 
     $notExists = new ExistsFilter(
-        Factory::getAccessGroupUserFactory(),
-        AccessGroupUser::USER_ID,
-        User::USER_ID,
-        [new QueryFilter(AccessGroupUser::ACCESS_GROUP_ID, $group->getId(), '=')],
-        null,
-        true
+      Factory::getAccessGroupUserFactory(),
+      AccessGroupUser::USER_ID,
+      User::USER_ID,
+      [new QueryFilter(AccessGroupUser::ACCESS_GROUP_ID, $group->getId(), '=')],
+      null,
+      true
     );
     $qF = new LikeFilter(User::USERNAME, '%' . $testId . '%', Factory::getUserFactory());
     $result = Factory::getUserFactory()->filter([Factory::FILTER => [$qF, $notExists]]);

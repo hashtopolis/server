@@ -146,21 +146,21 @@ class HashlistAPI extends AbstractModelAPI {
     }
 
     $hashlist = HashlistUtils::createHashlist(
-        $data[Hashlist::HASHLIST_NAME],
-        $data[Hashlist::IS_SALTED],
-        $data[Hashlist::IS_SECRET],
-        $data[Hashlist::HEX_SALT],
-        $data["saltSeparator"] ?? "",
-        $data[Hashlist::FORMAT],
-        $data[Hashlist::HASH_TYPE_ID],
-        $data[Hashlist::SALT_SEPARATOR] ?? $data["saltSeparator"] ?? "",
-        $data[UQueryHashlist::HASHLIST_ACCESS_GROUP_ID],
-        $data["sourceType"],
-        $dummyPost,
-        [],
-        $this->getCurrentUser(),
-        $data[Hashlist::BRAIN_ID],
-        $data[Hashlist::BRAIN_FEATURES]
+      $data[Hashlist::HASHLIST_NAME],
+      $data[Hashlist::IS_SALTED],
+      $data[Hashlist::IS_SECRET],
+      $data[Hashlist::HEX_SALT],
+      $data["saltSeparator"] ?? "",
+      $data[Hashlist::FORMAT],
+      $data[Hashlist::HASH_TYPE_ID],
+      $data[Hashlist::SALT_SEPARATOR] ?? $data["saltSeparator"] ?? "",
+      $data[UQueryHashlist::HASHLIST_ACCESS_GROUP_ID],
+      $data["sourceType"],
+      $dummyPost,
+      [],
+      $this->getCurrentUser(),
+      $data[Hashlist::BRAIN_ID],
+      $data[Hashlist::BRAIN_FEATURES]
     );
 
     // Modify fields not set on hashlist creation

@@ -62,21 +62,21 @@ final class AccessControlTest extends TestBase {
 
   public function testReloadReloadsTheRightsGroupForUser(): void {
     $group = $this->createDatabaseObject(
-        Factory::getRightGroupFactory(),
-        new RightGroup(null, 'phpunit-' . uniqid('', true), '{}')
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), '{}')
     );
 
     $user = $this->createDatabaseObject(
-        Factory::getUserFactory(),
-        new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $group->getId())
+      Factory::getUserFactory(),
+      new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $group->getId())
     );
 
     $accessControl = AccessControl::getInstance($user);
     $this->assertFalse($accessControl->hasPermission(DAccessControl::MANAGE_TASK_ACCESS));
     Factory::getRightGroupFactory()->set(
-        $group,
-        RightGroup::PERMISSIONS,
-        json_encode([DAccessControl::MANAGE_TASK_ACCESS => true])
+      $group,
+      RightGroup::PERMISSIONS,
+      json_encode([DAccessControl::MANAGE_TASK_ACCESS => true])
     );
     $this->assertFalse($accessControl->hasPermission(DAccessControl::MANAGE_TASK_ACCESS));
 
@@ -86,17 +86,17 @@ final class AccessControlTest extends TestBase {
 
   public function testReloadDoesNotReloadTheRightsGroupWithoutUser(): void {
     $group = $this->createDatabaseObject(
-        Factory::getRightGroupFactory(),
-        new RightGroup(null, 'phpunit-' . uniqid('', true), '{}')
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), '{}')
     );
 
     $accessControl = AccessControl::getInstance(null, $group->getId());
     $this->assertFalse($accessControl->hasPermission(DAccessControl::MANAGE_TASK_ACCESS));
 
     Factory::getRightGroupFactory()->set(
-        $group,
-        RightGroup::PERMISSIONS,
-        json_encode([DAccessControl::MANAGE_TASK_ACCESS => true])
+      $group,
+      RightGroup::PERMISSIONS,
+      json_encode([DAccessControl::MANAGE_TASK_ACCESS => true])
     );
 
     $this->assertFalse($accessControl->hasPermission(DAccessControl::MANAGE_TASK_ACCESS));
@@ -135,13 +135,13 @@ final class AccessControlTest extends TestBase {
 
   public function testRegularUserWithPermissionPermits(): void {
     $group = $this->createDatabaseObject(
-        Factory::getRightGroupFactory(),
-        new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::MANAGE_TASK_ACCESS => true]))
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::MANAGE_TASK_ACCESS => true]))
     );
 
     $user = $this->createDatabaseObject(
-        Factory::getUserFactory(),
-        new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $group->getId())
+      Factory::getUserFactory(),
+      new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $group->getId())
     );
 
     $accessControl = AccessControl::getInstance($user);
@@ -150,13 +150,13 @@ final class AccessControlTest extends TestBase {
 
   public function testRegularUserWithoutPermissionDenies(): void {
     $group = $this->createDatabaseObject(
-        Factory::getRightGroupFactory(),
-        new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::VIEW_HASHES_ACCESS => true]))
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::VIEW_HASHES_ACCESS => true]))
     );
 
     $user = $this->createDatabaseObject(
-        Factory::getUserFactory(),
-        new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $group->getId())
+      Factory::getUserFactory(),
+      new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $group->getId())
     );
 
     $accessControl = AccessControl::getInstance($user);
@@ -173,8 +173,8 @@ final class AccessControlTest extends TestBase {
 
   public function testGivenByDependencyImplied(): void {
     $group = $this->createDatabaseObject(
-        Factory::getRightGroupFactory(),
-        new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::MANAGE_AGENT_ACCESS => true]))
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::MANAGE_AGENT_ACCESS => true]))
     );
 
     $accessControl = AccessControl::getInstance(null, $group->getId());
@@ -184,12 +184,12 @@ final class AccessControlTest extends TestBase {
 
   public function testGivenByDependencyDirect(): void {
     $group = $this->createDatabaseObject(
-        Factory::getRightGroupFactory(),
-        new RightGroup(
-            null,
-            'phpunit-' . uniqid('', true),
-            json_encode([DAccessControl::MANAGE_TASK_ACCESS => true])
-        )
+      Factory::getRightGroupFactory(),
+      new RightGroup(
+        null,
+        'phpunit-' . uniqid('', true),
+        json_encode([DAccessControl::MANAGE_TASK_ACCESS => true])
+      )
     );
 
     $accessControl = AccessControl::getInstance(null, $group->getId());

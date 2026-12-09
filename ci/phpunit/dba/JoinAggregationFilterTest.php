@@ -39,8 +39,8 @@ final class JoinAggregationFilterTest extends TestBase {
   private function createChunkWithProgress(Task $task, int $skip, int $checkpoint): Chunk {
     $agent = $this->createAgent('joinagg_agent');
     $chunk = $this->createDatabaseObject(
-        Factory::getChunkFactory(),
-        new Chunk(null, $task->getId(), $skip, 100, $agent->getId(), time(), 0, $checkpoint, 0, 0, 0, 0)
+      Factory::getChunkFactory(),
+      new Chunk(null, $task->getId(), $skip, 100, $agent->getId(), time(), 0, $checkpoint, 0, 0, 0, 0)
     );
     $this->assertInstanceOf(Chunk::class, $chunk);
     return $chunk;
@@ -53,32 +53,32 @@ final class JoinAggregationFilterTest extends TestBase {
    */
   private function createHashlistForGroup(AccessGroup $group): Hashlist {
     $hashTypeIds = Factory::getHashTypeFactory()->columnFilter(
-        [Factory::LIMIT => new LimitFilter(1)],
-        HashType::HASH_TYPE_ID
+      [Factory::LIMIT => new LimitFilter(1)],
+      HashType::HASH_TYPE_ID
     );
     if (empty($hashTypeIds)) {
       throw new RuntimeException('No HashType rows available in test database.');
     }
 
     $hashlist = $this->createDatabaseObject(
-        Factory::getHashlistFactory(),
-        new Hashlist(
-            null,
-            'hashlist_' . uniqid(),
-            DHashlistFormat::PLAIN,
-            (int)$hashTypeIds[0],
-            1,
-            ':',
-            0,
-            0,
-            0,
-            0,
-            $group->getId(),
-            '',
-            0,
-            0,
-            0
-        )
+      Factory::getHashlistFactory(),
+      new Hashlist(
+        null,
+        'hashlist_' . uniqid(),
+        DHashlistFormat::PLAIN,
+        (int)$hashTypeIds[0],
+        1,
+        ':',
+        0,
+        0,
+        0,
+        0,
+        $group->getId(),
+        '',
+        0,
+        0,
+        0
+      )
     );
     $this->assertInstanceOf(Hashlist::class, $hashlist);
     return $hashlist;
@@ -93,33 +93,33 @@ final class JoinAggregationFilterTest extends TestBase {
     $crackerBinaryType = $this->createCrackerBinaryType();
     $crackerBinary     = $this->createCrackerBinary($crackerBinaryType);
     $task = $this->createDatabaseObject(
-        Factory::getTaskFactory(),
-        new Task(
-            null,
-            'task_ks_' . uniqid(),
-            '--attack-mode 0',
-            60,
-            30,
-            $keyspace,   // keyspace
-            0,
-            1,
-            1,
-            '#ffffff',
-            0,
-            0,
-            0,
-            0,
-            $crackerBinary->getId(),
-            $crackerBinaryType->getId(),
-            $taskWrapper->getId(),
-            0,
-            '',
-            0,
-            0,
-            0,
-            0,
-            ''
-        )
+      Factory::getTaskFactory(),
+      new Task(
+        null,
+        'task_ks_' . uniqid(),
+        '--attack-mode 0',
+        60,
+        30,
+        $keyspace,   // keyspace
+        0,
+        1,
+        1,
+        '#ffffff',
+        0,
+        0,
+        0,
+        0,
+        $crackerBinary->getId(),
+        $crackerBinaryType->getId(),
+        $taskWrapper->getId(),
+        0,
+        '',
+        0,
+        0,
+        0,
+        0,
+        ''
+      )
     );
     $this->assertInstanceOf(Task::class, $task);
     return $task;
@@ -150,9 +150,9 @@ final class JoinAggregationFilterTest extends TestBase {
     $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskFactory()->joinAggregationFilter(
-        [Factory::FILTER => $qF],
-        $jF,
-        [$agg1, $agg2]
+      [Factory::FILTER => $qF],
+      $jF,
+      [$agg1, $agg2]
     );
 
     $tasks = $results[Factory::getTaskFactory()->getModelTable()];
@@ -193,9 +193,9 @@ final class JoinAggregationFilterTest extends TestBase {
     $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskFactory()->joinAggregationFilter(
-        [Factory::FILTER => $qF],
-        $jF,
-        [$agg1, $agg2]
+      [Factory::FILTER => $qF],
+      $jF,
+      [$agg1, $agg2]
     );
 
     $tasks = $results[Factory::getTaskFactory()->getModelTable()];
@@ -241,17 +241,17 @@ final class JoinAggregationFilterTest extends TestBase {
 
     $qF = new ContainFilter(Task::TASK_ID, [$taskWithChunks->getId(), $taskNoChunks->getId()]);
     $jF = new JoinFilter(
-        Factory::getChunkFactory(),
-        Task::TASK_ID,
-        Chunk::TASK_ID,
-        joinType: JoinFilter::LEFT
+      Factory::getChunkFactory(),
+      Task::TASK_ID,
+      Chunk::TASK_ID,
+      joinType: JoinFilter::LEFT
     );
     $agg = new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskFactory()->joinAggregationFilter(
-        [Factory::FILTER => $qF],
-        $jF,
-        [$agg]
+      [Factory::FILTER => $qF],
+      $jF,
+      [$agg]
     );
 
     $tasks = $results[Factory::getTaskFactory()->getModelTable()];
@@ -311,9 +311,9 @@ final class JoinAggregationFilterTest extends TestBase {
     $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskWrapperDisplayFactory()->joinAggregationFilter(
-        [Factory::FILTER => [$qF1, $qF2, $qF3], Factory::JOIN => [$aclJF]],
-        $jF,
-        [$agg1, $agg2]
+      [Factory::FILTER => [$qF1, $qF2, $qF3], Factory::JOIN => [$aclJF]],
+      $jF,
+      [$agg1, $agg2]
     );
 
     $displayRows = $results[Factory::getTaskWrapperDisplayFactory()->getModelTable()];
@@ -321,8 +321,8 @@ final class JoinAggregationFilterTest extends TestBase {
     // Filter down to the rows our two test tasks produced
     $testTaskIds = [$task1->getId(), $task2->getId()];
     $ourRows = array_filter(
-        array_keys($displayRows),
-        fn($idx) => in_array($displayRows[$idx]->getTaskId(), $testTaskIds)
+      array_keys($displayRows),
+      fn($idx) => in_array($displayRows[$idx]->getTaskId(), $testTaskIds)
     );
 
     // Only task1 (in ag1) should be returned
@@ -380,9 +380,9 @@ final class JoinAggregationFilterTest extends TestBase {
     $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskWrapperDisplayFactory()->joinAggregationFilter(
-        [Factory::FILTER => [$qF1, $qF2, $qF3], Factory::JOIN => [$aclJF]],
-        $jF,
-        [$agg1, $agg2]
+      [Factory::FILTER => [$qF1, $qF2, $qF3], Factory::JOIN => [$aclJF]],
+      $jF,
+      [$agg1, $agg2]
     );
 
     $displayRows   = $results[Factory::getTaskWrapperDisplayFactory()->getModelTable()];
@@ -432,18 +432,18 @@ final class JoinAggregationFilterTest extends TestBase {
 
     $qF  = new ContainFilter(Task::TASK_WRAPPER_ID, [$wrapper->getId()]);
     $jF  = new JoinFilter(
-        Factory::getChunkFactory(),
-        Task::TASK_ID,
-        Chunk::TASK_ID,
-        joinType: JoinFilter::LEFT
+      Factory::getChunkFactory(),
+      Task::TASK_ID,
+      Chunk::TASK_ID,
+      joinType: JoinFilter::LEFT
     );
     $agg1 = new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM, Factory::getChunkFactory());
     $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskFactory()->joinAggregationFilter(
-        [Factory::FILTER => $qF],
-        $jF,
-        [$agg1, $agg2]
+      [Factory::FILTER => $qF],
+      $jF,
+      [$agg1, $agg2]
     );
 
     $tasks       = $results[Factory::getTaskFactory()->getModelTable()];
@@ -496,9 +496,9 @@ final class JoinAggregationFilterTest extends TestBase {
     $agg = new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskFactory()->joinAggregationFilter(
-        [Factory::FILTER => $qF],
-        $jF,
-        [$agg]
+      [Factory::FILTER => $qF],
+      $jF,
+      [$agg]
     );
 
     $tasks = $results[Factory::getTaskFactory()->getModelTable()];

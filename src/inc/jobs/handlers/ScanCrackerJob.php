@@ -96,12 +96,12 @@ class ScanCrackerJob implements BackgroundJobHandler {
       mkdir($tempDir);
       CrackerScanUtils::unpackArchive(CrackerScanUtils::getLocalArchivePath($binary), $tempDir);
       $version = CrackerScanUtils::parseHashcatVersion(
-          CrackerScanUtils::runVersion($tempDir, $binary->getBinaryName())
+        CrackerScanUtils::runVersion($tempDir, $binary->getBinaryName())
       );
       if ($version !== null && CrackerScanUtils::versionLessThan($version, CrackerScanUtils::MINIMUM_VERSION)) {
         return new BackgroundJobResult(
-            -1,
-            "The cracker binary $binaryId is hashcat " . CrackerScanUtils::formatVersion($version) .
+          -1,
+          "The cracker binary $binaryId is hashcat " . CrackerScanUtils::formatVersion($version) .
             ", but hashcat " . CrackerScanUtils::formatVersion(CrackerScanUtils::MINIMUM_VERSION) .
             " or newer is required for the scan."
         );
@@ -140,8 +140,8 @@ class ScanCrackerJob implements BackgroundJobHandler {
     [$added, $removed] = CrackerUtils::setHashtypesOfBinary($binaryId, $supportedHashtypeIds);
 
     return new BackgroundJobResult(
-        0,
-        "Scanned " . sizeof($modes) . " hash-modes" .
+      0,
+      "Scanned " . sizeof($modes) . " hash-modes" .
         ($version === null ? "" : " of hashcat " . CrackerScanUtils::formatVersion($version)) .
         ", created $created hashtypes, added $added and removed $removed associations."
     );

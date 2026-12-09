@@ -34,12 +34,12 @@ class NotificationUtils {
       $user = Login::getInstance()->getUser();
     }
     return self::createNotificationSetting(
-        $actionType,
-        $notification,
-        $receiver,
-        $post,
-        $user,
-        fn(string|array $perm): bool => AccessControl::getInstance()->hasPermission($perm)
+      $actionType,
+      $notification,
+      $receiver,
+      $post,
+      $user,
+      fn(string|array $perm): bool => AccessControl::getInstance()->hasPermission($perm)
     );
   }
 

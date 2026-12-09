@@ -53,6 +53,31 @@
         </properties>
     </rule>
 
+    <!-- the remaining bundled sniffs also default to PSR-2's 4-space step;
+         align them all with the 2-space house indent: multi-line call
+         arguments, declaration params, condition continuations and
+         extends/implements lists -->
+    <rule ref="PSR2.Methods.FunctionCallSignature">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+    <rule ref="Squiz.Functions.MultiLineFunctionDeclaration">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+    <rule ref="PSR12.ControlStructures.ControlStructureSpacing">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+    <rule ref="PSR2.Classes.ClassDeclaration">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+
     <!-- soft 200-char limit; absoluteLineLimit 0 disables the hard error -->
     <rule ref="Generic.Files.LineLength">
         <properties>

@@ -199,8 +199,8 @@ class JsonApiFragments {
       "type" => "object",
       "required" => ["jsonapi", "meta", "data"],
       "properties" => array_merge(
-          $this->makeJsonApiHeader(),
-          [
+        $this->makeJsonApiHeader(),
+        [
           "meta" => [
             "type" => "object",
             "required" => ["count"],
@@ -281,8 +281,8 @@ class JsonApiFragments {
       "type" => "object",
       "required" => ["jsonapi", "meta", "data"],
       "properties" => array_merge(
-          $this->makeJsonApiHeader(),
-          [
+        $this->makeJsonApiHeader(),
+        [
           "meta" => $metaSchema,
           "data" => [
             "type" => "array",
@@ -311,8 +311,8 @@ class JsonApiFragments {
       "type" => "object",
       "required" => ["jsonapi", "data"],
       "properties" => array_merge(
-          $this->makeJsonApiHeader(),
-          ["data" => $data]
+        $this->makeJsonApiHeader(),
+        ["data" => $data]
       )
     ];
   }

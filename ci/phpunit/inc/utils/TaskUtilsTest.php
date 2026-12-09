@@ -360,30 +360,30 @@ final class TaskUtilsTest extends TestBase {
     $fixtures = $this->createTaskFixtures();
     $otherHashType = $this->createHashType();
     $this->createDatabaseObject(
-        Factory::getCrackerBinaryHashtypeFactory(),
-        new CrackerBinaryHashtype(null, $fixtures["crackerBinary"]->getId(), $otherHashType->getId())
+      Factory::getCrackerBinaryHashtypeFactory(),
+      new CrackerBinaryHashtype(null, $fixtures["crackerBinary"]->getId(), $otherHashType->getId())
     );
 
     $this->expectException(HttpError::class);
     $this->expectExceptionMessage("does not support the hash type");
     TaskUtils::createTask(
-        $fixtures["hashlist"]->getId(),
-        "Test",
-        "#HL# -a3 ?l?l?l?l",
-        600,
-        30,
-        'speed',
-        '',
-        false,
-        false,
-        0,
-        '',
-        0,
-        0,
-        0,
-        [],
-        $fixtures["crackerBinary"]->getId(),
-        $fixtures["user"]
+      $fixtures["hashlist"]->getId(),
+      "Test",
+      "#HL# -a3 ?l?l?l?l",
+      600,
+      30,
+      'speed',
+      '',
+      false,
+      false,
+      0,
+      '',
+      0,
+      0,
+      0,
+      [],
+      $fixtures["crackerBinary"]->getId(),
+      $fixtures["user"]
     );
   }
 
@@ -398,23 +398,23 @@ final class TaskUtilsTest extends TestBase {
     $fixtures = $this->createTaskFixtures();
 
     $task = TaskUtils::createTask(
-        $fixtures["hashlist"]->getId(),
-        "Test",
-        "#HL# -a3 ?l?l?l?l",
-        600,
-        30,
-        'speed',
-        '',
-        false,
-        false,
-        0,
-        '',
-        0,
-        0,
-        0,
-        [],
-        $fixtures["crackerBinary"]->getId(),
-        $fixtures["user"]
+      $fixtures["hashlist"]->getId(),
+      "Test",
+      "#HL# -a3 ?l?l?l?l",
+      600,
+      30,
+      'speed',
+      '',
+      false,
+      false,
+      0,
+      '',
+      0,
+      0,
+      0,
+      [],
+      $fixtures["crackerBinary"]->getId(),
+      $fixtures["user"]
     );
     $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
     $this->assertNotNull($taskWrapper);
@@ -438,23 +438,23 @@ final class TaskUtilsTest extends TestBase {
     Factory::getHashlistFactory()->set($fixtures["hashlist"], Hashlist::HEX_SALT, 1);
 
     $task = TaskUtils::createTask(
-        $fixtures["hashlist"]->getId(),
-        "Test",
-        "#HL# -a3 ?l?l?l?l",
-        600,
-        30,
-        'speed',
-        '',
-        false,
-        false,
-        0,
-        '',
-        0,
-        0,
-        0,
-        [],
-        $fixtures["crackerBinary"]->getId(),
-        $fixtures["user"]
+      $fixtures["hashlist"]->getId(),
+      "Test",
+      "#HL# -a3 ?l?l?l?l",
+      600,
+      30,
+      'speed',
+      '',
+      false,
+      false,
+      0,
+      '',
+      0,
+      0,
+      0,
+      [],
+      $fixtures["crackerBinary"]->getId(),
+      $fixtures["user"]
     );
     $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
     $this->assertNotNull($taskWrapper);
@@ -480,23 +480,23 @@ final class TaskUtilsTest extends TestBase {
     Factory::getHashlistFactory()->set($fixtures["hashlist"], Hashlist::HEX_SALT, 1);
 
     $task = TaskUtils::createTask(
-        $fixtures["hashlist"]->getId(),
-        "Test",
-        "--hex-salt #HL# -a3 ?l?l?l?l",
-        600,
-        30,
-        'speed',
-        '',
-        false,
-        false,
-        0,
-        '',
-        0,
-        0,
-        0,
-        [],
-        $fixtures["crackerBinary"]->getId(),
-        $fixtures["user"]
+      $fixtures["hashlist"]->getId(),
+      "Test",
+      "--hex-salt #HL# -a3 ?l?l?l?l",
+      600,
+      30,
+      'speed',
+      '',
+      false,
+      false,
+      0,
+      '',
+      0,
+      0,
+      0,
+      [],
+      $fixtures["crackerBinary"]->getId(),
+      $fixtures["user"]
     );
     $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
     $this->assertNotNull($taskWrapper);
@@ -519,23 +519,23 @@ final class TaskUtilsTest extends TestBase {
     $fixtures = $this->createTaskFixtures();
 
     $task = TaskUtils::createTask(
-        $fixtures["hashlist"]->getId(),
-        "Test",
-        "#HL# -a3 ?l?l?l?l",
-        600,
-        30,
-        'speed',
-        '',
-        false,
-        false,
-        0,
-        '',
-        0,
-        0,
-        0,
-        [],
-        $fixtures["crackerBinary"]->getId(),
-        $fixtures["user"]
+      $fixtures["hashlist"]->getId(),
+      "Test",
+      "#HL# -a3 ?l?l?l?l",
+      600,
+      30,
+      'speed',
+      '',
+      false,
+      false,
+      0,
+      '',
+      0,
+      0,
+      0,
+      [],
+      $fixtures["crackerBinary"]->getId(),
+      $fixtures["user"]
     );
     $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
     $this->assertNotNull($taskWrapper);

@@ -16,8 +16,8 @@ final class ConcatOrderFilterTest extends TestBase {
     $col = new ConcatColumn(Hashlist::HASHLIST_ID, Factory::getHashlistFactory());
     $order = new ConcatOrderFilter([$col], 'ASC');
     $this->assertEquals(
-        'CONCAT(hashlistId) ASC',
-        $order->getQueryString(Factory::getHashlistFactory())
+      'CONCAT(hashlistId) ASC',
+      $order->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -26,8 +26,8 @@ final class ConcatOrderFilterTest extends TestBase {
     $col = new ConcatColumn(Hashlist::HASHLIST_NAME, Factory::getHashlistFactory());
     $order = new ConcatOrderFilter([$col], 'DESC');
     $this->assertEquals(
-        'CONCAT(hashlistName) DESC',
-        $order->getQueryString(Factory::getHashlistFactory())
+      'CONCAT(hashlistName) DESC',
+      $order->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -37,8 +37,8 @@ final class ConcatOrderFilterTest extends TestBase {
     $col2 = new ConcatColumn(Hashlist::HASHLIST_NAME, Factory::getHashlistFactory());
     $order = new ConcatOrderFilter([$col1, $col2], 'ASC');
     $this->assertEquals(
-        'CONCAT(hashlistId, hashlistName) ASC',
-        $order->getQueryString(Factory::getHashlistFactory())
+      'CONCAT(hashlistId, hashlistName) ASC',
+      $order->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -47,8 +47,8 @@ final class ConcatOrderFilterTest extends TestBase {
     $col = new ConcatColumn(User::USERNAME, Factory::getUserFactory());
     $order = new ConcatOrderFilter([$col], 'ASC');
     $this->assertEquals(
-        'CONCAT(username) ASC',
-        $order->getQueryString(Factory::getUserFactory())
+      'CONCAT(username) ASC',
+      $order->getQueryString(Factory::getUserFactory())
     );
   }
 

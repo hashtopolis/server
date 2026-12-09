@@ -16,8 +16,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringSingleValue(): void {
     $filter = new ContainFilter(Hashlist::HASHLIST_ID, [1]);
     $this->assertEquals(
-        'hashlistId IN (?)',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'hashlistId IN (?)',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -25,8 +25,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringMultipleValues(): void {
     $filter = new ContainFilter(Hashlist::HASHLIST_ID, [1, 2, 3]);
     $this->assertEquals(
-        'hashlistId IN (?,?,?)',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'hashlistId IN (?,?,?)',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -34,8 +34,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringWithTable(): void {
     $filter = new ContainFilter(Hashlist::HASHLIST_ID, [1]);
     $this->assertEquals(
-        'Hashlist.hashlistId IN (?)',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.hashlistId IN (?)',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -43,8 +43,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringNotIn(): void {
     $filter = new ContainFilter(Hashlist::HASHLIST_ID, [1, 2], null, true);
     $this->assertEquals(
-        'hashlistId NOT IN (?,?)',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'hashlistId NOT IN (?,?)',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -52,8 +52,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringNotInWithTable(): void {
     $filter = new ContainFilter(Hashlist::HASHLIST_ID, [1, 2], null, true);
     $this->assertEquals(
-        'Hashlist.hashlistId NOT IN (?,?)',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.hashlistId NOT IN (?,?)',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -61,8 +61,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringEmptyValues(): void {
     $filter = new ContainFilter(Hashlist::HASHLIST_ID, []);
     $this->assertEquals(
-        'FALSE',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'FALSE',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -70,8 +70,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringEmptyValuesInverse(): void {
     $filter = new ContainFilter(Hashlist::HASHLIST_ID, [], null, true);
     $this->assertEquals(
-        'TRUE',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'TRUE',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -79,8 +79,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringMappedTable(): void {
     $filter = new ContainFilter(User::USER_ID, [1]);
     $this->assertEquals(
-        'htp_User.userId IN (?)',
-        $filter->getQueryString(Factory::getUserFactory(), true)
+      'htp_User.userId IN (?)',
+      $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
 
@@ -88,8 +88,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringOverrideFactory(): void {
     $filter = new ContainFilter(Hashlist::HASHLIST_ID, [1], Factory::getHashlistFactory());
     $this->assertEquals(
-        'hashlistId IN (?)',
-        $filter->getQueryString(Factory::getUserFactory())
+      'hashlistId IN (?)',
+      $filter->getQueryString(Factory::getUserFactory())
     );
   }
 
@@ -97,8 +97,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringMappedColumn(): void {
     $filter = new ContainFilter(HealthCheckAgent::END, [1, 2]);
     $this->assertEquals(
-        'htp_end IN (?,?)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory())
+      'htp_end IN (?,?)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory())
     );
   }
 
@@ -106,8 +106,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringMappedColumnWithTable(): void {
     $filter = new ContainFilter(HealthCheckAgent::END, [1]);
     $this->assertEquals(
-        'HealthCheckAgent.htp_end IN (?)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
+      'HealthCheckAgent.htp_end IN (?)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 
@@ -115,8 +115,8 @@ final class ContainFilterTest extends TestBase {
   public function testQueryStringMappedColumnNotIn(): void {
     $filter = new ContainFilter(HealthCheckAgent::END, [1], null, true);
     $this->assertEquals(
-        'htp_end NOT IN (?)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory())
+      'htp_end NOT IN (?)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory())
     );
   }
 

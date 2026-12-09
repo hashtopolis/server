@@ -83,11 +83,11 @@ class CrackerScanUtils {
     // the listing 7z writes to stdout is not used, it is redirected to
     // /dev/null: an unread stdout pipe would fill up and block 7z forever
     $proc = proc_open(
-        $cmd,
-        [0 => ['pipe', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['pipe', 'w']],
-        $pipes,
-        null,
-        self::childEnvironment()
+      $cmd,
+      [0 => ['pipe', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['pipe', 'w']],
+      $pipes,
+      null,
+      self::childEnvironment()
     );
     if (!is_resource($proc)) {
       throw new HTException("Could not start 7z to unpack the cracker binary archive!");
@@ -142,7 +142,7 @@ class CrackerScanUtils {
         throw new HTException("The binary name '$binaryName' of the cracker is not a plain filename!");
       }
       throw new HTException(
-          "Could not find any of '" . implode("', '", $candidates) .
+        "Could not find any of '" . implode("', '", $candidates) .
           "' in the archive of the cracker binary!"
       );
     }
@@ -206,11 +206,11 @@ class CrackerScanUtils {
       throw new HTException("Could not create a temporary file for the error output of '$label'!");
     }
     $proc = proc_open(
-        array_merge([$binaryPath], $args),
-        [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['file', $errorFile, 'w']],
-        $pipes,
-        null,
-        self::childEnvironment()
+      array_merge([$binaryPath], $args),
+      [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['file', $errorFile, 'w']],
+      $pipes,
+      null,
+      self::childEnvironment()
     );
     if (!is_resource($proc)) {
       unlink($errorFile);
@@ -270,10 +270,10 @@ class CrackerScanUtils {
     }
     try {
       $document = json_decode(
-          substr($exampleHashesOutput, $jsonStart),
-          true,
-          512,
-          JSON_THROW_ON_ERROR
+        substr($exampleHashesOutput, $jsonStart),
+        true,
+        512,
+        JSON_THROW_ON_ERROR
       );
     }
     catch (JsonException) {
@@ -439,11 +439,11 @@ class CrackerScanUtils {
 
   private static function sevenZipAvailable(): bool {
     $proc = proc_open(
-        ['7z'],
-        [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']],
-        $pipes,
-        null,
-        self::childEnvironment()
+      ['7z'],
+      [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']],
+      $pipes,
+      null,
+      self::childEnvironment()
     );
     if (!is_resource($proc)) {
       return false;

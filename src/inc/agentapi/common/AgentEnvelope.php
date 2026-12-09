@@ -25,8 +25,8 @@ final class AgentEnvelope {
      */
   public static function success(string $action, array $fields = []): array {
       return array_merge(
-          [PResponse::ACTION => $action, PResponse::RESPONSE => PValues::SUCCESS],
-          $fields,
+        [PResponse::ACTION => $action, PResponse::RESPONSE => PValues::SUCCESS],
+        $fields,
       );
   }
 

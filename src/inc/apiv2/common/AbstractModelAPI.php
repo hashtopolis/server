@@ -75,22 +75,22 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       if (array_key_exists('junctionTableType', $toOneRelationships[$expand])) {
         $junctionTableFactory = self::getModelFactory($toOneRelationships[$expand]['junctionTableType']);
         return self::getManyToOneRelationViaIntermediate(
-            $objects,
-            $toOneRelationships[$expand]['junctionTableJoinField'],
-            $junctionTableFactory,
-            $relationFactory,
-            $toOneRelationships[$expand]['relationKey'],
-            $toOneRelationships[$expand]['parentKey'],
-            $relationFilters,
+          $objects,
+          $toOneRelationships[$expand]['junctionTableJoinField'],
+          $junctionTableFactory,
+          $relationFactory,
+          $toOneRelationships[$expand]['relationKey'],
+          $toOneRelationships[$expand]['parentKey'],
+          $relationFilters,
         );
       }
 
       return self::getForeignKeyRelation(
-          $objects,
-          $toOneRelationships[$expand]['key'],
-          $relationFactory,
-          $toOneRelationships[$expand]['relationKey'],
-          $relationFilters,
+        $objects,
+        $toOneRelationships[$expand]['key'],
+        $relationFactory,
+        $toOneRelationships[$expand]['relationKey'],
+        $relationFilters,
       );
     }
 
@@ -102,22 +102,22 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       if (array_key_exists('junctionTableType', $toManyRelationships[$expand])) {
         $junctionTableFactory = self::getModelFactory($toManyRelationships[$expand]['junctionTableType']);
         return self::getManyToManyRelationViaIntermediate(
-            $objects,
-            $toManyRelationships[$expand]['key'],
-            $junctionTableFactory,
-            $toManyRelationships[$expand]['junctionTableFilterField'],
-            $relationFactory,
-            $toManyRelationships[$expand]['relationKey'],
-            $relationFilters,
+          $objects,
+          $toManyRelationships[$expand]['key'],
+          $junctionTableFactory,
+          $toManyRelationships[$expand]['junctionTableFilterField'],
+          $relationFactory,
+          $toManyRelationships[$expand]['relationKey'],
+          $relationFilters,
         );
       }
 
       return self::getManyToOneRelation(
-          $objects,
-          $toManyRelationships[$expand]['key'],
-          $relationFactory,
-          $toManyRelationships[$expand]['relationKey'],
-          $relationFilters,
+        $objects,
+        $toManyRelationships[$expand]['key'],
+        $relationFactory,
+        $toManyRelationships[$expand]['relationKey'],
+        $relationFilters,
       );
     }
 
@@ -160,8 +160,8 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
    */
   final protected function getFeatures(): array {
     return array_merge(
-        parent::getFeatures(),
-        call_user_func($this->getDBAclass() . '::getFeatures'),
+      parent::getFeatures(),
+      call_user_func($this->getDBAclass() . '::getFeatures'),
     );
   }
 
@@ -213,13 +213,13 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
    * @throws Exception
    */
   final protected static function getManyToOneRelationViaIntermediate(
-      array $objects,
-      string $objectField,
-      object $intermediateFactory,
-      object $targetFactory,
-      string $joinField,
-      string $parentKey,
-      array $relationFilters = [],
+    array $objects,
+    string $objectField,
+    object $intermediateFactory,
+    object $targetFactory,
+    string $joinField,
+    string $parentKey,
+    array $relationFilters = [],
   ): array {
     assert($intermediateFactory instanceof AbstractModelFactory);
     assert($targetFactory instanceof AbstractModelFactory);
@@ -236,12 +236,12 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     $jF = new JoinFilter($intermediateFactory, $joinField, $joinField);
     $jF2 = new JoinFilter($baseFactory, $objectField, $objectField, $intermediateFactory);
     $relationFilters[Factory::FILTER] = array_merge(
-        [$qF],
-        $relationFilters[Factory::FILTER] ?? []
+      [$qF],
+      $relationFilters[Factory::FILTER] ?? []
     );
     $relationFilters[Factory::JOIN] = array_merge(
-        [$jF, $jF2],
-        $relationFilters[Factory::JOIN] ?? []
+      [$jF, $jF2],
+      $relationFilters[Factory::JOIN] ?? []
     );
     $hO = $targetFactory->filter($relationFilters);
 
@@ -276,11 +276,11 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
    * @throws Exception
    */
   final protected static function getForeignKeyRelation(
-      array $objects,
-      string $objectField,
-      AbstractModelFactory $factory,
-      string $filterField,
-      array $relationFilters = [],
+    array $objects,
+    string $objectField,
+    AbstractModelFactory $factory,
+    string $filterField,
+    array $relationFilters = [],
   ): array {
     $retval = array();
 
@@ -292,8 +292,8 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     }
     $qF = new ContainFilter($filterField, $objectIds, $factory);
     $relationFilters[Factory::FILTER] = array_merge(
-        [$qF],
-        $relationFilters[Factory::FILTER] ?? []
+      [$qF],
+      $relationFilters[Factory::FILTER] ?? []
     );
     $hO = $factory->filter($relationFilters);
     if (isset($relationFilters[Factory::JOIN])) {
@@ -329,11 +329,11 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
    * @throws Exception
    */
   final protected static function getManyToOneRelation(
-      array $objects,
-      string $objectField,
-      object $factory,
-      string $filterField,
-      array $relationFilters = [],
+    array $objects,
+    string $objectField,
+    object $factory,
+    string $filterField,
+    array $relationFilters = [],
   ): array {
     assert($factory instanceof AbstractModelFactory);
     $retval = array();
@@ -346,8 +346,8 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     }
     $qF = new ContainFilter($filterField, $objectIds, $factory);
     $relationFilters[Factory::FILTER] = array_merge(
-        [$qF],
-        $relationFilters[Factory::FILTER] ?? []
+      [$qF],
+      $relationFilters[Factory::FILTER] ?? []
     );
     $hO = $factory->filter($relationFilters);
     if (isset($relationFilters[Factory::JOIN])) {
@@ -382,13 +382,13 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
    * @throws Exception
    */
   final protected static function getManyToManyRelationViaIntermediate(
-      array $objects,
-      string $objectField,
-      object $intermediateFactory,
-      string $filterField,
-      object $targetFactory,
-      string $joinField,
-      array $relationFilters = [],
+    array $objects,
+    string $objectField,
+    object $intermediateFactory,
+    string $filterField,
+    object $targetFactory,
+    string $joinField,
+    array $relationFilters = [],
   ): array {
     assert($intermediateFactory instanceof AbstractModelFactory);
     assert($targetFactory instanceof AbstractModelFactory);
@@ -403,12 +403,12 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     $qF = new ContainFilter($filterField, $objectIds, $intermediateFactory);
     $jF = new JoinFilter($intermediateFactory, $joinField, $joinField);
     $relationFilters[Factory::FILTER] = array_merge(
-        [$qF],
-        $relationFilters[Factory::FILTER] ?? []
+      [$qF],
+      $relationFilters[Factory::FILTER] ?? []
     );
     $relationFilters[Factory::JOIN] = array_merge(
-        [$jF],
-        $relationFilters[Factory::JOIN] ?? []
+      [$jF],
+      $relationFilters[Factory::JOIN] ?? []
     );
     $hO = $targetFactory->filter($relationFilters);
 
@@ -594,8 +594,8 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     $cursor = ["primary" => [$primaryFilter => $primaryId]];
     if ($hasSecondaryFilter) {
       assert(
-          $secondaryId !== null && $secondaryFilter !== null,
-          "Secondary id and filter should be set"
+        $secondaryId !== null && $secondaryFilter !== null,
+        "Secondary id and filter should be set"
       );
       //Add the primary key as a secondary cursor to guarantee the cursor is unique
       $cursor["secondary"] = [$secondaryFilter => $secondaryId];
@@ -851,13 +851,13 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
         $secondary_cursor_key = $secondary_cursor_key == '_id' ? array_column($aliasedfeatures, 'alias', 'dbname')[$apiClass->getPrimaryKey()] : $secondary_cursor_key;
         $secondaryOperator = $reverseArray ? "<" : ">";
         $finalFs[Factory::FILTER][] = new PaginationFilter(
-            $primary_cursor_key,
-            current($primary_cursor),
-            $operator,
-            $secondary_cursor_key,
-            current($secondary_cursor),
-            null,
-            $secondaryOperator
+          $primary_cursor_key,
+          current($primary_cursor),
+          $operator,
+          $secondary_cursor_key,
+          current($secondary_cursor),
+          null,
+          $secondaryOperator
         );
       }
       else {
@@ -1588,17 +1588,17 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       $filterFactory = self::getModelFactory($toManyRelation['junctionTableType']);
 
       $aFs[Factory::JOIN][] = new JoinFilter(
-          self::getModelFactory($toManyRelation['junctionTableType']),
-          $toManyRelation['junctionTableJoinField'],
-          $toManyRelation['relationKey'],
+        self::getModelFactory($toManyRelation['junctionTableType']),
+        $toManyRelation['junctionTableJoinField'],
+        $toManyRelation['relationKey'],
       );
     }
 
     $aFs[Factory::FILTER][] = new QueryFilter(
-        $filterField,
-        $args['id'],
-        '=',
-        $filterFactory
+      $filterField,
+      $args['id'],
+      '=',
+      $filterFactory
     );
 
     /* Check the read permission for the related resources ourselves. getManyResources()

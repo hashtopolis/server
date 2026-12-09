@@ -13,11 +13,11 @@ namespace Hashtopolis\inc\apiv2\openapi;
  */
 final readonly class RouteTarget {
   public function __construct(
-      public string $pattern,
-      public string $pathTemplate,
-      public string $httpMethod,
-      public string $className,
-      public string $methodName
+    public string $pattern,
+    public string $pathTemplate,
+    public string $httpMethod,
+    public string $className,
+    public string $methodName
   ) {
   }
 }

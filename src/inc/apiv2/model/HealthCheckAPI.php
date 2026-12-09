@@ -60,9 +60,9 @@ class HealthCheckAPI extends AbstractModelAPI {
    */
   protected function createObject(array $data): int {
     $healthCheck = HealthUtils::createHealthCheck(
-        $data[HealthCheck::HASHTYPE_ID],
-        $data[HealthCheck::CHECK_TYPE],
-        $data[HealthCheck::CRACKER_BINARY_ID]
+      $data[HealthCheck::HASHTYPE_ID],
+      $data[HealthCheck::CHECK_TYPE],
+      $data[HealthCheck::CRACKER_BINARY_ID]
     );
 
     return $healthCheck->getId();

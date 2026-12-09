@@ -37,8 +37,8 @@ final class AccessUtilsTest extends TestBase {
     $secondHashlist = $this->createHashlist($group, $hashType);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $group->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $group->getId(), $user->getId())
     );
 
     $this->assertTrue(AccessUtils::userCanAccessHashlists([$firstHashlist, $secondHashlist], $user));
@@ -51,8 +51,8 @@ final class AccessUtilsTest extends TestBase {
     $firstHashlist = $this->createHashlist($group, $hashType);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $group->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $group->getId(), $user->getId())
     );
 
     $this->assertTrue(AccessUtils::userCanAccessHashlists($firstHashlist, $user));
@@ -140,8 +140,8 @@ final class AccessUtilsTest extends TestBase {
     $deniedHashlist = $this->createHashlist($deniedGroup, $hashType);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $allowedGroup->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $allowedGroup->getId(), $user->getId())
     );
 
     $this->assertFalse(AccessUtils::userCanAccessHashlists([$allowedHashlist, $deniedHashlist], $user));
@@ -153,13 +153,13 @@ final class AccessUtilsTest extends TestBase {
     $agent = $this->createAgent('shared_access_agent');
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $group->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $group->getId(), $user->getId())
     );
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupAgentFactory(),
-        new AccessGroupAgent(null, $group->getId(), $agent->getId())
+      Factory::getAccessGroupAgentFactory(),
+      new AccessGroupAgent(null, $group->getId(), $agent->getId())
     );
 
     $this->assertTrue(AccessUtils::userCanAccessAgent($agent, $user));
@@ -172,13 +172,13 @@ final class AccessUtilsTest extends TestBase {
     $agent = $this->createAgent('isolated_access_agent');
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $userGroup->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $userGroup->getId(), $user->getId())
     );
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupAgentFactory(),
-        new AccessGroupAgent(null, $agentGroup->getId(), $agent->getId())
+      Factory::getAccessGroupAgentFactory(),
+      new AccessGroupAgent(null, $agentGroup->getId(), $agent->getId())
     );
 
     $this->assertFalse(AccessUtils::userCanAccessAgent($agent, $user));
@@ -192,8 +192,8 @@ final class AccessUtilsTest extends TestBase {
     $taskWrapper = $this->createTaskWrapper($group, $hashlist);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $group->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $group->getId(), $user->getId())
     );
 
     $this->assertTrue(AccessUtils::userCanAccessTask($taskWrapper, $user));
@@ -208,8 +208,8 @@ final class AccessUtilsTest extends TestBase {
     $taskWrapper = $this->createTaskWrapper($taskGroup, $hashlist);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $userGroup->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $userGroup->getId(), $user->getId())
     );
 
     $this->assertFalse(AccessUtils::userCanAccessTask($taskWrapper, $user));
@@ -221,8 +221,8 @@ final class AccessUtilsTest extends TestBase {
     $file = $this->createFile($group);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $group->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $group->getId(), $user->getId())
     );
 
     $this->assertTrue(AccessUtils::userCanAccessFile($file, $user));
@@ -235,8 +235,8 @@ final class AccessUtilsTest extends TestBase {
     $file = $this->createFile($fileGroup);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $userGroup->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $userGroup->getId(), $user->getId())
     );
 
     $this->assertFalse(AccessUtils::userCanAccessFile($file, $user));
@@ -248,8 +248,8 @@ final class AccessUtilsTest extends TestBase {
     $secondOnlyGroup = $this->createAccessGroup('second_only_group');
 
     $intersection = AccessUtils::intersection(
-        [$firstOnlyGroup, $sharedGroup],
-        [$sharedGroup, $secondOnlyGroup]
+      [$firstOnlyGroup, $sharedGroup],
+      [$sharedGroup, $secondOnlyGroup]
     );
 
     $this->assertSame([$sharedGroup], $intersection);
@@ -269,19 +269,19 @@ final class AccessUtilsTest extends TestBase {
     $defaultGroup = AccessUtils::getOrCreateDefaultAccessGroup();
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $firstGroup->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $firstGroup->getId(), $user->getId())
     );
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $secondGroup->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $secondGroup->getId(), $user->getId())
     );
 
     $groups = AccessUtils::getAccessGroupsOfUser($user);
 
     $this->assertEqualsCanonicalizing(
-        [$defaultGroup->getId(), $firstGroup->getId(), $secondGroup->getId()],
-        array_map(static fn (AccessGroup $group): ?int => $group->getId(), $groups)
+      [$defaultGroup->getId(), $firstGroup->getId(), $secondGroup->getId()],
+      array_map(static fn (AccessGroup $group): ?int => $group->getId(), $groups)
     );
   }
 
@@ -291,8 +291,8 @@ final class AccessUtilsTest extends TestBase {
     $groups = AccessUtils::getAccessGroupsOfUser($user);
 
     $this->assertEqualsCanonicalizing(
-        [$defaultGroup->getId()],
-        array_map(static fn (AccessGroup $group): ?int => $group->getId(), $groups)
+      [$defaultGroup->getId()],
+      array_map(static fn (AccessGroup $group): ?int => $group->getId(), $groups)
     );
   }
 
@@ -302,19 +302,19 @@ final class AccessUtilsTest extends TestBase {
     $agent = $this->createAgent('grouped_agent');
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupAgentFactory(),
-        new AccessGroupAgent(null, $firstGroup->getId(), $agent->getId())
+      Factory::getAccessGroupAgentFactory(),
+      new AccessGroupAgent(null, $firstGroup->getId(), $agent->getId())
     );
     $this->createDatabaseObject(
-        Factory::getAccessGroupAgentFactory(),
-        new AccessGroupAgent(null, $secondGroup->getId(), $agent->getId())
+      Factory::getAccessGroupAgentFactory(),
+      new AccessGroupAgent(null, $secondGroup->getId(), $agent->getId())
     );
 
     $groups = AccessUtils::getAccessGroupsOfAgent($agent);
 
     $this->assertEqualsCanonicalizing(
-        [$firstGroup->getId(), $secondGroup->getId()],
-        array_map(static fn (AccessGroup $group): ?int => $group->getId(), $groups)
+      [$firstGroup->getId(), $secondGroup->getId()],
+      array_map(static fn (AccessGroup $group): ?int => $group->getId(), $groups)
     );
   }
 
@@ -343,8 +343,8 @@ final class AccessUtilsTest extends TestBase {
     $task = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupAgentFactory(),
-        new AccessGroupAgent(null, $agentGroup->getId(), $agent->getId())
+      Factory::getAccessGroupAgentFactory(),
+      new AccessGroupAgent(null, $agentGroup->getId(), $agent->getId())
     );
 
     $this->assertFalse(AccessUtils::agentCanAccessTask($agent, $task));
@@ -361,8 +361,8 @@ final class AccessUtilsTest extends TestBase {
     $task = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupAgentFactory(),
-        new AccessGroupAgent(null, $group->getId(), $agent->getId())
+      Factory::getAccessGroupAgentFactory(),
+      new AccessGroupAgent(null, $group->getId(), $agent->getId())
     );
 
     $this->assertFalse(AccessUtils::agentCanAccessTask($agent, $task));
@@ -380,8 +380,8 @@ final class AccessUtilsTest extends TestBase {
     $task = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupAgentFactory(),
-        new AccessGroupAgent(null, $sharedTaskGroup->getId(), $agent->getId())
+      Factory::getAccessGroupAgentFactory(),
+      new AccessGroupAgent(null, $sharedTaskGroup->getId(), $agent->getId())
     );
 
     $this->assertFalse(AccessUtils::agentCanAccessTask($agent, $task));
@@ -399,8 +399,8 @@ final class AccessUtilsTest extends TestBase {
     $file = $this->createFile($group, 1);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupAgentFactory(),
-        new AccessGroupAgent(null, $group->getId(), $agent->getId())
+      Factory::getAccessGroupAgentFactory(),
+      new AccessGroupAgent(null, $group->getId(), $agent->getId())
     );
     $this->createFileTask($file, $task);
 
@@ -419,8 +419,8 @@ final class AccessUtilsTest extends TestBase {
     $file = $this->createFile($group);
 
     $this->createDatabaseObject(
-        Factory::getAccessGroupAgentFactory(),
-        new AccessGroupAgent(null, $group->getId(), $agent->getId())
+      Factory::getAccessGroupAgentFactory(),
+      new AccessGroupAgent(null, $group->getId(), $agent->getId())
     );
     $this->createFileTask($file, $task);
 

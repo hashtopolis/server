@@ -104,8 +104,8 @@ final class ScanCrackerJobTest extends TestBase {
     $type = Factory::getCrackerBinaryTypeFactory()->filter([Factory::FILTER => $qF], true);
     if ($type === null) {
       $type = $this->createDatabaseObject(
-          Factory::getCrackerBinaryTypeFactory(),
-          new CrackerBinaryType(null, CrackerUtils::HASHCAT_BINARY_TYPE, 1)
+        Factory::getCrackerBinaryTypeFactory(),
+        new CrackerBinaryType(null, CrackerUtils::HASHCAT_BINARY_TYPE, 1)
       );
     }
     return $type;
@@ -124,10 +124,10 @@ final class ScanCrackerJobTest extends TestBase {
    * @param string|null $plainOutput canned plain '--example-hashes' report of versions before 6.2.6
    */
   private function buildFakeArchive(
-      string $binaryName,
-      string $machineReadableOutput,
-      string $version = 'v9.9.9',
-      ?string $plainOutput = null
+    string $binaryName,
+    string $machineReadableOutput,
+    string $version = 'v9.9.9',
+    ?string $plainOutput = null
   ): string {
     $dir = sys_get_temp_dir() . '/hashtopolis-fake-cracker-' . uniqid();
     mkdir($dir);
@@ -273,12 +273,12 @@ final class ScanCrackerJobTest extends TestBase {
   public function testScanPopulatesAssociationsAndCreatesHashtypes(): void {
     $archive = $this->buildFakeArchive('fakecracker', self::MODES_OUTPUT_V1);
     $binary = CrackerUtils::createBinaryFromUpload(
-        '1.0.0',
-        'fakecracker',
-        $this->hashcatType()->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '1.0.0',
+      'fakecracker',
+      $this->hashcatType()->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -347,12 +347,12 @@ final class ScanCrackerJobTest extends TestBase {
   private function assertBitnessSuffixedBinaryIsScanned(string $bitness): void {
     $archive = $this->buildFakeArchive('fakecracker' . $bitness, self::MODES_OUTPUT_V1);
     $binary = CrackerUtils::createBinaryFromUpload(
-        '1.0.0',
-        'fakecracker',
-        $this->hashcatType()->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '1.0.0',
+      'fakecracker',
+      $this->hashcatType()->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -384,12 +384,12 @@ final class ScanCrackerJobTest extends TestBase {
     // the configured name 'fakecracker' matches
     $archive = $this->buildFakeArchive('somethingelse', self::MODES_OUTPUT_V1);
     $binary = CrackerUtils::createBinaryFromUpload(
-        '1.0.0',
-        'fakecracker',
-        $this->hashcatType()->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '1.0.0',
+      'fakecracker',
+      $this->hashcatType()->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -420,12 +420,12 @@ final class ScanCrackerJobTest extends TestBase {
   public function testScanOfPreMachineReadableHashcatParsesPlainOutput(): void {
     $archive = $this->buildFakeArchive('fakecracker', '', 'v6.2.5', self::PLAIN_MODES_OUTPUT);
     $binary = CrackerUtils::createBinaryFromUpload(
-        '6.2.5',
-        'fakecracker',
-        $this->hashcatType()->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '6.2.5',
+      'fakecracker',
+      $this->hashcatType()->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -484,12 +484,12 @@ final class ScanCrackerJobTest extends TestBase {
       "\n";
     $archive = $this->buildFakeArchive('fakecracker', '', 'v6.1.1', $plainOutput);
     $binary = CrackerUtils::createBinaryFromUpload(
-        '6.1.1',
-        'fakecracker',
-        $this->hashcatType()->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '6.1.1',
+      'fakecracker',
+      $this->hashcatType()->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -520,12 +520,12 @@ final class ScanCrackerJobTest extends TestBase {
   public function testScanOfTooOldHashcatFails(): void {
     $archive = $this->buildFakeArchive('fakecracker', '', 'v5.1.0');
     $binary = CrackerUtils::createBinaryFromUpload(
-        '5.1.0',
-        'fakecracker',
-        $this->hashcatType()->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '5.1.0',
+      'fakecracker',
+      $this->hashcatType()->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -554,12 +554,12 @@ final class ScanCrackerJobTest extends TestBase {
   public function testRescanAppliesOnlyTheDifference(): void {
     $archive = $this->buildFakeArchive('fakecracker', self::MODES_OUTPUT_V1);
     $binary = CrackerUtils::createBinaryFromUpload(
-        '1.0.0',
-        'fakecracker',
-        $this->hashcatType()->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '1.0.0',
+      'fakecracker',
+      $this->hashcatType()->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -591,18 +591,18 @@ final class ScanCrackerJobTest extends TestBase {
   public function testScanDoesNotAlterExistingHashtypes(): void {
     // pre-existing hashtype 99901 with values the scan would not set
     $this->createDatabaseObject(
-        Factory::getHashTypeFactory(),
-        new HashType(99901, 'Pre-existing Description', 1, 1)
+      Factory::getHashTypeFactory(),
+      new HashType(99901, 'Pre-existing Description', 1, 1)
     );
 
     $archive = $this->buildFakeArchive('fakecracker', self::MODES_OUTPUT_V1);
     $binary = CrackerUtils::createBinaryFromUpload(
-        '1.0.0',
-        'fakecracker',
-        $this->hashcatType()->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '1.0.0',
+      'fakecracker',
+      $this->hashcatType()->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -628,12 +628,12 @@ final class ScanCrackerJobTest extends TestBase {
   public function testNonHashcatBinaryIsNotScanned(): void {
     $type = $this->createCrackerBinaryType();
     $binary = CrackerUtils::createBinaryFromUpload(
-        '1.0.0',
-        'fakecracker',
-        $type->getId(),
-        'inline',
-        base64_encode(self::SEVEN_ZIP_MAGIC . 'generic'),
-        1
+      '1.0.0',
+      'fakecracker',
+      $type->getId(),
+      'inline',
+      base64_encode(self::SEVEN_ZIP_MAGIC . 'generic'),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -658,12 +658,12 @@ final class ScanCrackerJobTest extends TestBase {
     $otherType = $this->createCrackerBinaryType();
     $archive = $this->buildFakeArchive('fakecracker', self::MODES_OUTPUT_V1);
     $binary = CrackerUtils::createBinaryFromUpload(
-        '1.0.0',
-        'fakecracker',
-        $otherType->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '1.0.0',
+      'fakecracker',
+      $otherType->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->trackBinary($binary);
@@ -696,12 +696,12 @@ final class ScanCrackerJobTest extends TestBase {
   public function testScanOfDeletedBinaryFailsGracefully(): void {
     $archive = $this->buildFakeArchive('fakecracker', self::MODES_OUTPUT_V1);
     $binary = CrackerUtils::createBinaryFromUpload(
-        '1.0.0',
-        'fakecracker',
-        $this->hashcatType()->getId(),
-        'inline',
-        base64_encode(file_get_contents($archive)),
-        1
+      '1.0.0',
+      'fakecracker',
+      $this->hashcatType()->getId(),
+      'inline',
+      base64_encode(file_get_contents($archive)),
+      1
     );
     $this->assertGreaterThanOrEqual(1, sizeof($this->pendingScanJobs($binary->getId())));
 
@@ -712,9 +712,9 @@ final class ScanCrackerJobTest extends TestBase {
 
     // enqueue a scan for the now missing binary directly
     BackgroundJobUtils::enqueue(
-        DBackgroundJobType::SCAN_CRACKER,
-        [CrackerBinary::CRACKER_BINARY_ID => $binaryId],
-        null
+      DBackgroundJobType::SCAN_CRACKER,
+      [CrackerBinary::CRACKER_BINARY_ID => $binaryId],
+      null
     );
     BackgroundJobRunner::run();
 
@@ -744,16 +744,16 @@ final class ScanCrackerJobTest extends TestBase {
     // the binary is created directly like the migration finds it on an
     // existing setup: url-referenced, without any local copy
     $binary = $this->createDatabaseObject(
-        Factory::getCrackerBinaryFactory(),
-        new CrackerBinary(null, $this->hashcatType()->getId(), '1.0.0', $url, 'fakecracker', null, 1)
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->hashcatType()->getId(), '1.0.0', $url, 'fakecracker', null, 1)
     );
     $this->trackBinary($binary);
 
     // the scan is enqueued directly, exactly like the migration does
     BackgroundJobUtils::enqueue(
-        DBackgroundJobType::SCAN_CRACKER,
-        [CrackerBinary::CRACKER_BINARY_ID => $binary->getId()],
-        null
+      DBackgroundJobType::SCAN_CRACKER,
+      [CrackerBinary::CRACKER_BINARY_ID => $binary->getId()],
+      null
     );
     $this->assertFileDoesNotExist(CrackerScanUtils::getLocalArchivePath($binary));
 
@@ -784,14 +784,14 @@ final class ScanCrackerJobTest extends TestBase {
     $address = stream_socket_get_name($socket, false);
     fclose($socket);
     $binary = $this->createDatabaseObject(
-        Factory::getCrackerBinaryFactory(),
-        new CrackerBinary(null, $this->hashcatType()->getId(), '1.0.0', 'http://' . $address . '/cracker.7z', 'fakecracker', null, 1)
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->hashcatType()->getId(), '1.0.0', 'http://' . $address . '/cracker.7z', 'fakecracker', null, 1)
     );
     $this->trackBinary($binary);
     BackgroundJobUtils::enqueue(
-        DBackgroundJobType::SCAN_CRACKER,
-        [CrackerBinary::CRACKER_BINARY_ID => $binary->getId()],
-        null
+      DBackgroundJobType::SCAN_CRACKER,
+      [CrackerBinary::CRACKER_BINARY_ID => $binary->getId()],
+      null
     );
 
     BackgroundJobRunner::run();

@@ -90,18 +90,18 @@ class PreTaskAPI extends AbstractModelAPI {
   protected function createObject(array $data): int {
     /* Use quirk on 'files' since this is casted to DB representation  */
     $pretask = PretaskUtils::createPretask(
-        $data[PreTask::TASK_NAME],
-        $data[PreTask::ATTACK_CMD],
-        $data[PreTask::CHUNK_TIME],
-        $data[PreTask::STATUS_TIMER],
-        $data[PreTask::COLOR],
-        $data[PreTask::IS_CPU_TASK],
-        $data[PreTask::IS_SMALL],
-        $data[PreTask::USE_NEW_BENCH],
-        $this->db2json($this->getFeatures()['files'], $data["files"]),
-        $data[PreTask::CRACKER_BINARY_TYPE_ID],
-        $data[PreTask::MAX_AGENTS],
-        $data[PreTask::PRIORITY]
+      $data[PreTask::TASK_NAME],
+      $data[PreTask::ATTACK_CMD],
+      $data[PreTask::CHUNK_TIME],
+      $data[PreTask::STATUS_TIMER],
+      $data[PreTask::COLOR],
+      $data[PreTask::IS_CPU_TASK],
+      $data[PreTask::IS_SMALL],
+      $data[PreTask::USE_NEW_BENCH],
+      $this->db2json($this->getFeatures()['files'], $data["files"]),
+      $data[PreTask::CRACKER_BINARY_TYPE_ID],
+      $data[PreTask::MAX_AGENTS],
+      $data[PreTask::PRIORITY]
     );
     return $pretask->getId();
   }

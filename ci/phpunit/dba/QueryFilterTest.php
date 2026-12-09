@@ -21,8 +21,8 @@ final class QueryFilterTest extends TestBase {
   public function testGetQueryStringWithTable(): void {
     $filter = new QueryFilter(HashType::IS_SALTED, 5, '=');
     $this->assertEquals(
-        'HashType.isSalted=?',
-        $filter->getQueryString(Factory::getHashTypeFactory(), true)
+      'HashType.isSalted=?',
+      $filter->getQueryString(Factory::getHashTypeFactory(), true)
     );
   }
 
@@ -54,8 +54,8 @@ final class QueryFilterTest extends TestBase {
   public function testGetQueryStringOverrideFactory(): void {
     $filter = new QueryFilter(AccessGroup::GROUP_NAME, 'test', '=', Factory::getAccessGroupFactory());
     $this->assertEquals(
-        'groupName=?',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      'groupName=?',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -63,8 +63,8 @@ final class QueryFilterTest extends TestBase {
   public function testGetQueryStringOverrideFactoryWithTable(): void {
     $filter = new QueryFilter(AccessGroup::GROUP_NAME, 'test', '=', Factory::getAccessGroupFactory());
     $this->assertEquals(
-        'AccessGroup.groupName=?',
-        $filter->getQueryString(Factory::getHashTypeFactory(), true)
+      'AccessGroup.groupName=?',
+      $filter->getQueryString(Factory::getHashTypeFactory(), true)
     );
   }
 
@@ -96,8 +96,8 @@ final class QueryFilterTest extends TestBase {
   public function testGetQueryStringMappedColumn(): void {
     $filter = new QueryFilter(HealthCheckAgent::END, 1, '=');
     $this->assertEquals(
-        'htp_end=?',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory())
+      'htp_end=?',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory())
     );
   }
 
@@ -105,8 +105,8 @@ final class QueryFilterTest extends TestBase {
   public function testGetQueryStringMappedColumnWithTable(): void {
     $filter = new QueryFilter(HealthCheckAgent::END, 1, '=');
     $this->assertEquals(
-        'HealthCheckAgent.htp_end=?',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
+      'HealthCheckAgent.htp_end=?',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 
@@ -196,8 +196,8 @@ final class QueryFilterTest extends TestBase {
     $lF = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);
     $qF = new QueryFilter(HashType::IS_SALTED, 3, '>');
     $ids = Factory::getHashTypeFactory()->columnFilter(
-        [Factory::FILTER => [$lF, $qF]],
-        HashType::HASH_TYPE_ID
+      [Factory::FILTER => [$lF, $qF]],
+      HashType::HASH_TYPE_ID
     );
 
     $this->assertCount(2, $ids);

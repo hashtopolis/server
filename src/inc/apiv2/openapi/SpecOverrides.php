@@ -67,7 +67,7 @@ class SpecOverrides {
       foreach ($entry as $key => $aliases) {
         if (!in_array($key, self::KEYS, true)) {
           throw new InvalidArgumentException(
-              "Unknown spec override '$key' for '$model', expected one of: " . implode(", ", self::KEYS)
+            "Unknown spec override '$key' for '$model', expected one of: " . implode(", ", self::KEYS)
           );
         }
         if (!is_array($aliases)) {
@@ -77,7 +77,7 @@ class SpecOverrides {
           foreach ($aliases as $alias => $description) {
             if (!is_string($alias) || $alias === '' || !is_string($description) || $description === '') {
               throw new InvalidArgumentException(
-                  "Spec override '$key' of '$model' must map attribute names to non-empty descriptions"
+                "Spec override '$key' of '$model' must map attribute names to non-empty descriptions"
               );
             }
           }
@@ -160,7 +160,7 @@ class SpecOverrides {
       foreach ($aliases as $alias) {
         if (!array_key_exists($alias, $properties)) {
           throw new InvalidArgumentException(
-              "Spec override '$key' of '$model' names attribute '$alias', which the model does not have"
+            "Spec override '$key' of '$model' names attribute '$alias', which the model does not have"
           );
         }
       }

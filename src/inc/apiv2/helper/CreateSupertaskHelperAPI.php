@@ -64,10 +64,10 @@ class CreateSupertaskHelperAPI extends AbstractHelperAPI {
     $crackerBinary = self::getCrackerBinary($data["crackerVersionId"]);
 
     SupertaskUtils::runSupertask(
-        $supertaskTemplate->getId(),
-        $hashlist->getId(),
-        $crackerBinary->getId(),
-        $this->getCurrentUser()
+      $supertaskTemplate->getId(),
+      $hashlist->getId(),
+      $crackerBinary->getId(),
+      $this->getCurrentUser()
     );
 
     /* Quick to retrieve newly created TaskWrapper */

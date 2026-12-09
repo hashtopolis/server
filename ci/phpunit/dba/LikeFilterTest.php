@@ -19,8 +19,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%');
     $this->assertEquals(
-        'hashlistId LIKE BINARY ?',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'hashlistId LIKE BINARY ?',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -30,8 +30,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%');
     $this->assertEquals(
-        'Hashlist.hashlistId LIKE BINARY ?',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.hashlistId LIKE BINARY ?',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -42,8 +42,8 @@ final class LikeFilterTest extends TestBase {
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%');
     $filter->setMatch(false);
     $this->assertEquals(
-        'hashlistId NOT LIKE BINARY ?',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'hashlistId NOT LIKE BINARY ?',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -54,8 +54,8 @@ final class LikeFilterTest extends TestBase {
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%');
     $filter->setMatch(false);
     $this->assertEquals(
-        'Hashlist.hashlistId NOT LIKE BINARY ?',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.hashlistId NOT LIKE BINARY ?',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -65,8 +65,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%', Factory::getHashlistFactory());
     $this->assertEquals(
-        'hashlistId LIKE BINARY ?',
-        $filter->getQueryString(Factory::getUserFactory())
+      'hashlistId LIKE BINARY ?',
+      $filter->getQueryString(Factory::getUserFactory())
     );
   }
 
@@ -76,8 +76,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(User::USERNAME, '%admin%');
     $this->assertEquals(
-        'htp_User.username LIKE BINARY ?',
-        $filter->getQueryString(Factory::getUserFactory(), true)
+      'htp_User.username LIKE BINARY ?',
+      $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
 
@@ -87,8 +87,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(HealthCheckAgent::END, '%5%');
     $this->assertEquals(
-        'HealthCheckAgent.htp_end LIKE BINARY ?',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
+      'HealthCheckAgent.htp_end LIKE BINARY ?',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 
@@ -98,8 +98,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%');
     $this->assertEquals(
-        'hashlistId LIKE ? COLLATE "C"',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'hashlistId LIKE ? COLLATE "C"',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -109,8 +109,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%');
     $this->assertEquals(
-        'Hashlist.hashlistId LIKE ? COLLATE "C"',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.hashlistId LIKE ? COLLATE "C"',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -121,8 +121,8 @@ final class LikeFilterTest extends TestBase {
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%');
     $filter->setMatch(false);
     $this->assertEquals(
-        'hashlistId NOT LIKE ? COLLATE "C"',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'hashlistId NOT LIKE ? COLLATE "C"',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -133,8 +133,8 @@ final class LikeFilterTest extends TestBase {
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%');
     $filter->setMatch(false);
     $this->assertEquals(
-        'Hashlist.hashlistId NOT LIKE ? COLLATE "C"',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.hashlistId NOT LIKE ? COLLATE "C"',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -144,8 +144,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(Hashlist::HASHLIST_ID, '%test%', Factory::getHashlistFactory());
     $this->assertEquals(
-        'hashlistId LIKE ? COLLATE "C"',
-        $filter->getQueryString(Factory::getUserFactory())
+      'hashlistId LIKE ? COLLATE "C"',
+      $filter->getQueryString(Factory::getUserFactory())
     );
   }
 
@@ -155,8 +155,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(User::USERNAME, '%admin%');
     $this->assertEquals(
-        'htp_User.username LIKE ? COLLATE "C"',
-        $filter->getQueryString(Factory::getUserFactory(), true)
+      'htp_User.username LIKE ? COLLATE "C"',
+      $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
 
@@ -166,8 +166,8 @@ final class LikeFilterTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilter(HealthCheckAgent::END, '%5%');
     $this->assertEquals(
-        'HealthCheckAgent.htp_end LIKE ? COLLATE "C"',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
+      'HealthCheckAgent.htp_end LIKE ? COLLATE "C"',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 
@@ -215,12 +215,12 @@ final class LikeFilterTest extends TestBase {
     $hashType = $this->createHashType();
     $ag = $this->createAccessGroup('ag_' . $testId);
     $this->createDatabaseObject(
-        Factory::getHashlistFactory(),
-        new Hashlist(null, 'keep_' . $testId, DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, 0, 0, 0, $ag->getId(), '', 0, 0, 0)
+      Factory::getHashlistFactory(),
+      new Hashlist(null, 'keep_' . $testId, DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, 0, 0, 0, $ag->getId(), '', 0, 0, 0)
     );
     $this->createDatabaseObject(
-        Factory::getHashlistFactory(),
-        new Hashlist(null, 'exclude_' . $testId, DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, 0, 0, 0, $ag->getId(), '', 0, 0, 0)
+      Factory::getHashlistFactory(),
+      new Hashlist(null, 'exclude_' . $testId, DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, 0, 0, 0, $ag->getId(), '', 0, 0, 0)
     );
 
     $scope = new LikeFilter(Hashlist::HASHLIST_NAME, '%' . $testId . '%');

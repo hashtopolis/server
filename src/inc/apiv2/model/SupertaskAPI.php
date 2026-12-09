@@ -59,9 +59,9 @@ class SupertaskAPI extends AbstractModelAPI {
   protected function createObject(array $data): int {
     /* Use quirk on 'pretasks' since this is casted to DB representation  */
     $supertask = SupertaskUtils::createSupertask(
-        $data[Supertask::SUPERTASK_NAME],
-        $this->db2json($this->getFeatures()['pretasks'], $data["pretasks"]),
-        (int)$data["crackerBinaryTypeId"]
+      $data[Supertask::SUPERTASK_NAME],
+      $this->db2json($this->getFeatures()['pretasks'], $data["pretasks"]),
+      (int)$data["crackerBinaryTypeId"]
     );
     return $supertask->getId();
   }

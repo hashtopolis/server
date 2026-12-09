@@ -48,8 +48,8 @@ final class MassUpdateSetTest extends TestBase {
   public function testGetMassQuery(): void {
     $set = new MassUpdateSet('key1', 'val1');
     $this->assertEquals(
-        'WHEN columnName = ? THEN ? ',
-        $set->getMassQuery('columnName')
+      'WHEN columnName = ? THEN ? ',
+      $set->getMassQuery('columnName')
     );
   }
 
@@ -74,9 +74,9 @@ final class MassUpdateSetTest extends TestBase {
     ];
 
     $result = Factory::getHashTypeFactory()->massSingleUpdate(
-        HashType::DESCRIPTION,
-        HashType::IS_SALTED,
-        $updates
+      HashType::DESCRIPTION,
+      HashType::IS_SALTED,
+      $updates
     );
 
     $this->assertTrue($result);
@@ -118,9 +118,9 @@ final class MassUpdateSetTest extends TestBase {
     ];
 
     $result = Factory::getHashTypeFactory()->massSingleUpdate(
-        HashType::DESCRIPTION,
-        HashType::IS_SALTED,
-        $updates
+      HashType::DESCRIPTION,
+      HashType::IS_SALTED,
+      $updates
     );
 
     $this->assertTrue($result);
@@ -146,9 +146,9 @@ final class MassUpdateSetTest extends TestBase {
    */
   public function testMassSingleUpdateEmptyReturnsNull(): void {
     $result = Factory::getHashTypeFactory()->massSingleUpdate(
-        HashType::DESCRIPTION,
-        HashType::IS_SALTED,
-        []
+      HashType::DESCRIPTION,
+      HashType::IS_SALTED,
+      []
     );
     $this->assertNull($result);
   }
@@ -181,9 +181,9 @@ final class MassUpdateSetTest extends TestBase {
     ];
 
     $result = Factory::getHealthCheckAgentFactory()->massSingleUpdate(
-        HealthCheckAgent::HEALTH_CHECK_AGENT_ID,
-        HealthCheckAgent::END,
-        $updates
+      HealthCheckAgent::HEALTH_CHECK_AGENT_ID,
+      HealthCheckAgent::END,
+      $updates
     );
 
     $this->assertTrue($result);

@@ -111,14 +111,14 @@ class RefreshTokenUtils {
     $plain = bin2hex(random_bytes(self::TOKEN_BYTES));
     $now = time();
     $token = new RefreshToken(
-        null,
-        $user->getId(),
-        self::hashToken($plain),
-        $familyId ?? bin2hex(random_bytes(16)),
-        $now,
-        $now + self::lifetimeSeconds($user),
-        null,
-        0
+      null,
+      $user->getId(),
+      self::hashToken($plain),
+      $familyId ?? bin2hex(random_bytes(16)),
+      $now,
+      $now + self::lifetimeSeconds($user),
+      null,
+      0
     );
     Factory::getRefreshTokenFactory()->save($token);
 
@@ -185,12 +185,12 @@ class RefreshTokenUtils {
    */
   private static function claim(RefreshToken $token, int $now): bool {
     return Factory::getRefreshTokenFactory()->compareAndSet(
-        $token,
-        [
+      $token,
+      [
         new QueryFilter(RefreshToken::USED_AT, null, "="),
         new QueryFilter(RefreshToken::IS_REVOKED, 0, "=")
         ],
-        [new UpdateSet(RefreshToken::USED_AT, $now)]
+      [new UpdateSet(RefreshToken::USED_AT, $now)]
     );
   }
 
@@ -215,10 +215,10 @@ class RefreshTokenUtils {
        tell the legitimate holder from the attacker, so the whole session goes. */
     self::revokeFamily($current->getFamilyId());
     Util::createLogEntry(
-        DLogEntryIssuer::USER,
-        (string)$current->getUserId(),
-        DLogEntry::WARN,
-        "Refresh token replay detected, all sessions of this login have been revoked!"
+      DLogEntryIssuer::USER,
+      (string)$current->getUserId(),
+      DLogEntry::WARN,
+      "Refresh token replay detected, all sessions of this login have been revoked!"
     );
     throw new HttpUnauthorized("Refresh token has already been used");
   }

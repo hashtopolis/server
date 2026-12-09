@@ -28,8 +28,8 @@ final class OrderFilterTest extends TestBase {
   public function testQueryStringBasic(): void {
     $order = new OrderFilter(HashType::IS_SALTED, 'ASC');
     $this->assertEquals(
-        'isSalted ASC',
-        $order->getQueryString(Factory::getHashlistFactory())
+      'isSalted ASC',
+      $order->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -37,8 +37,8 @@ final class OrderFilterTest extends TestBase {
   public function testQueryStringWithTable(): void {
     $order = new OrderFilter(HashType::IS_SALTED, 'ASC');
     $this->assertEquals(
-        'Hashlist.isSalted ASC',
-        $order->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.isSalted ASC',
+      $order->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -46,8 +46,8 @@ final class OrderFilterTest extends TestBase {
   public function testQueryStringMappedTable(): void {
     $order = new OrderFilter(User::USERNAME, 'ASC');
     $this->assertEquals(
-        'htp_User.username ASC',
-        $order->getQueryString(Factory::getUserFactory(), true)
+      'htp_User.username ASC',
+      $order->getQueryString(Factory::getUserFactory(), true)
     );
   }
 
@@ -55,8 +55,8 @@ final class OrderFilterTest extends TestBase {
   public function testQueryStringDesc(): void {
     $order = new OrderFilter(HashType::HASH_TYPE_ID, 'DESC');
     $this->assertEquals(
-        'Hashlist.hashTypeId DESC',
-        $order->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.hashTypeId DESC',
+      $order->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -64,8 +64,8 @@ final class OrderFilterTest extends TestBase {
   public function testQueryStringOverrideFactory(): void {
     $order = new OrderFilter(HashType::IS_SALTED, 'ASC', Factory::getHashlistFactory());
     $this->assertEquals(
-        'Hashlist.isSalted ASC',
-        $order->getQueryString(Factory::getUserFactory(), true)
+      'Hashlist.isSalted ASC',
+      $order->getQueryString(Factory::getUserFactory(), true)
     );
   }
 
@@ -73,8 +73,8 @@ final class OrderFilterTest extends TestBase {
   public function testQueryStringMappedColumn(): void {
     $order = new OrderFilter(HealthCheckAgent::END, 'ASC');
     $this->assertEquals(
-        'HealthCheckAgent.htp_end ASC',
-        $order->getQueryString(Factory::getHealthCheckAgentFactory(), true)
+      'HealthCheckAgent.htp_end ASC',
+      $order->getQueryString(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 
@@ -82,8 +82,8 @@ final class OrderFilterTest extends TestBase {
   public function testQueryStringSortExpression(): void {
     $order = new OrderFilter(Hash::HASH, 'ASC');
     $this->assertEquals(
-        'LEFT(Hash.hash, 1024) ASC',
-        $order->getQueryString(Factory::getHashFactory(), true)
+      'LEFT(Hash.hash, 1024) ASC',
+      $order->getQueryString(Factory::getHashFactory(), true)
     );
   }
 

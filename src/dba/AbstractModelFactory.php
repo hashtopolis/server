@@ -407,8 +407,8 @@ abstract class AbstractModelFactory {
 
     // Addressing the row by its primary key is what keeps this a single-row operation
     $filters = array_merge(
-        [new QueryFilter($model->getPrimaryKey(), $model->getPrimaryKeyValue(), "=")],
-        array_values($expected)
+      [new QueryFilter($model->getPrimaryKey(), $model->getPrimaryKeyValue(), "=")],
+      array_values($expected)
     );
 
     $vals = [];

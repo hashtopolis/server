@@ -40,7 +40,7 @@ final class DHashcatStatusTest extends TestCase {
    */
   public function testAbortedStatesContents(): void {
     $this->assertSame(
-        [
+      [
         DHashcatStatus::ABORTED,
         DHashcatStatus::QUIT,
         DHashcatStatus::BYPASS,
@@ -49,7 +49,7 @@ final class DHashcatStatusTest extends TestCase {
         DHashcatStatus::ERROR,
         DHashcatStatus::ABORTED_FINISH,
         ],
-        DHashcatStatus::ABORTED_STATES
+      DHashcatStatus::ABORTED_STATES
     );
     $this->assertNotContains(DHashcatStatus::EXHAUSTED, DHashcatStatus::ABORTED_STATES);
     $this->assertNotContains(DHashcatStatus::CRACKED, DHashcatStatus::ABORTED_STATES);

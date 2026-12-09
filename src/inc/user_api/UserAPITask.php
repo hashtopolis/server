@@ -393,23 +393,23 @@ class UserAPITask extends UserAPIBasic {
       }
     }
     $task = TaskUtils::createTask(
-        $QUERY[UQueryTask::TASK_HASHLIST],
-        $QUERY[UQueryTask::TASK_NAME],
-        $QUERY[UQueryTask::TASK_ATTACKCMD],
-        $QUERY[UQueryTask::TASK_CHUNKSIZE],
-        $QUERY[UQueryTask::TASK_STATUS],
-        $QUERY[UQueryTask::TASK_BENCHTYPE],
-        $QUERY[UQueryTask::TASK_COLOR],
-        $QUERY[UQueryTask::TASK_CPU_ONLY],
-        $QUERY[UQueryTask::TASK_SMALL],
-        $QUERY[UQueryTask::TASK_PREPROCESSOR],
-        $QUERY[UQueryTask::TASK_PREPROCESSOR_COMMAND],
-        $QUERY[UQueryTask::TASK_SKIP],
-        (isset($QUERY[UQueryTask::TASK_PRIORITY])) ? intval($QUERY[UQueryTask::TASK_PRIORITY]) : 0,
-        (isset($QUERY[UQueryTask::TASK_MAX_AGENTS])) ? intval($QUERY[UQueryTask::TASK_MAX_AGENTS]) : 0,
-        $QUERY[UQueryTask::TASK_FILES],
-        $QUERY[UQueryTask::TASK_CRACKER_VERSION],
-        $this->user
+      $QUERY[UQueryTask::TASK_HASHLIST],
+      $QUERY[UQueryTask::TASK_NAME],
+      $QUERY[UQueryTask::TASK_ATTACKCMD],
+      $QUERY[UQueryTask::TASK_CHUNKSIZE],
+      $QUERY[UQueryTask::TASK_STATUS],
+      $QUERY[UQueryTask::TASK_BENCHTYPE],
+      $QUERY[UQueryTask::TASK_COLOR],
+      $QUERY[UQueryTask::TASK_CPU_ONLY],
+      $QUERY[UQueryTask::TASK_SMALL],
+      $QUERY[UQueryTask::TASK_PREPROCESSOR],
+      $QUERY[UQueryTask::TASK_PREPROCESSOR_COMMAND],
+      $QUERY[UQueryTask::TASK_SKIP],
+      (isset($QUERY[UQueryTask::TASK_PRIORITY])) ? intval($QUERY[UQueryTask::TASK_PRIORITY]) : 0,
+      (isset($QUERY[UQueryTask::TASK_MAX_AGENTS])) ? intval($QUERY[UQueryTask::TASK_MAX_AGENTS]) : 0,
+      $QUERY[UQueryTask::TASK_FILES],
+      $QUERY[UQueryTask::TASK_CRACKER_VERSION],
+      $this->user
     );
     $this->sendResponse(array(
         UResponseTask::SECTION => $QUERY[UQuery::SECTION],

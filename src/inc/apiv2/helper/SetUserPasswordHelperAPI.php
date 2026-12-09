@@ -51,9 +51,9 @@ class SetUserPasswordHelperAPI extends AbstractHelperAPI {
 
     /* Set user password if provided */
     UserUtils::setPassword(
-        $user->getId(),
-        $data["password"],
-        $this->getCurrentUser()
+      $user->getId(),
+      $data["password"],
+      $this->getCurrentUser()
     );
     return $this->getResponse();
   }

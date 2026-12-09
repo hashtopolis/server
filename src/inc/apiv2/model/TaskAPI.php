@@ -283,27 +283,27 @@ class TaskAPI extends AbstractModelAPI {
     /* Parameter is used as primary key in database */
 
     $task = TaskUtils::createTask(
-        $data["hashlistId"],
-        $data[Task::TASK_NAME],
-        $data[Task::ATTACK_CMD],
-        $data[Task::CHUNK_TIME],
-        $data[Task::STATUS_TIMER],
-        $data[Task::USE_NEW_BENCH] ? 'speed' : 'runtime',
-        $data[Task::COLOR],
-        $data[Task::IS_CPU_TASK],
-        $data[Task::IS_SMALL],
-        $data[Task::USE_PREPROCESSOR],
-        $data[Task::PREPROCESSOR_COMMAND],
-        $data[Task::SKIP_KEYSPACE],
-        $data[Task::PRIORITY],
-        $data[Task::MAX_AGENTS],
-        $this->db2json($this->getFeatures()['files'], $data["files"]),
-        $data[Task::CRACKER_BINARY_ID],
-        $this->getCurrentUser(),
-        $data[Task::NOTES],
-        $data[Task::STATIC_CHUNKS],
-        $data[Task::CHUNK_SIZE],
-        $data[Task::FORCE_PIPE]
+      $data["hashlistId"],
+      $data[Task::TASK_NAME],
+      $data[Task::ATTACK_CMD],
+      $data[Task::CHUNK_TIME],
+      $data[Task::STATUS_TIMER],
+      $data[Task::USE_NEW_BENCH] ? 'speed' : 'runtime',
+      $data[Task::COLOR],
+      $data[Task::IS_CPU_TASK],
+      $data[Task::IS_SMALL],
+      $data[Task::USE_PREPROCESSOR],
+      $data[Task::PREPROCESSOR_COMMAND],
+      $data[Task::SKIP_KEYSPACE],
+      $data[Task::PRIORITY],
+      $data[Task::MAX_AGENTS],
+      $this->db2json($this->getFeatures()['files'], $data["files"]),
+      $data[Task::CRACKER_BINARY_ID],
+      $this->getCurrentUser(),
+      $data[Task::NOTES],
+      $data[Task::STATIC_CHUNKS],
+      $data[Task::CHUNK_SIZE],
+      $data[Task::FORCE_PIPE]
     );
 
     return $task->getId();

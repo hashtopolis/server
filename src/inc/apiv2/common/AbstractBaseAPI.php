@@ -1457,10 +1457,10 @@ abstract class AbstractBaseAPI {
    * @throws HttpError
    */
   protected function makeOrderFilterTemplates(
-      Request $request,
-      array $features,
-      string $defaultSort = 'ASC',
-      bool $reverseSort = false
+    Request $request,
+    array $features,
+    string $defaultSort = 'ASC',
+    bool $reverseSort = false
   ): array {
     $orderTemplates = [];
 
@@ -1531,13 +1531,13 @@ abstract class AbstractBaseAPI {
    * @throws ContainerExceptionInterface
    */
   protected function processExpands(
-      AbstractModelAPI $apiClass,
-      array $expands,
-      AbstractModel $object,
-      array $expandResult,
-      array $includedResources,
-      ?array $sparseFieldsets = null,
-      ?array $aggregateFieldsets = null
+    AbstractModelAPI $apiClass,
+    array $expands,
+    AbstractModel $object,
+    array $expandResult,
+    array $includedResources,
+    ?array $sparseFieldsets = null,
+    ?array $aggregateFieldsets = null
   ): array {
 
     // Add missing expands to expands in case they have been added in aggregateData()

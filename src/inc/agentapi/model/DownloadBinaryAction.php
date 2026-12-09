@@ -69,8 +69,8 @@ final class DownloadBinaryAction implements AgentAction {
         }
         if (
             !in_array(
-                $crackerBinary->getAccessGroupId(),
-                Util::arrayOfIds(AccessUtils::getAccessGroupsOfAgent($agent))
+              $crackerBinary->getAccessGroupId(),
+              Util::arrayOfIds(AccessUtils::getAccessGroupsOfAgent($agent))
             )
         ) {
                 return $this->error($response, PActions::DOWNLOAD_BINARY, 'No access to this cracker binary!');

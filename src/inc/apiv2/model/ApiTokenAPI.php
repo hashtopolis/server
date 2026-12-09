@@ -93,7 +93,7 @@ class ApiTokenAPI extends AbstractModelAPI {
        the login token remembers it (getCurrentUserRightGroupId()): an API token keeps its scopes for its
        whole lifetime, so a group change since login must not be carried over. */
     $userCrudPerms = AccessUtils::getPermissionArrayConverted(
-        $this->getRightGroup($this->getCurrentUser()->getRightGroupId())->getPermissions()
+      $this->getRightGroup($this->getCurrentUser()->getRightGroupId())->getPermissions()
     );
 
     // Modern CRUD scope dict: true if the perm was requested AND the user has it.

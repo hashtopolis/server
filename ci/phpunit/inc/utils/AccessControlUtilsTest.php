@@ -25,15 +25,15 @@ final class AccessControlUtilsTest extends TestBase {
     parent::setUp();
 
     $group = $this->createDatabaseObject(
-        Factory::getRightGroupFactory(),
-        new RightGroup(null, 'phpunit-' . uniqid('', true), '[]')
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), '[]')
     );
     $this->assertTrue($group instanceof RightGroup);
     $this->group = $group;
 
     $otherGroup = $this->createDatabaseObject(
-        Factory::getRightGroupFactory(),
-        new RightGroup(null, 'phpunit-' . uniqid('', true), '[]')
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), '[]')
     );
     $this->assertTrue($otherGroup instanceof RightGroup);
     $this->otherGroup = $otherGroup;
@@ -48,18 +48,18 @@ final class AccessControlUtilsTest extends TestBase {
 
   public function testGetMembersOfGroupReturnsOnlyMembersOfGroup(): void {
     $firstMember = $this->createDatabaseObject(
-        Factory::getUserFactory(),
-        new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $this->group->getId())
+      Factory::getUserFactory(),
+      new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $this->group->getId())
     );
 
     $secondMember = $this->createDatabaseObject(
-        Factory::getUserFactory(),
-        new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $this->group->getId())
+      Factory::getUserFactory(),
+      new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $this->group->getId())
     );
 
     $otherMember = $this->createDatabaseObject(
-        Factory::getUserFactory(),
-        new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $this->otherGroup->getId())
+      Factory::getUserFactory(),
+      new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $this->otherGroup->getId())
     );
 
     $members = AccessControlUtils::getMembers($this->group->getId());
@@ -74,16 +74,16 @@ final class AccessControlUtilsTest extends TestBase {
   public function testThatAdminGroupPermissionCanNotBeAltered(): void {
     $this->expectException(HTException::class);
     AccessControlUtils::addToPermissions(
-        $this->adminUser->getRightGroupId(),
-        [DAccessControl::MANAGE_TASK_ACCESS => true]
+      $this->adminUser->getRightGroupId(),
+      [DAccessControl::MANAGE_TASK_ACCESS => true]
     );
   }
 
   public function testAddPermissionsToNonExistentGroup(): void {
     $this->expectException(HTException::class);
     AccessControlUtils::addToPermissions(
-        -3,
-        [DAccessControl::MANAGE_TASK_ACCESS => true]
+      -3,
+      [DAccessControl::MANAGE_TASK_ACCESS => true]
     );
   }
 
@@ -103,15 +103,15 @@ final class AccessControlUtilsTest extends TestBase {
   public function testAddToPermissionThrowsOnNonExistentGroup(): void {
     $this->expectException(HTException::class);
     AccessControlUtils::addToPermissions(
-        -3,
-        [DAccessControl::MANAGE_TASK_ACCESS => true],
+      -3,
+      [DAccessControl::MANAGE_TASK_ACCESS => true],
     );
   }
 
   public function testAddPermissionToGroup(): void {
      AccessControlUtils::addToPermissions(
-         $this->group->getId(),
-         [DAccessControl::MANAGE_TASK_ACCESS => true],
+       $this->group->getId(),
+       [DAccessControl::MANAGE_TASK_ACCESS => true],
      );
 
     $updatedGroup = Factory::getRightGroupFactory()->get($this->group->getId());
@@ -126,8 +126,8 @@ final class AccessControlUtilsTest extends TestBase {
   public function testAddNonExistentPermissionToGroup(): void {
     $nonexistentPermission = "nonexistent";
     AccessControlUtils::addToPermissions(
-        $this->group->getId(),
-        [$nonexistentPermission => true],
+      $this->group->getId(),
+      [$nonexistentPermission => true],
     );
 
     $updatedGroup = Factory::getRightGroupFactory()->get($this->group->getId());
@@ -140,23 +140,23 @@ final class AccessControlUtilsTest extends TestBase {
   public function testUpdateNonexistentGroupThrowsException() {
     $this->expectException(HTException::class);
     AccessControlUtils::updateGroupPermissions(
-        -3,
-        [DAccessControl::CRACKER_BINARY_ACCESS => true],
+      -3,
+      [DAccessControl::CRACKER_BINARY_ACCESS => true],
     );
   }
 
   public function testUpdateAdminPermissionsIsNotAllowed(): void {
     $this->expectException(HTException::class);
     AccessControlUtils::updateGroupPermissions(
-        $this->adminUser->getRightGroupId(),
-        [DAccessControl::CRACKER_BINARY_ACCESS => true],
+      $this->adminUser->getRightGroupId(),
+      [DAccessControl::CRACKER_BINARY_ACCESS => true],
     );
   }
 
   public function testUpdatePermission() {
     $changed = AccessControlUtils::updateGroupPermissions(
-        $this->group->getId(),
-        [DAccessControl::MANAGE_TASK_ACCESS . '-1']
+      $this->group->getId(),
+      [DAccessControl::MANAGE_TASK_ACCESS . '-1']
     );
 
     $updatedGroup = Factory::getRightGroupFactory()->get($this->group->getId());
@@ -170,8 +170,8 @@ final class AccessControlUtilsTest extends TestBase {
 
   public function testUpdatePermissionIgnoresValidPermissionWithInvalidInteger(): void {
     $changed = AccessControlUtils::updateGroupPermissions(
-        $this->group->getId(),
-        [DAccessControl::MANAGE_TASK_ACCESS . '-2']
+      $this->group->getId(),
+      [DAccessControl::MANAGE_TASK_ACCESS . '-2']
     );
 
     $updatedGroup = Factory::getRightGroupFactory()->get($this->group->getId());
@@ -183,8 +183,8 @@ final class AccessControlUtilsTest extends TestBase {
 
   public function testUpdatePermissionIgnoresInvalidPermissionWithValidInteger(): void {
     $changed = AccessControlUtils::updateGroupPermissions(
-        $this->group->getId(),
-        ['nonexistentPermission-1']
+      $this->group->getId(),
+      ['nonexistentPermission-1']
     );
 
     $updatedGroup = Factory::getRightGroupFactory()->get($this->group->getId());
@@ -196,8 +196,8 @@ final class AccessControlUtilsTest extends TestBase {
 
   public function testUpdatePermissionAppliesDependencyOverride(): void {
     $changed = AccessControlUtils::updateGroupPermissions(
-        $this->group->getId(),
-        [
+      $this->group->getId(),
+      [
         DAccessControl::MANAGE_AGENT_ACCESS . '-1',
         DAccessControl::VIEW_AGENT_ACCESS[0] . '-0'
         ]
@@ -248,8 +248,8 @@ final class AccessControlUtilsTest extends TestBase {
 
   public function testDeleteGroupThrowsWhenGroupHasUsers(): void {
     $this->createDatabaseObject(
-        Factory::getUserFactory(),
-        new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $this->group->getId())
+      Factory::getUserFactory(),
+      new User(null, 'phpunit_' . uniqid(), 'phpunit_' . uniqid() . '@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, $this->group->getId())
     );
 
     $this->expectException(HttpError::class);

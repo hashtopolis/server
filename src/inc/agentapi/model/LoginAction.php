@@ -47,9 +47,9 @@ final class LoginAction implements AgentAction {
       $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
 
       $agent = Factory::getAgentFactory()->set(
-          $agent,
-          Agent::CLIENT_SIGNATURE,
-          htmlentities($body[PQueryLogin::CLIENT_SIGNATURE], ENT_QUOTES, 'UTF-8'),
+        $agent,
+        Agent::CLIENT_SIGNATURE,
+        htmlentities($body[PQueryLogin::CLIENT_SIGNATURE], ENT_QUOTES, 'UTF-8'),
       );
       $agent = $this->updateAgent($agent, PActions::LOGIN);
 

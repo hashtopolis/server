@@ -14,8 +14,8 @@ final class UpdateSetTest extends TestBase {
   public function testGetQueryBasic(): void {
     $set = new UpdateSet(HashType::IS_SALTED, 1);
     $this->assertEquals(
-        'isSalted=?',
-        $set->getQuery(Factory::getHashlistFactory())
+      'isSalted=?',
+      $set->getQuery(Factory::getHashlistFactory())
     );
   }
 
@@ -23,8 +23,8 @@ final class UpdateSetTest extends TestBase {
   public function testGetQueryWithTable(): void {
     $set = new UpdateSet(HashType::IS_SALTED, 1);
     $this->assertEquals(
-        'Hashlist.isSalted=?',
-        $set->getQuery(Factory::getHashlistFactory(), true)
+      'Hashlist.isSalted=?',
+      $set->getQuery(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -32,8 +32,8 @@ final class UpdateSetTest extends TestBase {
   public function testGetQueryMappedColumn(): void {
     $set = new UpdateSet(HealthCheckAgent::END, 5);
     $this->assertEquals(
-        'HealthCheckAgent.htp_end=?',
-        $set->getQuery(Factory::getHealthCheckAgentFactory(), true)
+      'HealthCheckAgent.htp_end=?',
+      $set->getQuery(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 

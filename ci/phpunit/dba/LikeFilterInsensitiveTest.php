@@ -20,8 +20,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilterInsensitive(Hashlist::HASHLIST_ID, '%test%');
     $this->assertEquals(
-        'hashlistId::text LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'hashlistId::text LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -31,8 +31,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilterInsensitive(Hashlist::HASHLIST_ID, '%test%');
     $this->assertEquals(
-        'CONVERT(hashlistId, CHAR) LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      'CONVERT(hashlistId, CHAR) LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -42,8 +42,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilterInsensitive(Hashlist::HASHLIST_ID, '%test%');
     $this->assertEquals(
-        'Hashlist.hashlistId::text LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      'Hashlist.hashlistId::text LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -53,8 +53,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilterInsensitive(Hashlist::HASHLIST_ID, '%test%');
     $this->assertEquals(
-        'CONVERT(Hashlist.hashlistId, CHAR) LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      'CONVERT(Hashlist.hashlistId, CHAR) LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -64,8 +64,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilterInsensitive(Hashlist::HASHLIST_ID, '%test%', Factory::getHashlistFactory());
     $this->assertEquals(
-        'hashlistId::text LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getUserFactory())
+      'hashlistId::text LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getUserFactory())
     );
   }
 
@@ -73,8 +73,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
   public function testQueryStringMappedTable(): void {
     $filter = new LikeFilterInsensitive(User::USERNAME, '%admin%');
     $this->assertEquals(
-        'LOWER(htp_User.username) LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getUserFactory(), true)
+      'LOWER(htp_User.username) LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
 
@@ -84,8 +84,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilterInsensitive(HealthCheckAgent::END, '%5%');
     $this->assertEquals(
-        'HealthCheckAgent.htp_end::text LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
+      'HealthCheckAgent.htp_end::text LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 
@@ -95,8 +95,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilterInsensitive(HealthCheckAgent::END, '%5%');
     $this->assertEquals(
-        'CONVERT(HealthCheckAgent.htp_end, CHAR) LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
+      'CONVERT(HealthCheckAgent.htp_end, CHAR) LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 
@@ -152,12 +152,12 @@ final class LikeFilterInsensitiveTest extends TestBase {
     $ag = $this->createAccessGroup('ag_' . $testId);
 
     $this->createDatabaseObject(
-        Factory::getHashlistFactory(),
-        new Hashlist(null, 'TestCase_' . $testId, DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, 0, 0, 0, $ag->getId(), '', 0, 0, 0)
+      Factory::getHashlistFactory(),
+      new Hashlist(null, 'TestCase_' . $testId, DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, 0, 0, 0, $ag->getId(), '', 0, 0, 0)
     );
     $this->createDatabaseObject(
-        Factory::getHashlistFactory(),
-        new Hashlist(null, 'testcase_' . $testId, DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, 0, 0, 0, $ag->getId(), '', 0, 0, 0)
+      Factory::getHashlistFactory(),
+      new Hashlist(null, 'testcase_' . $testId, DHashlistFormat::PLAIN, $hashType->getId(), 1, ':', 0, 0, 0, 0, $ag->getId(), '', 0, 0, 0)
     );
 
     $filter = new LikeFilterInsensitive(Hashlist::HASHLIST_NAME, '%testcase_' . $testId . '%');
@@ -214,8 +214,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilterInsensitive(HashType::HASH_TYPE_ID, '%1%');
     $this->assertEquals(
-        'hashTypeId::text LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      'hashTypeId::text LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -230,8 +230,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
     StartupConfig::getInstance(true);
     $filter = new LikeFilterInsensitive(HashType::HASH_TYPE_ID, '%1%');
     $this->assertEquals(
-        'CONVERT(hashTypeId, CHAR) LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      'CONVERT(hashTypeId, CHAR) LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -244,8 +244,8 @@ final class LikeFilterInsensitiveTest extends TestBase {
   public function testQueryStringStringColumn(): void {
     $filter = new LikeFilterInsensitive(HashType::DESCRIPTION, '%test%');
     $this->assertEquals(
-        'LOWER(description) LIKE LOWER(?)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      'LOWER(description) LIKE LOWER(?)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 

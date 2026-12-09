@@ -26,12 +26,12 @@ class AgentBinaryAPI extends AbstractModelAPI {
    */
   protected function createObject(array $data): int {
     $agentBinary = AgentBinaryUtils::newBinary(
-        $data[AgentBinary::BINARY_TYPE],
-        $data[AgentBinary::OPERATING_SYSTEMS],
-        $data[AgentBinary::FILENAME],
-        $data[AgentBinary::VERSION],
-        $data[AgentBinary::UPDATE_TRACK],
-        $this->getCurrentUser()
+      $data[AgentBinary::BINARY_TYPE],
+      $data[AgentBinary::OPERATING_SYSTEMS],
+      $data[AgentBinary::FILENAME],
+      $data[AgentBinary::VERSION],
+      $data[AgentBinary::UPDATE_TRACK],
+      $this->getCurrentUser()
     );
     return $agentBinary->getId();
   }

@@ -1328,8 +1328,8 @@ final class AbstractModelFactoryTest extends TestBase {
 
     $jF = new JoinFilter(Factory::getAccessGroupFactory(), File::ACCESS_GROUP_ID, AccessGroup::ACCESS_GROUP_ID);
     $filenames = Factory::getFileFactory()->columnFilter(
-        [Factory::JOIN => $jF],
-        File::FILENAME
+      [Factory::JOIN => $jF],
+      File::FILENAME
     );
 
     $this->assertCount(2, $filenames);
@@ -1359,8 +1359,8 @@ final class AbstractModelFactoryTest extends TestBase {
     ];
 
     $results = Factory::getFileFactory()->multicolAggregationFilter(
-        [Factory::JOIN => $jF],
-        $aggregations
+      [Factory::JOIN => $jF],
+      $aggregations
     );
 
     $this->assertEquals(20, $results[$aggregations[0]->getName()]);
@@ -1382,10 +1382,10 @@ final class AbstractModelFactoryTest extends TestBase {
 
     $qF = new QueryFilter(AccessGroup::GROUP_NAME, $accessGroup->getGroupName(), '=', Factory::getAccessGroupFactory());
     $jF = new JoinFilter(
-        Factory::getAccessGroupFactory(),
-        AccessGroup::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        Factory::getAccessGroupFactory()
+      Factory::getAccessGroupFactory(),
+      AccessGroup::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      Factory::getAccessGroupFactory()
     );
     $joined = Factory::getFileFactory()->filter([Factory::JOIN => $jF, Factory::FILTER => $qF]);
 
@@ -1409,12 +1409,12 @@ final class AbstractModelFactoryTest extends TestBase {
 
     $qF = new QueryFilter(AccessGroup::GROUP_NAME, $accessGroup->getGroupName(), '=', Factory::getAccessGroupFactory());
     $jF = new JoinFilter(
-        Factory::getAccessGroupFactory(),
-        File::ACCESS_GROUP_ID,
-        AccessGroup::ACCESS_GROUP_ID,
-        null,
-        JoinFilter::INNER,
-        [$qF]
+      Factory::getAccessGroupFactory(),
+      File::ACCESS_GROUP_ID,
+      AccessGroup::ACCESS_GROUP_ID,
+      null,
+      JoinFilter::INNER,
+      [$qF]
     );
     $joined = Factory::getFileFactory()->filter([Factory::JOIN => $jF]);
 
@@ -1606,9 +1606,9 @@ final class AbstractModelFactoryTest extends TestBase {
     $aggregations = [new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM, Factory::getChunkFactory())];
 
     $res = Factory::getTaskFactory()->joinAggregationFilter(
-        [Factory::FILTER => $cF, Factory::ORDER => $oF, Factory::LIMIT => $lF],
-        $jF,
-        $aggregations
+      [Factory::FILTER => $cF, Factory::ORDER => $oF, Factory::LIMIT => $lF],
+      $jF,
+      $aggregations
     );
 
     $taskTable = Factory::getTaskFactory()->getModelTable();
@@ -1733,8 +1733,8 @@ final class AbstractModelFactoryTest extends TestBase {
     $chunks = [];
     foreach ($checkpoints as $cp) {
       $chunks[] = $this->createDatabaseObject(
-          Factory::getChunkFactory(),
-          new Chunk(null, $task->getId(), 0, 100, $agent->getId(), time(), 0, $cp, 0, 0, 0, 0)
+        Factory::getChunkFactory(),
+        new Chunk(null, $task->getId(), 0, 100, $agent->getId(), time(), 0, $cp, 0, 0, 0, 0)
       );
     }
     return [$task, $agent, $chunks];

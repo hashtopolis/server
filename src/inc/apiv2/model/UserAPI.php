@@ -63,16 +63,16 @@ class UserAPI extends AbstractModelAPI {
     /* Expand requested section */
     return match ($expand) {
       'accessGroups' => self::getManyToManyRelationViaIntermediate(
-          $objects,
-          User::USER_ID,
+        $objects,
+        User::USER_ID,
           Factory::getAccessGroupUserFactory(),
           AccessGroupUser::USER_ID,
           Factory::getAccessGroupFactory(),
           AccessGroup::ACCESS_GROUP_ID
       ),
       'globalPermissionGroup' => self::getForeignKeyRelation(
-          $objects,
-          User::RIGHT_GROUP_ID,
+        $objects,
+        User::RIGHT_GROUP_ID,
           Factory::getRightGroupFactory(),
           RightGroup::RIGHT_GROUP_ID
       ),
@@ -90,12 +90,12 @@ class UserAPI extends AbstractModelAPI {
    */
   protected function createObject($data): int {
     $user = UserUtils::createUser(
-        $data[User::USERNAME],
-        $data[User::EMAIL],
-        $data[User::RIGHT_GROUP_ID],
-        $this->getCurrentUser(),
-        $data[User::IS_VALID],
-        $data[User::SESSION_LIFETIME]
+      $data[User::USERNAME],
+      $data[User::EMAIL],
+      $data[User::RIGHT_GROUP_ID],
+      $this->getCurrentUser(),
+      $data[User::IS_VALID],
+      $data[User::SESSION_LIFETIME]
     );
 
     return $user->getId();

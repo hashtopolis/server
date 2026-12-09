@@ -89,9 +89,9 @@ class CrackerUtils {
         }
       }
       BackgroundJobUtils::enqueue(
-          DBackgroundJobType::SCAN_CRACKER,
-          [CrackerBinary::CRACKER_BINARY_ID => $binary->getId()],
-          $user
+        DBackgroundJobType::SCAN_CRACKER,
+        [CrackerBinary::CRACKER_BINARY_ID => $binary->getId()],
+        $user
       );
     });
   }
@@ -222,7 +222,7 @@ class CrackerUtils {
     CrackerUtils::validateDownloadUrl($url);
     // create the entry first, the id is needed for the filename of the local copy
     $binary = Factory::getCrackerBinaryFactory()->save(
-        new CrackerBinary(null, $binaryType->getId(), $version, $url, $name, null, $accessGroupId)
+      new CrackerBinary(null, $binaryType->getId(), $version, $url, $name, null, $accessGroupId)
     );
     try {
       CrackerUtils::storeLocalCopy($binary);
@@ -294,7 +294,7 @@ class CrackerUtils {
     // create the entry first with a placeholder download url, the final one
     // contains the id and can only be set once it is known
     $binary = Factory::getCrackerBinaryFactory()->save(
-        new CrackerBinary(null, $binaryType->getId(), $version, "", $name, null, $accessGroupId)
+      new CrackerBinary(null, $binaryType->getId(), $version, "", $name, null, $accessGroupId)
     );
 
     $target = CrackerUtils::getCrackersPath() . $binary->getId() . '_' . $filename;
@@ -633,8 +633,8 @@ class CrackerUtils {
     }
     if (
         $user !== null && sizeof(AccessUtils::intersection(
-            array($accessGroup),
-            AccessUtils::getAccessGroupsOfUser($user)
+          array($accessGroup),
+          AccessUtils::getAccessGroupsOfUser($user)
         )) == 0
     ) {
       throw new HttpError("Access group with no rights selected!");

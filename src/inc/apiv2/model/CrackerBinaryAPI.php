@@ -40,8 +40,8 @@ class CrackerBinaryAPI extends AbstractModelAPI {
    */
   protected function getSingleACL(AbstractModel $object): bool {
     return in_array(
-        $object->getAccessGroupId(),
-        $this->getCurrentUserAccessGroupIds()
+      $object->getAccessGroupId(),
+      $this->getCurrentUserAccessGroupIds()
     );
   }
 
@@ -52,8 +52,8 @@ class CrackerBinaryAPI extends AbstractModelAPI {
     return [
       Factory::FILTER => [
         new ContainFilter(
-            CrackerBinary::ACCESS_GROUP_ID,
-            $this->getCurrentUserAccessGroupIds()
+          CrackerBinary::ACCESS_GROUP_ID,
+          $this->getCurrentUserAccessGroupIds()
         )
       ]
     ];
@@ -127,13 +127,13 @@ class CrackerBinaryAPI extends AbstractModelAPI {
         throw new HttpError("sourceData is required when sourceType is provided!");
       }
       $binary = CrackerUtils::createBinaryFromUpload(
-          $data[CrackerBinary::VERSION],
-          $data[CrackerBinary::BINARY_NAME],
-          $data[CrackerBinary::CRACKER_BINARY_TYPE_ID],
-          $data["sourceType"],
-          $data["sourceData"],
-          $data[CrackerBinary::ACCESS_GROUP_ID],
-          $this->getCurrentUser()
+        $data[CrackerBinary::VERSION],
+        $data[CrackerBinary::BINARY_NAME],
+        $data[CrackerBinary::CRACKER_BINARY_TYPE_ID],
+        $data["sourceType"],
+        $data["sourceData"],
+        $data[CrackerBinary::ACCESS_GROUP_ID],
+        $this->getCurrentUser()
       );
       return $binary->getId();
     }
@@ -141,12 +141,12 @@ class CrackerBinaryAPI extends AbstractModelAPI {
       throw new HttpError("Please provide all information!");
     }
     $binary = CrackerUtils::createBinary(
-        $data[CrackerBinary::VERSION],
-        $data[CrackerBinary::BINARY_NAME],
-        $data[CrackerBinary::DOWNLOAD_URL],
-        $data[CrackerBinary::CRACKER_BINARY_TYPE_ID],
-        $data[CrackerBinary::ACCESS_GROUP_ID],
-        $this->getCurrentUser()
+      $data[CrackerBinary::VERSION],
+      $data[CrackerBinary::BINARY_NAME],
+      $data[CrackerBinary::DOWNLOAD_URL],
+      $data[CrackerBinary::CRACKER_BINARY_TYPE_ID],
+      $data[CrackerBinary::ACCESS_GROUP_ID],
+      $this->getCurrentUser()
     );
     return $binary->getId();
   }

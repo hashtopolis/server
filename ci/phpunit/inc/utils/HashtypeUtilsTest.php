@@ -79,8 +79,8 @@ final class HashtypeUtilsTest extends TestBase {
     $type = Factory::getCrackerBinaryTypeFactory()->filter([Factory::FILTER => $qF], true);
     if ($type === null) {
       $type = $this->createDatabaseObject(
-          Factory::getCrackerBinaryTypeFactory(),
-          new CrackerBinaryType(null, CrackerUtils::HASHCAT_BINARY_TYPE, 1)
+        Factory::getCrackerBinaryTypeFactory(),
+        new CrackerBinaryType(null, CrackerUtils::HASHCAT_BINARY_TYPE, 1)
       );
     }
     return $type;

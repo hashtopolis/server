@@ -15,8 +15,8 @@ final class QueryFilterWithNullTest extends TestBase {
   public function testGetQueryStringMatchNullTrue(): void {
     $filter = new QueryFilterWithNull(HashType::IS_SALTED, 5, '=', true);
     $this->assertEquals(
-        '(isSalted=? OR isSalted IS NULL)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      '(isSalted=? OR isSalted IS NULL)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -24,8 +24,8 @@ final class QueryFilterWithNullTest extends TestBase {
   public function testGetQueryStringMatchNullFalse(): void {
     $filter = new QueryFilterWithNull(HashType::IS_SALTED, 5, '=', false);
     $this->assertEquals(
-        '(isSalted=? OR isSalted IS NOT NULL)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      '(isSalted=? OR isSalted IS NOT NULL)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -33,8 +33,8 @@ final class QueryFilterWithNullTest extends TestBase {
   public function testGetQueryStringMatchNullTrueGreaterThan(): void {
     $filter = new QueryFilterWithNull(HashType::IS_SALTED, 5, '>', true);
     $this->assertEquals(
-        '(isSalted>? OR isSalted IS NULL)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      '(isSalted>? OR isSalted IS NULL)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -42,8 +42,8 @@ final class QueryFilterWithNullTest extends TestBase {
   public function testGetQueryStringWithTable(): void {
     $filter = new QueryFilterWithNull(HashType::IS_SALTED, 5, '=', true);
     $this->assertEquals(
-        '(HashType.isSalted=? OR HashType.isSalted IS NULL)',
-        $filter->getQueryString(Factory::getHashTypeFactory(), true)
+      '(HashType.isSalted=? OR HashType.isSalted IS NULL)',
+      $filter->getQueryString(Factory::getHashTypeFactory(), true)
     );
   }
 
@@ -51,8 +51,8 @@ final class QueryFilterWithNullTest extends TestBase {
   public function testGetQueryStringNullValueIsNull(): void {
     $filter = new QueryFilterWithNull(HashType::IS_SALTED, null, '=', true);
     $this->assertEquals(
-        'isSalted IS NULL ',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      'isSalted IS NULL ',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -60,38 +60,38 @@ final class QueryFilterWithNullTest extends TestBase {
   public function testGetQueryStringNullValueIsNotNull(): void {
     $filter = new QueryFilterWithNull(HashType::IS_SALTED, null, '<>', false);
     $this->assertEquals(
-        'isSalted IS NOT NULL ',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      'isSalted IS NOT NULL ',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
   /** Verify overrideFactory changes column resolution. */
   public function testGetQueryStringOverrideFactory(): void {
     $filter = new QueryFilterWithNull(
-        AccessGroup::GROUP_NAME,
-        'test',
-        '=',
-        true,
-        Factory::getAccessGroupFactory()
+      AccessGroup::GROUP_NAME,
+      'test',
+      '=',
+      true,
+      Factory::getAccessGroupFactory()
     );
     $this->assertEquals(
-        '(groupName=? OR groupName IS NULL)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      '(groupName=? OR groupName IS NULL)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
   /** Verify overrideFactory with table prefix uses the override's table name. */
   public function testGetQueryStringOverrideFactoryWithTable(): void {
     $filter = new QueryFilterWithNull(
-        AccessGroup::GROUP_NAME,
-        'test',
-        '=',
-        true,
-        Factory::getAccessGroupFactory()
+      AccessGroup::GROUP_NAME,
+      'test',
+      '=',
+      true,
+      Factory::getAccessGroupFactory()
     );
     $this->assertEquals(
-        '(AccessGroup.groupName=? OR AccessGroup.groupName IS NULL)',
-        $filter->getQueryString(Factory::getHashTypeFactory(), true)
+      '(AccessGroup.groupName=? OR AccessGroup.groupName IS NULL)',
+      $filter->getQueryString(Factory::getHashTypeFactory(), true)
     );
   }
 
@@ -123,8 +123,8 @@ final class QueryFilterWithNullTest extends TestBase {
   public function testGetQueryStringMappedColumnMatchNullTrue(): void {
     $filter = new QueryFilterWithNull(HealthCheckAgent::END, 1, '=', true);
     $this->assertEquals(
-        '(htp_end=? OR htp_end IS NULL)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory())
+      '(htp_end=? OR htp_end IS NULL)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory())
     );
   }
 
@@ -132,8 +132,8 @@ final class QueryFilterWithNullTest extends TestBase {
   public function testGetQueryStringMappedColumnMatchNullFalse(): void {
     $filter = new QueryFilterWithNull(HealthCheckAgent::END, 1, '=', false);
     $this->assertEquals(
-        '(htp_end=? OR htp_end IS NOT NULL)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory())
+      '(htp_end=? OR htp_end IS NOT NULL)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory())
     );
   }
 
@@ -141,8 +141,8 @@ final class QueryFilterWithNullTest extends TestBase {
   public function testGetQueryStringMappedColumnWithTable(): void {
     $filter = new QueryFilterWithNull(HealthCheckAgent::END, 1, '=', true);
     $this->assertEquals(
-        '(HealthCheckAgent.htp_end=? OR HealthCheckAgent.htp_end IS NULL)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
+      '(HealthCheckAgent.htp_end=? OR HealthCheckAgent.htp_end IS NULL)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 

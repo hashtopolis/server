@@ -16,9 +16,9 @@ use Psr\Container\ContainerInterface;
  */
 class ModelApiPathBuilder {
   public function __construct(
-      private FeatureTypeMapper $typeMapper,
-      private JsonApiFragments $jsonApiFragments,
-      private SpecOverrides $overrides = new SpecOverrides()
+    private FeatureTypeMapper $typeMapper,
+    private JsonApiFragments $jsonApiFragments,
+    private SpecOverrides $overrides = new SpecOverrides()
   ) {
   }
 
@@ -93,7 +93,7 @@ class ModelApiPathBuilder {
          */
         if ($this->overrides->has($name)) {
           throw new HttpErrorException(
-              "'$name' has both spec overrides and a getOpenAPIAttributesSchemaOverride(); state the corrections in the class override"
+            "'$name' has both spec overrides and a getOpenAPIAttributesSchemaOverride(); state the corrections in the class override"
           );
         }
         $attributesSchema = $this->addAggregateProperties($attributesOverride, $aggregateAttributeProperties);
@@ -102,8 +102,8 @@ class ModelApiPathBuilder {
         $attributesSchema = $this->overrides->apply($name, [
           "type" => "object",
           "required" => array_values(array_map(
-              fn($f) => $f['alias'],
-              array_filter($responseFeatures, fn($f) => !$f['pk'])
+            fn($f) => $f['alias'],
+            array_filter($responseFeatures, fn($f) => !$f['pk'])
           )),
           "properties" => $allResponseProperties
         ]);
@@ -168,8 +168,8 @@ class ModelApiPathBuilder {
           ? array_merge(["type" => "object"], $expandables[0])
           : [
               "oneOf" => array_map(
-                  fn($e) => array_merge(["type" => "object"], $e),
-                  $expandables
+                fn($e) => array_merge(["type" => "object"], $e),
+                $expandables
               ),
               "discriminator" => ["propertyName" => "type"]
             ];
@@ -188,34 +188,34 @@ class ModelApiPathBuilder {
        * (see AbstractBaseAPI::getOneResource and AbstractModelAPI::get).
        */
       $properties_get_single = array_merge(
-          $json_api_header,
-          $this->jsonApiFragments->makeSelfLink($uri),
-          ["data" => $resourceObject],
-          $included
+        $json_api_header,
+        $this->jsonApiFragments->makeSelfLink($uri),
+        ["data" => $resourceObject],
+        $included
       );
       $properties_get_list = array_merge(
-          $json_api_header,
-          $this->jsonApiFragments->makeLinks($uri),
-          $this->jsonApiFragments->makeListMeta(),
-          ["data" => [
+        $json_api_header,
+        $this->jsonApiFragments->makeLinks($uri),
+        $this->jsonApiFragments->makeListMeta(),
+        ["data" => [
           "type" => "array",
           "items" => $resourceObject
           ]
           ],
-          $included
+        $included
       );
 
       $createFeatures = $class->getAllPostParameters($class->getCreateValidFeatures());
       $requiredCreateAttributes = array_values(array_map(
-          fn($f) => $f['alias'],
-          array_filter($createFeatures, fn($f) => !$f['null'])
+        fn($f) => $f['alias'],
+        array_filter($createFeatures, fn($f) => !$f['null'])
       ));
       $properties_create = $this->jsonApiFragments->buildPatchPost($this->typeMapper->makeProperties($createFeatures), $typeName, null, $requiredCreateAttributes);
       /* Descriptions document the creation, the response corrections do not
          apply to a request schema */
       $properties_create["data"]["properties"]["attributes"] = $this->overrides->applyDescriptions(
-          $name,
-          $properties_create["data"]["properties"]["attributes"]
+        $name,
+        $properties_create["data"]["properties"]["attributes"]
       );
       $properties_patch = $this->jsonApiFragments->buildPatchPost($this->typeMapper->makeProperties($class->getPatchValidFeatures(), true), $typeName);
 
@@ -238,8 +238,8 @@ class ModelApiPathBuilder {
           "type" => "object",
           "required" => ["data"],
           "properties" => $this->jsonApiFragments->buildMultipleWriteEnvelope(
-              $typeName,
-              $this->typeMapper->makeProperties($class->getPatchValidFeatures(), true)
+            $typeName,
+            $this->typeMapper->makeProperties($class->getPatchValidFeatures(), true)
           ),
         ];
 
@@ -320,8 +320,8 @@ class ModelApiPathBuilder {
              identifiers of the related resources (getToOneRelationshipLink,
              getToManyRelationshipLink) */
           $paths[$path][$method]["responses"]["200"] = $this->jsonApiFragments->jsonApiResponse(
-              "successful operation",
-              "#/components/schemas/" . $name . "Relation" . ucfirst($relation) . "GetResponse"
+            "successful operation",
+            "#/components/schemas/" . $name . "Relation" . ucfirst($relation) . "GetResponse"
           );
         }
         else if (str_contains($pattern, "relation:")) {
@@ -329,14 +329,14 @@ class ModelApiPathBuilder {
              related API class itself, a single resource or a paginated list
              (getToOneRelatedResource, getToManyRelatedResource) */
           $paths[$path][$method]["responses"]["200"] = $this->jsonApiFragments->jsonApiResponse(
-              "successful operation",
-              "#/components/schemas/" . ucfirst($relationTypeName) . ($isToMany ? "ListResponse" : "Response")
+            "successful operation",
+            "#/components/schemas/" . ucfirst($relationTypeName) . ($isToMany ? "ListResponse" : "Response")
           );
         }
         else {
           $paths[$path][$method]["responses"]["200"] = $this->jsonApiFragments->jsonApiResponse(
-              "successful operation",
-              "#/components/schemas/" . $name . "Response"
+            "successful operation",
+            "#/components/schemas/" . $name . "Response"
           );
         }
 
@@ -358,17 +358,17 @@ class ModelApiPathBuilder {
 
         if ($isRelation) {
           $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody(
-              "#/components/schemas/" . $name . "Relation" . ucfirst($relation)
+            "#/components/schemas/" . $name . "Relation" . ucfirst($relation)
           );
         }
         else {
           $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody(
-              "#/components/schemas/" . $name . "Patch"
+            "#/components/schemas/" . $name . "Patch"
           );
 
           $paths[$path][$method]["responses"]["200"] = $this->jsonApiFragments->jsonApiResponse(
-              "successful operation",
-              "#/components/schemas/" . $name . "PostPatchResponse"
+            "successful operation",
+            "#/components/schemas/" . $name . "PostPatchResponse"
           );
         }
       }
@@ -379,7 +379,7 @@ class ModelApiPathBuilder {
 
         if ($isRelation) {
           $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody(
-              "#/components/schemas/" . $name . "Relation" . ucfirst($relation)
+            "#/components/schemas/" . $name . "Relation" . ucfirst($relation)
           );
         }
         /* deleteOne identifies the object by its path id and reads no body */
@@ -393,7 +393,7 @@ class ModelApiPathBuilder {
 
         /* The resource identifiers to link are sent as data */
         $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody(
-            "#/components/schemas/" . $name . "Relation" . ucfirst($relation)
+          "#/components/schemas/" . $name . "Relation" . ucfirst($relation)
         );
       }
       else {
@@ -406,12 +406,12 @@ class ModelApiPathBuilder {
         /* The /count route reports the number of matches under meta, it returns no objects */
         $paths[$path][$method]["responses"]["200"] = $isCount
           ? $this->jsonApiFragments->jsonApiResponse(
-              "successful operation",
-              "#/components/schemas/" . $name . "CountResponse"
+            "successful operation",
+            "#/components/schemas/" . $name . "CountResponse"
           )
           : $this->jsonApiFragments->jsonApiResponse(
-              "successful operation",
-              "#/components/schemas/" . $name . "ListResponse"
+            "successful operation",
+            "#/components/schemas/" . $name . "ListResponse"
           );
 
         /* Supported by client, not by browser, disabled for APIdocs */
@@ -426,20 +426,20 @@ class ModelApiPathBuilder {
       }
       else if ($method == 'post') {
         $paths[$path][$method]["responses"]["201"] = $this->jsonApiFragments->jsonApiResponse(
-            "successful operation",
-            "#/components/schemas/" . $name . "PostPatchResponse"
+          "successful operation",
+          "#/components/schemas/" . $name . "PostPatchResponse"
         );
         /* Creating an object whose unique attributes are taken is a conflict */
         $paths[$path][$method]["responses"]["409"] = $this->jsonApiFragments->problemResponse("Resource already exists");
 
         if ($isRelation) {
           $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody(
-              "#/components/schemas/" . $name . "Relation" . ucfirst($relation)
+            "#/components/schemas/" . $name . "Relation" . ucfirst($relation)
           );
         }
         else {
           $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody(
-              "#/components/schemas/" . $name . "Create"
+            "#/components/schemas/" . $name . "Create"
           );
         }
       }
@@ -454,7 +454,7 @@ class ModelApiPathBuilder {
         $paths[$path][$method]["responses"]["404"] = $this->jsonApiFragments->problemResponse("Not Found");
         $paths[$path][$method]["responses"]["409"] = $this->jsonApiFragments->problemResponse("Resource already exists");
         $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody(
-            "#/components/schemas/" . $name . "PatchMultiple"
+          "#/components/schemas/" . $name . "PatchMultiple"
         );
       }
       else if ($method == 'delete') {
@@ -467,7 +467,7 @@ class ModelApiPathBuilder {
         ];
         $paths[$path][$method]["responses"]["404"] = $this->jsonApiFragments->problemResponse("Not Found");
         $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody(
-            "#/components/schemas/" . $name . "DeleteMultiple"
+          "#/components/schemas/" . $name . "DeleteMultiple"
         );
       }
       else {
@@ -615,8 +615,8 @@ class ModelApiPathBuilder {
     }
     if (array_key_exists("oneOf", $schema)) {
       $schema["oneOf"] = array_map(
-          fn(array $branch) => $this->addAggregateProperties($branch, $aggregateProperties),
-          $schema["oneOf"]
+        fn(array $branch) => $this->addAggregateProperties($branch, $aggregateProperties),
+        $schema["oneOf"]
       );
       return $schema;
     }
@@ -821,8 +821,8 @@ class ModelApiPathBuilder {
       $features = array_filter($expandApiClass->getFeaturesWithoutFormfields(), fn($f) => !$f['private']);
       $attrProperties = $this->typeMapper->makeProperties($features, true);
       $requiredAttributes = array_values(array_map(
-          fn($f) => $f['alias'],
-          array_filter($features, fn($f) => !$f['pk'])
+        fn($f) => $f['alias'],
+        array_filter($features, fn($f) => !$f['pk'])
       ));
       /* An included resource is built by the same obj2Resource, so the
          corrections of its model apply to it as well */

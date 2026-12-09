@@ -15,8 +15,8 @@ final class StartupDataTest extends TestBase {
   private function getSetupJson(): array {
     if (self::$setupJson === null) {
       self::$setupJson = json_decode(
-          file_get_contents(__DIR__ . '/../../../src/inc/startup/setup.json'),
-          true
+        file_get_contents(__DIR__ . '/../../../src/inc/startup/setup.json'),
+        true
       );
     }
     return self::$setupJson;
@@ -199,14 +199,14 @@ final class StartupDataTest extends TestBase {
       $item = $entry['item'];
       $jsonId = $entry['configId'];
       $this->assertArrayHasKey(
-          $item,
-          $sqlMap,
-          "Item '$item' in setup.json not found in SQL migration"
+        $item,
+        $sqlMap,
+        "Item '$item' in setup.json not found in SQL migration"
       );
       $this->assertEquals(
-          $sqlMap[$item],
-          $jsonId,
-          "configId mismatch for item '$item': JSON has $jsonId, SQL has {$sqlMap[$item]}"
+        $sqlMap[$item],
+        $jsonId,
+        "configId mismatch for item '$item': JSON has $jsonId, SQL has {$sqlMap[$item]}"
       );
     }
   }
@@ -220,9 +220,9 @@ final class StartupDataTest extends TestBase {
     $usedIds = array_unique(array_map(fn($c) => $c['configSectionId'], $data['Config']));
     foreach ($usedIds as $usedId) {
       $this->assertContains(
-          $usedId,
-          $sectionIds,
-          "Config entry references configSectionId $usedId but no ConfigSection with that ID exists"
+        $usedId,
+        $sectionIds,
+        "Config entry references configSectionId $usedId but no ConfigSection with that ID exists"
       );
     }
   }
@@ -260,9 +260,9 @@ final class StartupDataTest extends TestBase {
     $ids = array_map(fn($e) => $e['hashTypeId'], $data);
     $uniqueIds = array_unique($ids);
     $this->assertCount(
-        count($ids),
-        $uniqueIds,
-        'Duplicate hashTypeId values found in hashtypes.json'
+      count($ids),
+      $uniqueIds,
+      'Duplicate hashTypeId values found in hashtypes.json'
     );
   }
 
@@ -273,8 +273,8 @@ final class StartupDataTest extends TestBase {
     $data = $this->getHashtypesJson();
     foreach ($data as $i => $entry) {
       $this->assertNotEmpty(
-          trim($entry['description']),
-          "Entry $i (hashTypeId {$entry['hashTypeId']}) has an empty description"
+        trim($entry['description']),
+        "Entry $i (hashTypeId {$entry['hashTypeId']}) has an empty description"
       );
     }
   }

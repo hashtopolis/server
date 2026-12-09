@@ -15,8 +15,8 @@ final class PaginationFilterTest extends TestBase {
   public function testQueryStringBasic(): void {
     $filter = new PaginationFilter(HashType::IS_SALTED, 5, '>', HashType::HASH_TYPE_ID, 0);
     $this->assertEquals(
-        '((isSalted>?) OR (isSalted=? AND hashTypeId>?))',
-        $filter->getQueryString(Factory::getHashlistFactory())
+      '((isSalted>?) OR (isSalted=? AND hashTypeId>?))',
+      $filter->getQueryString(Factory::getHashlistFactory())
     );
   }
 
@@ -24,8 +24,8 @@ final class PaginationFilterTest extends TestBase {
   public function testQueryStringWithTable(): void {
     $filter = new PaginationFilter(HashType::IS_SALTED, 5, '>', HashType::HASH_TYPE_ID, 0);
     $this->assertEquals(
-        '((Hashlist.isSalted>?) OR (Hashlist.isSalted=? AND Hashlist.hashTypeId>?))',
-        $filter->getQueryString(Factory::getHashlistFactory(), true)
+      '((Hashlist.isSalted>?) OR (Hashlist.isSalted=? AND Hashlist.hashTypeId>?))',
+      $filter->getQueryString(Factory::getHashlistFactory(), true)
     );
   }
 
@@ -33,8 +33,8 @@ final class PaginationFilterTest extends TestBase {
   public function testQueryStringSortExpression(): void {
     $filter = new PaginationFilter(Hash::HASH, 'abc', '>', Hash::HASH_ID, 0);
     $this->assertEquals(
-        '((LEFT(Hash.hash, 1024)>LEFT(?, 1024)) OR (LEFT(Hash.hash, 1024)=LEFT(?, 1024) AND Hash.hashId>?))',
-        $filter->getQueryString(Factory::getHashFactory(), true)
+      '((LEFT(Hash.hash, 1024)>LEFT(?, 1024)) OR (LEFT(Hash.hash, 1024)=LEFT(?, 1024) AND Hash.hashId>?))',
+      $filter->getQueryString(Factory::getHashFactory(), true)
     );
   }
 
@@ -42,8 +42,8 @@ final class PaginationFilterTest extends TestBase {
   public function testQueryStringMixedOperators(): void {
     $filter = new PaginationFilter(HashType::IS_SALTED, 5, '<', HashType::HASH_TYPE_ID, 10, null, '>');
     $this->assertEquals(
-        '((isSalted<?) OR (isSalted=? AND hashTypeId>?))',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      '((isSalted<?) OR (isSalted=? AND hashTypeId>?))',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -51,8 +51,8 @@ final class PaginationFilterTest extends TestBase {
   public function testQueryStringMappedTable(): void {
     $filter = new PaginationFilter(User::USER_ID, 1, '>', User::USERNAME, '');
     $this->assertEquals(
-        '((htp_User.userId>?) OR (htp_User.userId=? AND htp_User.username>?))',
-        $filter->getQueryString(Factory::getUserFactory(), true)
+      '((htp_User.userId>?) OR (htp_User.userId=? AND htp_User.username>?))',
+      $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
 
@@ -60,8 +60,8 @@ final class PaginationFilterTest extends TestBase {
   public function testQueryStringOverrideFactory(): void {
     $filter = new PaginationFilter(HashType::IS_SALTED, 5, '>', HashType::HASH_TYPE_ID, 0, Factory::getHashlistFactory());
     $this->assertEquals(
-        '((Hashlist.isSalted>?) OR (Hashlist.isSalted=? AND Hashlist.hashTypeId>?))',
-        $filter->getQueryString(Factory::getUserFactory(), true)
+      '((Hashlist.isSalted>?) OR (Hashlist.isSalted=? AND Hashlist.hashTypeId>?))',
+      $filter->getQueryString(Factory::getUserFactory(), true)
     );
   }
 
@@ -138,27 +138,27 @@ final class PaginationFilterTest extends TestBase {
   public function testFilterPaginationDescPrimaryAscTieBreaker(): void {
     $testId = uniqid();
     $firstDuplicate = $this->createDatabaseObject(
-        Factory::getHashTypeFactory(),
-        new HashType(null, 'ht_dup1_' . $testId, 5, 0)
+      Factory::getHashTypeFactory(),
+      new HashType(null, 'ht_dup1_' . $testId, 5, 0)
     );
     $secondDuplicate = $this->createDatabaseObject(
-        Factory::getHashTypeFactory(),
-        new HashType(null, 'ht_dup2_' . $testId, 5, 0)
+      Factory::getHashTypeFactory(),
+      new HashType(null, 'ht_dup2_' . $testId, 5, 0)
     );
     $lowerPrimary = $this->createDatabaseObject(
-        Factory::getHashTypeFactory(),
-        new HashType(null, 'ht_low_' . $testId, 1, 0)
+      Factory::getHashTypeFactory(),
+      new HashType(null, 'ht_low_' . $testId, 1, 0)
     );
 
     $scope = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);
     $pf = new PaginationFilter(
-        HashType::IS_SALTED,
-        5,
-        '<',
-        HashType::HASH_TYPE_ID,
-        $firstDuplicate->getId(),
-        null,
-        '>'
+      HashType::IS_SALTED,
+      5,
+      '<',
+      HashType::HASH_TYPE_ID,
+      $firstDuplicate->getId(),
+      null,
+      '>'
     );
     $results = Factory::getHashTypeFactory()->filter([
       Factory::FILTER => [$scope, $pf],
@@ -184,12 +184,12 @@ final class PaginationFilterTest extends TestBase {
   public function testFilterPaginationTieBreakerRespectsOtherFilters(): void {
     $testId = uniqid();
     $inScope = $this->createDatabaseObject(
-        Factory::getHashTypeFactory(),
-        new HashType(null, 'ht_in_' . $testId, 5, 0)
+      Factory::getHashTypeFactory(),
+      new HashType(null, 'ht_in_' . $testId, 5, 0)
     );
     $outOfScope = $this->createDatabaseObject(
-        Factory::getHashTypeFactory(),
-        new HashType(null, 'ht_out_' . $testId, 5, 0)
+      Factory::getHashTypeFactory(),
+      new HashType(null, 'ht_out_' . $testId, 5, 0)
     );
 
     $scope = new LikeFilter(HashType::DESCRIPTION, 'ht_in_' . $testId);

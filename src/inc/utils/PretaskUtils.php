@@ -47,19 +47,19 @@ class PretaskUtils {
    */
   public static function getFromTask(Task $copy): Pretask {
     return new Pretask(
-        null,
-        $copy->getTaskName(),
-        $copy->getAttackCmd(),
-        $copy->getChunkTime(),
-        $copy->getStatusTimer(),
-        $copy->getColor(),
-        $copy->getIsSmall(),
-        $copy->getIsCpuTask(),
-        $copy->getUseNewBench(),
-        0,
-        $copy->getMaxAgents(),
-        0,
-        $copy->getCrackerBinaryTypeId()
+      null,
+      $copy->getTaskName(),
+      $copy->getAttackCmd(),
+      $copy->getChunkTime(),
+      $copy->getStatusTimer(),
+      $copy->getColor(),
+      $copy->getIsSmall(),
+      $copy->getIsCpuTask(),
+      $copy->getUseNewBench(),
+      0,
+      $copy->getMaxAgents(),
+      0,
+      $copy->getCrackerBinaryTypeId()
     );
   }
 
@@ -69,19 +69,19 @@ class PretaskUtils {
    */
   public static function getDefault(): Pretask {
     return new Pretask(
-        null,
-        '',
-        SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . " ",
-        SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
-        SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
-        '',
-        0,
-        0,
-        SConfig::getInstance()->getVal(DConfig::DEFAULT_BENCH),
-        0,
-        0,
-        0,
-        0
+      null,
+      '',
+      SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . " ",
+      SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
+      SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
+      '',
+      0,
+      0,
+      SConfig::getInstance()->getVal(DConfig::DEFAULT_BENCH),
+      0,
+      0,
+      0,
+      0
     );
   }
 
@@ -271,30 +271,30 @@ class PretaskUtils {
     $taskWrapper = Factory::getTaskWrapperFactory()->save($taskWrapper);
 
     $task = new Task(
-        null,
-        $name,
-        $pretask->getAttackCmd(),
-        $pretask->getChunkTime(),
-        $pretask->getStatusTimer(),
-        0,
-        0,
-        $pretask->getPriority(),
-        $pretask->getMaxAgents(),
-        $pretask->getColor(),
-        $pretask->getIsSmall(),
-        $pretask->getIsCpuTask(),
-        $pretask->getUseNewBench(),
-        0,
-        $cracker->getId(),
-        $cracker->getCrackerBinaryTypeId(),
-        $taskWrapper->getId(),
-        0,
-        '',
-        0,
-        0,
-        0,
-        0,
-        ''
+      null,
+      $name,
+      $pretask->getAttackCmd(),
+      $pretask->getChunkTime(),
+      $pretask->getStatusTimer(),
+      0,
+      0,
+      $pretask->getPriority(),
+      $pretask->getMaxAgents(),
+      $pretask->getColor(),
+      $pretask->getIsSmall(),
+      $pretask->getIsCpuTask(),
+      $pretask->getUseNewBench(),
+      0,
+      $cracker->getId(),
+      $cracker->getCrackerBinaryTypeId(),
+      $taskWrapper->getId(),
+      0,
+      '',
+      0,
+      0,
+      0,
+      0,
+      ''
     );
     $task = Factory::getTaskFactory()->save($task);
     TaskUtils::copyPretaskFiles($pretask, $task);
@@ -359,19 +359,19 @@ class PretaskUtils {
       $statusTimer = SConfig::getInstance()->getVal(DConfig::STATUS_TIMER);
     }
     $pretask = new Pretask(
-        null,
-        htmlentities($name, ENT_QUOTES, "UTF-8"),
-        $cmdLine,
-        $chunkTime,
-        $statusTimer,
-        $color,
-        $isSmall,
-        $cpuOnly,
-        $benchmarkType,
-        $priority,
-        $maxAgents,
-        0,
-        $crackerBinaryType->getId()
+      null,
+      htmlentities($name, ENT_QUOTES, "UTF-8"),
+      $cmdLine,
+      $chunkTime,
+      $statusTimer,
+      $color,
+      $isSmall,
+      $cpuOnly,
+      $benchmarkType,
+      $priority,
+      $maxAgents,
+      0,
+      $crackerBinaryType->getId()
     );
     $pretask = Factory::getPretaskFactory()->save($pretask);
 

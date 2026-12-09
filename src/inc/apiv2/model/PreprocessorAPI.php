@@ -28,12 +28,12 @@ class PreprocessorAPI extends AbstractModelAPI {
    */
   protected function createObject(array $data): int {
     $preprocessor = PreprocessorUtils::addPreprocessor(
-        $data[Preprocessor::NAME],
-        $data[Preprocessor::BINARY_NAME],
-        $data[Preprocessor::URL],
-        $data[Preprocessor::KEYSPACE_COMMAND],
-        $data[Preprocessor::SKIP_COMMAND],
-        $data[Preprocessor::LIMIT_COMMAND]
+      $data[Preprocessor::NAME],
+      $data[Preprocessor::BINARY_NAME],
+      $data[Preprocessor::URL],
+      $data[Preprocessor::KEYSPACE_COMMAND],
+      $data[Preprocessor::SKIP_COMMAND],
+      $data[Preprocessor::LIMIT_COMMAND]
     );
     return $preprocessor->getId();
   }

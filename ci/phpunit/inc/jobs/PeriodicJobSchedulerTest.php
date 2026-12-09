@@ -170,8 +170,8 @@ final class PeriodicJobSchedulerTest extends TestBase {
     $anchor = time() - self::INTERVAL - 1;
     $this->setAnchor($anchor);
     $this->createDatabaseObject(
-        Factory::getBackgroundJobFactory(),
-        new BackgroundJob(null, DBackgroundJobType::CLEANING, "[]", DBackgroundJobStatus::RUNNING, null, time(), time(), null, null, null)
+      Factory::getBackgroundJobFactory(),
+      new BackgroundJob(null, DBackgroundJobType::CLEANING, "[]", DBackgroundJobStatus::RUNNING, null, time(), time(), null, null, null)
     );
 
     $this->assertCount(0, $this->scheduleAndCollectCreated());

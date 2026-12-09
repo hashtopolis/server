@@ -179,8 +179,8 @@ final class BackgroundJobUtilsTest extends TestBase {
    */
   public function testRunnerMarksStaleRunningJobAsFailed(): void {
     $job = $this->createDatabaseObject(
-        Factory::getBackgroundJobFactory(),
-        new BackgroundJob(null, DBackgroundJobType::RECOUNT_FILE, '{"fileId": 1}', DBackgroundJobStatus::RUNNING, null, time(), time() - 8000, null, null, null)
+      Factory::getBackgroundJobFactory(),
+      new BackgroundJob(null, DBackgroundJobType::RECOUNT_FILE, '{"fileId": 1}', DBackgroundJobStatus::RUNNING, null, time(), time() - 8000, null, null, null)
     );
     BackgroundJobRunner::run();
 
@@ -196,8 +196,8 @@ final class BackgroundJobUtilsTest extends TestBase {
   public function testRunnerFailsJobWithPayloadViolatingDefinition(): void {
     // bypassing enqueue() on purpose to simulate a legacy or manually written job row
     $job = $this->createDatabaseObject(
-        Factory::getBackgroundJobFactory(),
-        new BackgroundJob(null, DBackgroundJobType::RECOUNT_FILE, '{"fileId": "abc"}', DBackgroundJobStatus::PENDING, null, time(), null, null, null, null)
+      Factory::getBackgroundJobFactory(),
+      new BackgroundJob(null, DBackgroundJobType::RECOUNT_FILE, '{"fileId": "abc"}', DBackgroundJobStatus::PENDING, null, time(), null, null, null, null)
     );
     BackgroundJobRunner::run();
 

@@ -179,14 +179,14 @@ class HealthUtils {
 
     // create check
     $healthCheck = new HealthCheck(
-        null,
-        time(),
-        DHealthCheckStatus::PENDING,
-        $type,
-        $hashtypeId,
-        $crackerBinaryId,
-        $expected,
-        $cmd
+      null,
+      time(),
+      DHealthCheckStatus::PENDING,
+      $type,
+      $hashtypeId,
+      $crackerBinaryId,
+      $expected,
+      $cmd
     );
     $healthCheck = Factory::getHealthCheckFactory()->save($healthCheck);
 

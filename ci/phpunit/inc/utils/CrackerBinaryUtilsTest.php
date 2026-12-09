@@ -24,8 +24,8 @@ final class CrackerBinaryUtilsTest extends TestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->type = $this->createDatabaseObject(
-        Factory::getCrackerBinaryTypeFactory(),
-        new CrackerBinaryType(null, 'test-crackerbinaryutils-type', 1)
+      Factory::getCrackerBinaryTypeFactory(),
+      new CrackerBinaryType(null, 'test-crackerbinaryutils-type', 1)
     );
   }
 
@@ -33,8 +33,8 @@ final class CrackerBinaryUtilsTest extends TestBase {
   // and registers it for automatic cleanup via TestBase.
   private function addBinary(string $version): AbstractModel {
     return $this->createDatabaseObject(
-        Factory::getCrackerBinaryFactory(),
-        new CrackerBinary(null, $this->type->getId(), $version, 'http://example.com', 'testcracker', null, 1)
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), $version, 'http://example.com', 'testcracker', null, 1)
     );
   }
 
@@ -83,12 +83,12 @@ final class CrackerBinaryUtilsTest extends TestBase {
     // 2.0.0 is in the default group, 1.0.0 in the group of the user
     $highVersion = $this->addBinary('2.0.0');
     $lowVersion = $this->createDatabaseObject(
-        Factory::getCrackerBinaryFactory(),
-        new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com', 'testcracker', null, $group->getId())
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com', 'testcracker', null, $group->getId())
     );
     $this->createDatabaseObject(
-        Factory::getAccessGroupUserFactory(),
-        new AccessGroupUser(null, $group->getId(), $user->getId())
+      Factory::getAccessGroupUserFactory(),
+      new AccessGroupUser(null, $group->getId(), $user->getId())
     );
     // createUser made the user a member of the default group too, remove it so
     // only the binary in the test group is accessible

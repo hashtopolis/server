@@ -67,12 +67,12 @@ class NotificationSettingAPI extends AbstractModelAPI {
     }
 
     $notification = NotificationUtils::createNotificationSetting(
-        $data[NotificationSetting::ACTION],
-        $data[NotificationSetting::NOTIFICATION],
-        $data[NotificationSetting::RECEIVER],
-        $dummyPost,
-        $this->getCurrentUser(),
-        fn(string|array $perm): bool => $this->hasLegacyPermission($perm),
+      $data[NotificationSetting::ACTION],
+      $data[NotificationSetting::NOTIFICATION],
+      $data[NotificationSetting::RECEIVER],
+      $dummyPost,
+      $this->getCurrentUser(),
+      fn(string|array $perm): bool => $this->hasLegacyPermission($perm),
     );
     return $notification->getId();
   }

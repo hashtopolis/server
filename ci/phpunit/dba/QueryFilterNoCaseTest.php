@@ -15,8 +15,8 @@ final class QueryFilterNoCaseTest extends TestBase {
   public function testGetQueryStringBasic(): void {
     $filter = new QueryFilterNoCase(HashType::DESCRIPTION, 'test', '=');
     $this->assertEquals(
-        '(LOWER(description) =? OR description=?)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      '(LOWER(description) =? OR description=?)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -24,8 +24,8 @@ final class QueryFilterNoCaseTest extends TestBase {
   public function testGetQueryStringWithTable(): void {
     $filter = new QueryFilterNoCase(HashType::DESCRIPTION, 'test', '=');
     $this->assertEquals(
-        '(LOWER(HashType.description) =? OR HashType.description=?)',
-        $filter->getQueryString(Factory::getHashTypeFactory(), true)
+      '(LOWER(HashType.description) =? OR HashType.description=?)',
+      $filter->getQueryString(Factory::getHashTypeFactory(), true)
     );
   }
 
@@ -33,8 +33,8 @@ final class QueryFilterNoCaseTest extends TestBase {
   public function testGetQueryStringNullIsNull(): void {
     $filter = new QueryFilterNoCase(HashType::DESCRIPTION, null, '=');
     $this->assertEquals(
-        'description IS NULL ',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      'description IS NULL ',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -42,8 +42,8 @@ final class QueryFilterNoCaseTest extends TestBase {
   public function testGetQueryStringNullIsNotNull(): void {
     $filter = new QueryFilterNoCase(HashType::DESCRIPTION, null, '<>');
     $this->assertEquals(
-        'description IS NOT NULL ',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      'description IS NOT NULL ',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -51,8 +51,8 @@ final class QueryFilterNoCaseTest extends TestBase {
   public function testGetQueryStringGreaterThan(): void {
     $filter = new QueryFilterNoCase(HashType::DESCRIPTION, 'test', '>');
     $this->assertEquals(
-        '(LOWER(description) >? OR description>?)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      '(LOWER(description) >? OR description>?)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -60,8 +60,8 @@ final class QueryFilterNoCaseTest extends TestBase {
   public function testGetQueryStringOverrideFactory(): void {
     $filter = new QueryFilterNoCase(AccessGroup::GROUP_NAME, 'test', '=', Factory::getAccessGroupFactory());
     $this->assertEquals(
-        '(LOWER(groupName) =? OR groupName=?)',
-        $filter->getQueryString(Factory::getHashTypeFactory())
+      '(LOWER(groupName) =? OR groupName=?)',
+      $filter->getQueryString(Factory::getHashTypeFactory())
     );
   }
 
@@ -69,8 +69,8 @@ final class QueryFilterNoCaseTest extends TestBase {
   public function testGetQueryStringOverrideFactoryWithTable(): void {
     $filter = new QueryFilterNoCase(AccessGroup::GROUP_NAME, 'test', '=', Factory::getAccessGroupFactory());
     $this->assertEquals(
-        '(LOWER(AccessGroup.groupName) =? OR AccessGroup.groupName=?)',
-        $filter->getQueryString(Factory::getHashTypeFactory(), true)
+      '(LOWER(AccessGroup.groupName) =? OR AccessGroup.groupName=?)',
+      $filter->getQueryString(Factory::getHashTypeFactory(), true)
     );
   }
 
@@ -102,8 +102,8 @@ final class QueryFilterNoCaseTest extends TestBase {
   public function testGetQueryStringMappedColumn(): void {
     $filter = new QueryFilterNoCase(HealthCheckAgent::END, 'test', '=');
     $this->assertEquals(
-        '(LOWER(htp_end) =? OR htp_end=?)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory())
+      '(LOWER(htp_end) =? OR htp_end=?)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory())
     );
   }
 
@@ -111,8 +111,8 @@ final class QueryFilterNoCaseTest extends TestBase {
   public function testGetQueryStringMappedColumnWithTable(): void {
     $filter = new QueryFilterNoCase(HealthCheckAgent::END, 'test', '=');
     $this->assertEquals(
-        '(LOWER(HealthCheckAgent.htp_end) =? OR HealthCheckAgent.htp_end=?)',
-        $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
+      '(LOWER(HealthCheckAgent.htp_end) =? OR HealthCheckAgent.htp_end=?)',
+      $filter->getQueryString(Factory::getHealthCheckAgentFactory(), true)
     );
   }
 

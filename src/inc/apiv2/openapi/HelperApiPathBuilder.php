@@ -12,8 +12,8 @@ use ReflectionMethod;
  */
 class HelperApiPathBuilder {
   public function __construct(
-      private FeatureTypeMapper $typeMapper,
-      private JsonApiFragments $jsonApiFragments
+    private FeatureTypeMapper $typeMapper,
+    private JsonApiFragments $jsonApiFragments
   ) {
   }
 
@@ -81,7 +81,7 @@ class HelperApiPathBuilder {
     }
     else if (is_array($request_response)) {
       $components[$name . "Response"] = $this->jsonApiFragments->buildMetaResponse(
-          $this->typeMapper->mapToProperties($request_response)
+        $this->typeMapper->mapToProperties($request_response)
       );
       $ref = "#/components/schemas/" . $name . "Response";
     }
@@ -97,8 +97,8 @@ class HelperApiPathBuilder {
       $model = $isList ? substr($request_response, 0, -2) : $request_response;
       if ($method == "get") {
         $components[$name . "Response"] = $this->jsonApiFragments->buildHelperResourceResponse(
-            "#/components/schemas/" . $model . "ResourceObject",
-            $isList
+          "#/components/schemas/" . $model . "ResourceObject",
+          $isList
         );
         $ref = "#/components/schemas/" . $name . "Response";
       }
@@ -128,8 +128,8 @@ class HelperApiPathBuilder {
     ], '', $doc);
     //annotation lines (@param, @return, @throws, ...) document the PHP signature, not the endpoint
     $prose = array_filter(
-        array_map('rtrim', explode("\n", $cleanedDoc)),
-        fn($line) => !str_starts_with(ltrim($line), '@')
+      array_map('rtrim', explode("\n", $cleanedDoc)),
+      fn($line) => !str_starts_with(ltrim($line), '@')
     );
     //markdown friendly line end
     return str_replace("\n", "<br />", trim(implode("\n", $prose)));

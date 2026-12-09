@@ -110,10 +110,10 @@ class UserAPIUser extends UserAPIBasic {
       }
     }
     UserUtils::createUser(
-        $QUERY[UQueryUser::USER_USERNAME],
-        $QUERY[UQueryUser::USER_EMAIL],
-        $QUERY[UQueryUser::RIGHT_GROUP_ID],
-        $this->user
+      $QUERY[UQueryUser::USER_USERNAME],
+      $QUERY[UQueryUser::USER_EMAIL],
+      $QUERY[UQueryUser::RIGHT_GROUP_ID],
+      $this->user
     );
     $this->sendSuccessResponse($QUERY);
   }

@@ -90,16 +90,16 @@ class UserAPISupertask extends UserAPIBasic {
       }
     }
     SupertaskUtils::bulkSupertask(
-        $QUERY[UQueryTask::SUPERTASK_NAME],
-        $QUERY[UQueryTask::TASK_ATTACKCMD],
-        $QUERY[UQueryTask::TASK_CPU_ONLY],
-        0,
-        $QUERY[UQueryTask::TASK_SMALL],
-        $QUERY[UQueryTask::TASK_CRACKER_TYPE],
-        $QUERY[UQueryTask::TASK_BENCHTYPE],
-        $QUERY[UQueryTask::TASK_BASEFILES],
-        $QUERY[UQueryTask::TASK_ITERFILES],
-        $this->user
+      $QUERY[UQueryTask::SUPERTASK_NAME],
+      $QUERY[UQueryTask::TASK_ATTACKCMD],
+      $QUERY[UQueryTask::TASK_CPU_ONLY],
+      0,
+      $QUERY[UQueryTask::TASK_SMALL],
+      $QUERY[UQueryTask::TASK_CRACKER_TYPE],
+      $QUERY[UQueryTask::TASK_BENCHTYPE],
+      $QUERY[UQueryTask::TASK_BASEFILES],
+      $QUERY[UQueryTask::TASK_ITERFILES],
+      $this->user
     );
     $this->sendSuccessResponse($QUERY);
   }
@@ -124,14 +124,14 @@ class UserAPISupertask extends UserAPIBasic {
       }
     }
     SupertaskUtils::importSupertask(
-        $QUERY[UQueryTask::SUPERTASK_NAME],
-        $QUERY[UQueryTask::TASK_CPU_ONLY],
-        0,
-        $QUERY[UQueryTask::TASK_SMALL],
-        $QUERY[UQueryTask::TASK_OPTIMIZED],
-        $QUERY[UQueryTask::TASK_CRACKER_TYPE],
-        $QUERY[UQueryTask::MASKS],
-        $QUERY[UQueryTask::TASK_BENCHTYPE]
+      $QUERY[UQueryTask::SUPERTASK_NAME],
+      $QUERY[UQueryTask::TASK_CPU_ONLY],
+      0,
+      $QUERY[UQueryTask::TASK_SMALL],
+      $QUERY[UQueryTask::TASK_OPTIMIZED],
+      $QUERY[UQueryTask::TASK_CRACKER_TYPE],
+      $QUERY[UQueryTask::MASKS],
+      $QUERY[UQueryTask::TASK_BENCHTYPE]
     );
     $this->sendSuccessResponse($QUERY);
   }

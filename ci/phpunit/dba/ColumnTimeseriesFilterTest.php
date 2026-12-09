@@ -43,8 +43,8 @@ final class ColumnTimeseriesFilterTest extends TestBase {
    */
   private function createHash(Hashlist $hashlist, int $isCracked, int $timeCracked): Hash {
     $hash = $this->createDatabaseObject(
-        Factory::getHashFactory(),
-        new Hash(null, $hashlist->getId(), 'hash_' . uniqid(), '', '', $timeCracked, null, $isCracked, 0)
+      Factory::getHashFactory(),
+      new Hash(null, $hashlist->getId(), 'hash_' . uniqid(), '', '', $timeCracked, null, $isCracked, 0)
     );
     $this->assertInstanceOf(Hash::class, $hash);
     return $hash;
@@ -57,8 +57,8 @@ final class ColumnTimeseriesFilterTest extends TestBase {
    */
   private function createHashBinary(Hashlist $hashlist, int $isCracked, int $timeCracked): HashBinary {
     $hb = $this->createDatabaseObject(
-        Factory::getHashBinaryFactory(),
-        new HashBinary(null, $hashlist->getId(), 'essid_' . uniqid(), 'hash_' . uniqid(), '', $timeCracked, null, $isCracked, 0)
+      Factory::getHashBinaryFactory(),
+      new HashBinary(null, $hashlist->getId(), 'essid_' . uniqid(), 'hash_' . uniqid(), '', $timeCracked, null, $isCracked, 0)
     );
     $this->assertInstanceOf(HashBinary::class, $hb);
     return $hb;
@@ -74,32 +74,32 @@ final class ColumnTimeseriesFilterTest extends TestBase {
    */
   private function createHashlistForGroup(AccessGroup $group): Hashlist {
     $hashTypeIds = Factory::getHashTypeFactory()->columnFilter(
-        [Factory::LIMIT => new LimitFilter(1)],
-        HashType::HASH_TYPE_ID
+      [Factory::LIMIT => new LimitFilter(1)],
+      HashType::HASH_TYPE_ID
     );
     if (empty($hashTypeIds)) {
       throw new RuntimeException('No HashType rows available in test database.');
     }
 
     $hashlist = $this->createDatabaseObject(
-        Factory::getHashlistFactory(),
-        new Hashlist(
-            null,
-            'hashlist_' . uniqid(),
-            DHashlistFormat::PLAIN,
-            (int)$hashTypeIds[0],
-            1,
-            ':',
-            0,
-            0,
-            0,
-            0,
-            $group->getId(),
-            '',
-            0,
-            0,
-            0
-        )
+      Factory::getHashlistFactory(),
+      new Hashlist(
+        null,
+        'hashlist_' . uniqid(),
+        DHashlistFormat::PLAIN,
+        (int)$hashTypeIds[0],
+        1,
+        ':',
+        0,
+        0,
+        0,
+        0,
+        $group->getId(),
+        '',
+        0,
+        0,
+        0
+      )
     );
     $this->assertInstanceOf(Hashlist::class, $hashlist);
     return $hashlist;
@@ -130,8 +130,8 @@ final class ColumnTimeseriesFilterTest extends TestBase {
     $qF2 = new ContainFilter(Hash::HASHLIST_ID, [$hl->getId()]);
 
     $counts = Factory::getHashFactory()->columnTimeseriesFilter(
-        [Factory::FILTER => [$qF1, $qF2]],
-        Hash::TIME_CRACKED
+      [Factory::FILTER => [$qF1, $qF2]],
+      Hash::TIME_CRACKED
     );
 
     $this->assertArrayHasKey('2023-06-01', $counts);
@@ -160,8 +160,8 @@ final class ColumnTimeseriesFilterTest extends TestBase {
     $qF2 = new ContainFilter(Hash::HASHLIST_ID, [$hl->getId()]);
 
     $counts = Factory::getHashFactory()->columnTimeseriesFilter(
-        [Factory::FILTER => [$qF1, $qF2]],
-        Hash::TIME_CRACKED
+      [Factory::FILTER => [$qF1, $qF2]],
+      Hash::TIME_CRACKED
     );
 
     $this->assertArrayHasKey('2023-07-10', $counts);
@@ -199,8 +199,8 @@ final class ColumnTimeseriesFilterTest extends TestBase {
     $hashJF = new JoinFilter(Factory::getHashlistFactory(), Hash::HASHLIST_ID, Hashlist::HASHLIST_ID);
 
     $counts = Factory::getHashFactory()->columnTimeseriesFilter(
-        [Factory::FILTER => [$qF1, $qF3], Factory::JOIN => [$hashJF]],
-        Hash::TIME_CRACKED
+      [Factory::FILTER => [$qF1, $qF3], Factory::JOIN => [$hashJF]],
+      Hash::TIME_CRACKED
     );
 
     $this->assertArrayHasKey('2023-08-15', $counts);
@@ -228,8 +228,8 @@ final class ColumnTimeseriesFilterTest extends TestBase {
     $qF2 = new ContainFilter(Hash::HASHLIST_ID, [$hl->getId()]);
 
     $counts = Factory::getHashFactory()->columnTimeseriesFilter(
-        [Factory::FILTER => [$qF1, $qF2]],
-        Hash::TIME_CRACKED
+      [Factory::FILTER => [$qF1, $qF2]],
+      Hash::TIME_CRACKED
     );
 
     $this->assertArrayHasKey('2023-09-01', $counts);
@@ -254,8 +254,8 @@ final class ColumnTimeseriesFilterTest extends TestBase {
     $qF2 = new ContainFilter(Hash::HASHLIST_ID, [$hl->getId()]);
 
     $counts = Factory::getHashFactory()->columnTimeseriesFilter(
-        [Factory::FILTER => [$qF1, $qF2]],
-        Hash::TIME_CRACKED
+      [Factory::FILTER => [$qF1, $qF2]],
+      Hash::TIME_CRACKED
     );
 
     $this->assertEmpty($counts);
@@ -291,8 +291,8 @@ final class ColumnTimeseriesFilterTest extends TestBase {
     $binaryJF = new JoinFilter(Factory::getHashlistFactory(), HashBinary::HASHLIST_ID, Hashlist::HASHLIST_ID);
 
     $counts = Factory::getHashBinaryFactory()->columnTimeseriesFilter(
-        [Factory::FILTER => [$qF1, $qF3], Factory::JOIN => [$binaryJF]],
-        Hash::TIME_CRACKED
+      [Factory::FILTER => [$qF1, $qF3], Factory::JOIN => [$binaryJF]],
+      Hash::TIME_CRACKED
     );
 
     $this->assertArrayHasKey('2023-11-05', $counts);
@@ -331,12 +331,12 @@ final class ColumnTimeseriesFilterTest extends TestBase {
     $binaryJF = new JoinFilter(Factory::getHashlistFactory(), HashBinary::HASHLIST_ID, Hashlist::HASHLIST_ID);
 
     $counts1 = Factory::getHashFactory()->columnTimeseriesFilter(
-        [Factory::FILTER => [$qF1, $qF3], Factory::JOIN => [$hashJF]],
-        Hash::TIME_CRACKED
+      [Factory::FILTER => [$qF1, $qF3], Factory::JOIN => [$hashJF]],
+      Hash::TIME_CRACKED
     );
     $counts2 = Factory::getHashBinaryFactory()->columnTimeseriesFilter(
-        [Factory::FILTER => [$qF1, $qF3], Factory::JOIN => [$binaryJF]],
-        Hash::TIME_CRACKED
+      [Factory::FILTER => [$qF1, $qF3], Factory::JOIN => [$binaryJF]],
+      Hash::TIME_CRACKED
     );
 
     // Merge exactly as GetCracksPerDayHelperAPI does
@@ -372,8 +372,8 @@ final class ColumnTimeseriesFilterTest extends TestBase {
     $qF3 = new ContainFilter(Hash::HASHLIST_ID, [$hl->getId()]);
 
     $counts = Factory::getHashFactory()->columnTimeseriesFilter(
-        [Factory::FILTER => [$qF1, $qF2, $qF3]],
-        Hash::TIME_CRACKED
+      [Factory::FILTER => [$qF1, $qF2, $qF3]],
+      Hash::TIME_CRACKED
     );
 
     $this->assertArrayHasKey('2024-01-15', $counts);

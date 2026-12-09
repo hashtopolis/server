@@ -156,8 +156,8 @@ class FileAPI extends AbstractModelAPI {
     $doRenameImport = (($data["sourceType"] == "import") && ($data[File::FILENAME] != $data["sourceData"]));
     if ($doRenameImport) {
       rename(
-          $this->getImportPath() . $data["sourceData"],
-          $this->getImportPath() . $data[File::FILENAME]
+        $this->getImportPath() . $data["sourceData"],
+        $this->getImportPath() . $data[File::FILENAME]
       );
     }
 
@@ -169,8 +169,8 @@ class FileAPI extends AbstractModelAPI {
       /* In case of errors, ensure old state is restored */
       if ($doRenameImport) {
         rename(
-            $this->getImportPath() . $data[File::FILENAME],
-            $this->getImportPath() . $data["sourceData"]
+          $this->getImportPath() . $data[File::FILENAME],
+          $this->getImportPath() . $data["sourceData"]
         );
       }
       throw $e;

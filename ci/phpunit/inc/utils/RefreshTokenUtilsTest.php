@@ -216,12 +216,12 @@ final class RefreshTokenUtilsTest extends TestBase {
     $token = $this->findToken($plain);
 
     $claim = fn(): bool => Factory::getRefreshTokenFactory()->compareAndSet(
-        $token,
-        [
+      $token,
+      [
         new QueryFilter(RefreshToken::USED_AT, null, "="),
         new QueryFilter(RefreshToken::IS_REVOKED, 0, "=")
         ],
-        [new UpdateSet(RefreshToken::USED_AT, time())]
+      [new UpdateSet(RefreshToken::USED_AT, time())]
     );
 
     $this->assertTrue($claim(), 'the first caller should win the token');

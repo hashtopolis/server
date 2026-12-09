@@ -175,12 +175,12 @@ final class CleaningJobTest extends TestBase {
     // the zap has to be registered before the agent zap referencing it, as the test base
     // deletes the objects in reverse order of their registration
     $zap = $this->createDatabaseObject(
-        Factory::getZapFactory(),
-        new Zap(null, 'hash', time() - self::ZAP_LIFETIME - 100, $agent->getId(), $helper['hashlist']->getId())
+      Factory::getZapFactory(),
+      new Zap(null, 'hash', time() - self::ZAP_LIFETIME - 100, $agent->getId(), $helper['hashlist']->getId())
     );
     $agentZap = $this->createDatabaseObject(
-        Factory::getAgentZapFactory(),
-        new AgentZap(null, $agent->getId(), $zap->getId())
+      Factory::getAgentZapFactory(),
+      new AgentZap(null, $agent->getId(), $zap->getId())
     );
 
     $this->assertGreaterThanOrEqual(1, Util::zapCleaning());

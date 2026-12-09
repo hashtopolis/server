@@ -121,19 +121,19 @@ class SupertaskUtils {
       $preTaskName = $name . " + " . $iterfile->getFilename();
 
       $pretask = new Pretask(
-          null,
-          $preTaskName,
-          $cmd,
-          SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
-          SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
-          "",
-          $isSmall,
-          $isCpuOnly,
-          $benchtype,
-          $priority,
-          $maxAgents,
-          0,
-          $crackerBinaryType->getId()
+        null,
+        $preTaskName,
+        $cmd,
+        SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
+        SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
+        "",
+        $isSmall,
+        $isCpuOnly,
+        $benchtype,
+        $priority,
+        $maxAgents,
+        0,
+        $crackerBinaryType->getId()
       );
       $pretask = Factory::getPretaskFactory()->save($pretask);
 
@@ -318,30 +318,30 @@ class SupertaskUtils {
 
     foreach ($pretasks as $pretask) {
       $task = new Task(
-          null,
-          $pretask->getTaskName(),
-          $pretask->getAttackCmd(),
-          $pretask->getChunkTime(),
-          $pretask->getStatusTimer(),
-          0,
-          0,
-          $supertaskPretasks[$pretask->getId()]->getPriority(),
-          $pretask->getMaxAgents(),
-          $pretask->getColor(),
-          $pretask->getIsSmall(),
-          $pretask->getIsCpuTask(),
-          $pretask->getUseNewBench(),
-          0,
-          $cracker->getId(),
-          $cracker->getCrackerBinaryTypeId(),
-          $taskWrapper->getId(),
-          0,
-          '',
-          0,
-          0,
-          0,
-          0,
-          ''
+        null,
+        $pretask->getTaskName(),
+        $pretask->getAttackCmd(),
+        $pretask->getChunkTime(),
+        $pretask->getStatusTimer(),
+        0,
+        0,
+        $supertaskPretasks[$pretask->getId()]->getPriority(),
+        $pretask->getMaxAgents(),
+        $pretask->getColor(),
+        $pretask->getIsSmall(),
+        $pretask->getIsCpuTask(),
+        $pretask->getUseNewBench(),
+        0,
+        $cracker->getId(),
+        $cracker->getCrackerBinaryTypeId(),
+        $taskWrapper->getId(),
+        0,
+        '',
+        0,
+        0,
+        0,
+        0,
+        ''
       );
       if ($hashlist->getHexSalt() == 1 && !str_contains($task->getAttackCmd(), "--hex-salt")) {
         $task->setAttackCmd("--hex-salt " . $task->getAttackCmd());
@@ -509,19 +509,19 @@ class SupertaskUtils {
       $preTaskName = str_replace("HASH_PLACEHOLDER", "\\#", $preTaskName);
 
       $pretask = new Pretask(
-          null,
-          $preTaskName,
-          SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . " -a 3 " . $cmd,
-          SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
-          SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
-          "",
-          $isSmall,
-          $isCpu,
-          $newBench,
-          $priority,
-          $maxAgents,
-          1,
-          $crackerBinaryType->getId()
+        null,
+        $preTaskName,
+        SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . " -a 3 " . $cmd,
+        SConfig::getInstance()->getVal(DConfig::CHUNK_DURATION),
+        SConfig::getInstance()->getVal(DConfig::STATUS_TIMER),
+        "",
+        $isSmall,
+        $isCpu,
+        $newBench,
+        $priority,
+        $maxAgents,
+        1,
+        $crackerBinaryType->getId()
       );
       $pretask = Factory::getPretaskFactory()->save($pretask);
       $preTasks[] = $pretask;
