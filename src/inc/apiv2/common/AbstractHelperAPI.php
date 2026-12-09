@@ -55,6 +55,15 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
   }
 
   /**
+   * The request body schema of a method other than POST (e.g. "PATCH"), null when it reads no body.
+   * POST bodies are described from getFormFields(); a helper that handles another method itself and
+   * reads a body there states its schema here, so the spec documents it.
+   */
+  public static function getRequestBodySchema(string $method): ?array {
+    return null;
+  }
+
+  /**
    * Whether the helper answers through startDownload(), which also serves a byte range (206, or 416
    * for a range outside the file) and answers 304 when If-None-Match carries the file's ETag.
    */

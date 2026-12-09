@@ -41640,6 +41640,16 @@
                         "description": "No content"
                     }
                 },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/vnd.api+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CurrentUserHelperAPIPatch"
+                            }
+                        }
+                    }
+                },
                 "tags": [
                     "Helpers"
                 ],
@@ -92991,6 +93001,46 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/UserResourceObject"
+                    }
+                }
+            },
+            "CurrentUserHelperAPIPatch": {
+                "type": "object",
+                "required": [
+                    "data"
+                ],
+                "properties": {
+                    "data": {
+                        "type": "object",
+                        "required": [
+                            "attributes"
+                        ],
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "description": "Not used"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "description": "Not used"
+                            },
+                            "attributes": {
+                                "type": "object",
+                                "description": "The attributes to change; the ones left out stay unchanged.",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "description": "The new email address"
+                                    },
+                                    "sessionLifetime": {
+                                        "type": "integer",
+                                        "minimum": 7200,
+                                        "description": "The new session lifetime in seconds, at most the maxSessionLength setting (in hours)"
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },

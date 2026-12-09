@@ -257,6 +257,34 @@ final class FullSpecTest extends TestCase {
   }
 
   /**
+   * A helper that handles a method other than POST itself and reads a body declares the body with
+   * getRequestBodySchema(), and the spec documents exactly that schema, e.g. PATCH /helper/currentUser.
+   */
+  public function testHelperBodiesOfOtherMethodsAreDocumented(): void {
+    $checked = 0;
+
+    foreach (ApiRegistry::HELPER_API_CLASSES as $class) {
+      foreach ($class::getAvailableMethods() as $method) {
+        $schema = strtoupper($method) === 'POST' ? null : $class::getRequestBodySchema(strtoupper($method));
+
+        if ($schema === null) {
+          continue;
+        }
+
+        $operation = self::$sanitized['paths'][$class::getBaseUri()][strtolower($method)];
+        $ref = $operation['requestBody']['content']['application/vnd.api+json']['schema']['$ref'];
+        $documented = self::$sanitized['components']['schemas'][substr($ref, strlen('#/components/schemas/'))];
+
+        $this->assertSame(json_decode(json_encode($schema), true), $documented, "$method {$class::getBaseUri()} body");
+
+        $checked++;
+      }
+    }
+
+    $this->assertGreaterThan(0, $checked);
+  }
+
+  /**
    * AbstractModelAPI::post() validates the attributes of a create against getAllPostParameters()
    * with the same rule as helper bodies. Every <Model>Create schema has to say the same.
    */
@@ -297,7 +325,8 @@ final class FullSpecTest extends TestCase {
    */
   public function testUpdatesNameTheObjectTheyChangeAndCreatesDoNot(): void {
     $schemas = self::$sanitized['components']['schemas'];
-    $patches = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Patch'));
+    /* Helper bodies (e.g. CurrentUserHelperAPIPatch) are not resource updates */
+    $patches = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Patch') && !str_contains($name, 'HelperAPI'));
     $creates = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Create'));
 
     $this->assertNotEmpty($patches);
