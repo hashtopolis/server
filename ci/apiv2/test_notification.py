@@ -86,6 +86,12 @@ class NotificationTest(BaseTest):
         self.assertEqual(201, response.status_code, response.text)
         self.assertFalse(response.json()['data']['attributes']['isActive'])
 
+    def test_is_active_is_not_nullable_on_create(self):
+        response = self._create_as_admin({'isActive': None})
+
+        self.assertEqual(400, response.status_code, response.text)
+        self.assertIn('cannot be null', response.json().get('title'))
+
     def test_action_type_needs_its_permission(self):
         """Creating a notification checks the action type's permission against the caller's token."""
         notification_perms = {

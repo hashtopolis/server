@@ -210,12 +210,20 @@ class ModelApiPathBuilder {
       /* The same features and rule AbstractModelAPI::post() validates a create with */
       $createFeatures = $class->getAllPostParameters($class->getCreateValidFeatures());
       $validCreateKeys = AbstractBaseAPI::validParameterKeys($createFeatures);
-      $requiredCreateAttributes = AbstractBaseAPI::requiredParameterKeys($createFeatures);
+      $createProperties = $this->typeMapper->makeProperties(array_intersect_key($createFeatures, array_flip($validCreateKeys)));
+
+      /* post() fills in the value of an attribute a create leaves out */
+      foreach ($class::getCreateDefaults() as $alias => $default) {
+        if (array_key_exists($alias, $createProperties)) {
+          $createProperties[$alias]["default"] = $default;
+        }
+      }
+
       $properties_create = $this->jsonApiFragments->buildPatchPost(
-        $this->typeMapper->makeProperties(array_intersect_key($createFeatures, array_flip($validCreateKeys))),
+        $createProperties,
         $typeName,
         false,
-        $requiredCreateAttributes
+        $class::requiredCreateKeys($createFeatures)
       );
       /* Descriptions document the creation, the response corrections do not
          apply to a request schema */

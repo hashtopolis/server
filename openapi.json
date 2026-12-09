@@ -75769,10 +75769,8 @@
                                         "type": "string"
                                     },
                                     "isActive": {
-                                        "type": [
-                                            "boolean",
-                                            "null"
-                                        ]
+                                        "type": "boolean",
+                                        "default": true
                                     }
                                 },
                                 "required": [
@@ -82481,7 +82479,8 @@
                                         ]
                                     },
                                     "isArchived": {
-                                        "type": "boolean"
+                                        "type": "boolean",
+                                        "default": false
                                     },
                                     "notes": {
                                         "type": "string"
@@ -82517,7 +82516,6 @@
                                     "useNewBench",
                                     "skipKeyspace",
                                     "crackerBinaryId",
-                                    "isArchived",
                                     "notes",
                                     "staticChunks",
                                     "chunkSize",
