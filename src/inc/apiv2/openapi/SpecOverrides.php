@@ -117,6 +117,11 @@ class SpecOverrides {
           'globalPermissionGroupId',
         ],
       ],
+      'Task' => [
+        self::ATTRIBUTE_DESCRIPTIONS => [
+          'color' => 'Six hex digits without a leading #, or null for no color. A create or update also accepts the digits with a leading #; any other value, an empty string included, means no color.',
+        ],
+      ],
       'CrackerBinaryType' => [
         self::ATTRIBUTE_DESCRIPTIONS => [
           'isChunkingAvailable' => 'Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored.',

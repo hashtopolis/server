@@ -679,4 +679,20 @@ final class TaskUtilsTest extends TestBase {
     // the agent occupying the slot still gets the supertask offered
     $this->assertEquals([$f["high"]->getId(), $f["low"]->getId()], $this->candidateTaskIds($f["agents"]["a"], $f["taskWrapper"]));
   }
+
+  public function testNormalizeColorKeepsSixHexDigitsWithoutHash(): void {
+    $this->assertSame('7C6EFF', TaskUtils::normalizeColor('7C6EFF'));
+    $this->assertSame('a1b2c3', TaskUtils::normalizeColor('#a1b2c3'));
+    $this->assertSame('a1b2c3', TaskUtils::normalizeColor(' #a1b2c3 '));
+  }
+
+  public function testNormalizeColorTreatsEverythingElseAsNoColor(): void {
+    $this->assertNull(TaskUtils::normalizeColor(null));
+    $this->assertNull(TaskUtils::normalizeColor(''));
+    $this->assertNull(TaskUtils::normalizeColor('abc'));
+    $this->assertNull(TaskUtils::normalizeColor('ghijkl'));
+    // the old check only looked for six letters or digits anywhere in the value
+    $this->assertNull(TaskUtils::normalizeColor('blue, my favourite'));
+    $this->assertNull(TaskUtils::normalizeColor('#a1b2c3d4'));
+  }
 }
