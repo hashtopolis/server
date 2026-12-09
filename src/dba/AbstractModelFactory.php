@@ -3,9 +3,9 @@
 namespace Hashtopolis\dba;
 
 use Exception;
-use PDO,
-
-PDOStatement, PDOException;
+use PDO;
+use PDOStatement;
+use PDOException;
 use Hashtopolis\inc\StartupConfig;
 
 /**
