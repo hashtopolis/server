@@ -163,18 +163,23 @@
                     {
                         "name": "aggregate",
                         "in": "query",
+                        "required": false,
                         "style": "deepObject",
                         "explode": true,
                         "schema": {
                             "type": "object",
-                            "additionalProperties": {
-                                "type": "string"
+                            "properties": {
+                                "config": {
+                                    "type": "string",
+                                    "pattern": "^(valueBoundaries)(,(valueBoundaries))*$",
+                                    "description": "Comma separated, any of: valueBoundaries",
+                                    "example": "valueBoundaries"
+                                }
                             }
                         },
-                        "required": false,
-                        "description": "Aggregated fields to include by type (comma separated values). Possible options: config: valueBoundaries",
+                        "description": "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
                         "example": {
-                            "aggregate[config]": "valueBoundaries"
+                            "config": "valueBoundaries"
                         }
                     }
                 ]
@@ -699,6 +704,28 @@
                         "example": [
                             "configSection"
                         ]
+                    },
+                    {
+                        "name": "aggregate",
+                        "in": "query",
+                        "required": false,
+                        "style": "deepObject",
+                        "explode": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "config": {
+                                    "type": "string",
+                                    "pattern": "^(valueBoundaries)(,(valueBoundaries))*$",
+                                    "description": "Comma separated, any of: valueBoundaries",
+                                    "example": "valueBoundaries"
+                                }
+                            }
+                        },
+                        "description": "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
+                        "example": {
+                            "config": "valueBoundaries"
+                        }
                     }
                 ]
             },
