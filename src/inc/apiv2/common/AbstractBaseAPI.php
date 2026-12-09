@@ -1322,6 +1322,13 @@ abstract class AbstractBaseAPI {
         throw new HttpForbidden("Filter parameter '" . $filter . "' is not valid (key not valid field)");
       }
 
+      /* Private fields must behave exactly like unknown fields, filtering on
+         them must not be possible. Filtering would leak their content, e.g.
+         character-by-character via the count endpoint. */
+      if ($features[$cast_key]['private']) {
+        throw new HttpForbidden("Filter parameter '" . $filter . "' is not valid");
+      }
+
       // Only __in and __nin support comma-separated multiple values;
       // all other operators treat the value as a literal string.
       $operator = $matches['operator'];
@@ -1484,6 +1491,11 @@ abstract class AbstractBaseAPI {
           $features_sort = $relationObject->features_relation;
         }
         if (array_key_exists($cast_key, $features_sort)) {
+          /* Private fields must behave exactly like unknown fields, sorting on
+             them must not be possible. It would leak their content. */
+          if ($features_sort[$cast_key]['private']) {
+            throw new HttpForbidden("Ordering parameter '" . $order . "' is not valid");
+          }
           $remappedKey = $features_sort[$cast_key]['dbname'];
           $type = ($matches['operator'] == '-') ? "DESC" : "ASC";
           if ($reverseSort) {
