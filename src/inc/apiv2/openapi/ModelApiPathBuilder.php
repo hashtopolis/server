@@ -210,14 +210,14 @@ class ModelApiPathBuilder {
         fn($f) => $f['alias'],
         array_filter($createFeatures, fn($f) => !$f['null'])
       ));
-      $properties_create = $this->jsonApiFragments->buildPatchPost($this->typeMapper->makeProperties($createFeatures), $typeName, null, $requiredCreateAttributes);
+      $properties_create = $this->jsonApiFragments->buildPatchPost($this->typeMapper->makeProperties($createFeatures), $typeName, false, $requiredCreateAttributes);
       /* Descriptions document the creation, the response corrections do not
          apply to a request schema */
       $properties_create["data"]["properties"]["attributes"] = $this->overrides->applyDescriptions(
         $name,
         $properties_create["data"]["properties"]["attributes"]
       );
-      $properties_patch = $this->jsonApiFragments->buildPatchPost($this->typeMapper->makeProperties($class->getPatchValidFeatures(), true), $typeName);
+      $properties_patch = $this->jsonApiFragments->buildPatchPost($this->typeMapper->makeProperties($class->getPatchValidFeatures(), true), $typeName, true);
 
       $components[$name . "Create"] =
         [
@@ -364,6 +364,11 @@ class ModelApiPathBuilder {
         else {
           $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody(
             "#/components/schemas/" . $name . "Patch"
+          );
+
+          /* AbstractModelAPI::patchSingleObject also refuses a body whose id is not the one in the path */
+          $paths[$path][$method]["responses"]["409"] = $this->jsonApiFragments->problemResponse(
+            "Resource already exists, or data.id does not match the id in the path"
           );
 
           $paths[$path][$method]["responses"]["200"] = $this->jsonApiFragments->jsonApiResponse(

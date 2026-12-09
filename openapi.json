@@ -1423,7 +1423,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -4790,7 +4790,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -5997,7 +5997,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -6679,7 +6679,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -8741,7 +8741,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -11046,7 +11046,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -13291,7 +13291,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -14813,7 +14813,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -15753,7 +15753,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -16859,7 +16859,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -20094,7 +20094,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -20946,7 +20946,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -23353,7 +23353,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -24588,7 +24588,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -25270,7 +25270,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -26393,7 +26393,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -28319,7 +28319,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -28856,7 +28856,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -31485,7 +31485,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -33167,7 +33167,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -35005,7 +35005,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -35687,7 +35687,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -39240,12 +39240,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "accessGroup"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -40657,12 +40662,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "agent"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -44502,12 +44512,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "agentAssignment"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -46287,12 +46302,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "agentBinary"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -48033,12 +48053,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "apiToken"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -51344,12 +51369,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "config"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -53010,12 +53040,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "crackerBinary"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -55705,12 +55740,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "crackerBinaryType"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -57264,12 +57304,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "file"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -58624,12 +58669,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "globalPermissionGroup"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -61003,12 +61053,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "hashlist"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -64662,12 +64717,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "hashType"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -66701,12 +66761,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "healthCheck"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -69012,12 +69077,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "notificationSetting"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -70433,12 +70503,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "preprocessor"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -71062,12 +71137,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "preTask"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -73383,12 +73463,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "supertask"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -74528,12 +74613,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "supertaskPretask"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -75597,12 +75687,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "task"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -79170,12 +79265,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "taskWrapper"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -83684,12 +83784,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "user"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -84909,12 +85014,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "voucher"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
