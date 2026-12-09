@@ -211,6 +211,41 @@ final class FullSpecTest extends TestCase {
   }
 
   /**
+   * AbstractModelAPI::post() validates the attributes of a create against getAllPostParameters()
+   * with the same rule as helper bodies. Every <Model>Create schema has to say the same.
+   */
+  public function testCreateBodiesStateWhatValidationEnforces(): void {
+    $schemas = self::$sanitized['components']['schemas'];
+    $checked = 0;
+
+    foreach (ApiRegistry::allApiClasses() as $class) {
+      if (!is_subclass_of($class, AbstractModelAPI::class)) {
+        continue;
+      }
+
+      $reflection = new ReflectionClass($class);
+      $name = substr($reflection->getShortName(), 0, -strlen('API')) . 'Create';
+
+      if (!isset($schemas[$name])) {
+        continue;
+      }
+
+      $api = $reflection->newInstanceWithoutConstructor();
+      $features = $api->getAllPostParameters($api->getAliasedFeatures());
+      $attributes = $schemas[$name]['properties']['data']['properties']['attributes'];
+
+      $this->assertEqualsCanonicalizing(AbstractBaseAPI::validParameterKeys($features), array_keys($attributes['properties']), "$name attributes");
+      $this->assertEqualsCanonicalizing(AbstractBaseAPI::requiredParameterKeys($features), $attributes['required'] ?? [], "$name required attributes");
+
+      $checked++;
+    }
+
+    $creates = array_filter(array_keys($schemas), fn(string $schema) => str_ends_with($schema, 'Create'));
+
+    $this->assertSame(count($creates), $checked, 'every Create schema belongs to a model API class');
+  }
+
+  /**
    * AbstractModelAPI::patchOne refuses a body without data.id, and one whose id is
    * not the object in the path. A create leaves the id to the server.
    */

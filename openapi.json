@@ -53499,7 +53499,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                                 }
                                             }
                                         }
@@ -54052,7 +54053,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                                 }
                                             }
                                         }
@@ -54605,7 +54607,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                                 }
                                             }
                                         }
@@ -55210,7 +55213,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                                 }
                                             }
                                         }
@@ -55720,6 +55724,13 @@
                                 "properties": {
                                     "typeName": {
                                         "type": "string"
+                                    },
+                                    "isChunkingAvailable": {
+                                        "type": [
+                                            "boolean",
+                                            "null"
+                                        ],
+                                        "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                     }
                                 },
                                 "required": [
@@ -55914,7 +55925,8 @@
                                         "type": [
                                             "boolean",
                                             "null"
-                                        ]
+                                        ],
+                                        "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                     }
                                 }
                             },
@@ -56301,7 +56313,8 @@
                                         "type": [
                                             "boolean",
                                             "null"
-                                        ]
+                                        ],
+                                        "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                     }
                                 }
                             },
@@ -56739,7 +56752,8 @@
                                             "type": [
                                                 "boolean",
                                                 "null"
-                                            ]
+                                            ],
+                                            "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                         }
                                     }
                                 },
@@ -69054,6 +69068,12 @@
                                     },
                                     "receiver": {
                                         "type": "string"
+                                    },
+                                    "isActive": {
+                                        "type": [
+                                            "boolean",
+                                            "null"
+                                        ]
                                     }
                                 },
                                 "required": [
@@ -76473,7 +76493,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                                 }
                                             }
                                         }
@@ -77460,7 +77481,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                                 }
                                             }
                                         }
@@ -78499,7 +78521,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored."
                                                 }
                                             }
                                         }

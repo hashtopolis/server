@@ -52,12 +52,13 @@ class NotificationUtils {
    * @param User $user the owner of the notification
    * @param callable(string|array): bool $hasPermission tells whether the caller holds a DAccessControl
    *   permission (an array meaning any one of them)
+   * @param bool $isActive whether the notification is sent from the start
    * @return NotificationSetting
    * @throws HTException
    * @throws HttpError
    * @throws Exception
    */
-  public static function createNotificationSetting(string $actionType, string $notification, string $receiver, array $post, User $user, callable $hasPermission): NotificationSetting {
+  public static function createNotificationSetting(string $actionType, string $notification, string $receiver, array $post, User $user, callable $hasPermission, bool $isActive = true): NotificationSetting {
     $receiver = trim($receiver);
     if (!isset(HashtopolisNotification::getInstances()[$notification])) {
       throw new HttpError("This notification is not available!");
@@ -105,7 +106,7 @@ class NotificationUtils {
         break;
     }
 
-    $notificationSetting = new NotificationSetting(null, $actionType, $objectId, $notification, $user->getId(), $receiver, 1);
+    $notificationSetting = new NotificationSetting(null, $actionType, $objectId, $notification, $user->getId(), $receiver, $isActive ? 1 : 0);
     return Factory::getNotificationSettingFactory()->save($notificationSetting);
   }
 
