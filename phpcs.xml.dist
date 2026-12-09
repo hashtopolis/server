@@ -45,6 +45,14 @@
     </rule>
     <rule ref="Generic.WhiteSpace.DisallowTabIndent"/>
 
+    <!-- the switch sniff defaults to PSR-2's 4-space step; align it with the
+         2-space house indent so break/terminating statements sit at case-body level -->
+    <rule ref="PSR2.ControlStructures.SwitchDeclaration">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+
     <!-- soft 200-char limit; absoluteLineLimit 0 disables the hard error -->
     <rule ref="Generic.Files.LineLength">
         <properties>

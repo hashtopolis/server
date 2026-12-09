@@ -18,37 +18,37 @@ class UserAPIPretask extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionPretask::LIST_PRETASKS:
           $this->listPreTasks($QUERY);
-            break;
+          break;
         case USectionPretask::GET_PRETASK:
           $this->getPretask($QUERY);
-            break;
+          break;
         case USectionPretask::CREATE_PRETASK:
           $this->createPretask($QUERY);
-            break;
+          break;
         case USectionPretask::SET_PRETASK_PRIORITY:
           $this->setPretaskPriority($QUERY);
-            break;
+          break;
         case USectionPretask::SET_PRETASK_MAX_AGENTS:
           $this->setPretaskMaxAgents($QUERY);
-            break;
+          break;
         case USectionPretask::SET_PRETASK_NAME:
           $this->setPretaskName($QUERY);
-            break;
+          break;
         case USectionPretask::SET_PRETASK_COLOR:
           $this->setPretaskColor($QUERY);
-            break;
+          break;
         case USectionPretask::SET_PRETASK_CHUNKSIZE:
           $this->setPretaskChunksize($QUERY);
-            break;
+          break;
         case USectionPretask::SET_PRETASK_CPU_ONLY:
           $this->setPretaskCpuOnly($QUERY);
-            break;
+          break;
         case USectionPretask::SET_PRETASK_SMALL:
           $this->setPretaskSmall($QUERY);
-            break;
+          break;
         case USectionPretask::DELETE_PRETASK:
           $this->deletePretask($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

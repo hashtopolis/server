@@ -21,29 +21,29 @@ class CrackerHandler implements Handler {
           AccessControl::getInstance()->checkPermission(DCrackerBinaryAction::DELETE_BINARY_TYPE_PERM);
           CrackerUtils::deleteBinaryType($_POST['binaryTypeId']);
           header("Location: crackers.php");
-            die();
+          die();
         case DCrackerBinaryAction::DELETE_BINARY:
           AccessControl::getInstance()->checkPermission(DCrackerBinaryAction::DELETE_BINARY_PERM);
           CrackerUtils::deleteBinary($_POST['binaryId']);
-            break;
+          break;
         case DCrackerBinaryAction::CREATE_BINARY_TYPE:
           AccessControl::getInstance()->checkPermission(DCrackerBinaryAction::CREATE_BINARY_TYPE_PERM);
           CrackerUtils::createBinaryType($_POST['name']);
           header("Location: crackers.php");
-            die();
+          die();
         case DCrackerBinaryAction::CREATE_BINARY:
           AccessControl::getInstance()->checkPermission(DCrackerBinaryAction::CREATE_BINARY_PERM);
           $binary = CrackerUtils::createBinary($_POST['version'], $_POST['name'], $_POST['url'], $_POST['binaryTypeId'], AccessUtils::getOrCreateDefaultAccessGroup()->getId(), AccessControl::getInstance()->getUser());
           header("Location: crackers.php?id=" . $binary->getCrackerBinaryTypeId());
-            die();
+          die();
         case DCrackerBinaryAction::EDIT_BINARY:
           AccessControl::getInstance()->checkPermission(DCrackerBinaryAction::EDIT_BINARY_PERM);
           $binaryType = CrackerUtils::updateBinary($_POST['version'], $_POST['name'], $_POST['url'], $_POST['binaryId'], AccessControl::getInstance()->getUser());
           header("Location: crackers.php?id=" . $binaryType->getId());
-            die();
+          die();
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-            break;
+          break;
       }
     }
     catch (Throwable $e) {

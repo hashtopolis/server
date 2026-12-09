@@ -118,7 +118,7 @@ class FileAPI extends AbstractModelAPI {
           throw new HttpError("sourceData not valid base64 encoding");
         }
         $dummyPost["data"] = $decoded;
-          break;
+        break;
       case "import":
         $realname = str_replace(" ", "_", htmlentities(basename($data["sourceData"]), ENT_QUOTES, "UTF-8"));
         if ($data["sourceData"] != $realname) {
@@ -135,13 +135,13 @@ class FileAPI extends AbstractModelAPI {
         }
         /* Since we are renaming the file _before_ import the name is temporary changed */
         $dummyPost["imfile"] = [$data[File::FILENAME]];
-          break;
+        break;
       case "url":
         $dummyPost["url"] = $data["sourceData"];
-          break;
+        break;
       default:
         // TODO: Choice validation are model based checks
-          throw new HttpError("sourceType value '" . $data["sourceType"] . "' is not supported (choices inline, import, url");
+        throw new HttpError("sourceType value '" . $data["sourceType"] . "' is not supported (choices inline, import, url");
     }
 
     /* TODO: Hackish view to revert back to required (hardcoded) view */

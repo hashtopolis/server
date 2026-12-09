@@ -130,10 +130,10 @@ class StartupConfig {
       switch ($this->db_properties[self::DB_PROPERTY_TYPE]) {
         case 'mysql':
           $this->db_properties[self::DB_PROPERTY_PORT] = '3306';
-            break;
+          break;
         case 'postgres':
           $this->db_properties[self::DB_PROPERTY_PORT] = '5432';
-            break;
+          break;
       }
     }
 

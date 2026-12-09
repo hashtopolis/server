@@ -18,25 +18,25 @@ class UserAPIUser extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionUser::LIST_USERS:
           $this->listUsers($QUERY);
-            break;
+          break;
         case USectionUser::GET_USER:
           $this->getUser($QUERY);
-            break;
+          break;
         case USectionUser::CREATE_USER:
           $this->createUser($QUERY);
-            break;
+          break;
         case USectionUser::DISABLE_USER:
           $this->disableUser($QUERY);
-            break;
+          break;
         case USectionUser::ENABLE_USER:
           $this->enableUser($QUERY);
-            break;
+          break;
         case USectionUser::SET_USER_PASSWORD:
           $this->setUserPassword($QUERY);
-            break;
+          break;
         case USectionUser::SET_USER_RIGHT_GROUP:
           $this->setRightGroup($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

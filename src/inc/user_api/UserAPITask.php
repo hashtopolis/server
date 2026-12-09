@@ -25,82 +25,82 @@ class UserAPITask extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionTask::LIST_TASKS:
           $this->listTasks($QUERY);
-            break;
+          break;
         case USectionTask::GET_TASK:
           $this->getTask($QUERY);
-            break;
+          break;
         case USectionTask::LIST_SUBTASKS:
           $this->listSubtasks($QUERY);
-            break;
+          break;
         case USectionTask::GET_CHUNK:
           $this->getChunk($QUERY);
-            break;
+          break;
         case USectionTask::CREATE_TASK:
           $this->createTask($QUERY);
-            break;
+          break;
         case USectionTask::RUN_PRETASK:
           $this->runPretask($QUERY);
-            break;
+          break;
         case USectionTask::RUN_SUPERTASK:
           $this->runSupertask($QUERY);
-            break;
+          break;
         case USectionTask::SET_TASK_PRIORITY:
           $this->setTaskPriority($QUERY);
-            break;
+          break;
         case USectionTask::SET_TASK_TOP_PRIORITY:
           $this->setTaskPriority($QUERY, true);
-            break;
+          break;
         case USectionTask::SET_SUPERTASK_PRIORITY:
           $this->setSuperTaskPriority($QUERY);
-            break;
+          break;
         case USectionTask::SET_SUPERTASK_TOP_PRIORITY:
           $this->setSuperTaskPriority($QUERY, true);
-            break;
+          break;
         case USectionTask::SET_TASK_NAME:
           $this->setTaskName($QUERY);
-            break;
+          break;
         case USectionTask::SET_TASK_COLOR:
           $this->setTaskColor($QUERY);
-            break;
+          break;
         case USectionTask::SET_TASK_CPU_ONLY:
           $this->setCpuTask($QUERY);
-            break;
+          break;
         case USectionTask::SET_TASK_SMALL:
           $this->setSmallTask($QUERY);
-            break;
+          break;
         case USectionTask::SET_TASK_MAX_AGENTS:
           $this->setTaskMaxAgents($QUERY);
-            break;
+          break;
         case USectionTask::SET_SUPERTASK_MAX_AGENTS:
           $this->setSuperTaskMaxAgents($QUERY);
-            break;
+          break;
         case USectionTask::TASK_UNASSIGN_AGENT:
           $this->unassignAgent($QUERY);
-            break;
+          break;
         case USectionTask::TASK_ASSIGN_AGENT:
           $this->assignAgent($QUERY);
-            break;
+          break;
         case USectionTask::DELETE_TASK:
           $this->deleteTask($QUERY);
-            break;
+          break;
         case USectionTask::PURGE_TASK:
           $this->purgeTask($QUERY);
-            break;
+          break;
         case USectionTask::SET_SUPERTASK_NAME:
           $this->setSupertaskName($QUERY);
-            break;
+          break;
         case USectionTask::DELETE_SUPERTASK:
           $this->deleteSupertask($QUERY);
-            break;
+          break;
         case USectionTask::ARCHIVE_TASK:
           $this->archiveTask($QUERY);
-            break;
+          break;
         case USectionTask::ARCHIVE_SUPERTASK:
           $this->archiveSupertask($QUERY);
-            break;
+          break;
         case USectionTask::GET_CRACKED:
           $this->getCracked($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

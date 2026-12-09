@@ -17,10 +17,10 @@ class UserAPITest extends UserAPIBasic {
     switch ($QUERY[UQuery::REQUEST]) {
       case USectionTest::CONNECTION:
         $this->connectionTest();
-          break;
+        break;
       case USectionTest::ACCESS:
         $this->accessTest($QUERY);
-          break;
+        break;
       default:
         $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
     }

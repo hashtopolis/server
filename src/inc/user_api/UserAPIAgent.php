@@ -30,46 +30,46 @@ class UserAPIAgent extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionAgent::CREATE_VOUCHER:
           $this->createVoucher($QUERY);
-            break;
+          break;
         case USectionAgent::GET_BINARIES:
           $this->getBinaries();
-            break;
+          break;
         case USectionAgent::DELETE_VOUCHER:
           $this->deleteVoucher($QUERY);
-            break;
+          break;
         case USectionAgent::LIST_VOUCHERS:
           $this->listVouchers();
-            break;
+          break;
         case USectionAgent::LIST_AGENTS:
           $this->listAgents();
-            break;
+          break;
         case USectionAgent::GET:
           $this->getAgent($QUERY);
-            break;
+          break;
         case USectionAgent::SET_ACTIVE:
           $this->setActive($QUERY);
-            break;
+          break;
         case USectionAgent::CHANGE_OWNER:
           $this->changeOwner($QUERY);
-            break;
+          break;
         case USectionAgent::SET_NAME:
           $this->setName($QUERY);
-            break;
+          break;
         case USectionAgent::SET_CPU_ONLY:
           $this->setCpuOnly($QUERY);
-            break;
+          break;
         case USectionAgent::SET_EXTRA_PARAMS:
           $this->setExtraParams($QUERY);
-            break;
+          break;
         case USectionAgent::SET_ERROR_FLAG:
           $this->setError($QUERY);
-            break;
+          break;
         case USectionAgent::SET_TRUSTED:
           $this->setTrusted($QUERY);
-            break;
+          break;
         case USectionAgent::DELETE_AGENT:
           $this->deleteAgent($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

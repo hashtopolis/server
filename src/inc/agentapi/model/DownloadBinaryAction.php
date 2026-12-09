@@ -52,14 +52,14 @@ final class DownloadBinaryAction implements AgentAction {
           DServerLog::log(DServerLog::TRACE, 'Agent ' . $agent->getId() . ' downloaded 7zr binary');
           $filename = '7zr' . Util::getFileExtension($agent->getOs());
           $path = Util::buildServerUrl() . SConfig::getInstance()->getVal(DConfig::BASE_URL) . '/static/' . $filename;
-          return $this->success($response, PActions::DOWNLOAD_BINARY, [
+        return $this->success($response, PActions::DOWNLOAD_BINARY, [
                 PResponseBinaryDownload::EXECUTABLE => $path,
             ]);
       case PValuesDownloadBinaryType::UFTPD:
         DServerLog::log(DServerLog::TRACE, 'Agent ' . $agent->getId() . ' downloaded uftpd binary');
         $filename = 'uftpd' . Util::getFileExtension($agent->getOs());
         $path = Util::buildServerUrl() . SConfig::getInstance()->getVal(DConfig::BASE_URL) . '/static/' . $filename;
-          return $this->success($response, PActions::DOWNLOAD_BINARY, [
+        return $this->success($response, PActions::DOWNLOAD_BINARY, [
                 PResponseBinaryDownload::EXECUTABLE => $path,
             ]);
       case PValuesDownloadBinaryType::CRACKER:
@@ -84,7 +84,7 @@ final class DownloadBinaryAction implements AgentAction {
         if ($crackerBinary->getFilename() !== null) {
           $url .= '?token=' . $agent->getToken();
         }
-          return $this->success($response, PActions::DOWNLOAD_BINARY, [
+        return $this->success($response, PActions::DOWNLOAD_BINARY, [
                 PResponseBinaryDownload::URL         => $url,
                 PResponseBinaryDownload::NAME        => $crackerBinaryType->getTypeName(),
                 PResponseBinaryDownload::EXECUTABLE  => $crackerBinary->getBinaryName() . $ext,
@@ -97,7 +97,7 @@ final class DownloadBinaryAction implements AgentAction {
         }
         DServerLog::log(DServerLog::TRACE, 'Agent ' . $agent->getId() . ' downloaded preprocessor ' . $preprocessor->getId());
         $ext = Util::getFileExtension($agent->getOs());
-          return $this->success($response, PActions::DOWNLOAD_BINARY, [
+        return $this->success($response, PActions::DOWNLOAD_BINARY, [
                 PResponseBinaryDownload::URL          => $preprocessor->getUrl(),
                 PResponseBinaryDownload::NAME         => $preprocessor->getName(),
                 PResponseBinaryDownload::EXECUTABLE   => $preprocessor->getBinaryName() . $ext,
@@ -107,7 +107,7 @@ final class DownloadBinaryAction implements AgentAction {
             ]);
       default:
         DServerLog::log(DServerLog::WARNING, 'Agent ' . $agent->getId() . ' requested invalid binary download: ' . $body[PQueryDownloadBinary::BINARY_TYPE]);
-          return $this->error($response, PActions::DOWNLOAD_BINARY, 'Unknown download type!');
+        return $this->error($response, PActions::DOWNLOAD_BINARY, 'Unknown download type!');
     }
   }
 }

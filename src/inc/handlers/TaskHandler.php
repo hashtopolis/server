@@ -51,106 +51,106 @@ class TaskHandler implements Handler {
         case DTaskAction::SET_BENCHMARK:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_BENCHMARK_PERM);
           TaskUtils::setBenchmark($_POST['agentId'], $_POST['bench'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_SMALL_TASK:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_SMALL_TASK_PERM);
           TaskUtils::setSmallTask($_POST['task'], $_POST['isSmall'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_CPU_TASK:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_CPU_TASK_PERM);
           TaskUtils::setCpuTask($_POST['task'], $_POST['isCpu'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::ABORT_CHUNK:
           AccessControl::getInstance()->checkPermission(DTaskAction::ABORT_CHUNK_PERM);
           TaskUtils::abortChunk($_POST['chunk'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::RESET_CHUNK:
           AccessControl::getInstance()->checkPermission(DTaskAction::RESET_CHUNK_PERM);
           TaskUtils::resetChunk($_POST['chunk'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::PURGE_TASK:
           AccessControl::getInstance()->checkPermission(DTaskAction::PURGE_TASK_PERM);
           TaskUtils::purgeTask($_POST['task'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_COLOR:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_COLOR_PERM);
           TaskUtils::updateColor($_POST['task'], $_POST['color'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_TIME:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_TIME_PERM);
           TaskUtils::changeChunkTime($_POST['task'], $_POST['chunktime'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::RENAME_TASK:
           AccessControl::getInstance()->checkPermission(DTaskAction::RENAME_TASK_PERM);
           TaskUtils::rename($_POST['task'], $_POST['name'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::DELETE_FINISHED:
           AccessControl::getInstance()->checkPermission(DTaskAction::DELETE_FINISHED_PERM);
           TaskUtils::deleteFinished(Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::DELETE_TASK:
           AccessControl::getInstance()->checkPermission(DTaskAction::DELETE_TASK_PERM);
           TaskUtils::delete($_POST['task'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_STATUS_TIMER:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_STATUS_TIMER_PERM);
           TaskUtils::updateStatusTimer($_POST['task'], $_POST['statusTimer'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_PRIORITY:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_PRIORITY_PERM);
           TaskUtils::updatePriority($_POST["task"], $_POST['priority'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_MAX_AGENTS:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_MAX_AGENTS_PERM);
           TaskUtils::updateMaxAgents($_POST["task"], $_POST['maxAgents'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_TOP_PRIORITY:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_PRIORITY_PERM);
           TaskUtils::updatePriority($_POST["task"], -1, Login::getInstance()->getUser(), true);
-            break;
+          break;
         case DTaskAction::CREATE_TASK:
           AccessControl::getInstance()->checkPermission(array_merge(DTaskAction::CREATE_TASK_PERM, DAccessControl::RUN_TASK_ACCESS));
           $this->create();
-            break;
+          break;
         case DTaskAction::DELETE_SUPERTASK:
           AccessControl::getInstance()->checkPermission(DTaskAction::DELETE_SUPERTASK_PERM);
           TaskUtils::deleteSupertask($_POST['supertaskId'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_SUPERTASK_PRIORITY:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_SUPERTASK_PRIORITY_PERM);
           TaskUtils::setSupertaskPriority($_POST['supertaskId'], $_POST['priority'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_SUPERTASK_MAX_AGENTS:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_SUPERTASK_MAX_AGENTS_PERM);
           TaskUtils::setSuperTaskMaxAgents($_POST['supertaskId'], $_POST['maxAgents'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::SET_SUPERTASK_TOP_PRIORITY:
           AccessControl::getInstance()->checkPermission(DTaskAction::SET_SUPERTASK_PRIORITY_PERM);
           TaskUtils::setSupertaskPriority($_POST['supertaskId'], -1, Login::getInstance()->getUser(), true);
-            break;
+          break;
         case DTaskAction::ARCHIVE_TASK:
           AccessControl::getInstance()->checkPermission(DTaskAction::ARCHIVE_TASK_PERM);
           TaskUtils::archiveTask($_POST['task'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::ARCHIVE_SUPERTASK:
           AccessControl::getInstance()->checkPermission(DTaskAction::ARCHIVE_SUPERTASK_PERM);
           TaskUtils::archiveSupertask($_POST['supertaskId'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::CHANGE_ATTACK:
           AccessControl::getInstance()->checkPermission(DTaskAction::CHANGE_ATTACK_PERM);
           TaskUtils::changeAttackCmd($_POST['task'], $_POST['attackCmd'], Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::DELETE_ARCHIVED:
           AccessControl::getInstance()->checkPermission(DTaskAction::DELETE_ARCHIVED_PERM);
           TaskUtils::deleteArchived(Login::getInstance()->getUser());
-            break;
+          break;
         case DTaskAction::EDIT_NOTES:
           AccessControl::getInstance()->checkPermission(DTaskAction::EDIT_NOTES_PERM);
           TaskUtils::editNotes($_POST['task'], $_POST['notes'], Login::getInstance()->getUser());
-            break;
+          break;
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-            break;
+          break;
       }
     }
     catch (Throwable $e) {

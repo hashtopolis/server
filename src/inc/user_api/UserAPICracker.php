@@ -19,25 +19,25 @@ class UserAPICracker extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionCracker::LIST_CRACKERS:
           $this->listCrackers($QUERY);
-            break;
+          break;
         case USectionCracker::GET_CRACKER:
           $this->getCracker($QUERY);
-            break;
+          break;
         case USectionCracker::DELETE_CRACKER:
           $this->deleteCracker($QUERY);
-            break;
+          break;
         case USectionCracker::DELETE_VERSION:
           $this->deleteVersion($QUERY);
-            break;
+          break;
         case USectionCracker::CREATE_CRACKER:
           $this->createCracker($QUERY);
-            break;
+          break;
         case USectionCracker::ADD_VERSION:
           $this->addVersion($QUERY);
-            break;
+          break;
         case USectionCracker::UPDATE_VERSION:
           $this->updateVersion($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

@@ -17,25 +17,25 @@ class UserAPISupertask extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionSupertask::LIST_SUPERTASKS:
           $this->listSupertasks($QUERY);
-            break;
+          break;
         case USectionSupertask::GET_SUPERTASK:
           $this->getSupertask($QUERY);
-            break;
+          break;
         case USectionSupertask::CREATE_SUPERTASK:
           $this->createSupertask($QUERY);
-            break;
+          break;
         case USectionSupertask::IMPORT_SUPERTASK:
           $this->importSupertask($QUERY);
-            break;
+          break;
         case USectionSupertask::SET_SUPERTASK_NAME:
           $this->setSupertaskName($QUERY);
-            break;
+          break;
         case USectionSupertask::DELETE_SUPERTASK:
           $this->deleteSupertask($QUERY);
-            break;
+          break;
         case USectionSupertask::BULK_SUPERTASK:
           $this->bulkSupertask($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

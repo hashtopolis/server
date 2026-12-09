@@ -21,19 +21,19 @@ class UserAPIAccess extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionAccess::LIST_GROUPS:
           $this->listGroups($QUERY);
-            break;
+          break;
         case USectionAccess::GET_GROUP:
           $this->getGroup($QUERY);
-            break;
+          break;
         case USectionAccess::CREATE_GROUP:
           $this->createGroup($QUERY);
-            break;
+          break;
         case USectionAccess::DELETE_GROUP:
           $this->deleteGroup($QUERY);
-            break;
+          break;
         case USectionAccess::SET_PERMISSIONS:
           $this->setPermissions($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

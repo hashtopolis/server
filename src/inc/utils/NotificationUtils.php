@@ -81,28 +81,28 @@ class NotificationUtils {
           break;
         }
         $objectId = UserUtils::getUser($post['users'])->getId();
-          break;
+        break;
       case DNotificationObjectType::AGENT:
         if ($post['agents'] == "ALL") {
           break;
         }
         $agent = AgentUtils::getAgent($post['agents']);
         $objectId = $agent->getId();
-          break;
+        break;
       case DNotificationObjectType::HASHLIST:
         if ($post['hashlists'] == "ALL") {
           break;
         }
         $hashlist = HashlistUtils::getHashlist($post['hashlists']);
         $objectId = $hashlist->getId();
-          break;
+        break;
       case DNotificationObjectType::TASK:
         if ($post['tasks'] == "ALL") {
           break;
         }
         $task = TaskUtils::getTask($post['tasks'], $user);
         $objectId = $task->getId();
-          break;
+        break;
     }
 
     $notificationSetting = new NotificationSetting(null, $actionType, $objectId, $notification, $user->getId(), $receiver, 1);

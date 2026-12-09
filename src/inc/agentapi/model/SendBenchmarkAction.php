@@ -74,7 +74,7 @@ final class SendBenchmarkAction implements AgentAction {
           DServerLog::log(DServerLog::ERROR, 'Invalid speed test benchmark result!', [$agent, $benchmark]);
           return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid benchmark result!');
         }
-          break;
+        break;
       case PValuesBenchmarkType::RUN_TIME:
         if (!is_numeric($benchmark) || $benchmark <= 0) {
             Factory::getAgentFactory()->set($agent, Agent::IS_ACTIVE, 0);
@@ -83,10 +83,10 @@ final class SendBenchmarkAction implements AgentAction {
         }
           $benchmark = $benchmark / SConfig::getInstance()->getVal(DConfig::BENCHMARK_TIME) * 100;
           DServerLog::log(DServerLog::TRACE, 'Saving normalized runtime benchmark', [$agent, $task, $benchmark]);
-          break;
+        break;
       default:
           Factory::getAgentFactory()->set($agent, Agent::IS_ACTIVE, 0);
-          return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid benchmark type!');
+        return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid benchmark type!');
     }
 
       $assignment->setBenchmark((string)$benchmark);

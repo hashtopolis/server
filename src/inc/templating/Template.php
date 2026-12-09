@@ -220,7 +220,7 @@ class Template {
                 $pos = $endPos + 9;
               }
             }
-              break;
+            break;
           case 'FOR':
             $nextPos = strpos($content, "{{", $loopPos + 2);
             $closePos = strpos($content, "{{ENDFOR}}", $loopPos + 2);
@@ -257,7 +257,7 @@ class Template {
               $statements[] = $forStatement;
               $pos = $endPos + 10;
             }
-              break;
+            break;
           case 'FOREACH':
             $nextPos = strpos($content, "{{", $loopPos + 2);
             $closePos = strpos($content, "{{ENDFOREACH}}", $loopPos + 2);
@@ -294,10 +294,10 @@ class Template {
               $statements[] = $foreachStatement;
               $pos = $endPos + 14;
             }
-              break;
+            break;
           default:
             UI::printFatalError("Unknown loop type: $loopType");
-              break;
+            break;
         }
       }
       else {
@@ -330,9 +330,9 @@ class Template {
             return false;
           }
           $this->content = str_replace($replace, $render, $this->content);
-            break;
+          break;
         default:
-            return false;
+          return false;
       }
     }
     return true;

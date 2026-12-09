@@ -30,10 +30,10 @@ class SearchHandler implements Handler {
         case DSearchAction::SEARCH:
           AccessControl::getInstance()->checkPermission(DSearchAction::SEARCH_PERM);
           $this->search();
-            break;
+          break;
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-            break;
+          break;
       }
     }
     catch (Throwable $e) {

@@ -306,13 +306,13 @@ class Util {
     switch ($level) {
       case DLogEntry::ERROR:
         NotificationHandler::checkNotifications(DNotificationType::LOG_ERROR, new DataSet(array(DPayloadKeys::LOG_ENTRY => $entry)));
-          break;
+        break;
       case DLogEntry::FATAL:
         NotificationHandler::checkNotifications(DNotificationType::LOG_FATAL, new DataSet(array(DPayloadKeys::LOG_ENTRY => $entry)));
-          break;
+        break;
       case DLogEntry::WARN:
         NotificationHandler::checkNotifications(DNotificationType::LOG_WARN, new DataSet(array(DPayloadKeys::LOG_ENTRY => $entry)));
-          break;
+        break;
     }
   }
 
@@ -1125,18 +1125,18 @@ class Util {
         if ($val == -1) {
           return $platforms[0];
         }
-          return $oses[$val];
+        return $oses[$val];
       case 'states':
-          return $states[$val] ?? "Unknown";
+        return $states[$val] ?? "Unknown";
       case 'formats':
-          return $formats[$val];
+        return $formats[$val];
       case 'formattables':
-          return $formattables[$val];
+        return $formattables[$val];
       case 'platforms':
         if ($val == -1) {
           return $platforms[0];
         }
-          return $platforms[$val];
+        return $platforms[$val];
     }
     return "";
   }
@@ -1244,7 +1244,7 @@ class Util {
           else {
             $msg = "Unable to save pasted content!";
           }
-            break;
+          break;
 
         case "upload":
           $hashfile = $sourcedata;
@@ -1259,7 +1259,7 @@ class Util {
           else {
             $msg = "File upload failed: " . $hashfile['error'];
           }
-            break;
+          break;
 
         case "import":
           if (file_exists(Factory::getStoredValueFactory()->get(DDirectories::IMPORT)->getVal() . "/" . $sourcedata)) {
@@ -1279,7 +1279,7 @@ class Util {
           else {
             $msg = "Source file in import directory does not exist!";
           }
-            break;
+          break;
 
         case "url":
           error_clear_last();
@@ -1344,11 +1344,11 @@ class Util {
             }
             fclose($furl);
           }
-            break;
+          break;
 
         default:
           $msg = "Unknown import type!";
-            break;
+          break;
       }
     }
     else {

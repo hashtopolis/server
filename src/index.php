@@ -19,16 +19,16 @@ if (isset($_GET['err'])) {
     switch ($err[0]) {
       case '1':
         UI::addMessage(UI::ERROR, "Invalid form submission!");
-          break;
+        break;
       case '2':
         UI::addMessage(UI::ERROR, "You need to fill in both fields!");
-          break;
+        break;
       case '3':
         UI::addMessage(UI::ERROR, "Wrong username/password!");
-          break;
+        break;
       case '4':
         UI::addMessage(UI::ERROR, "You need to be logged in to view this! Please log in again.");
-          break;
+        break;
     }
   }
 }

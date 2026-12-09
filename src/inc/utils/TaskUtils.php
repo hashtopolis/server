@@ -283,14 +283,14 @@ class TaskUtils {
     switch ($taskWrapper->getTaskType()) {
       case DTaskTypes::NORMAL:
         Factory::getTaskFactory()->set($task, Task::IS_ARCHIVED, $taskState);
-          break;
+        break;
       case DTaskTypes::SUPERTASK:
         $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=");
         $uS = new UpdateSet(Task::IS_ARCHIVED, $taskState);
         Factory::getTaskFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
-          break;
+        break;
       default:
-          throw new HTException("Invalid task type for archiving!");
+        throw new HTException("Invalid task type for archiving!");
     }
     Factory::getTaskWrapperFactory()->set($taskWrapper, TaskWrapper::IS_ARCHIVED, $taskState);
   }

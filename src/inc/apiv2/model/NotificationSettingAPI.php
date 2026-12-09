@@ -54,16 +54,16 @@ class NotificationSettingAPI extends AbstractModelAPI {
     switch (DNotificationType::getObjectType($data[NotificationSetting::ACTION])) {
       case DNotificationObjectType::USER:
         $dummyPost['users'] = $data['actionFilter'];
-          break;
+        break;
       case DNotificationObjectType::AGENT:
         $dummyPost['agents'] = $data['actionFilter'];
-          break;
+        break;
       case DNotificationObjectType::HASHLIST:
         $dummyPost['hashlists'] = $data['actionFilter'];
-          break;
+        break;
       case DNotificationObjectType::TASK:
         $dummyPost['tasks'] = $data['actionFilter'];
-          break;
+        break;
     }
 
     $notification = NotificationUtils::createNotificationSetting(

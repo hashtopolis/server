@@ -187,7 +187,7 @@ class Statement {
             }
           }
         }
-          break;
+        break;
       case 'FOR': //setting -> array(varname, start, end)
         $start = $this->renderContent($this->setting[1], $objects);
         $end = $this->renderContent($this->setting[2], $objects);
@@ -198,7 +198,7 @@ class Statement {
           }
         }
         unset($objects[$this->setting[0]]);
-          break;
+        break;
       case 'FOREACH': //setting -> array(varname, arr [, counter])
         $arr = $this->renderContent($this->setting[1], $objects);
         $counter = 0;
@@ -215,13 +215,13 @@ class Statement {
         if (isset($this->setting[2])) {
           unset($objects[$this->setting[2]]);
         }
-          break;
+        break;
       case 'CONTENT': //setting -> nothing
         $output .= $LANG->render($this->renderContent($this->content, $objects));
-          break;
+        break;
       default:
         UI::printFatalError("Unknown Statement '" . $this->statementType . "'!");
-          break;
+        break;
     }
     return $output;
   }

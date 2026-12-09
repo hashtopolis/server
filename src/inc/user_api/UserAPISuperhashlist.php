@@ -22,16 +22,16 @@ class UserAPISuperhashlist extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionSuperhashlist::LIST_SUPERHASHLISTS:
           $this->listSuperhashlists($QUERY);
-            break;
+          break;
         case USectionSuperhashlist::GET_SUPERHASHLIST:
           $this->getSuperhashlist($QUERY);
-            break;
+          break;
         case USectionSuperhashlist::CREATE_SUPERHASHLIST:
           $this->createSuperhashlist($QUERY);
-            break;
+          break;
         case USectionSuperhashlist::DELETE_SUPERHASHLIST:
           $this->deleteSuperhashlist($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

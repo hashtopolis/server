@@ -88,7 +88,7 @@ switch ($format) {
         $limit += $size;
       } while (sizeof($current) > 0);
     }
-      break;
+    break;
   case DHashlistFormat::BINARY:
   case DHashlistFormat::WPA:
     header_remove("Content-Type");
@@ -104,7 +104,7 @@ switch ($format) {
       }
     }
     echo $output;
-      break;
+    break;
 }
 
 if ($count == 0) {

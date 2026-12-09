@@ -264,7 +264,7 @@ class CrackerUtils {
       case "inline":
         $uploadType = "paste";
         $uploadData = CrackerUtils::decodeInlineArchive($sourceData);
-          break;
+        break;
       case "import":
         $realname = str_replace(" ", "_", htmlentities(basename($sourceData), ENT_QUOTES, "UTF-8"));
         if ($sourceData != $realname) {
@@ -272,7 +272,7 @@ class CrackerUtils {
         }
         $uploadType = "import";
         $uploadData = $sourceData;
-          break;
+        break;
       case "url":
         $scheme = parse_url($sourceData, PHP_URL_SCHEME);
         if ($scheme != "http" && $scheme != "https") {
@@ -280,9 +280,9 @@ class CrackerUtils {
         }
         $uploadType = "url";
         $uploadData = $sourceData;
-          break;
+        break;
       default:
-          throw new HttpError("sourceType value '" . $sourceType . "' is not supported (choices inline, import, url");
+        throw new HttpError("sourceType value '" . $sourceType . "' is not supported (choices inline, import, url");
     }
 
     // Resolve this before storing anything so invalid server configuration cannot

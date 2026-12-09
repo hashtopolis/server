@@ -19,14 +19,14 @@ class HashtypeHandler implements Handler {
         case DHashtypeAction::DELETE_HASHTYPE:
           HashtypeUtils::deleteHashtype($_POST['type']);
           UI::addMessage(UI::SUCCESS, "Hashtype was deleted successfully!");
-            break;
+          break;
         case DHashtypeAction::ADD_HASHTYPE:
           HashtypeUtils::addHashtype($_POST['id'], $_POST['description'], $_POST['isSalted'], $_POST['isSlowHash'], Login::getInstance()->getUser());
           UI::addMessage(UI::SUCCESS, "New hashtype created successfully!");
-            break;
+          break;
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-            break;
+          break;
       }
     }
     catch (Throwable $e) {

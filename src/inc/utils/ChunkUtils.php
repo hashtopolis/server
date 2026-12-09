@@ -159,7 +159,7 @@ class ChunkUtils {
           if ($chunkSize == 0) {
             throw new HTException("Invalid chunk size for static chunk size set!");
           }
-            return $chunkSize;
+          return $chunkSize;
         case DTaskStaticChunking::NUM_CHUNKS:
           if ($chunkSize == 0) {
             throw new HTException("Invalid number of static chunks set!");
@@ -167,9 +167,9 @@ class ChunkUtils {
           else if ($chunkSize > 10000) { // just protection to avoid millions or whatever chunk number
             throw new HTException("Too large number of static chunks, most likely because of misconfiguration!");
           }
-            return intval(ceil($keyspace / $chunkSize));
+          return intval(ceil($keyspace / $chunkSize));
         default:
-            throw new HTException("Unknown static chunking method!");
+          throw new HTException("Unknown static chunking method!");
       }
     }
 

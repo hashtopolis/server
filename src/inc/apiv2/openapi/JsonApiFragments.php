@@ -401,7 +401,7 @@ class JsonApiFragments {
             $description = "GET many request to retrieve multiple objects.";
           }
         }
-          break;
+        break;
       case "post":
         if ($isRelation) {
           if ($singleObject) {
@@ -415,7 +415,7 @@ class JsonApiFragments {
           $description = "POST request to create a new object. The request must contain the resource record as data with the attributes of the new object."
             . "To add relationships, a relationships object can be added with the resource records of the relations that are part of this object.";
         }
-          break;
+        break;
       case "patch":
         if ($isRelation) {
           if ($singleObject) {

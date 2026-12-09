@@ -221,15 +221,15 @@ final class SendProgressAction implements AgentAction {
               $plainUpdates = [];
               $crackHashes = [];
           }
-            break;
+          break;
 
         case DHashlistFormat::WPA:
             $skipped += $this->processWPACrack($splitLine, $chunk, $totalHashlist, $cracked);
-            break;
+          break;
 
         case DHashlistFormat::BINARY:
             $skipped += $this->processBinaryCrack($splitLine, $chunk, $totalHashlist, $cracked);
-            break;
+          break;
       }
     }
 
@@ -325,7 +325,7 @@ final class SendProgressAction implements AgentAction {
           TaskUtils::tuneChunkDuration($chunk, $task, $agent);
         }
 
-          break;
+        break;
 
       case DHashcatStatus::CRACKED:
           $chunk = Factory::getChunkFactory()->mset($chunk, [Chunk::CHECKPOINT => $chunk->getSkip() + $chunk->getLength(), Chunk::PROGRESS => 10000, Chunk::SPEED => 0]);
@@ -335,14 +335,14 @@ final class SendProgressAction implements AgentAction {
           DServerLog::log(DServerLog::TRACE, 'Depriorized all tasks of the hashlist and unassigned all agents', [$agent, $totalHashlist]);
           $payload = new DataSet([DPayloadKeys::HASHLIST => $totalHashlist]);
           NotificationHandler::checkNotifications(DNotificationType::HASHLIST_ALL_CRACKED, $payload);
-          break;
+        break;
 
       case DHashcatStatus::ABORTED:
       case DHashcatStatus::QUIT:
       case DHashcatStatus::ERROR:
       case DHashcatStatus::ABORTED_FINISH:
           $chunk = Factory::getChunkFactory()->set($chunk, Chunk::SPEED, 0);
-          return $this->error($response, PActions::SEND_PROGRESS, 'Chunk was aborted!');
+        return $this->error($response, PActions::SEND_PROGRESS, 'Chunk was aborted!');
 
       case DHashcatStatus::RUNNING:
       default:
@@ -391,7 +391,7 @@ final class SendProgressAction implements AgentAction {
             Factory::getAgentZapFactory()->update($agentZap);
         }
           DServerLog::log(DServerLog::TRACE, 'Checked zaps and sending new ones to agent', [$agent, $zaps]);
-          break;
+        break;
     }
 
       return $this->success($response, PActions::SEND_PROGRESS, [

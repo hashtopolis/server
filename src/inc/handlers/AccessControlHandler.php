@@ -20,21 +20,21 @@ class AccessControlHandler implements Handler {
           AccessControl::getInstance()->checkPermission(DAccessControlAction::CREATE_GROUP_PERM);
           $group = AccessControlUtils::createGroup($_POST['groupName']);
           header("Location: access.php?id=" . $group->getId());
-            die();
+          die();
         case DAccessControlAction::DELETE_GROUP:
           AccessControl::getInstance()->checkPermission(DAccessControlAction::DELETE_GROUP_PERM);
           AccessControlUtils::deleteGroup(intval($_POST['groupId']));
-            break;
+          break;
         case DAccessControlAction::EDIT:
           AccessControl::getInstance()->checkPermission(DAccessControlAction::EDIT_PERM);
           $changes = AccessControlUtils::updateGroupPermissions(intval($_POST['groupId']), $_POST['perm']);
           if ($changes) {
             UI::addMessage(UI::WARN, "NOTE: Some permissions were additionally allowed because of dependencies!");
           }
-            break;
+          break;
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-            break;
+          break;
       }
     }
     catch (Throwable $e) {

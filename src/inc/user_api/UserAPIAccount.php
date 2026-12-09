@@ -19,16 +19,16 @@ class UserAPIAccount extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionAccount::GET_INFORMATION:
           $this->getInformation($QUERY);
-            break;
+          break;
         case USectionAccount::SET_EMAIL:
           $this->setEmail($QUERY);
-            break;
+          break;
         case USectionAccount::SET_SESSION_LENGTH:
           $this->setSessionLenght($QUERY);
-            break;
+          break;
         case USectionAccount::CHANGE_PASSWORD:
           $this->changePassword($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

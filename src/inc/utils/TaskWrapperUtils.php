@@ -53,12 +53,12 @@ class TaskWrapperUtils {
         }
 
         TaskUtils::updatePriority($task->getId(), $priority, $user);
-          break;
+        break;
       case DTaskTypes::SUPERTASK:
         TaskUtils::setSupertaskPriority($taskWrapperId, $priority, $user);
-          break;
+        break;
       default:
-          throw new HttpError("Internal Error: taskType not recognized");
+        throw new HttpError("Internal Error: taskType not recognized");
     }
   }
 }

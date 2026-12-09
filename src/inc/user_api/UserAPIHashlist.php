@@ -20,43 +20,43 @@ class UserAPIHashlist extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionHashlist::LIST_HASLISTS:
           $this->listHashlists($QUERY);
-            break;
+          break;
         case USectionHashlist::GET_HASHLIST:
           $this->getHashlist($QUERY);
-            break;
+          break;
         case USectionHashlist::CREATE_HASHLIST:
           $this->createHashlist($QUERY);
-            break;
+          break;
         case USectionHashlist::SET_HASHLIST_NAME:
           $this->setHashlistName($QUERY);
-            break;
+          break;
         case USectionHashlist::SET_SECRET:
           $this->setSecret($QUERY);
-            break;
+          break;
         case USectionHashlist::SET_ARCHIVED:
           $this->setArchived($QUERY);
-            break;
+          break;
         case USectionHashlist::IMPORT_CRACKED:
           $this->importCracked($QUERY);
-            break;
+          break;
         case USectionHashlist::EXPORT_CRACKED:
           $this->exportCracked($QUERY);
-            break;
+          break;
         case USectionHashlist::GENERATE_WORDLIST:
           $this->generateWordlist($QUERY);
-            break;
+          break;
         case USectionHashlist::EXPORT_LEFT:
           $this->exportLeft($QUERY);
-            break;
+          break;
         case USectionHashlist::DELETE_HASHLIST:
           $this->deleteHashlist($QUERY);
-            break;
+          break;
         case USectionHashlist::GET_HASH:
           $this->getHash($QUERY);
-            break;
+          break;
         case USectionHashlist::GET_CRACKED:
           $this->getCracked($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

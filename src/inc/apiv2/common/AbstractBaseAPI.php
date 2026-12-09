@@ -380,81 +380,81 @@ abstract class AbstractBaseAPI {
   protected static function getModelFactory(string $model): AbstractModelFactory {
     switch ($model) {
       case AccessGroup::class:
-          return Factory::getAccessGroupFactory();
+        return Factory::getAccessGroupFactory();
       case AccessGroupAgent::class:
-          return Factory::getAccessGroupAgentFactory();
+        return Factory::getAccessGroupAgentFactory();
       case AccessGroupUser::class:
-          return Factory::getAccessGroupUserFactory();
+        return Factory::getAccessGroupUserFactory();
       case Agent::class:
-          return Factory::getAgentFactory();
+        return Factory::getAgentFactory();
       case AgentBinary::class:
-          return Factory::getAgentBinaryFactory();
+        return Factory::getAgentBinaryFactory();
       case AgentError::class:
-          return Factory::getAgentErrorFactory();
+        return Factory::getAgentErrorFactory();
       case AgentStat::class:
-          return Factory::getAgentStatFactory();
+        return Factory::getAgentStatFactory();
       case BackgroundJob::class:
-          return Factory::getBackgroundJobFactory();
+        return Factory::getBackgroundJobFactory();
       case Assignment::class:
-          return Factory::getAssignmentFactory();
+        return Factory::getAssignmentFactory();
       case Chunk::class:
-          return Factory::getChunkFactory();
+        return Factory::getChunkFactory();
       case Config::class:
-          return Factory::getConfigFactory();
+        return Factory::getConfigFactory();
       case ConfigSection::class:
-          return Factory::getConfigSectionFactory();
+        return Factory::getConfigSectionFactory();
       case CrackerBinary::class:
-          return Factory::getCrackerBinaryFactory();
+        return Factory::getCrackerBinaryFactory();
       case CrackerBinaryType::class:
-          return Factory::getCrackerBinaryTypeFactory();
+        return Factory::getCrackerBinaryTypeFactory();
       case CrackerBinaryHashtype::class:
-          return Factory::getCrackerBinaryHashtypeFactory();
+        return Factory::getCrackerBinaryHashtypeFactory();
       case File::class:
-          return Factory::getFileFactory();
+        return Factory::getFileFactory();
       case FileTask::class:
-          return Factory::getFileTaskFactory();
+        return Factory::getFileTaskFactory();
       case FilePretask::class:
-          return Factory::getFilePretaskFactory();
+        return Factory::getFilePretaskFactory();
       case Hash::class:
-          return Factory::getHashFactory();
+        return Factory::getHashFactory();
       case Hashlist::class:
-          return Factory::getHashlistFactory();
+        return Factory::getHashlistFactory();
       case HashlistHashlist::class:
-          return Factory::getHashlistHashlistFactory();
+        return Factory::getHashlistHashlistFactory();
       case HashType::class:
-          return Factory::getHashTypeFactory();
+        return Factory::getHashTypeFactory();
       case HealthCheckAgent::class:
-          return Factory::getHealthCheckAgentFactory();
+        return Factory::getHealthCheckAgentFactory();
       case HealthCheck::class:
-          return Factory::getHealthCheckFactory();
+        return Factory::getHealthCheckFactory();
       case LogEntry::class:
-          return Factory::getLogEntryFactory();
+        return Factory::getLogEntryFactory();
       case NotificationSetting::class:
-          return Factory::getNotificationSettingFactory();
+        return Factory::getNotificationSettingFactory();
       case Preprocessor::class:
-          return Factory::getPreprocessorFactory();
+        return Factory::getPreprocessorFactory();
       case Pretask::class:
-          return Factory::getPretaskFactory();
+        return Factory::getPretaskFactory();
       case RegVoucher::class:
-          return Factory::getRegVoucherFactory();
+        return Factory::getRegVoucherFactory();
       case RightGroup::class:
-          return Factory::getRightGroupFactory();
+        return Factory::getRightGroupFactory();
       case Speed::class:
-          return Factory::getSpeedFactory();
+        return Factory::getSpeedFactory();
       case Supertask::class:
-          return Factory::getSupertaskFactory();
+        return Factory::getSupertaskFactory();
       case SupertaskPretask::class:
-          return Factory::getSupertaskPretaskFactory();
+        return Factory::getSupertaskPretaskFactory();
       case Task::class:
-          return Factory::getTaskFactory();
+        return Factory::getTaskFactory();
       case TaskWrapper::class:
-          return Factory::getTaskWrapperFactory();
+        return Factory::getTaskWrapperFactory();
       case User::class:
-          return Factory::getUserFactory();
+        return Factory::getUserFactory();
       case JwtApiKey::class:
-          return Factory::getJwtApiKeyFactory();
+        return Factory::getJwtApiKeyFactory();
       case TaskWrapperDisplay::class:
-          return Factory::getTaskWrapperDisplayFactory();
+        return Factory::getTaskWrapperDisplayFactory();
     }
     throw new HttpError("Model '$model' cannot be mapped to Factory");
   }
@@ -1337,14 +1337,14 @@ abstract class AbstractBaseAPI {
               throw new HttpForbidden("Filter parameter '" . $filter . "' is not valid boolean value");
             }
             $element_value = (int)$element_value;
-              break;
+            break;
           case 'int':
             $element_value = filter_var($element_value, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
             if (is_null($element_value)) {
               throw new HttpForbidden("Filter parameter '" . $filter . "' is not valid integer value");
             }
             $element_value = (int)$element_value;
-              break;
+            break;
         }
       }
 
@@ -1357,49 +1357,49 @@ abstract class AbstractBaseAPI {
       switch (true) {
         case (($operator == '__eq' | $operator == '') && $amount_values == 1):
           $query_operator = '=';
-            break;
+          break;
         case ($operator == '__ne' && $amount_values == 1):
           $query_operator = '!=';
-            break;
+          break;
         case ($operator == '__lt' && $amount_values == 1):
           $query_operator = '<';
-            break;
+          break;
         case ($operator == '__lte' && $amount_values == 1):
           $query_operator = '<=';
-            break;
+          break;
         case ($operator == '__gt' && $amount_values == 1):
           $query_operator = '>';
-            break;
+          break;
         case ($operator == '__gte' && $amount_values == 1):
           $query_operator = '>=';
-            break;
+          break;
         case ($operator == '__contains' && $amount_values == 1):
           $qFs[] = new LikeFilter($remappedKey, "%" . $single_val . "%", $factory);
-            break;
+          break;
         case ($operator == '__startswith' && $amount_values == 1):
           $qFs[] = new LikeFilter($remappedKey, $single_val . "%", $factory);
-            break;
+          break;
         case ($operator == '__endswith' && $amount_values == 1):
           $qFs[] = new LikeFilter($remappedKey, "%" . $single_val, $factory);
-            break;
+          break;
         case ($operator == '__icontains' && $amount_values == 1):
           $qFs[] = new LikeFilterInsensitive($remappedKey, "%" . $single_val . "%", $factory);
-            break;
+          break;
         case ($operator == '__istartswith' && $amount_values == 1):
           $qFs[] = new LikeFilterInsensitive($remappedKey, $single_val . "%", $factory);
-            break;
+          break;
         case ($operator == '__iendswith' && $amount_values == 1):
           $qFs[] = new LikeFilterInsensitive($remappedKey, "%" . $single_val, $factory);
-            break;
+          break;
         //Filters bellow operate on lists
         case ($operator == '__in'):
           $qFs[] = new ContainFilter($remappedKey, $valueList, $factory);
-            break;
+          break;
         case ($operator == '__nin'):
           $qFs[] = new ContainFilter($remappedKey, $valueList, $factory, true);
-            break;
+          break;
         default:
-            throw new HttpError("Operator '" . $operator . "' not implemented");
+          throw new HttpError("Operator '" . $operator . "' not implemented");
       }
 
       if ($query_operator) {

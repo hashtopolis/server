@@ -33,18 +33,18 @@ class NotificationHandler implements Handler {
         case DNotificationAction::CREATE_NOTIFICATION:
           AccessControl::getInstance()->checkPermission(DNotificationAction::CREATE_NOTIFICATION_PERM);
           NotificationUtils::createNotification($_POST['actionType'], $_POST['notification'], $_POST['receiver'], $_POST);
-            break;
+          break;
         case DNotificationAction::SET_ACTIVE:
           AccessControl::getInstance()->checkPermission(DNotificationAction::SET_ACTIVE_PERM);
           NotificationUtils::setActive($_POST['notification'], false, true, Login::getInstance()->getUser());
-            break;
+          break;
         case DNotificationAction::DELETE_NOTIFICATION:
           AccessControl::getInstance()->checkPermission(DNotificationAction::DELETE_NOTIFICATION_PERM);
           NotificationUtils::delete($_POST['notification'], Login::getInstance()->getUser());
-            break;
+          break;
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-            break;
+          break;
       }
     }
     catch (Throwable $e) {
@@ -99,7 +99,7 @@ class NotificationHandler implements Handler {
       case DNotificationType::DELETE_HASHLIST:
       case DNotificationType::NEW_HASHLIST:
         $hashlist = $payload->getVal(DPayloadKeys::HASHLIST);
-          return AccessUtils::userCanAccessHashlists($hashlist, self::getUserFromNotification($notification));
+        return AccessUtils::userCanAccessHashlists($hashlist, self::getUserFromNotification($notification));
 
       // Tasks
       case DNotificationType::TASK_COMPLETE:
@@ -107,31 +107,31 @@ class NotificationHandler implements Handler {
       case DNotificationType::NEW_TASK:
         $task = $payload->getVal(DPayloadKeys::TASK);
         $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
-          return AccessUtils::userCanAccessTask($taskWrapper, self::getUserFromNotification($notification));
+        return AccessUtils::userCanAccessTask($taskWrapper, self::getUserFromNotification($notification));
 
       // Agents
       case DNotificationType::AGENT_ERROR:
       case DNotificationType::OWN_AGENT_ERROR:
       case DNotificationType::DELETE_AGENT:
         $agent = $payload->getVal(DPayloadKeys::AGENT);
-          return AccessUtils::userCanAccessAgent($agent, self::getUserFromNotification($notification));
+        return AccessUtils::userCanAccessAgent($agent, self::getUserFromNotification($notification));
 
       case DNotificationType::NEW_AGENT:
         $accessControl = AccessControl::getInstance(self::getUserFromNotification($notification));
-          return $accessControl->hasPermission(DAccessControl::MANAGE_AGENT_ACCESS);
+        return $accessControl->hasPermission(DAccessControl::MANAGE_AGENT_ACCESS);
 
       // Users
       case DNotificationType::USER_DELETED:
       case DNotificationType::USER_LOGIN_FAILED:
       case DNotificationType::USER_CREATED:
         $accessControl = AccessControl::getInstance(self::getUserFromNotification($notification));
-          return $accessControl->hasPermission(DAccessControl::USER_CONFIG_ACCESS);
+        return $accessControl->hasPermission(DAccessControl::USER_CONFIG_ACCESS);
 
       case DNotificationType::LOG_ERROR:
       case DNotificationType::LOG_WARN:
       case DNotificationType::LOG_FATAL:
         $accessControl = AccessControl::getInstance(self::getUserFromNotification($notification));
-          return $accessControl->hasPermission(DAccessControl::SERVER_CONFIG_ACCESS);
+        return $accessControl->hasPermission(DAccessControl::SERVER_CONFIG_ACCESS);
     }
 
     return false;
@@ -142,16 +142,16 @@ class NotificationHandler implements Handler {
     switch (DNotificationType::getObjectType($notification->getAction())) {
       case DNotificationObjectType::USER:
         $obj = $payload->getVal(DPayloadKeys::USER)->getId();
-          break;
+        break;
       case DNotificationObjectType::AGENT:
         $obj = $payload->getVal(DPayloadKeys::AGENT)->getId();
-          break;
+        break;
       case DNotificationObjectType::HASHLIST:
         $obj = $payload->getVal(DPayloadKeys::HASHLIST)->getId();
-          break;
+        break;
       case DNotificationObjectType::TASK:
         $obj = $payload->getVal(DPayloadKeys::TASK)->getId();
-          break;
+        break;
     }
     return $obj != 0 && $obj == $notification->getObjectId();
   }

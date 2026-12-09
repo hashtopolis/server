@@ -154,12 +154,12 @@ class TaskWrapperAPI extends AbstractModelAPI {
           // but since there are no database constraints this cant be enforced.
           Factory::getTaskWrapperFactory()->delete($object);
         }
-          break;
+        break;
       case DTaskTypes::SUPERTASK:
         TaskUtils::deleteSupertask($object->getId(), $this->getCurrentUser());
-          break;
+        break;
       default:
-          throw new HttpError("Internal Error: taskType not recognized");
+        throw new HttpError("Internal Error: taskType not recognized");
     }
   }
 }

@@ -18,10 +18,10 @@ class ForgotHandler implements Handler {
         case DForgotAction::RESET:
           UserUtils::userForgotPassword($_POST['username'], $_POST['email']);
           UI::addMessage(UI::SUCCESS, "Password reset! You should receive an email soon.");
-            break;
+          break;
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-            break;
+          break;
       }
     }
     catch (Throwable $e) {

@@ -73,5 +73,5 @@ switch ($format) {
         $limit += $size;
       } while (sizeof($current) > 0);
     }
-      break;
+    break;
 }

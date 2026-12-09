@@ -152,7 +152,7 @@ class FileUtils {
         else {
           throw new HttpError("Failed to copy file $realname to the right place! " . $resp[1]);
         }
-          break;
+        break;
       case "upload":
         // from http upload
         $uploaded = $file["upfile"];
@@ -185,7 +185,7 @@ class FileUtils {
             throw new HttpError("Failed to copy file $realname to the right place! " . $resp[1]);
           }
         }
-          break;
+        break;
       case "import":
         // from import dir
         $imports = $post["imfile"];
@@ -216,7 +216,7 @@ class FileUtils {
             throw new HttpError("Failed to copy file $realname to the right place! " . $resp[1]);
           }
         }
-          break;
+        break;
       case "url":
         // from url
         $realname = (isset($post["filename"])) ? $post["filename"] :
@@ -245,7 +245,7 @@ class FileUtils {
         else {
           throw new HttpError("Failed to copy file $realname to the right place! " . $resp[1]);
         }
-          break;
+        break;
     }
     return $fileCount;
   }

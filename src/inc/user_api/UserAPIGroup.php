@@ -18,31 +18,31 @@ class UserAPIGroup extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionGroup::LIST_GROUPS:
           $this->listGroups($QUERY);
-            break;
+          break;
         case USectionGroup::GET_GROUP:
           $this->getGroup($QUERY);
-            break;
+          break;
         case USectionGroup::CREATE_GROUP:
           $this->createGroup($QUERY);
-            break;
+          break;
         case USectionGroup::ABORT_CHUNKS_GROUP:
           $this->abortChunksGroup($QUERY);
-            break;
+          break;
         case USectionGroup::DELETE_GROUP:
           $this->deleteGroup($QUERY);
-            break;
+          break;
         case USectionGroup::ADD_AGENT:
           $this->addAgent($QUERY);
-            break;
+          break;
         case USectionGroup::ADD_USER:
           $this->addUser($QUERY);
-            break;
+          break;
         case USectionGroup::REMOVE_AGENT:
           $this->removeAgent($QUERY);
-            break;
+          break;
         case USectionGroup::REMOVE_USER:
           $this->removeUser($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }

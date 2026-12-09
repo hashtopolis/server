@@ -38,13 +38,13 @@ class HashtopolisNotificationTelegram extends HashtopolisNotification {
       switch (SConfig::getInstance()->getVal(DConfig::NOTIFICATIONS_PROXY_TYPE)) {
         case DProxyTypes::HTTPS:
           $type = CURLPROXY_HTTPS;
-            break;
+          break;
         case DProxyTypes::SOCKS4:
           $type = CURLPROXY_SOCKS4;
-            break;
+          break;
         case DProxyTypes::SOCKS5:
           $type = CURLPROXY_SOCKS5;
-            break;
+          break;
       }
       curl_setopt($ch, CURLOPT_PROXYTYPE, $type);
       curl_setopt($ch, CURLOPT_HTTPPROXYTUNNEL, "true");

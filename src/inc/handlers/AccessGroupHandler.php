@@ -20,30 +20,30 @@ class AccessGroupHandler implements Handler {
           AccessControl::getInstance()->checkPermission(DAccessGroupAction::CREATE_GROUP_PERM);
           $group = AccessGroupUtils::createGroup($_POST['groupName']);
           header("Location: groups.php?id=" . $group->getId());
-            die();
+          die();
         case DAccessGroupAction::DELETE_GROUP:
           AccessControl::getInstance()->checkPermission(DAccessGroupAction::DELETE_GROUP_PERM);
           AccessGroupUtils::deleteGroup(intval($_POST['groupId']));
-            break;
+          break;
         case DAccessGroupAction::REMOVE_USER:
           AccessControl::getInstance()->checkPermission(DAccessGroupAction::REMOVE_USER_PERM);
           AccessGroupUtils::removeUser(intval($_POST['userId']), intval($_POST['groupId']));
-            break;
+          break;
         case DAccessGroupAction::REMOVE_AGENT:
           AccessControl::getInstance()->checkPermission(DAccessGroupAction::REMOVE_AGENT_PERM);
           AccessGroupUtils::removeAgent(intval($_POST['agentId']), intval($_POST['groupId']));
-            break;
+          break;
         case DAccessGroupAction::ADD_USER:
           AccessControl::getInstance()->checkPermission(DAccessGroupAction::ADD_USER_PERM);
           AccessGroupUtils::addUser(intval($_POST['userId']), intval($_POST['groupId']));
-            break;
+          break;
         case DAccessGroupAction::ADD_AGENT:
           AccessControl::getInstance()->checkPermission(DAccessGroupAction::ADD_AGENT_PERM);
           AccessGroupUtils::addAgent(intval($_POST['agentId']), intval($_POST['groupId']));
-            break;
+          break;
         default:
           UI::addMessage(UI::ERROR, "Invalid action!");
-            break;
+          break;
       }
     }
     catch (Throwable $e) {

@@ -36,46 +36,46 @@ $api = null;
 switch ($QUERY[UQuery::SECTION]) {
   case USection::TEST:
     $api = new UserAPITest();
-      break;
+    break;
   case USection::ACCESS:
     $api = new UserAPIAccess();
-      break;
+    break;
   case USection::AGENT:
     $api = new UserAPIAgent();
-      break;
+    break;
   case USection::CONFIG:
     $api = new UserAPIConfig();
-      break;
+    break;
   case USection::CRACKER:
     $api = new UserAPICracker();
-      break;
+    break;
   case USection::FILE:
     $api = new UserAPIFile();
-      break;
+    break;
   case USection::GROUP:
     $api = new UserAPIGroup();
-      break;
+    break;
   case USection::HASHLIST:
     $api = new UserAPIHashlist();
-      break;
+    break;
   case USection::PRETASK:
     $api = new UserAPIPretask();
-      break;
+    break;
   case USection::SUPERHASHLIST:
     $api = new UserAPISuperhashlist();
-      break;
+    break;
   case USection::SUPERTASK:
     $api = new UserAPISupertask();
-      break;
+    break;
   case USection::TASK:
     $api = new UserAPITask();
-      break;
+    break;
   case USection::USER:
     $api = new UserAPIUser();
-      break;
+    break;
   case USection::ACCOUNT:
     $api = new UserAPIAccount();
-      break;
+    break;
 }
 
 DServerLog::log(DServerLog::TRACE, "Received from " . Util::getIP() . ": " . json_encode($QUERY));

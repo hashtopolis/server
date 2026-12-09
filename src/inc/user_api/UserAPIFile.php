@@ -19,25 +19,25 @@ class UserAPIFile extends UserAPIBasic {
       switch ($QUERY[UQuery::REQUEST]) {
         case USectionFile::LIST_FILES:
           $this->listFiles($QUERY);
-            break;
+          break;
         case USectionFile::GET_FILE:
           $this->getFile($QUERY);
-            break;
+          break;
         case USectionFile::ADD_FILE:
           $this->addFile($QUERY);
-            break;
+          break;
         case USectionFile::RENAME_FILE:
           $this->renameFile($QUERY);
-            break;
+          break;
         case USectionFile::SET_SECRET:
           $this->setSecret($QUERY);
-            break;
+          break;
         case USectionFile::DELETE_FILE:
           $this->deleteFile($QUERY);
-            break;
+          break;
         case USectionFile::SET_FILE_TYPE:
           $this->setFileType($QUERY);
-            break;
+          break;
         default:
           $this->sendErrorResponse($QUERY[UQuery::SECTION], "INV", "Invalid section request!");
       }
@@ -114,28 +114,28 @@ class UserAPIFile extends UserAPIBasic {
     switch ($QUERY[UQueryFile::FILE_TYPE]) {
       case DFileType::WORDLIST:
         $type = 'dict';
-          break;
+        break;
       case DFileType::RULE:
         $type = 'rule';
-          break;
+        break;
       case DFileType::OTHER:
         $type = 'other';
-          break;
+        break;
       default:
-          throw new HTException("Invalid file type!");
+        throw new HTException("Invalid file type!");
     }
     switch ($QUERY[UQueryFile::SOURCE]) {
       case 'url':
         FileUtils::add('url', [], ['url' => $QUERY[UQueryFile::DATA], 'accessGroupId' => $QUERY[UQueryFile::ACCESS_GROUP_ID]], $type);
-          break;
+        break;
       case 'import':
         FileUtils::add('import', [], ['imfile' => [$QUERY[UQueryFile::DATA]], 'accessGroupId' => $QUERY[UQueryFile::ACCESS_GROUP_ID]], $type);
-          break;
+        break;
       case 'inline':
         FileUtils::add('inline', [], ['filename' => $QUERY[UQueryFile::FILENAME], 'data' => base64_decode($QUERY[UQueryFile::DATA]), 'accessGroupId' => $QUERY[UQueryFile::ACCESS_GROUP_ID]], $type);
-          break;
+        break;
       default:
-          throw new HTException("Invalid source!");
+        throw new HTException("Invalid source!");
     }
     $this->sendSuccessResponse($QUERY);
   }

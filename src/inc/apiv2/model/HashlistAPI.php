@@ -124,16 +124,16 @@ class HashlistAPI extends AbstractModelAPI {
     switch ($data["sourceType"]) {
       case "paste":
         $dummyPost["hashfield"] = base64_decode($data["sourceData"]);
-          break;
+        break;
       case "import":
         $dummyPost["importfile"] = $data["sourceData"];
-          break;
+        break;
       case "url":
         $dummyPost["url"] = $data["sourceData"];
-          break;
+        break;
       default:
         // TODO: Choice validation are model based checks
-          throw new HttpErrorException("sourceType value '" . $data["sourceType"] . "' is not supported (choices paste, import, url");
+        throw new HttpErrorException("sourceType value '" . $data["sourceType"] . "' is not supported (choices paste, import, url");
     }
 
     if ($data["sourceType"] == "paste") {

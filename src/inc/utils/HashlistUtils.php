@@ -372,16 +372,16 @@ class HashlistUtils {
     switch ($source) {
       case "paste":
         $sourcedata = $post["hashfield"];
-          break;
+        break;
       case "upload":
         $sourcedata = $files["hashfile"];
-          break;
+        break;
       case "import":
         $sourcedata = $post["importfile"];
-          break;
+        break;
       case "url":
         $sourcedata = $post["url"];
-          break;
+        break;
     }
 
     //put input into a temp file
@@ -674,16 +674,16 @@ class HashlistUtils {
       case 0:
         $qF = new QueryFilter(Hash::HASHLIST_ID, $hashlist->getId(), "=");
         Factory::getHashFactory()->massDeletion([Factory::FILTER => $qF]);
-          break;
+        break;
       case 1:
       case 2:
         $qF = new QueryFilter(HashBinary::HASHLIST_ID, $hashlist->getId(), "=");
         Factory::getHashBinaryFactory()->massDeletion([Factory::FILTER => $qF]);
-          break;
+        break;
       case 3:
         $qF = new QueryFilter(HashlistHashlist::PARENT_HASHLIST_ID, $hashlist->getId(), "=");
         Factory::getHashlistHashlistFactory()->massDeletion([Factory::FILTER => $qF]);
-          break;
+        break;
     }
 
     if (sizeof($taskList) > 0) {
@@ -792,13 +792,13 @@ class HashlistUtils {
             else {
               $buffer .= $entry->getHash() . $separator . $entry->getPlaintext() . "\n";
             }
-              break;
+            break;
           case 1:
             $buffer .= $entry->getEssid() . $separator . $entry->getPlaintext() . "\n";
-              break;
+            break;
           case 2:
             $buffer .= $entry->getPlaintext() . "\n";
-              break;
+            break;
         }
       }
       $numEntries += sizeof($entries);
@@ -874,16 +874,16 @@ class HashlistUtils {
     switch ($source) {
       case "paste":
         $dataSource = $post["hashfield"];
-          break;
+        break;
       case "upload":
         $dataSource = $files["hashfile"];
-          break;
+        break;
       case "import":
         $dataSource = $post["importfile"];
-          break;
+        break;
       case "url":
         $dataSource = $post["url"];
-          break;
+        break;
     }
     $tmpfile = "/tmp/hashlist_" . $hashlist->getId();
     if (!Util::uploadFile($tmpfile, $source, $dataSource) && file_exists($tmpfile)) {
@@ -979,7 +979,7 @@ class HashlistUtils {
         Util::createLogEntry("User", $user->getId(), DLogEntry::INFO, "New Hashlist created: " . $hashlist->getHashlistName());
 
         NotificationHandler::checkNotifications(DNotificationType::NEW_HASHLIST, new DataSet(array(DPayloadKeys::HASHLIST => $hashlist)));
-          break;
+        break;
       case DHashlistFormat::WPA:
         while (!feof($file)) {
           if ($hashlist->getHashTypeId() == 2500) { // HCCAPX hashes
@@ -1046,7 +1046,7 @@ class HashlistUtils {
         Util::createLogEntry("User", $user->getId(), DLogEntry::INFO, "New Hashlist created: " . $hashlist->getHashlistName());
 
         NotificationHandler::checkNotifications(DNotificationType::NEW_HASHLIST, new DataSet(array(DPayloadKeys::HASHLIST => $hashlist)));
-          break;
+        break;
       case DHashlistFormat::BINARY:
         if (!feof($file)) {
           $data = fread($file, Util::filesize($tmpfile));
@@ -1059,7 +1059,7 @@ class HashlistUtils {
         Util::createLogEntry("User", $user->getId(), DLogEntry::INFO, "New Hashlist created: " . $hashlist->getHashlistName());
 
         NotificationHandler::checkNotifications(DNotificationType::NEW_HASHLIST, new DataSet(array(DPayloadKeys::HASHLIST => $hashlist)));
-          break;
+        break;
     }
     Factory::getAgentFactory()->getDB()->commit();
     return $hashlist;
