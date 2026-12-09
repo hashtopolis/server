@@ -71,3 +71,40 @@ class AttributeTypeTest(BaseTest):
         with self.assertRaises(AttributeError):
             user.passwordHash
         user.delete()
+
+    def test_filter_private(self):
+        """Private fields must not be usable as filter keys, they would leak content."""
+        config = HashtopolisConfig()
+        conn = HashtopolisConnector('/ui/users', config)
+        conn.authenticate()
+
+        uri = conn._api_endpoint + conn._model_uri + '/count'
+        for filter_key in ('passwordHash__startswith', 'passwordSalt__startswith'):
+            with self.subTest(filter_key=filter_key):
+                r = requests.get(uri, headers=conn._headers,
+                                 params={f'filter[{filter_key}]': '$2'})
+                self.assertEqual(r.status_code, 403)
+                self.assertIn('not valid', r.json().get('title'))
+
+    def test_filter_private_via_relation(self):
+        """Relation-qualified filters must not reach private fields of related models."""
+        config = HashtopolisConfig()
+        conn = HashtopolisConnector('/ui/apiTokens', config)
+        conn.authenticate()
+
+        uri = conn._api_endpoint + conn._model_uri
+        r = requests.get(uri, headers=conn._headers,
+                         params={'filter[user.passwordHash__startswith]': '$2'})
+        self.assertEqual(r.status_code, 403)
+        self.assertIn('not valid', r.json().get('title'))
+
+    def test_sort_private(self):
+        """Private fields must not be usable as sort keys."""
+        config = HashtopolisConfig()
+        conn = HashtopolisConnector('/ui/users', config)
+        conn.authenticate()
+
+        uri = conn._api_endpoint + conn._model_uri
+        r = requests.get(uri, headers=conn._headers, params={'sort': 'passwordHash'})
+        self.assertEqual(r.status_code, 403)
+        self.assertIn('not valid', r.json().get('title'))
