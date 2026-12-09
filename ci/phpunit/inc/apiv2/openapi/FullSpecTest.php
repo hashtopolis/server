@@ -497,6 +497,8 @@ final class FullSpecTest extends TestCase {
       $keysByApi[$apiClass] = array_keys(array_filter((new $apiClass($container))->getAggregateFieldsets()));
     }
 
+    $routesChecked = 0;
+
     foreach (ApiRegistry::MODEL_API_CLASSES as $apiClass) {
       $expected = $keysByApi[$apiClass];
 
@@ -505,7 +507,7 @@ final class FullSpecTest extends TestCase {
       }
 
       $expected = array_values(array_unique($expected));
-      $collection = '/api/v2' . $apiClass::getBaseUri();
+      $collection = $apiClass::getBaseUri();
 
       foreach ([$collection, "$collection/{id}"] as $path) {
         if (!isset($paths[$path]['get'])) {
@@ -515,8 +517,12 @@ final class FullSpecTest extends TestCase {
         $aggregate = array_column($paths[$path]['get']['parameters'], null, 'name')['aggregate'] ?? null;
 
         $this->assertEqualsCanonicalizing($expected, array_keys($aggregate['schema']['properties'] ?? []), "$path aggregate keys");
+
+        $routesChecked++;
       }
     }
+
+    $this->assertGreaterThan(50, $routesChecked, 'the collection and single GET of every model API');
 
     $includedChecked = 0;
 
