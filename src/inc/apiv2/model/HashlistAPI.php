@@ -32,6 +32,14 @@ class HashlistAPI extends AbstractModelAPI {
     return Hashlist::class;
   }
 
+  /**
+   * The server counts the hashes it imports, so a create no longer has to send hashCount. A value sent
+   * is still accepted and ignored, because clients send one today.
+   */
+  public static function getCreateDefaults(): array {
+    return [Hashlist::HASH_COUNT => 0];
+  }
+
 
   public static function getToOneRelationships(): array {
     return [
