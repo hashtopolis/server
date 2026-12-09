@@ -125,6 +125,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
