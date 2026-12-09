@@ -27,7 +27,7 @@ docker exec hashtopolis-server-dev vendor/bin/phpstan analyse --no-progress
 ```
 
 Run the PHP code style check inside `hashtopolis-server-dev` (house ruleset:
-`phpcs.xml.dist`, deviations from PSR12 documented in `PHPCS.md`):
+`phpcs.xml.dist`):
 
 ```bash
 docker exec hashtopolis-server-dev vendor/bin/phpcs    # check
