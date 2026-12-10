@@ -161,9 +161,15 @@ abstract class AbstractModelFactory {
    * @param AbstractModel $model
    * @param string $key
    * @return string
+   * @throws Exception when the key is not a known field of the model
    */
   public static function getMappedModelKey(AbstractModel $model, string $key): string {
     $features = $model->getFeatures();
+    if (!array_key_exists($key, $features)) {
+      // The returned key is concatenated into the SQL query text, so an unknown
+      // key must never pass through unchanged.
+      throw new Exception("Key '" . $key . "' is not a known field of model '" . $model::class . "'");
+    }
     if ($features[$key]["dba_mapping"]) {
       return self::MAPPING_PREFIX . $key;
     }
