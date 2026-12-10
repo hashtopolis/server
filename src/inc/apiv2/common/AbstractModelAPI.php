@@ -621,7 +621,82 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     if (json_last_error() !== JSON_ERROR_NONE) {
       throw new HttpError("Invalid pagination cursor, it has to be a valid json string");
     }
+    if (!is_array($cursor)) {
+      throw new HttpError("Invalid pagination cursor, it has to be a json object");
+    }
     return $cursor;
+  }
+
+  /**
+   * Extract a single (field, value) pair from one section of a decoded pagination cursor.
+   *
+   * @param array $decoded_cursor the decoded pagination cursor
+   * @param string $section the cursor section to read, 'primary' or 'secondary'
+   * @param bool $required whether the section has to be present
+   * @return array|null the [field, value] pair, or null for an absent optional section
+   * @throws HttpError
+   */
+  protected static function cursorPair(array $decoded_cursor, string $section, bool $required): ?array {
+    if (!array_key_exists($section, $decoded_cursor) || $decoded_cursor[$section] === null || $decoded_cursor[$section] === []) {
+      if ($required) {
+        throw new HttpError("Invalid pagination cursor, it has to contain a '$section' object");
+      }
+      return null;
+    }
+    $pair = $decoded_cursor[$section];
+    if (!is_array($pair) || count($pair) !== 1) {
+      throw new HttpError("Invalid pagination cursor, '$section' has to map exactly one field name to a scalar value");
+    }
+    $field = array_key_first($pair);
+    $value = $pair[$field];
+    if (!is_string($field) || !is_scalar($value)) {
+      throw new HttpError("Invalid pagination cursor, '$section' has to map exactly one field name to a scalar value");
+    }
+    return [$field, $value];
+  }
+
+  /**
+   * Validate a decoded pagination cursor and map it to the field/value pairs to filter on.
+   *
+   * The cursor field names are used as column identifiers in the SQL WHERE clause, so they
+   * are strictly validated: the primary cursor field has to be the field the request is
+   * sorted on, the secondary cursor field the primary key, and the primary field has to be
+   * a known, non-private field of the model. This matches the shape of the cursors the
+   * server generates itself; anything else could inject SQL through crafted field names or
+   * form an oracle on fields outside the requested ordering.
+   *
+   * @param object $apiClass the API the list request is served by
+   * @param array $decoded_cursor the decoded pagination cursor
+   * @param string $primaryFilter database field the request is sorted on
+   * @param string $primaryKey primary key of the model
+   * @return array the primary pair [field, value] and the optional secondary pair or null
+   * @throws HttpError
+   */
+  protected static function validateCursor(object $apiClass, array $decoded_cursor, string $primaryFilter, string $primaryKey): array {
+    $primary_cursor = self::cursorPair($decoded_cursor, 'primary', true);
+    $secondary_cursor = self::cursorPair($decoded_cursor, 'secondary', false);
+
+    /* Special filtering of id to use for uniform access to model primary key */
+    if ($primary_cursor[0] === 'id') {
+      $primary_cursor[0] = $primaryKey;
+    }
+    if ($secondary_cursor !== null && $secondary_cursor[0] === '_id') {
+      $secondary_cursor[0] = $primaryKey;
+    }
+
+    $fields = $apiClass->getFeaturesOther($apiClass->getDBAClass());
+    /* Private fields must behave exactly like unknown fields, the cursor must not
+       provide an oracle on their content. */
+    if (!array_key_exists($primary_cursor[0], $fields) || $fields[$primary_cursor[0]]['private']) {
+      throw new HttpError("Invalid pagination cursor, cursor field is not valid");
+    }
+    if ($primary_cursor[0] !== $primaryFilter) {
+      throw new HttpError("Invalid pagination cursor, cursor field does not match the sorted field");
+    }
+    if ($secondary_cursor !== null && $secondary_cursor[0] !== $primaryKey) {
+      throw new HttpError("Invalid pagination cursor, secondary cursor field does not match the primary key");
+    }
+    return [$primary_cursor, $secondary_cursor];
   }
 
   protected static function compareKeys($key1, $key2, $isNegativeSort): bool|int {
@@ -841,27 +916,21 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
 
     if (isset($paginationCursor) && isset($operator)) {
       $decoded_cursor = $apiClass->decodeCursor($paginationCursor);
-      $primary_cursor = $decoded_cursor["primary"];
-      $primary_cursor_key = key($primary_cursor);
-      // Special filtering of id to use for uniform access to model primary key
-      $primary_cursor_key = $primary_cursor_key == 'id' ? array_column($aliasedfeatures, 'alias', 'dbname')[$apiClass->getPrimaryKey()] : $primary_cursor_key;
-      $secondary_cursor = array_key_exists("secondary", $decoded_cursor) ? $decoded_cursor["secondary"] : null;
-      if ($secondary_cursor) {
-        $secondary_cursor_key = key($secondary_cursor);
-        $secondary_cursor_key = $secondary_cursor_key == '_id' ? array_column($aliasedfeatures, 'alias', 'dbname')[$apiClass->getPrimaryKey()] : $secondary_cursor_key;
+      [$primary_cursor, $secondary_cursor] = self::validateCursor($apiClass, $decoded_cursor, $primaryFilter, $primaryKey);
+      if ($secondary_cursor !== null) {
         $secondaryOperator = $reverseArray ? "<" : ">";
         $finalFs[Factory::FILTER][] = new PaginationFilter(
-          $primary_cursor_key,
-          current($primary_cursor),
+          $primary_cursor[0],
+          $primary_cursor[1],
           $operator,
-          $secondary_cursor_key,
-          current($secondary_cursor),
+          $secondary_cursor[0],
+          $secondary_cursor[1],
           null,
           $secondaryOperator
         );
       }
       else {
-        $finalFs[Factory::FILTER][] = new QueryFilter($primary_cursor_key, current($primary_cursor), $operator, $factory);
+        $finalFs[Factory::FILTER][] = new QueryFilter($primary_cursor[0], $primary_cursor[1], $operator, $factory);
       }
     }
 
