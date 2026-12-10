@@ -1,3 +1,7 @@
+import json
+
+import requests
+
 from hashtopolis import HealthCheck
 from utils import BaseTest
 
@@ -24,3 +28,39 @@ class HealthCheckAgentTest(BaseTest):
         model_obj = self.create_test_object()
         expandables = ['crackerBinary', 'healthCheckAgents']
         self._test_expandables(model_obj, expandables)
+
+    def _create_raw(self, attributes):
+        """POST a health check with the given attributes, return the response and delete the health check
+        again when it was created."""
+        connector = HealthCheck.objects.get_conn()
+        connector.authenticate()
+        uri = connector._api_endpoint + '/ui/healthchecks'
+        headers = {**connector._headers, 'Content-Type': 'application/json'}
+
+        base = {'checkType': 0, 'crackerBinaryId': 1, 'hashtypeId': 0}
+        payload = {'data': {'type': 'healthCheck', 'attributes': {**base, **attributes}}}
+
+        response = requests.post(uri, headers=headers, data=json.dumps(payload))
+
+        if response.status_code == 201:
+            deleted = requests.delete(f"{uri}/{response.json()['data']['id']}", headers=connector._headers)
+            self.assertEqual(204, deleted.status_code, deleted.text)
+
+        return response
+
+    def test_bcrypt_hashtype_is_accepted(self):
+        response = self._create_raw({'hashtypeId': 3200})
+
+        self.assertEqual(201, response.status_code, response.text)
+
+    def test_unsupported_hashtype_is_refused(self):
+        response = self._create_raw({'hashtypeId': 1000})
+
+        self.assertEqual(400, response.status_code, response.text)
+        self.assertIn('hashtypeId', response.json().get('title'))
+
+    def test_hash_mode_as_check_type_is_refused(self):
+        response = self._create_raw({'checkType': 3200, 'hashtypeId': 3200})
+
+        self.assertEqual(400, response.status_code, response.text)
+        self.assertIn('checkType', response.json().get('title'))

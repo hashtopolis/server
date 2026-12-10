@@ -10,6 +10,7 @@ use Hashtopolis\inc\defines\DHashlistFormat;
 use Hashtopolis\inc\defines\DHealthCheckAgentStatus;
 use Hashtopolis\inc\defines\DHealthCheckMode;
 use Hashtopolis\inc\defines\DHealthCheckStatus;
+use Hashtopolis\inc\defines\DHealthCheckType;
 use Hashtopolis\inc\defines\DLogEntry;
 use Hashtopolis\inc\defines\DLogEntryIssuer;
 use Hashtopolis\inc\defines\DNotificationType;
@@ -29,6 +30,7 @@ require_once(dirname(__FILE__) . "/../../inc/defines/DHashlistFormat.php");
 require_once(dirname(__FILE__) . "/../../inc/defines/DHealthCheckAgentStatus.php");
 require_once(dirname(__FILE__) . "/../../inc/defines/DHealthCheckMode.php");
 require_once(dirname(__FILE__) . "/../../inc/defines/DHealthCheckStatus.php");
+require_once(dirname(__FILE__) . "/../../inc/defines/DHealthCheckType.php");
 require_once(dirname(__FILE__) . "/../../inc/defines/DLogEntry.php");
 require_once(dirname(__FILE__) . "/../../inc/defines/DLogEntryIssuer.php");
 require_once(dirname(__FILE__) . "/../../inc/defines/DNotificationType.php");
@@ -111,6 +113,10 @@ $FieldHealthCheckStatusChoices = [
 $FieldHealthCheckModeChoices = [
   ['key' => DHealthCheckMode::MD5, 'label' => 'MD5'],
   ['key' => DHealthCheckMode::BCRYPT, 'label' => 'Bcrypt'],
+];
+
+$FieldHealthCheckTypeChoices = [
+  ['key' => DHealthCheckType::BRUTE_FORCE, 'label' => 'Brute-Force'],
 ];
 
 $FieldHealthCheckAgentStatusChoices = [
@@ -410,8 +416,8 @@ $CONF['HealthCheck'] = [
     ['name' => 'healthCheckId', 'read_only' => true, 'type' => 'int', 'protected' => true],
     ['name' => 'time', 'read_only' => true, 'type' => 'int64', 'protected' => true],
     ['name' => 'status', 'read_only' => true, 'type' => 'int', 'protected' => true, 'choices' => $FieldHealthCheckStatusChoices],
-    ['name' => 'checkType', 'read_only' => false, 'type' => 'int', 'choices' => $FieldHealthCheckModeChoices],
-    ['name' => 'hashtypeId', 'read_only' => true, 'type' => 'int', 'relation' => 'HashType'],
+    ['name' => 'checkType', 'read_only' => false, 'type' => 'int', 'choices' => $FieldHealthCheckTypeChoices],
+    ['name' => 'hashtypeId', 'read_only' => true, 'type' => 'int', 'relation' => 'HashType', 'choices' => $FieldHealthCheckModeChoices],
     ['name' => 'crackerBinaryId', 'read_only' => true, 'type' => 'int', 'relation' => 'CrackerBinary'],
     ['name' => 'expectedCracks', 'read_only' => true, 'type' => 'int', 'protected' => true],
     ['name' => 'attackCmd', 'read_only' => true, 'type' => 'str(65535)', 'protected' => true],
