@@ -122,7 +122,7 @@ class GetNotificationActionsHelperAPI extends AbstractHelperAPI {
       ->withHeader("Content-Type", 'application/vnd.api+json;');
   }
 
-  static public function register($app): void {
+  public static function register($app): void {
     $baseUri = self::getBaseUri();
 
     /* Allow CORS preflight requests */
