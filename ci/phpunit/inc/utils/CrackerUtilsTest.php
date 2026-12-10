@@ -279,6 +279,15 @@ final class CrackerUtilsTest extends TestBase {
     unlink($archive);
   }
 
+  /**
+   * Verifies the case, when createBinaryFromUpload() with sourceType 'import' is called
+   * and space is in file name, then an HttpError is thrown
+  */
+  public function testCreateBinaryFromUploadImportSpaceInFileNameThrowsHttpError(): void {
+    $this->expectException(HttpError::class);
+    CrackerUtils::createBinaryFromUpload('8.1.0', 'testcracker_not_exists', $this->type->getId(), 'import', 'not valid base 64 file.7z', 1);
+  }
+
   // Verifies that the download url of a locally stored binary includes the
   // deployment subpath of the backend url, so agents reach the download
   // endpoint on servers which are not served from the root.
