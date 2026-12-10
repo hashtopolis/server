@@ -27,11 +27,18 @@ runs:
     - name: Start application containers
       if: ${{ inputs.test_dataset == 'synthetic' }}
       working-directory: .github
+      env:
+        # Authenticates PIE's api.github.com requests during the image build against
+        # the per-repository token limit instead of the anonymous limit shared between
+        # all workloads on the runner IP (which regularly fails).
+        COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
       run: docker compose -f docker-compose.${{ inputs.db_system }}.yml up -d
       shell: bash
     - name: Build application image for real-world dataset setup
       if: ${{ inputs.test_dataset == 'realworld' }}
       working-directory: .github
+      env:
+        COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
       run: docker compose -f docker-compose.${{ inputs.db_system }}.yml build hashtopolis-server-dev
       shell: bash
     - name: Start database container for real-world dataset setup
@@ -46,6 +53,8 @@ runs:
     - name: Start application container after real-world import
       if: ${{ inputs.test_dataset == 'realworld' }}
       working-directory: .github
+      env:
+        COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
       run: docker compose -f docker-compose.${{ inputs.db_system }}.yml up -d hashtopolis-server-dev
       shell: bash
 # should not be needed anymore as it is installed during build
