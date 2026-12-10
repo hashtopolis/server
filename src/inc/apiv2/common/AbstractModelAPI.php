@@ -656,6 +656,43 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
   }
 
   /**
+   * Normalize a cursor value to the type of the field it is compared against.
+   *
+   * The dba exposes bool-typed fields as int and the server generates int
+   * cursor values, but a client may also send a json bool or a numeric string.
+   * Bound by PDO, a php bool becomes '' which fails on the integer columns of
+   * PostgreSQL, so values of bool- and int-typed fields are validated and cast
+   * the same way as filter values are.
+   *
+   * @param mixed $value scalar cursor value
+   * @param string $type feature type of the cursor field
+   * @return mixed the normalized scalar cursor value
+   * @throws HttpError
+   */
+  protected static function normalizeCursorValue(mixed $value, string $type): mixed {
+    switch ($type) {
+      case 'bool':
+        $value = filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        if ($value === null) {
+          throw new HttpError("Invalid pagination cursor, cursor value is not a valid boolean value");
+        }
+        return (int)$value;
+      case 'int':
+      case 'int64':
+      case 'uint64':
+        if (is_bool($value)) {
+          return (int)$value;
+        }
+        $value = filter_var($value, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
+        if ($value === null) {
+          throw new HttpError("Invalid pagination cursor, cursor value is not a valid integer value");
+        }
+        return (int)$value;
+    }
+    return $value;
+  }
+
+  /**
    * Validate a decoded pagination cursor and map it to the field/value pairs to filter on.
    *
    * The cursor field names are used as column identifiers in the SQL WHERE clause, so they
@@ -695,6 +732,12 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     }
     if ($secondary_cursor !== null && $secondary_cursor[0] !== $primaryKey) {
       throw new HttpError("Invalid pagination cursor, secondary cursor field does not match the primary key");
+    }
+
+    /* Normalize the values to the types of the columns they are compared against */
+    $primary_cursor[1] = self::normalizeCursorValue($primary_cursor[1], $fields[$primary_cursor[0]]['type']);
+    if ($secondary_cursor !== null) {
+      $secondary_cursor[1] = self::normalizeCursorValue($secondary_cursor[1], $fields[$secondary_cursor[0]]['type']);
     }
     return [$primary_cursor, $secondary_cursor];
   }
