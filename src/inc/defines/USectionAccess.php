@@ -3,12 +3,12 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionAccess extends UApi {
-  const LIST_GROUPS     = "listGroups";
-  const GET_GROUP       = "getGroup";
-  const CREATE_GROUP    = "createGroup";
-  const DELETE_GROUP    = "deleteGroup";
-  const SET_PERMISSIONS = "setPermissions";
-  
+  public const LIST_GROUPS     = "listGroups";
+  public const GET_GROUP       = "getGroup";
+  public const CREATE_GROUP    = "createGroup";
+  public const DELETE_GROUP    = "deleteGroup";
+  public const SET_PERMISSIONS = "setPermissions";
+
   public function describe($constant) {
     return match ($constant) {
       USectionAccess::LIST_GROUPS => "List permission groups",

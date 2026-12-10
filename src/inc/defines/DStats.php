@@ -3,11 +3,11 @@
 namespace Hashtopolis\inc\defines;
 
 class DStats {
-  const AGENTS_ONLINE      = "agentsOnline";
-  const AGENTS_ACTIVE      = "agentsActive";
-  const AGENTS_TOTAL_SPEED = "agentsTotalSpeed";
-  const TASKS_TOTAL        = "tasksTotal";
-  const TASKS_FINISHED     = "tasksFinished";
-  const TASKS_RUNNING      = "tasksRunning";
-  const TASKS_QUEUED       = "tasksQueued";
+  public const AGENTS_ONLINE      = "agentsOnline";
+  public const AGENTS_ACTIVE      = "agentsActive";
+  public const AGENTS_TOTAL_SPEED = "agentsTotalSpeed";
+  public const TASKS_TOTAL        = "tasksTotal";
+  public const TASKS_FINISHED     = "tasksFinished";
+  public const TASKS_RUNNING      = "tasksRunning";
+  public const TASKS_QUEUED       = "tasksQueued";
 }

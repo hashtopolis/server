@@ -82,9 +82,13 @@ class CrackerScanUtils {
     $cmd = ['7z', 'x', '-y', '-o' . $targetDir, $archive];
     // the listing 7z writes to stdout is not used, it is redirected to
     // /dev/null: an unread stdout pipe would fill up and block 7z forever
-    $proc = proc_open($cmd,
+    $proc = proc_open(
+      $cmd,
       [0 => ['pipe', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['pipe', 'w']],
-      $pipes, null, self::childEnvironment());
+      $pipes,
+      null,
+      self::childEnvironment()
+    );
     if (!is_resource($proc)) {
       throw new HTException("Could not start 7z to unpack the cracker binary archive!");
     }
@@ -339,12 +343,12 @@ class CrackerScanUtils {
         self::commitPlainMode($modes, $entry);
         $entry = ['mode' => (int)$matches[1], 'description' => '', 'isSalted' => false, 'isSlowHash' => false];
       }
-      elseif (preg_match('/^MODE: (\d+)$/', $line, $matches) === 1) {
+      else if (preg_match('/^MODE: (\d+)$/', $line, $matches) === 1) {
         self::commitPlainMode($modes, $entry);
         $entry = null;
         $pendingModeId = (int)$matches[1];
       }
-      elseif ($pendingModeId !== null && preg_match('/^TYPE: (.+)$/', $line, $matches) === 1) {
+      else if ($pendingModeId !== null && preg_match('/^TYPE: (.+)$/', $line, $matches) === 1) {
         $modes[$pendingModeId] = [
           'mode' => $pendingModeId,
           'description' => $matches[1],
@@ -353,13 +357,13 @@ class CrackerScanUtils {
         ];
         $pendingModeId = null;
       }
-      elseif ($entry !== null && preg_match('/^Name\.+: (.+)$/', $line, $matches) === 1) {
+      else if ($entry !== null && preg_match('/^Name\.+: (.+)$/', $line, $matches) === 1) {
         $entry['description'] = $matches[1];
       }
-      elseif ($entry !== null && preg_match('/^Slow\.Hash\.+: (Yes|No)$/', $line, $matches) === 1) {
+      else if ($entry !== null && preg_match('/^Slow\.Hash\.+: (Yes|No)$/', $line, $matches) === 1) {
         $entry['isSlowHash'] = $matches[1] === 'Yes';
       }
-      elseif ($entry !== null && preg_match('/^Salt\.Type\.+: (Generic|Embedded|Virtual)$/', $line, $matches) === 1) {
+      else if ($entry !== null && preg_match('/^Salt\.Type\.+: (Generic|Embedded|Virtual)$/', $line, $matches) === 1) {
         $entry['isSalted'] = $matches[1] === 'Generic';
       }
     }
@@ -434,8 +438,13 @@ class CrackerScanUtils {
   }
 
   private static function sevenZipAvailable(): bool {
-    $proc = proc_open(['7z'], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, null,
-      self::childEnvironment());
+    $proc = proc_open(
+      ['7z'],
+      [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']],
+      $pipes,
+      null,
+      self::childEnvironment()
+    );
     if (!is_resource($proc)) {
       return false;
     }

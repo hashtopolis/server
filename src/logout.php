@@ -16,7 +16,3 @@ if (!Login::getInstance()->isLoggedin()) {
 Login::getInstance()->logout();
 
 header("Location: index.php?logout=1" . time());
-
-
-
-

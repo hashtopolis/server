@@ -11,13 +11,13 @@ class Statement {
    */
   private $content; //array of statements or string
   private $setting; //settings for statement
-  
+
   public function __construct($type, $content, $setting) {
     $this->content = $content;
     $this->setting = $setting;
     $this->statementType = $type;
   }
-  
+
   /**
    * current hack and easy way to make sure we have everything we need, we just include all. As it's legacy code it will
    * be removed on refactoring to get rid of any eval code.
@@ -156,16 +156,16 @@ class Statement {
     'Hashtopolis\\inc\\UI',
     'Hashtopolis\\inc\\Util',
   ];
-  
+
   private static array $namespaces = [
     'Hashtopolis\\inc',
     'Hashtopolis\\inc\\defines',
     'Hashtopolis\\inc\\utils',
   ];
-  
+
   public function render($objects) {
     global $LANG;
-    
+
     $output = "";
     switch ($this->statementType) {
       case 'IF': //setting -> array(condition, else position)
@@ -225,7 +225,7 @@ class Statement {
     }
     return $output;
   }
-  
+
   private function renderContent($content, $objects, $inner = false) {
     $pos = 0;
     $output = "";
@@ -253,7 +253,7 @@ class Statement {
     }
     return $output;
   }
-  
+
   private function renderVariable($content, $objects, $inner = false) {
     $opencount = 1;
     $pos = 2;
@@ -293,7 +293,7 @@ class Statement {
     }
     return array($output, $pos);
   }
-  
+
   // The functions getPrefix() and isCallable() are needed as a workaround for the templating to work with the current
   // way of namespaces
   private static function getPrefix(): string {
@@ -303,22 +303,22 @@ class Statement {
     }
     return $statements;
   }
-  
+
   private static function isCallable(string $methodString) {
     // split into class and method parts
     if (!strpos($methodString, '::')) {
       return is_callable($methodString); // global methods
     }
     [$classPart, $method] = explode('::', $methodString, 2);
-    
+
     $makeFQ = fn($cls) => '\\' . trim($cls, '\\');
-    
+
     $fqClass = $makeFQ($classPart);
     $candidate = $fqClass . '::' . $method;
     if (is_callable($candidate)) {
       return true;
     }
-    
+
     foreach (Statement::$namespaces as $ns) {
       $fqClass = $makeFQ($ns . '\\' . $classPart);
       $candidate = $fqClass . '::' . $method;
@@ -326,11 +326,11 @@ class Statement {
         return true;
       }
     }
-    
+
     // nothing matched
     return false;
   }
-  
+
   private function evalResult($value, $objects, $inner) {
     $vals = explode(".", $value);
     $varname = $vals[0];

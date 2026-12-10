@@ -41,7 +41,7 @@ class UserAPIConfig extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -104,7 +104,7 @@ class UserAPIConfig extends UserAPIBasic {
     ConfigUtils::set($config, $new);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -113,7 +113,7 @@ class UserAPIConfig extends UserAPIBasic {
     if (!isset($QUERY[UQueryConfig::CONFIG_ITEM])) {
       throw new HTException("Invalid query!");
     }
-    
+
     $value = SConfig::getInstance()->getVal($QUERY[UQueryConfig::CONFIG_ITEM]);
     if ($value === false) {
       throw new HTException("Unknown config item!");
@@ -139,7 +139,7 @@ class UserAPIConfig extends UserAPIBasic {
     }
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param mixed $QUERY
    */
@@ -160,7 +160,7 @@ class UserAPIConfig extends UserAPIBasic {
     $response[UResponseConfig::SECTIONS] = $list;
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param mixed $QUERY
    */

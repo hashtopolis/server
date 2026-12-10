@@ -127,7 +127,3 @@ if (AccessControl::getInstance()->hasPermission(DAccessControl::USER_CONFIG_ACCE
 }
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

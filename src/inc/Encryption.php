@@ -24,7 +24,7 @@ class Encryption {
     }
     return Util::strToHex($KEY);
   }
-  
+
   /**
    * Detect if a given passwords is complex enough to be accepted as password.
    *
@@ -55,7 +55,7 @@ class Encryption {
     }
     return ($number && $special && $upper && $lower);
   }
-  
+
   /**
    * Generates a password hash out of the given parameters.
    *
@@ -68,7 +68,7 @@ class Encryption {
     $options = array('cost' => 12);
     return password_hash($CIPHER, PASSWORD_BCRYPT, $options);
   }
-  
+
   /**
    * @param string $password
    * @param string $salt
@@ -82,7 +82,7 @@ class Encryption {
     }
     return true;
   }
-  
+
   /**
    * Get the number of cycles for a given string
    *
@@ -99,7 +99,7 @@ class Encryption {
     }
     return $count % $maxCycles + $minCycles;
   }
-  
+
   /**
    * Generates a hash for the validation of a user email
    *
@@ -117,6 +117,3 @@ class Encryption {
     return Util::strToHex($KEY);
   }
 }
-
-
-

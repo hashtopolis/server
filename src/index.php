@@ -47,7 +47,3 @@ if (isset($_GET['fw'])) {
 UI::add('fw', htmlentities($fw, ENT_QUOTES, "UTF-8"));
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

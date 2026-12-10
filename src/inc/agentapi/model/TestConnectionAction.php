@@ -22,10 +22,10 @@ use Slim\Psr7\Response;
  * ``die()``; it returns a proper PSR-7 ``ResponseInterface``.
  */
 final class TestConnectionAction implements AgentAction {
-    public function __invoke(Request $request, Response $response): ResponseInterface {
-        $envelope = AgentEnvelope::success(PActions::TEST_CONNECTION);
-        $response = $response->withHeader('Content-Type', 'application/json');
-        $response->getBody()->write(json_encode($envelope));
-        return $response;
-    }
+  public function __invoke(Request $request, Response $response): ResponseInterface {
+      $envelope = AgentEnvelope::success(PActions::TEST_CONNECTION);
+      $response = $response->withHeader('Content-Type', 'application/json');
+      $response->getBody()->write(json_encode($envelope));
+      return $response;
+  }
 }

@@ -13,9 +13,9 @@ use Hashtopolis\inc\UI;
 class AccessControl {
   private ?User $user;
   private ?RightGroup $rightGroup = null;
-  
+
   private static ?self $instance = null;
-  
+
   /**
    * @param ?User $user
    * @param int $groupId
@@ -31,14 +31,14 @@ class AccessControl {
     }
     return self::$instance;
   }
-  
+
   /**
    * @return ?User
    */
   public function getUser(): ?User {
     return $this->user;
   }
-  
+
   /**
    * AccessControl constructor.
    * @param $user ?User
@@ -54,7 +54,7 @@ class AccessControl {
       $this->rightGroup = Factory::getRightGroupFactory()->get($groupId);
     }
   }
-  
+
   /**
    * Force a reload of the permissions from the database
    * @throws Exception
@@ -64,7 +64,7 @@ class AccessControl {
       $this->rightGroup = Factory::getRightGroupFactory()->get($this->user->getRightGroupId());
     }
   }
-  
+
   /**
    * If access is not granted, permission denied page will be shown
    * @param $perm string|string[]
@@ -74,7 +74,7 @@ class AccessControl {
       UI::permissionError();
     }
   }
-  
+
   /**
    * @param $singlePerm string
    * @return bool
@@ -91,7 +91,7 @@ class AccessControl {
     }
     return false;
   }
-  
+
   /**
    * @param $perm string|string[]
    * @return bool true if access is granted

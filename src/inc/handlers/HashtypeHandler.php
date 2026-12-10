@@ -12,7 +12,7 @@ class HashtypeHandler implements Handler {
   public function __construct($hashtypeId = null) {
     //we need nothing to load
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {

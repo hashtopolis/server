@@ -3,19 +3,19 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionPretask extends UApi {
-  const LIST_PRETASKS  = "listPretasks";
-  const GET_PRETASK    = "getPretask";
-  const CREATE_PRETASK = "createPretask";
-  
-  const SET_PRETASK_PRIORITY   = "setPretaskPriority";
-  const SET_PRETASK_MAX_AGENTS = "setPretaskMaxAgents";
-  const SET_PRETASK_NAME       = "setPretaskName";
-  const SET_PRETASK_COLOR      = "setPretaskColor";
-  const SET_PRETASK_CHUNKSIZE  = "setPretaskChunksize";
-  const SET_PRETASK_CPU_ONLY   = "setPretaskCpuOnly";
-  const SET_PRETASK_SMALL      = "setPretaskSmall";
-  const DELETE_PRETASK         = "deletePretask";
-  
+  public const LIST_PRETASKS  = "listPretasks";
+  public const GET_PRETASK    = "getPretask";
+  public const CREATE_PRETASK = "createPretask";
+
+  public const SET_PRETASK_PRIORITY   = "setPretaskPriority";
+  public const SET_PRETASK_MAX_AGENTS = "setPretaskMaxAgents";
+  public const SET_PRETASK_NAME       = "setPretaskName";
+  public const SET_PRETASK_COLOR      = "setPretaskColor";
+  public const SET_PRETASK_CHUNKSIZE  = "setPretaskChunksize";
+  public const SET_PRETASK_CPU_ONLY   = "setPretaskCpuOnly";
+  public const SET_PRETASK_SMALL      = "setPretaskSmall";
+  public const DELETE_PRETASK         = "deletePretask";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionPretask::LIST_PRETASKS => "List all preconfigured tasks",

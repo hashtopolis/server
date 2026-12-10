@@ -3,7 +3,7 @@
 namespace Hashtopolis\inc\defines;
 
 abstract class UResponse {
-  const SECTION  = "section";
-  const REQUEST  = "request";
-  const RESPONSE = "response";
+  public const SECTION  = "section";
+  public const REQUEST  = "request";
+  public const RESPONSE = "response";
 }

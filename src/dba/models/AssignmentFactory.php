@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<Assignment>
  */
 class AssignmentFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "Assignment";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "Assignment";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "Assignment";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return Assignment
    */
-  function getNullObject(): Assignment {
+  public function getNullObject(): Assignment {
     return new Assignment(-1, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return Assignment
    */
-  function createObjectFromDict(array $dict): Assignment {
+  public function createObjectFromDict(array $dict): Assignment {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

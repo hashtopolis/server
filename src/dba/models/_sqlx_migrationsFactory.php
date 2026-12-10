@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<_sqlx_migrations>
  */
 class _sqlx_migrationsFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "_sqlx_migrations";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "_sqlx_migrations";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "_sqlx_migrations";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return _sqlx_migrations
    */
-  function getNullObject(): _sqlx_migrations {
+  public function getNullObject(): _sqlx_migrations {
     return new _sqlx_migrations(-1, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return _sqlx_migrations
    */
-  function createObjectFromDict(array $dict): _sqlx_migrations {
+  public function createObjectFromDict(array $dict): _sqlx_migrations {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

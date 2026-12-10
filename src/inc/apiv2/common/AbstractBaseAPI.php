@@ -18,10 +18,8 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Psr\Http\Message\ResponseInterface as Response;
-
 use Slim\Interfaces\RouteParserInterface;
 use Slim\Routing\RouteContext;
-
 use Hashtopolis\dba\models\AccessGroup;
 use Hashtopolis\dba\models\AccessGroupAgent;
 use Hashtopolis\dba\models\AccessGroupUser;
@@ -56,7 +54,6 @@ use Hashtopolis\dba\models\Supertask;
 use Hashtopolis\dba\models\Task;
 use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\dba\models\User;
-
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\ContainFilter;
 use Hashtopolis\dba\LikeFilter;
@@ -69,41 +66,40 @@ use Hashtopolis\dba\models\SupertaskPretask;
 use Hashtopolis\dba\models\TaskWrapperDisplay;
 use Psr\Container\ContainerInterface;
 
-
 /**
  * This class acts as the BaseAPI implementation of API model endpoints
  */
 abstract class AbstractBaseAPI {
   abstract public static function getBaseUri(): string;
-  
+
   abstract public function getRequiredPermissions(string $method): array;
-  
+
   /** @var RequestIdentity $identity who is making the current request, see JWTBeforeHandler */
   private RequestIdentity $identity;
-  
+
   /** @var RouteParserInterface|null $routeParser contains routing information
    * which are for example used dynamic creation of _self references
    */
   protected RouteParserInterface|null $routeParser;
-  
+
   /** @var ContainerInterface|null $container dynamically generated model mappings
    * which are for example used for retrival of objects based on string identity
    */
   protected ContainerInterface|null $container;
-  
+
   /** @var mixed|null $permissionErrors contained detailed results of last
    * validatePermissions function call
    */
   protected mixed $permissionErrors = null;
-  
+
   protected mixed $missing_permissions = [];
-  
+
   /**
    * @var array|null list of model classes which will need to be filtered for public attributes because
    * no read access on the whole model exists
    */
   protected array|null $publicAttributeFilterClasses;
-  
+
   /**
    * Constructor receives container instance
    */
@@ -111,7 +107,7 @@ abstract class AbstractBaseAPI {
     $this->container = $container;
     $this->publicAttributeFilterClasses = [];
   }
-  
+
   /**
    * Returns an array containing all filters and joins to be added to the query to ensure
    * that only the elements are retrieved matching the access groups the user is in
@@ -120,7 +116,7 @@ abstract class AbstractBaseAPI {
   protected function getFilterACL(): array {
     return [];
   }
-  
+
   /**
    * Extra fields which are valid for creation of object
    */
@@ -140,14 +136,14 @@ abstract class AbstractBaseAPI {
   public function getOpenAPIAttributesSchemaOverride(): ?array {
     return null;
   }
-  
+
   /**
    * Get input field names valid for creation of object
    */
   final public function getCreateValidFeatures(): array {
     return $this->getAliasedFeatures();
   }
-  
+
   /**
    * Create features from form fields
    */
@@ -155,14 +151,14 @@ abstract class AbstractBaseAPI {
     $features = [];
     foreach ($this->getFormFields() as $key => $feature) {
       /* Initiate default values */
-      $features[$key] = $feature + ['null' => False, 'protected' => False, 'private' => False, 'choices' => "unset", 'pk' => False, 'read_only' => True];
+      $features[$key] = $feature + ['null' => false, 'protected' => false, 'private' => false, 'choices' => "unset", 'pk' => false, 'read_only' => true];
       if (!array_key_exists('alias', $feature)) {
         $features[$key]['alias'] = $key;
       }
     }
     return $features;
   }
-  
+
   /**
    * Get features based on DBA model features
    *
@@ -172,7 +168,7 @@ abstract class AbstractBaseAPI {
   final protected function getFeaturesOther(string $dbaClass): array {
     return call_user_func($dbaClass . '::getFeatures');
   }
-  
+
   protected function getUpdateHandlers($id, $current_user): array {
     return [];
   }
@@ -186,7 +182,7 @@ abstract class AbstractBaseAPI {
   protected function filterData(array $object): array {
     return $object;
   }
-  
+
   /**
    * Overridable function to aggregate data in the object. Used for Tasks and Agents.
    *
@@ -202,7 +198,7 @@ abstract class AbstractBaseAPI {
    */
   public function aggregateData(AbstractModel $object, array &$includedData = [], ?array $aggregateFieldsets = null): array {
     $aggregatedData = [];
-    
+
     if (is_array($aggregateFieldsets)) {
       $fieldsets = $this->getAggregateFieldsets();
       foreach ($fieldsets as $name => $fieldset) {
@@ -222,7 +218,7 @@ abstract class AbstractBaseAPI {
     }
     return $aggregatedData;
   }
-  
+
   /**
    * Return supported aggregate fieldsets/options for this endpoint, providing a callback to call to actually retrieve
    * this aggregation on a specific object. All callbacks expect one argument being the api object.
@@ -279,7 +275,7 @@ abstract class AbstractBaseAPI {
       'dba_mapping' => false,
     ], $overrides);
   }
-  
+
   /**
    * Take all the dba features and converts them to a list.
    * It uses the data from the generator and replaces the keys with the aliases.
@@ -289,12 +285,12 @@ abstract class AbstractBaseAPI {
     $features = $this->getFeatures();
     return $this->mapFeatures($features);
   }
-  
+
   public function getAliasedFeaturesOther($dbaClass): array {
     $features = $this->getFeaturesOther($dbaClass);
     return $this->mapFeatures($features);
   }
-  
+
   final protected function mapFeatures($features): array {
     $mappedFeatures = [];
     foreach ($features as $key => $value) {
@@ -303,19 +299,19 @@ abstract class AbstractBaseAPI {
     }
     return $mappedFeatures;
   }
-  
+
   public static function getToOneRelationships(): array {
     return [];
   }
-  
+
   public static function getToManyRelationships(): array {
     return [];
   }
-  
+
   public function getAllRelationships(): array {
     return array_merge($this->getToOneRelationships(), $this->getToManyRelationships());
   }
-  
+
   /**
    * The logged-in user, complete and as it is in the database now.
    *
@@ -327,14 +323,14 @@ abstract class AbstractBaseAPI {
   final protected function getCurrentUser(): User {
     return $this->identity->user();
   }
-  
+
   /**
    * Id of the logged-in user, known without a query
    */
   final protected function getCurrentUserId(): int {
     return $this->identity->userId;
   }
-  
+
   /**
    * Right group of the logged-in user as of when the token was issued, i.e. the group the token's scope
    * was taken from. Use getCurrentUser()->getRightGroupId() where the group as it is now matters.
@@ -342,7 +338,7 @@ abstract class AbstractBaseAPI {
   final protected function getCurrentUserRightGroupId(): int {
     return $this->identity->rightGroupId;
   }
-  
+
   /**
    * Ids of the access groups the logged-in user is a member of, read once per request
    *
@@ -352,14 +348,14 @@ abstract class AbstractBaseAPI {
   final protected function getCurrentUserAccessGroupIds(): array {
     return $this->identity->accessGroupIds();
   }
-  
+
   /**
    * The permissions granted by the token of the current request: 'ALL' or a JSON-encoded permission dict
    */
   final protected function getCurrentScope(): string {
     return $this->identity->scope;
   }
-  
+
   /**
    * Whether the logged-in user's right group holds the 'ALL' (administrator) permissions
    *
@@ -368,16 +364,16 @@ abstract class AbstractBaseAPI {
   final protected function currentUserIsAdmin(): bool {
     return $this->identity->isAdmin();
   }
-  
+
   final protected function getIdentity(): RequestIdentity {
     return $this->identity;
   }
-  
+
   public function setIdentity(RequestIdentity $identity): void {
     $this->identity = $identity;
   }
-  
-  
+
+
   /**
    * @throws HttpError
    */
@@ -462,7 +458,7 @@ abstract class AbstractBaseAPI {
     }
     throw new HttpError("Model '$model' cannot be mapped to Factory");
   }
-  
+
   /**
    * @template TModel of AbstractModel
    * @param class-string<TModel> $model
@@ -479,7 +475,7 @@ abstract class AbstractBaseAPI {
     }
     return $object;
   }
-  
+
   /**
    * @throws HttpError
    * @throws ResourceNotFoundError
@@ -487,7 +483,7 @@ abstract class AbstractBaseAPI {
   final protected static function getChunk(int $pk): Chunk {
     return self::fetchOne(Chunk::class, $pk);
   }
-  
+
   /**
    * @throws HttpError
    * @throws ResourceNotFoundError
@@ -495,7 +491,7 @@ abstract class AbstractBaseAPI {
   final protected static function getCrackerBinary(int $pk): CrackerBinary {
     return self::fetchOne(CrackerBinary::class, $pk);
   }
-  
+
   /**
    * @throws HttpError
    * @throws ResourceNotFoundError
@@ -503,7 +499,7 @@ abstract class AbstractBaseAPI {
   final protected static function getHashlist(int $pk): Hashlist {
     return self::fetchOne(Hashlist::class, $pk);
   }
-  
+
   /**
    * @throws HttpError
    * @throws ResourceNotFoundError
@@ -511,7 +507,7 @@ abstract class AbstractBaseAPI {
   final protected static function getPretask(int $pk): Pretask {
     return self::fetchOne(Pretask::class, $pk);
   }
-  
+
   /**
    * @throws HttpError
    * @throws ResourceNotFoundError
@@ -519,7 +515,7 @@ abstract class AbstractBaseAPI {
   final protected static function getRightGroup(int $pk): RightGroup {
     return self::fetchOne(RightGroup::class, $pk);
   }
-  
+
   /**
    * @throws HttpError
    * @throws ResourceNotFoundError
@@ -527,7 +523,7 @@ abstract class AbstractBaseAPI {
   final protected static function getSupertask(int $pk): Supertask {
     return self::fetchOne(Supertask::class, $pk);
   }
-  
+
   /**
    * @throws HttpError
    * @throws ResourceNotFoundError
@@ -535,7 +531,7 @@ abstract class AbstractBaseAPI {
   final protected static function getTask(int $pk): Task {
     return self::fetchOne(Task::class, $pk);
   }
-  
+
   /**
    * @throws HttpError
    * @throws ResourceNotFoundError
@@ -543,7 +539,7 @@ abstract class AbstractBaseAPI {
   final protected static function getTaskWrapper(int $pk): TaskWrapper {
     return self::fetchOne(TaskWrapper::class, $pk);
   }
-  
+
   /**
    * @throws HttpError
    * @throws ResourceNotFoundError
@@ -551,7 +547,7 @@ abstract class AbstractBaseAPI {
   final protected static function getUser(int $pk): User {
     return self::fetchOne(User::class, $pk);
   }
-  
+
   /**
    * Return Object Resource Type Identifier of API object.
    *
@@ -567,13 +563,13 @@ abstract class AbstractBaseAPI {
     else {
       $apiClass = $this->container->get('classMapper')->get(get_class($obj));
     }
-    
+
     /* Use the API class Name as type identifier written in camelCase*/
     $name_parts = explode('\\', $apiClass);
     $name = end($name_parts);
     return lcfirst(substr($name, 0, -3));
   }
-  
+
   /**
    * Retrieve permissions based on expand section
    * @throws InternalError
@@ -614,13 +610,13 @@ abstract class AbstractBaseAPI {
       'userMembers' => [User::PERM_READ],
       'agentMembers' => [Agent::PERM_READ],
     );
-    
-    if (array_key_exists($expand, $expand_to_perm_mapping) === False) {
+
+    if (array_key_exists($expand, $expand_to_perm_mapping) === false) {
       throw new InternalError("Internal error: Expand type '$expand' has no permission mapping implemented in getExpandPermissions()!");
     }
     return $expand_to_perm_mapping[$expand];
   }
-  
+
   /**
    * Temporary mapping until src/inc/defines/accessControl.php permissions are no longer used
    */
@@ -633,25 +629,25 @@ abstract class AbstractBaseAPI {
                                                     HashType::PERM_READ
     ),
     DAccessControl::CREATE_HASHLIST_ACCESS => array(Hashlist::PERM_CREATE, Hash::PERM_CREATE, HashType::PERM_READ),
-    
+
     DAccessControl::CREATE_SUPERHASHLIST_ACCESS => array(HashlistHashlist::PERM_CREATE, HashlistHashlist::PERM_READ),
-    
+
     DAccessControl::VIEW_HASHES_ACCESS => array(Hash::PERM_READ),
     DAccessControl::VIEW_AGENT_ACCESS[0] => array(Agent::PERM_READ, Assignment::PERM_READ, AgentError::PERM_READ),
-    
+
     DAccessControl::MANAGE_AGENT_ACCESS => array(Agent::PERM_READ, Agent::PERM_UPDATE, Agent::PERM_DELETE,
                                                  // src/inc/defines/agents.php
                                                  AgentStat::PERM_CREATE, AgentStat::PERM_READ, AgentStat::PERM_UPDATE, AgentStat::PERM_DELETE,
                                                  Assignment::PERM_CREATE, Assignment::PERM_READ, Assignment::PERM_UPDATE, Assignment::PERM_DELETE,
                                                  AgentError::PERM_DELETE
-    
+
     ),
-    
+
     DAccessControl::CREATE_AGENT_ACCESS => array(Agent::PERM_CREATE, Agent::PERM_READ,
                                                  // src/inc/defines/agents.php
                                                  RegVoucher::PERM_CREATE, RegVoucher::PERM_READ, RegVoucher::PERM_UPDATE, RegVoucher::PERM_DELETE
     ),
-    
+
     DAccessControl::VIEW_TASK_ACCESS[0] => array(Task::PERM_READ, Speed::PERM_READ, Chunk::PERM_READ, FileTask::PERM_READ),
     DAccessControl::RUN_TASK_ACCESS[0] => array(Task::PERM_CREATE, FileTask::PERM_CREATE),
     DAccessControl::CREATE_TASK_ACCESS[0] => array(Task::PERM_CREATE, FileTask::PERM_CREATE,
@@ -664,21 +660,21 @@ abstract class AbstractBaseAPI {
                                                 TaskWrapper::PERM_READ, TaskWrapper::PERM_UPDATE, TaskWrapper::PERM_DELETE,
                                                 FileTask::PERM_READ, FileTask::PERM_UPDATE, FileTask::PERM_DELETE
     ),
-    
+
     DAccessControl::VIEW_PRETASK_ACCESS[0] => array(Pretask::PERM_READ, FilePretask::PERM_READ),
     DAccessControl::CREATE_PRETASK_ACCESS => array(Pretask::PERM_READ, Pretask::PERM_CREATE, FilePretask::PERM_CREATE),
     DAccessControl::MANAGE_PRETASK_ACCESS => array(Pretask::PERM_READ, Pretask::PERM_UPDATE, Pretask::PERM_DELETE, FilePretask::PERM_UPDATE, FilePretask::PERM_DELETE),
-    
+
     DAccessControl::VIEW_SUPERTASK_ACCESS[0] => array(Supertask::PERM_READ, SupertaskPretask::PERM_READ),
     DAccessControl::CREATE_SUPERTASK_ACCESS => array(Supertask::PERM_CREATE, Supertask::PERM_READ, SupertaskPretask::PERM_READ),
     DAccessControl::MANAGE_SUPERTASK_ACCESS => array(Supertask::PERM_READ, Supertask::PERM_UPDATE, Supertask::PERM_DELETE,
                                                      SupertaskPretask::PERM_READ, SupertaskPretask::PERM_UPDATE
     ),
-    
+
     DAccessControl::VIEW_FILE_ACCESS[0] => array(File::PERM_READ),
     DAccessControl::MANAGE_FILE_ACCESS => array(File::PERM_READ, File::PERM_UPDATE, File::PERM_DELETE),
     DAccessControl::ADD_FILE_ACCESS => array(File::PERM_CREATE, File::PERM_READ),
-    
+
     // src/inc/defines/cracker.php
     DAccessControl::CRACKER_BINARY_ACCESS => array(CrackerBinary::PERM_CREATE, CrackerBinary::PERM_READ, CrackerBinary::PERM_UPDATE, CrackerBinary::PERM_DELETE,
                                                     CrackerBinaryType::PERM_CREATE, CrackerBinaryType::PERM_READ, CrackerBinaryType::PERM_UPDATE, CrackerBinaryType::PERM_DELETE,
@@ -686,7 +682,7 @@ abstract class AbstractBaseAPI {
                                                     // src/inc/defines/agents.php
                                                     AgentBinary::PERM_CREATE, AgentBinary::PERM_READ, AgentBinary::PERM_UPDATE, AgentBinary::PERM_DELETE
      ),
-    
+
     DAccessControl::SERVER_CONFIG_ACCESS => array(Config::PERM_CREATE, Config::PERM_READ, Config::PERM_UPDATE, Config::PERM_DELETE,
                                                   ConfigSection::PERM_CREATE, ConfigSection::PERM_READ, ConfigSection::PERM_UPDATE, ConfigSection::PERM_DELETE,
                                                   // src/inc/defines/preprocessor.php
@@ -699,19 +695,19 @@ abstract class AbstractBaseAPI {
                                                   // src/dba/models/BackgroundJob.php
                                                   BackgroundJob::PERM_CREATE, BackgroundJob::PERM_READ, BackgroundJob::PERM_UPDATE, BackgroundJob::PERM_DELETE
     ),
-    
+
     DAccessControl::USER_CONFIG_ACCESS => array(User::PERM_CREATE, User::PERM_READ, User::PERM_UPDATE, User::PERM_DELETE, RightGroup::PERM_CREATE, RightGroup::PERM_READ, RightGroup::PERM_UPDATE, RightGroup::PERM_DELETE),
-    
+
     DAccessControl::MANAGE_ACCESS_GROUP_ACCESS => array(AccessGroup::PERM_CREATE, AccessGroup::PERM_READ, AccessGroup::PERM_UPDATE, AccessGroup::PERM_DELETE),
-    
+
     // src/inc/defines/accessControl.php
     DAccessControl::PUBLIC_ACCESS => array(LogEntry::PERM_READ),
-    
+
     // src/inc/defines/notifications.php
     DAccessControl::LOGIN_ACCESS => array(NotificationSetting::PERM_CREATE, NotificationSetting::PERM_READ, NotificationSetting::PERM_UPDATE, NotificationSetting::PERM_DELETE, LogEntry::PERM_CREATE, LogEntry::PERM_DELETE, LogEntry::PERM_UPDATE),
     "ApiTokenAccess" => array(JwtApiKey::PERM_CREATE, JwtApiKey::PERM_DELETE, JwtApiKey::PERM_READ, JwtApiKey::PERM_UPDATE),
   );
-  
+
   /**
    * Convert Database value to JSON object value
    */
@@ -719,7 +715,7 @@ abstract class AbstractBaseAPI {
     if ($feature['type'] == 'bool') {
       $obj = $val == "1";
     }
-    elseif ($feature['type'] == 'dict') {
+    else if ($feature['type'] == 'dict') {
       $obj = json_decode($val, true, 512, JSON_OBJECT_AS_ARRAY);
       // During encoding of the data, the data is saved as an empty array
       // An empty array is something different in json and in python.
@@ -729,16 +725,16 @@ abstract class AbstractBaseAPI {
         $obj = (object)[];
       }
     }
-    elseif ($feature['type'] == 'json') {
+    else if ($feature['type'] == 'json') {
       $obj = json_decode($val, true, 512, JSON_OBJECT_AS_ARRAY);
       if (empty($obj)) {
         $obj = (object)[];
       }
     }
-    elseif ($feature['type'] == 'array' && $feature['subtype'] == 'int') {
+    else if ($feature['type'] == 'array' && $feature['subtype'] == 'int') {
       $obj = array_map('intval', preg_split("/,/", $val, -1, PREG_SPLIT_NO_EMPTY));
     }
-    elseif (str_starts_with($feature['type'], 'str') && $val !== null) {
+    else if (str_starts_with($feature['type'], 'str') && $val !== null) {
       $obj = $val;
     }
     else {
@@ -747,7 +743,7 @@ abstract class AbstractBaseAPI {
     }
     return $obj;
   }
-  
+
   /**
    * Convert JSON object value to DB insert value, supported by DBA
    */
@@ -755,22 +751,22 @@ abstract class AbstractBaseAPI {
     if ($feature['null'] && is_null($obj)) {
       return null;
     }
-    elseif ($feature['type'] == 'bool') {
+    else if ($feature['type'] == 'bool') {
       $val = ($obj) ? "1" : "0";
     }
-    elseif ($feature['type'] == 'int' && is_null($obj)) {
+    else if ($feature['type'] == 'int' && is_null($obj)) {
       $val = $obj;
     }
-    elseif (str_starts_with($feature['type'], 'str')) {
+    else if (str_starts_with($feature['type'], 'str')) {
       $val = $obj;
     }
-    elseif ($feature['type'] == 'array' && ($feature['subtype'] == 'int' || $feature['subtype'] == 'string')) {
+    else if ($feature['type'] == 'array' && ($feature['subtype'] == 'int' || $feature['subtype'] == 'string')) {
       $val = implode(",", $obj);
     }
-    elseif ($feature['type'] == 'dict' && $feature['subtype'] == 'bool') {
+    else if ($feature['type'] == 'dict' && $feature['subtype'] == 'bool') {
       $val = serialize($obj);
     }
-    elseif ($feature['type'] == 'json') {
+    else if ($feature['type'] == 'json') {
       $val = json_encode($obj);
     }
     else {
@@ -778,7 +774,7 @@ abstract class AbstractBaseAPI {
     }
     return $val;
   }
-  
+
   /**
    * Convert JSON object value to DB insert value, supported by DBA
    * @throws NotFoundExceptionInterface
@@ -788,13 +784,13 @@ abstract class AbstractBaseAPI {
     // Convert values to JSON supported types
     $features = $obj->getFeatures();
     $kv = $obj->getKeyValueDict();
-    
+
     $item = [];
-    
+
     $apiClass = $this->container->get('classMapper')->get(get_class($obj));
     $item['_id'] = $obj->getId();
     $item['_self'] = $this->routeParser->urlFor($apiClass . ':getOne', ['id' => $item['_id']]);
-    
+
     foreach ($features as $name => $feature) {
       // If a attribute is set to private, it should be hidden and not returned.
       // Example of this is the password hash.
@@ -805,7 +801,7 @@ abstract class AbstractBaseAPI {
     }
     return $item;
   }
-  
+
   /**
    * Convert DB object JSON:API Resource Object
    * @throws NotFoundExceptionInterface
@@ -816,18 +812,18 @@ abstract class AbstractBaseAPI {
     // Convert values to JSON supported types
     $features = $obj->getFeatures();
     $kv = $obj->getKeyValueDict();
-    
+
     $apiClass = $this->container->get('classMapper')->get(get_class($obj));
     $linkSelf = $this->routeParser->urlFor($apiClass . ':getOne', ['id' => $obj->getId()]);
-    
+
     $attributes = [];
     $relationships = [];
-    
+
     $sparseFieldsetsForObj = null;
     if (is_array($sparseFieldsets) && array_key_exists($this->getObjectTypeName($obj), $sparseFieldsets)) {
       $sparseFieldsetsForObj = explode(",", $sparseFieldsets[$this->getObjectTypeName($obj)]);
     }
-    
+
     /* Collect attributes */
     foreach ($features as $name => $feature) {
       // If a attribute is set to private, it should be hidden and not returned.
@@ -835,24 +831,24 @@ abstract class AbstractBaseAPI {
       if ($feature['private'] === true) {
         continue;
       }
-      
+
       // If sparse fieldsets (https://jsonapi.org/format/#fetching-sparse-fieldsets) is used, return only the requested data
       if (is_array($sparseFieldsetsForObj) && !in_array($feature['alias'], $sparseFieldsetsForObj)) {
         continue;
       }
-      
+
       // Hide the primaryKey from the attributes since this is used as identifier (id) in response
       if ($feature['pk'] === true) {
         continue;
       }
-      
+
       if (is_array($this->publicAttributeFilterClasses) && in_array($obj::class, $this->publicAttributeFilterClasses) && $feature['public'] !== true) {
         continue;
       }
-      
+
       $attributes[$feature['alias']] = $apiClass::db2json($feature, $kv[$name]);
     }
-    
+
     if ($this instanceof AbstractModelAPI && get_class($obj) !== $this->getDBAClass()) {
       $apiClassObject = new $apiClass($this->container);
     }
@@ -861,16 +857,16 @@ abstract class AbstractBaseAPI {
       // This way its possible to set object attributes in the post to be used in the aggregateData function.
       $apiClassObject = $this;
     }
-    
+
     $aggregatedData = $apiClassObject->aggregateData($obj, $expandResult, $aggregateFieldsets);
     $attributes = array_merge($attributes, $aggregatedData);
 
     $attributes = $apiClassObject->filterData($attributes);
-    
+
     /* Build JSON::API relationship resource */
     $toManyRelationships = $apiClass::getToManyRelationships();
     $toOneRelationships = $apiClass::getToOneRelationships();
-    
+
     $relationshipsNames = array_merge(array_keys($toOneRelationships), array_keys($toManyRelationships));
     sort($relationshipsNames);
     foreach ($relationshipsNames as $relationshipName) {
@@ -881,18 +877,18 @@ abstract class AbstractBaseAPI {
         ]
       ];
     }
-    
+
     /* Generate to-many relationships entries */
     foreach ($toManyRelationships as $relationshipName => $toManyRelationship) {
       // Build (optional) compound document resource linkage
       if (array_key_exists($relationshipName, $expandResult)) {
         $relationships[$relationshipName]["data"] = [];
-        
+
         // Empty to-many relationship
         if (array_key_exists($obj->getId(), $expandResult[$relationshipName]) === false) {
           continue;
         }
-        
+
         // Fetch to-many-objects
         $expandObjects = $expandResult[$relationshipName][$obj->getId()];
         foreach ($expandObjects as $relationObject) {
@@ -903,7 +899,7 @@ abstract class AbstractBaseAPI {
         }
       }
     }
-    
+
     /* Generate to-one relationships entries */
     foreach ($toOneRelationships as $relationshipName => $toOneRelationship) {
       // Build (optional) compound document resource linkage
@@ -913,18 +909,18 @@ abstract class AbstractBaseAPI {
           $relationships[$relationshipName]["data"] = null;
           continue;
         }
-        
+
         // Fetch to-one-objects
         $expandObject = $expandResult[$relationshipName][$obj->getId()];
-        
+
         $relationships[$relationshipName]["data"] = [
           "type" => $this->getObjectTypeName($expandObject),
           "id" => $expandObject->getId()
         ];
       }
     }
-    
-    
+
+
     $newObject = [
       "type" => $this->getObjectTypeName($obj),
       "id" => $obj->getId(),
@@ -933,14 +929,14 @@ abstract class AbstractBaseAPI {
         "self" => $linkSelf,
       ],
     ];
-    
+
     if (sizeof($relationships) > 0) {
       $newObject['relationships'] = $relationships;
     }
-    
+
     return $newObject;
   }
-  
+
   /**
    * Quick to resolve objects via ManyToMany relation table
    * @throws NotFoundExceptionInterface
@@ -950,14 +946,14 @@ abstract class AbstractBaseAPI {
   protected function joinQuery(AbstractModelFactory $objFactory, QueryFilter $qF, JoinFilter $jF): array {
     $joined = $objFactory->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
     $objects = $joined[$objFactory->getModelName()];
-    
+
     $ret = [];
     foreach ($objects as $object) {
       $ret[] = $this->obj2Array($object);
     }
     return $ret;
   }
-  
+
   /**
    * Quick to resolve objects via ForeignKey relation table
    * @throws NotFoundExceptionInterface
@@ -966,14 +962,14 @@ abstract class AbstractBaseAPI {
    */
   protected function filterQuery(AbstractModelFactory $objFactory, QueryFilter $qF): array {
     $objects = $objFactory->filter([Factory::FILTER => $qF]);
-    
+
     $ret = [];
     foreach ($objects as $object) {
       $ret[] = $this->obj2Array($object);
     }
     return $ret;
   }
-  
+
   /**
    * @param AbstractModel $object
    * @param array $expands
@@ -989,7 +985,7 @@ abstract class AbstractBaseAPI {
         $newObject[$expand] = [];
         continue;
       }
-      
+
       $expandObject = $expandResult[$expand][$object->getId()];
       if (is_array($expandObject)) {
         $newObject[$expand] = array_map(function ($object) {
@@ -1000,13 +996,13 @@ abstract class AbstractBaseAPI {
         $newObject[$expand] = $this->obj2Array($expandObject);
       }
     }
-    
+
     /* Ensure sorted, for easy debugging of fields */
     ksort($newObject);
-    
+
     return $newObject;
   }
-  
+
   /**
    * Expands object items
    * @throws NotFoundExceptionInterface
@@ -1020,10 +1016,10 @@ abstract class AbstractBaseAPI {
       $apiClassObject->setIdentity($this->getIdentity());
       $expandResult[$expand] = $apiClassObject->fetchVisibleExpandObjects([$object], $expand);
     }
-    
+
     return $this->applyExpansions($object, $expands, $expandResult);
   }
-  
+
   /**
    * Uniform conversion of php array to JSON output
    * @throws JsonException
@@ -1031,7 +1027,7 @@ abstract class AbstractBaseAPI {
   protected static function ret2json(array $result): string {
     return json_encode($result, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . PHP_EOL;
   }
-  
+
   /**
    * Helper conversion of single object to JSON string
    * @param AbstractModel $object
@@ -1044,7 +1040,7 @@ abstract class AbstractBaseAPI {
     $item = $this->object2Array($object);
     return $this->ret2json($item);
   }
-  
+
   /**
    * Convert incoming (JSON) data to DB values
    */
@@ -1055,7 +1051,7 @@ abstract class AbstractBaseAPI {
     }
     return $mappedData;
   }
-  
+
   /**
    * Validate the Permission of a DBA column and check if it key may be altered
    *
@@ -1071,7 +1067,7 @@ abstract class AbstractBaseAPI {
     if (!array_key_exists($key, $features)) {
       throw new HttpError("Key '$key' does not exists!");
     }
-    
+
     if ($features[$key]['read_only']) {
       throw new HttpForbidden("Key '$key' is immutable");
     }
@@ -1085,7 +1081,7 @@ abstract class AbstractBaseAPI {
       throw new HttpForbidden("Key '$key' can not be set to NULL!");
     }
   }
-  
+
   /**
    * Validate incoming data
    * @throws HttpError
@@ -1093,7 +1089,7 @@ abstract class AbstractBaseAPI {
   protected function validateData(array $data, array $features): void {
     foreach ($data as $key => $value) {
       // Validate if field can be left empty or not
-      if (!($features[$key]['null'] ?? True)) {
+      if (!($features[$key]['null'] ?? true)) {
         if (is_null($value)) {
           throw new HttpError("Key '$key' cannot be null.");
         }
@@ -1104,7 +1100,7 @@ abstract class AbstractBaseAPI {
           continue;
         }
       }
-      
+
       // Perform type mapping
       if ($features[$key]['type'] == 'bool') {
         if (!is_bool($value)) {
@@ -1112,7 +1108,7 @@ abstract class AbstractBaseAPI {
         }
         // Int
       }
-      elseif (str_starts_with($features[$key]['type'], 'int')) {
+      else if (str_starts_with($features[$key]['type'], 'int')) {
         if (!is_integer($value)) {
           throw new HttpError("Key '$key' is not of type integer");
         }
@@ -1122,7 +1118,7 @@ abstract class AbstractBaseAPI {
         }
         // Str
       }
-      elseif (str_starts_with($features[$key]['type'], 'str')) {
+      else if (str_starts_with($features[$key]['type'], 'str')) {
         if (!is_string($value)) {
           throw new HttpError("Key '$key' is not of type string");
         }
@@ -1135,7 +1131,7 @@ abstract class AbstractBaseAPI {
         // TODO: Length validation
         // Array
       }
-      elseif (str_starts_with($features[$key]['type'], 'array')) {
+      else if (str_starts_with($features[$key]['type'], 'array')) {
         if (!is_array($value)) {
           throw new HttpError("Key '$key' is not of type array");
         }
@@ -1147,7 +1143,7 @@ abstract class AbstractBaseAPI {
         }
         // Dict
       }
-      elseif (str_starts_with($features[$key]['type'], 'dict')) {
+      else if (str_starts_with($features[$key]['type'], 'dict')) {
         if (!is_array($value)) {
           throw new HttpError("Key '$key' is not of type dict");
         }
@@ -1159,7 +1155,7 @@ abstract class AbstractBaseAPI {
         }
         // Json
       }
-      elseif (str_starts_with($features[$key]['type'], 'json')) {
+      else if (str_starts_with($features[$key]['type'], 'json')) {
         if (!is_array($value)) {
           throw new HttpError("Key '$key' is not of type json (object)");
         }
@@ -1167,27 +1163,26 @@ abstract class AbstractBaseAPI {
       else {
         throw new HttpError("Typemapping error for key '$key' ");
       }
-      
+
       // Validate values limited by choices
       if (is_array($features[$key]['choices'])) {
         if (!array_key_exists($value, $features[$key]['choices'])) {
           throw new HttpError("Key '$key' value is not valid, choices=[" .
             join(",", array_keys($features[$key]['choices'])) .
             "], choices_details=['" .
-            join("', '", array_values($features[$key]['choices'])) . "']"
-          );
+            join("', '", array_values($features[$key]['choices'])) . "']");
         }
       }
     }
   }
-  
+
   //function for automatic swagger doc generation
-  function getAllPostParameters(array $features): array {
+  public function getAllPostParameters(array $features): array {
     return array_filter($features, function ($value) {
-      return $value['protected'] == False;
+      return $value['protected'] == false;
     });
   }
-  
+
   /**
    * Validate incoming parameter keys
    * @throws HttpError
@@ -1205,7 +1200,7 @@ abstract class AbstractBaseAPI {
         $requiredFeatures[] = $key;
       }
     }
-    
+
     // Find keys which are invalid
     $invalidKeys = array_diff(array_keys($data), $validFeatures);
     if (sizeof($invalidKeys) > 0) {
@@ -1213,10 +1208,9 @@ abstract class AbstractBaseAPI {
       ksort($invalidKeys);
       ksort($validFeatures);
       throw new HttpError("Parameter(s) '" . join(", ", $invalidKeys) . "' not valid input " .
-        "(valid key(s) : '" . join(", ", $validFeatures) . ")'", 403
-      );
+        "(valid key(s) : '" . join(", ", $validFeatures) . ")'", 403);
     }
-    
+
     // Find out about mandatory parameters which are not provided
     $missingKeys = array_diff($requiredFeatures, array_keys($data));
     if (count($missingKeys) > 0) {
@@ -1225,24 +1219,24 @@ abstract class AbstractBaseAPI {
       throw new HttpError("Required parameter(s) '" . join(", ", $missingKeys) . "' not specified");
     }
   }
-  
+
   /**
    * Check for valid expand parameters.
    * @throws HttpError
    * @throws InternalError
    */
   //TODO: nice to have would be to be able to include objects that are further away in the relationship
-  //ex. from Hash include=hashlist.task to include all tasks from a hash (section 8.3 JSON API) 
+  //ex. from Hash include=hashlist.task to include all tasks from a hash (section 8.3 JSON API)
   protected function makeExpandables(Request $request, array $validExpandables): array {
     $request->getParsedBody();
     $queryExpands = (array_key_exists('include', $request->getQueryParams())) ? preg_split("/[, ]+/", $request->getQueryParams()['include']) : [];
-    
+
     foreach ($queryExpands as $expand) {
       if (!in_array($expand, $validExpandables)) {
         throw new HttpError("Parameter '" . $expand . "' is not valid expand key (valid keys are: " . join(", ", array_values($validExpandables)) . ")");
       }
     }
-    
+
     /* Validate expand parameters for required permissions */
     $required_perms = [];
     $permsExpandMatching = [];
@@ -1260,14 +1254,14 @@ abstract class AbstractBaseAPI {
     }
     $this->validatePermissions($request->getAttribute("scope"), $required_perms, $request->getMethod(), $request->getAttribute("aud"), $permsExpandMatching);
     $expands_to_remove = [];
-    
+
     // remove expands with missing permissions
     foreach ($this->missing_permissions as $missing_permission) {
       $expands_to_remove = array_merge($expands_to_remove, $permsExpandMatching[$missing_permission]);
     }
     return array_diff($queryExpands, $expands_to_remove);
   }
-  
+
   /**
    * Find primary key for DBA object
    * @throws InternalError
@@ -1282,11 +1276,11 @@ abstract class AbstractBaseAPI {
     }
     throw new InternalError("Internal error: no primary key found");
   }
-  
-  function getFilters(Request $request): array {
+
+  public function getFilters(Request $request): array {
     return $this->getQueryParameterFamily($request, 'filter');
   }
-  
+
   protected static function checkJoinExists(array $joins, string $modelName): bool {
     foreach ($joins as $join) {
       if ($join->getOtherFactory()->getModelName() === $modelName) {
@@ -1295,7 +1289,7 @@ abstract class AbstractBaseAPI {
     }
     return false;
   }
-  
+
   /**
    * Check for valid filter parameters and build QueryFilter
    * @throws HttpForbidden
@@ -1307,11 +1301,10 @@ abstract class AbstractBaseAPI {
     $features = $apiClass->getAliasedFeatures();
     $factory = $apiClass->getFactory();
     foreach ($filters as $filter => $value) {
-      
       if (preg_match('/^(?P<key>[_a-zA-Z0-9.]+?)(?<operator>|__eq|__ne|__lt|__lte|__gt|__gte|__contains|__startswith|__endswith|__icontains|__istartswith|__iendswith|__in|__nin)$/', $filter, $matches) == 0) {
         throw new HttpForbidden("Filter parameter '" . $filter . "' is not valid");
       }
-      
+
       // Special filtering of _id to use for uniform access to model primary key
       $cast_key = $matches['key'] == 'id' ? array_column($features, 'alias', 'dbname')[$this->getPrimaryKey()] : $matches['key'];
       if (strpos($cast_key, ".")) {
@@ -1324,24 +1317,25 @@ abstract class AbstractBaseAPI {
         }
         $features = $relationObject->features_relation;
       }
-      
+
       if (!array_key_exists($cast_key, $features)) {
         throw new HttpForbidden("Filter parameter '" . $filter . "' is not valid (key not valid field)");
       }
+
       /* Private fields must behave exactly like unknown fields, filtering on
          them must not be possible. Filtering would leak their content, e.g.
          character-by-character via the count endpoint. */
       if ($features[$cast_key]['private']) {
         throw new HttpForbidden("Filter parameter '" . $filter . "' is not valid");
       }
-      
+
       // Only __in and __nin support comma-separated multiple values;
       // all other operators treat the value as a literal string.
       $operator = $matches['operator'];
       $isListOperator = in_array($operator, ['__in', '__nin']);
       $valueList = $isListOperator ? explode(",", $value) : [$value];
-      
-      // TODO Merge/Combine with validate parameters 
+
+      // TODO Merge/Combine with validate parameters
       foreach ($valueList as &$element_value) {
         switch ($features[$cast_key]['type']) {
           case 'bool':
@@ -1360,10 +1354,10 @@ abstract class AbstractBaseAPI {
             break;
         }
       }
-      
+
       // We need to remap any aliased key to the key as it appears in the database.
       $remappedKey = $features[$cast_key]['dbname'];
-      
+
       $amount_values = count($valueList);
       $single_val = $valueList[0];
       $query_operator = "";
@@ -1414,7 +1408,7 @@ abstract class AbstractBaseAPI {
         default:
           throw new HttpError("Operator '" . $operator . "' not implemented");
       }
-      
+
       if ($query_operator) {
         if (array_key_exists($single_val, $features)) {
           $qFs[] = new ComparisonFilter($remappedKey, $single_val, $query_operator, $factory);
@@ -1426,7 +1420,7 @@ abstract class AbstractBaseAPI {
     }
     return $qFs;
   }
-  
+
   /**
    * Retrieves the relation from a sort/filter value. ex task.taskName when task is a relation for the current
    * Model endpoint. This works only for relations of 1 deep
@@ -1462,17 +1456,21 @@ abstract class AbstractBaseAPI {
       throw new HttpForbidden("Invalid key, multiple '.' found in key, but only relationships of one deep is allowed");
     }
   }
-  
+
   /**
    * Check for valid ordering parameters and build QueryFilter
    * @throws InternalError
    * @throws HttpForbidden
    * @throws HttpError
    */
-  protected function makeOrderFilterTemplates(Request $request, array $features, string $defaultSort = 'ASC',
-    bool $reverseSort = false): array {
+  protected function makeOrderFilterTemplates(
+    Request $request,
+    array $features,
+    string $defaultSort = 'ASC',
+    bool $reverseSort = false
+  ): array {
     $orderTemplates = [];
-    
+
     $orderings = $this->getQueryParameterAsList($request, 'sort');
     $contains_primary_key = false;
     foreach ($orderings as $order) {
@@ -1513,16 +1511,16 @@ abstract class AbstractBaseAPI {
         throw new HttpForbidden("Ordering parameter '" . $order . "' is not valid");
       }
     }
-    
+
     //when no primary key has been added in the sort parameter, add a stable tie-breaker on primary key
     //the visible order is always ascending on the tie-breaker; internally reversed queries flip it too
     if (!$contains_primary_key) {
       $orderTemplates[] = ['by' => $this->getPrimaryKey(), 'type' => $reverseSort ? 'DESC' : 'ASC', 'factory' => null, 'joinKey' => null];
     }
-    
+
     return $orderTemplates;
   }
-  
+
   protected static function addToRelatedResources(array $relatedResources, array $relatedResource): array {
     $alreadyExists = false;
     $searchType = $relatedResource["type"];
@@ -1538,7 +1536,7 @@ abstract class AbstractBaseAPI {
     }
     return $relatedResources;
   }
-  
+
   /**
    * @throws NotFoundExceptionInterface
    * @throws HttpError
@@ -1553,19 +1551,19 @@ abstract class AbstractBaseAPI {
     ?array $sparseFieldsets = null,
     ?array $aggregateFieldsets = null
   ): array {
-    
+
     // Add missing expands to expands in case they have been added in aggregateData()
     $expandKeys = array_keys($expandResult);
     $diffs = array_diff($expandKeys, $expands);
     $expands = array_merge($expands, $diffs);
-    
+
     foreach ($expands as $expand) {
       if (!array_key_exists($object->getId(), $expandResult[$expand])) {
         continue;
       }
-      
+
       $expandResultObject = $expandResult[$expand][$object->getId()];
-      
+
       if (is_array($expandResultObject)) {
         foreach ($expandResultObject as $expandObject) {
           $noFurtherExpands = [];
@@ -1581,10 +1579,10 @@ abstract class AbstractBaseAPI {
         $includedResources = self::addToRelatedResources($includedResources, $apiClass->obj2Resource($expandResultObject, $noFurtherExpands, $sparseFieldsets, $aggregateFieldsets));
       }
     }
-    
+
     return $includedResources;
   }
-  
+
   /**
    * Validate permissions
    */
@@ -1601,7 +1599,7 @@ abstract class AbstractBaseAPI {
     }
     return json_decode($permissions, true) ?? [];
   }
-  
+
   /**
    * The APIv2 permissions a token grants. A login token carries legacy right-group permissions, which
    * are expanded through $acl_mapping; an API token carries the APIv2 permissions directly.
@@ -1610,7 +1608,7 @@ abstract class AbstractBaseAPI {
    */
   private static function availablePermissions(string $permissions, string $aud): array {
     $rightgroup_perms = self::decodeScope($permissions);
-    
+
     if ($aud === "user_hashtopolis") {
       // Validate if no undefined permissions are set in $acl_mapping for the legacy permissions
       assert(count(array_diff(array_keys($rightgroup_perms), array_keys(self::$acl_mapping))) == 0);
@@ -1625,7 +1623,7 @@ abstract class AbstractBaseAPI {
     }
     return array_keys($rightgroup_perms, true, true);
   }
-  
+
   /**
    * Check a legacy DAccessControl permission against the token of the current request, for the utils
    * that still express their checks in those terms (see NotificationUtils::createNotificationSetting()).
@@ -1644,27 +1642,27 @@ abstract class AbstractBaseAPI {
     $aud = $this->identity->aud;
     $granted = self::decodeScope($scope);
     $available = self::availablePermissions($scope, $aud);
-    
+
     foreach ((array)$legacyPerm as $perm) {
       if ($aud === "user_hashtopolis") {
         if (!empty($granted[$perm])) {
           return true;
         }
       }
-      elseif (isset(self::$acl_mapping[$perm]) && count(array_diff(self::$acl_mapping[$perm], $available)) === 0) {
+      else if (isset(self::$acl_mapping[$perm]) && count(array_diff(self::$acl_mapping[$perm], $available)) === 0) {
         return true;
       }
     }
     return false;
   }
-  
+
   protected function validatePermissions(string $permissions, array $required_perms, string $method, string $aud, array $permsExpandMatching = []): bool|array {
     $user_available_perms = self::availablePermissions($permissions, $aud);
-    
+
     // Sort to display values in a unified format for user and debugging
     sort($required_perms);
     sort($user_available_perms);
-    
+
     // Find if all permissions are matched
     $missing_permissions = array_diff($required_perms, $user_available_perms);
     $reducedMissingPermissions = $missing_permissions;
@@ -1673,7 +1671,7 @@ abstract class AbstractBaseAPI {
       // attributes are stripped away.
       if ($method === "GET" && $this instanceof AbstractModelAPI) {
         $reducedMissingPermissions = [];
-        
+
         $features = $this->getFeatures();
         $perm = $this->getDBAclass()::PERM_READ;
         if (in_array($perm, $missing_permissions, true)) {
@@ -1693,7 +1691,7 @@ abstract class AbstractBaseAPI {
             $reducedMissingPermissions[] = $missing_permission;
           }
         }
-        
+
         // if we also have permissions from expanded entries we need to check them as well
         if (count($permsExpandMatching)) {
           foreach ($missing_permissions as $missing_permission) {
@@ -1706,10 +1704,10 @@ abstract class AbstractBaseAPI {
               if (isset($this->getToManyRelationships()[$expand])) {
                 $classType = $this->getToManyRelationships()[$expand]['relationType'];
               }
-              elseif (isset($this->getToOneRelationships()[$expand])) {
+              else if (isset($this->getToOneRelationships()[$expand])) {
                 $classType = $this->getToOneRelationships()[$expand]['relationType'];
               }
-              
+
               $expandPublicAttributes = [];
               if ($classType != null) {
                 $features = $this->getFeaturesOther($classType);
@@ -1730,20 +1728,20 @@ abstract class AbstractBaseAPI {
         }
       }
       $reducedMissingPermissions = array_values(array_unique($reducedMissingPermissions));
-      
+
       if (count($reducedMissingPermissions) > 0) {
         $this->permissionErrors = array("No '" . join(",", $reducedMissingPermissions) . "' permission(s). [required_permissions='" . join(", ", $required_perms) . "', user_permissions='" . join(", ", $user_available_perms) . "']");
         $this->missing_permissions = $reducedMissingPermissions;
-        return FALSE;
+        return false;
       }
-      return TRUE;
+      return true;
     }
     else {
       $this->permissionErrors = array();
-      return TRUE;
+      return true;
     }
   }
-  
+
   protected function addPublicAttributeClass($class): void {
     if (!is_array($this->publicAttributeFilterClasses)) {
       $this->publicAttributeFilterClasses = [];
@@ -1752,7 +1750,7 @@ abstract class AbstractBaseAPI {
       $this->publicAttributeFilterClasses[] = $class;
     }
   }
-  
+
   /**
    * Prepare the request: take over the identity JWTBeforeHandler established and grab the route parser.
    * This does not check any permissions. The serializers (getOneResource/getManyResources)
@@ -1767,7 +1765,7 @@ abstract class AbstractBaseAPI {
       throw new HttpError("No authenticated user on this request");
     }
     $this->identity = $identity;
-    
+
     $routeContext = RouteContext::fromRequest($request);
     $this->routeParser = $routeContext->getRouteParser();
   }
@@ -1778,7 +1776,7 @@ abstract class AbstractBaseAPI {
    * happens as a side effect of serializing a response.
    */
   protected function authorize(Request $request, array $requiredPerms): void {
-    if ($this->validatePermissions($request->getAttribute("scope"), $requiredPerms, $request->getMethod(), $request->getAttribute("aud")) === FALSE) {
+    if ($this->validatePermissions($request->getAttribute("scope"), $requiredPerms, $request->getMethod(), $request->getAttribute("aud")) === false) {
       throw new HttpForbidden(join('||', $this->permissionErrors));
     }
   }
@@ -1792,20 +1790,20 @@ abstract class AbstractBaseAPI {
     $this->bootRequest($request);
     $this->authorize($request, $this->getRequiredPermissions($request->getMethod()));
   }
-  
-  /* 
-   * Return requested parameter, prioritize query parameter over inline payload parameter 
+
+  /*
+   * Return requested parameter, prioritize query parameter over inline payload parameter
    */
   protected function getParam(Request $request, string $param, int $default): int {
     $queryParams = $request->getQueryParams();
     $bodyParams = $request->getParsedBody();
-    
+
     // Check query parameters and make sure it is an array
     if (array_key_exists($param, $queryParams)) {
       return intval($queryParams[$param]);
     }
     // Check body parameters and make sure it is an array
-    elseif (is_array($bodyParams) && array_key_exists($param, $bodyParams)) {
+    else if (is_array($bodyParams) && array_key_exists($param, $bodyParams)) {
       return intval($bodyParams[$param]);
       // Return default value if parameter not found
     }
@@ -1813,7 +1811,7 @@ abstract class AbstractBaseAPI {
       return $default;
     }
   }
-  
+
   protected function getQueryParameterAsList(Request $request, string $name): array {
     $queryParams = $request->getQueryParams();
     if (array_key_exists($name, $queryParams)) {
@@ -1823,10 +1821,10 @@ abstract class AbstractBaseAPI {
       return [];
     }
   }
-  
-  
-  /* 
-   * Return requested parameter, prioritize query parameter over inline payload parameter 
+
+
+  /*
+   * Return requested parameter, prioritize query parameter over inline payload parameter
    */
   protected function getQueryParameterFamilyMember(Request $request, string $family, string $member): string|null {
     $queryParams = $request->getQueryParams();
@@ -1834,13 +1832,13 @@ abstract class AbstractBaseAPI {
     if (array_key_exists($family, $queryParams) && array_key_exists($member, $queryParams[$family])) {
       return $queryParams[$family][$member];
     }
-    
+
     return null;
   }
-  
-  
-  /* 
-   * Return requested parameter, prioritize query parameter over inline payload parameter 
+
+
+  /*
+   * Return requested parameter, prioritize query parameter over inline payload parameter
    */
   protected function getQueryParameterFamily(Request $request, string $family): array {
     $retval = [];
@@ -1849,11 +1847,11 @@ abstract class AbstractBaseAPI {
       // TODO: Enhance validation
       return $queryParams[$family];
     }
-    
+
     return $retval;
   }
-  
-  static function createJsonResponse(array $data = [], array $links = [], array $included = [], array $meta = []): array {
+
+  public static function createJsonResponse(array $data = [], array $links = [], array $included = [], array $meta = []): array {
     $response = [
       "jsonapi" => [
         "version" => "1.1",
@@ -1862,24 +1860,24 @@ abstract class AbstractBaseAPI {
         ],
       ],
     ];
-    
+
     if (!empty($links)) {
       $response["links"] = $links;
     }
-    
+
     if (!empty($meta)) {
       $response["meta"] = $meta;
     }
-    
+
     $response["data"] = $data;
-    
+
     if (!empty($included)) {
       $response["included"] = $included;
     }
-    
+
     return $response;
   }
-  
+
   /**
    * Get single Resource
    *
@@ -1903,55 +1901,55 @@ abstract class AbstractBaseAPI {
     $apiClass->bootRequest($request);
     $validExpandables = $apiClass->getExpandables();
     $expands = $apiClass->makeExpandables($request, $validExpandables);
-    
+
     $objects = [$object];
-    
+
     /* Resolve all expandables */
     $expandResult = [];
     foreach ($expands as $expand) {
       // mapping from $objectId -> result objects in
       $expandResult[$expand] = $apiClass->fetchVisibleExpandObjects($objects, $expand);
     }
-    
+
     /* Convert objects to JSON:API */
     $dataResources = [];
     $includedResources = [];
-    
-    // Convert objects to data resources 
+
+    // Convert objects to data resources
     foreach ($objects as $object) {
       // Create object
       $newObject = $apiClass->obj2Resource($object, $expandResult, $request->getQueryParams()['fields'] ?? null, $request->getQueryParams()['aggregate'] ?? null);
       $includedResources = $apiClass->processExpands($apiClass, $expands, $object, $expandResult, $includedResources, $request->getQueryParams()['fields'] ?? null, $request->getQueryParams()['aggregate'] ?? null);
-      
+
       // Add to result output
       $dataResources[] = $newObject;
     }
-    
+
     $selfParams = $request->getQueryParams();
     $linksQuery = urldecode(http_build_query($selfParams));
-    
+
     $linksSelf = $request->getUri()->getPath() . ((!empty($linksQuery)) ? '?' . $linksQuery : '');
     $links = ["self" => $linksSelf];
-    
+
     $metaData = [];
     if ($apiClass->permissionErrors !== null) {
       $metaData["Include errors"] = $apiClass->permissionErrors;
     }
     // Generate JSON:API GET output
     $ret = self::createJsonResponse($dataResources[0], $links, $includedResources, $metaData);
-    
+
     $body = $response->getBody();
     $body->write($apiClass->ret2json($ret));
-    
+
     return $response->withHeader("Content-Type", "application/vnd.api+json")
       ->withHeader("Location", $dataResources[0]["links"]["self"])
       ->withStatus($statusCode);
     //for location we use links value from $dataresources because if we use $linksSelf, the wrong location gets returned in
     //case of a POST request
   }
-  
+
   //Meta response for helper functions that do not respond with resource records
-  
+
   /**
    * @throws JsonException
    */
@@ -1959,14 +1957,14 @@ abstract class AbstractBaseAPI {
     $ret = self::createJsonResponse(meta: $meta);
     $body = $response->getBody();
     $body->write(self::ret2json($ret));
-    
+
     return $response->withHeader("Content-Type", "application/vnd.api+json")->withStatus($statusCode);
   }
-  
+
   /**
    * Override-able activated methods
    */
-  static public function getAvailableMethods(): array {
+  public static function getAvailableMethods(): array {
     return ["GET", "POST", "PATCH", "DELETE"];
   }
 }

@@ -19,32 +19,32 @@ class NotificationSettingAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/notifications";
   }
-  
+
   public static function getDBAclass(): string {
     return NotificationSetting::class;
   }
-  
+
   public static function getToOneRelationships(): array {
     return [
       'user' => [
         'key' => NotificationSetting::USER_ID,
-        
+
         'relationType' => User::class,
         'relationKey' => User::USER_ID,
       ],
     ];
   }
-  
-  function getAllPostParameters(array $features): array {
+
+  public function getAllPostParameters(array $features): array {
     $features = parent::getAllPostParameters($features);
     unset($features[NotificationSetting::IS_ACTIVE]);
     return $features;
   }
-  
+
   public function getFormFields(): array {
     return ['actionFilter' => ['type' => 'str(256)']];
   }
-  
+
   /**
    * @throws HTException
    * @throws HttpError
@@ -65,7 +65,7 @@ class NotificationSettingAPI extends AbstractModelAPI {
         $dummyPost['tasks'] = $data['actionFilter'];
         break;
     }
-    
+
     $notification = NotificationUtils::createNotificationSetting(
       $data[NotificationSetting::ACTION],
       $data[NotificationSetting::NOTIFICATION],
@@ -76,7 +76,7 @@ class NotificationSettingAPI extends AbstractModelAPI {
     );
     return $notification->getId();
   }
-  
+
   /**
    * @param NotificationSetting $object
    * @throws HTException
@@ -84,7 +84,7 @@ class NotificationSettingAPI extends AbstractModelAPI {
   protected function deleteObject(AbstractModel $object): void {
     NotificationUtils::delete($object->getId(), $this->getCurrentUser());
   }
-  
+
   protected function getUpdateHandlers($id, $current_user): array {
     return [
       NotificationSetting::IS_ACTIVE => fn($value) => NotificationUtils::setActive($id, $value, false, $current_user),

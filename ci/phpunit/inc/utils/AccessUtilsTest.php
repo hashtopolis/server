@@ -64,7 +64,7 @@ final class AccessUtilsTest extends TestBase {
   }
 
   /*
-  TODO: Passing null in an array will dereference it and throw an error. 
+  TODO: Passing null in an array will dereference it and throw an error.
   One can fix that by filtering the array before checking, or maybe throw an Illegal arg exception.
   public function testUserCanAccessHashlistsThrowsWhenArrayContainsNull(): void {
     $user = $this->createUser('hashlist_access_user');
@@ -78,7 +78,7 @@ final class AccessUtilsTest extends TestBase {
   public function testGetPermissionArrayConvertedReturnsAllPermissionsAsTrueForAdmin(): void {
     $permissions = AccessUtils::getPermissionArrayConverted('ALL');
     $expectedPermissions = array_unique(array_merge(...array_values(AbstractBaseAPI::$acl_mapping)));
-    
+
     sort($expectedPermissions);
 
     $this->assertSame($expectedPermissions, array_keys($permissions));
@@ -89,8 +89,8 @@ final class AccessUtilsTest extends TestBase {
     }
   }
 
-  /* 
-    Sampled some cases to verify the actual mapping function, not that every permission is mapped correctly 
+  /*
+    Sampled some cases to verify the actual mapping function, not that every permission is mapped correctly
   */
   public function testGetPermissionArrayConvertedForUserPermissions(): void {
     $cases = [

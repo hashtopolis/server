@@ -17,9 +17,9 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  * keeps it off every other API request.
  */
 class RefreshTokenCookie {
-  const COOKIE_NAME = "refreshToken";
-  const COOKIE_PATH = "/api/v2/auth/refresh";
-  
+  public const COOKIE_NAME = "refreshToken";
+  public const COOKIE_PATH = "/api/v2/auth/refresh";
+
   /**
    * @param Request $request
    * @return string|null the token string sent by the client, if any
@@ -30,10 +30,10 @@ class RefreshTokenCookie {
       return null;
     }
     $value = trim($cookies[self::COOKIE_NAME]);
-    
+
     return $value === "" ? null : $value;
   }
-  
+
   /**
    * Attaches a refresh token to the response.
    *
@@ -45,10 +45,10 @@ class RefreshTokenCookie {
    */
   public static function attach(Request $request, Response $response, string $token, User $user): Response {
     $maxAge = RefreshTokenUtils::lifetimeSeconds($user);
-    
+
     return $response->withAddedHeader("Set-Cookie", self::build($request, $token, $maxAge));
   }
-  
+
   /**
    * Instructs the client to drop the refresh token. The attributes have to match those used when the
    * cookie was set, otherwise the browser keeps the original cookie around.
@@ -60,7 +60,7 @@ class RefreshTokenCookie {
   public static function clear(Request $request, Response $response): Response {
     return $response->withAddedHeader("Set-Cookie", self::build($request, "", 0));
   }
-  
+
   /**
    * @param Request $request
    * @param string $value
@@ -70,7 +70,7 @@ class RefreshTokenCookie {
   private static function build(Request $request, string $value, int $maxAge): string {
     $config = StartupConfig::getInstance();
     $sameSite = $config->getRefreshCookieSameSite();
-    
+
     $parts = [
       self::COOKIE_NAME . "=" . $value,
       "Path=" . self::COOKIE_PATH,
@@ -84,10 +84,10 @@ class RefreshTokenCookie {
     if (self::isSecure($request) || $sameSite === "None") {
       $parts[] = "Secure";
     }
-    
+
     return implode("; ", $parts);
   }
-  
+
   /**
    * Whether the cookie should be marked Secure. Flagging it on a plain HTTP deployment would make the
    * client withhold the cookie from every subsequent request, so this follows the scheme the request
@@ -101,13 +101,13 @@ class RefreshTokenCookie {
     if ($configured !== null) {
       return $configured;
     }
-    
+
     if ($request->getUri()->getScheme() === "https") {
       return true;
     }
     /* A TLS terminating proxy forwards plain HTTP, and only this header says what the client used. */
     $forwarded = explode(",", $request->getHeaderLine("X-Forwarded-Proto"))[0];
-    
+
     return strtolower(trim($forwarded)) === "https";
   }
 }

@@ -27,7 +27,7 @@ final class ExistsFilterTest extends TestBase {
       $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
-  
+
   /**
    * Verify NOT EXISTS is generated when inverse=true.
    * Expected: NOT EXISTS (SELECT 1 FROM File WHERE File.accessGroupId=AccessGroup.accessGroupId)
@@ -46,7 +46,7 @@ final class ExistsFilterTest extends TestBase {
       $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
-  
+
   /**
    * Verify a single subquery filter is AND-ed into the WHERE clause.
    * Expected: ... AND File.size>?
@@ -64,7 +64,7 @@ final class ExistsFilterTest extends TestBase {
       $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
-  
+
   /**
    * Verify multiple subquery filters are joined with AND.
    * Expected: ... AND File.size>? AND File.isSecret=?
@@ -83,7 +83,7 @@ final class ExistsFilterTest extends TestBase {
       $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
-  
+
   /**
    * Verify baseFilter wraps the EXISTS in an OR with a null-check.
    * Expected: (EXISTS (...) OR AccessGroup.accessGroupId IS NULL )
@@ -102,7 +102,7 @@ final class ExistsFilterTest extends TestBase {
       $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
-  
+
   /**
    * Verify subquery filter and baseFilter are combined.
    * Expected: (EXISTS (... AND File.size>?) OR AccessGroup.accessGroupId IS NULL )
@@ -122,7 +122,7 @@ final class ExistsFilterTest extends TestBase {
       $filter->getQueryString(Factory::getAccessGroupFactory())
     );
   }
-  
+
   /**
    * Verify the subquery uses the factory's mapped table name (htp_User).
    * Expected: EXISTS (SELECT 1 FROM htp_User WHERE htp_User.userId=AccessGroupUser.userId)
@@ -138,9 +138,9 @@ final class ExistsFilterTest extends TestBase {
       $filter->getQueryString(Factory::getAccessGroupUserFactory())
     );
   }
-  
+
   // --- getValue unit tests ---
-  
+
   /**
    * getValue() returns an empty array when there are no sub-filters.
    */
@@ -152,7 +152,7 @@ final class ExistsFilterTest extends TestBase {
     );
     $this->assertSame([], $filter->getValue());
   }
-  
+
   /**
    * getValue() returns the sub-filter's parameter value.
    */
@@ -166,7 +166,7 @@ final class ExistsFilterTest extends TestBase {
     );
     $this->assertSame([100], $filter->getValue());
   }
-  
+
   /**
    * getValue() flattens array values from a ContainFilter sub-filter.
    */
@@ -180,7 +180,7 @@ final class ExistsFilterTest extends TestBase {
     );
     $this->assertSame([1, 2, 3], $filter->getValue());
   }
-  
+
   /**
    * getValue() concatenates values from multiple sub-filters.
    */
@@ -195,7 +195,7 @@ final class ExistsFilterTest extends TestBase {
     );
     $this->assertSame([100, 1], $filter->getValue());
   }
-  
+
   /**
    * getValue() skips sub-filters whose getHasValue() is false (e.g. null-value filters).
    */
@@ -210,7 +210,7 @@ final class ExistsFilterTest extends TestBase {
     );
     $this->assertSame([100], $filter->getValue());
   }
-  
+
   /**
    * getHasValue() returns false when there are no sub-filters.
    */
@@ -222,7 +222,7 @@ final class ExistsFilterTest extends TestBase {
     );
     $this->assertFalse($filter->getHasValue());
   }
-  
+
   /**
    * getHasValue() returns true when a sub-filter has a value.
    */
@@ -236,7 +236,7 @@ final class ExistsFilterTest extends TestBase {
     );
     $this->assertTrue($filter->getHasValue());
   }
-  
+
   /**
    * getHasValue() returns false when all sub-filters are valueless.
    */
@@ -250,7 +250,7 @@ final class ExistsFilterTest extends TestBase {
     );
     $this->assertFalse($filter->getHasValue());
   }
-  
+
   /**
    * Integration test: filter AccessGroups by existence of a File, verifying partial joins.
    * Only ag1 (which has a File) should match.
@@ -262,7 +262,7 @@ final class ExistsFilterTest extends TestBase {
     $ag1 = $this->createAccessGroup('ag1_' . $testId);
     $this->createAccessGroup('ag2_' . $testId);
     $this->createFile($ag1, 0, 'file_' . $testId, 10);
-    
+
     $existsFilter = new ExistsFilter(
       Factory::getFileFactory(),
       File::ACCESS_GROUP_ID,
@@ -270,11 +270,11 @@ final class ExistsFilterTest extends TestBase {
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
-    
+
     $this->assertCount(1, $result);
     $this->assertEquals($ag1->getId(), $result[0]->getId());
   }
-  
+
   /**
    * Integration test: NOT EXISTS filter returns AccessGroups without any File.
    * ag1 has a file, ag2 has none. Only ag2 should match.
@@ -286,7 +286,7 @@ final class ExistsFilterTest extends TestBase {
     $ag1 = $this->createAccessGroup('ag1_' . $testId);
     $ag2 = $this->createAccessGroup('ag2_' . $testId);
     $this->createFile($ag1, 0, 'file_' . $testId, 10);
-    
+
     $notExists = new ExistsFilter(
       Factory::getFileFactory(),
       File::ACCESS_GROUP_ID,
@@ -297,11 +297,11 @@ final class ExistsFilterTest extends TestBase {
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $notExists]]);
-    
+
     $this->assertCount(1, $result);
     $this->assertEquals($ag2->getId(), $result[0]->getId());
   }
-  
+
   /**
    * Integration test: EXISTS with a sub-filter on File.size.
    * ag1 has a 10-byte file, ag2 has a 100-byte file. Filter for size > 50 should match ag2 only.
@@ -314,7 +314,7 @@ final class ExistsFilterTest extends TestBase {
     $ag2 = $this->createAccessGroup('ag2_' . $testId);
     $this->createFile($ag1, 0, 'small_' . $testId, 10);
     $this->createFile($ag2, 0, 'large_' . $testId, 100);
-    
+
     $existsFilter = new ExistsFilter(
       Factory::getFileFactory(),
       File::ACCESS_GROUP_ID,
@@ -323,11 +323,11 @@ final class ExistsFilterTest extends TestBase {
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
-    
+
     $this->assertCount(1, $result);
     $this->assertEquals($ag2->getId(), $result[0]->getId());
   }
-  
+
   /**
    * Integration test: EXISTS with multiple sub-filters (size AND isSecret).
    * ag1 has file(size=10, non-secret), ag2 has file(size=100, secret).
@@ -341,7 +341,7 @@ final class ExistsFilterTest extends TestBase {
     $ag2 = $this->createAccessGroup('ag2_' . $testId);
     $this->createFile($ag1, 0, 'small_' . $testId, 10);
     $this->createFile($ag2, 1, 'large_' . $testId, 100);
-    
+
     $existsFilter = new ExistsFilter(
       Factory::getFileFactory(),
       File::ACCESS_GROUP_ID,
@@ -350,11 +350,11 @@ final class ExistsFilterTest extends TestBase {
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
-    
+
     $this->assertCount(1, $result);
     $this->assertEquals($ag2->getId(), $result[0]->getId());
   }
-  
+
   /**
    * Integration test: EXISTS returns empty when no child records exist.
    * Two AccessGroups, no Files at all. Should return no groups.
@@ -365,7 +365,7 @@ final class ExistsFilterTest extends TestBase {
     $testId = uniqid();
     $this->createAccessGroup('ag1_' . $testId);
     $this->createAccessGroup('ag2_' . $testId);
-    
+
     $existsFilter = new ExistsFilter(
       Factory::getFileFactory(),
       File::ACCESS_GROUP_ID,
@@ -373,10 +373,10 @@ final class ExistsFilterTest extends TestBase {
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
-    
+
     $this->assertCount(0, $result);
   }
-  
+
   /**
    * Integration test: NOT EXISTS returns all rows when no child records exist.
    * Two AccessGroups, no Files at all. Both should match.
@@ -387,7 +387,7 @@ final class ExistsFilterTest extends TestBase {
     $testId = uniqid();
     $this->createAccessGroup('ag1_' . $testId);
     $this->createAccessGroup('ag2_' . $testId);
-    
+
     $notExists = new ExistsFilter(
       Factory::getFileFactory(),
       File::ACCESS_GROUP_ID,
@@ -398,10 +398,10 @@ final class ExistsFilterTest extends TestBase {
     );
     $qF = new LikeFilter(AccessGroup::GROUP_NAME, '%' . $testId . '%', Factory::getAccessGroupFactory());
     $result = Factory::getAccessGroupFactory()->filter([Factory::FILTER => [$qF, $notExists]]);
-    
+
     $this->assertCount(2, $result);
   }
-  
+
   /**
    * Integration test: EXISTS across User -> AccessGroupUser constrained to a specific group.
    * createUser() automatically adds every user to the default access group,
@@ -416,7 +416,7 @@ final class ExistsFilterTest extends TestBase {
     $this->createUser('u2_' . $testId);
     $group = $this->createAccessGroup('ag_' . $testId);
     $this->createAccessGroupUser($user1, $group);
-    
+
     $existsFilter = new ExistsFilter(
       Factory::getAccessGroupUserFactory(),
       AccessGroupUser::USER_ID,
@@ -425,11 +425,11 @@ final class ExistsFilterTest extends TestBase {
     );
     $qF = new LikeFilter(User::USERNAME, '%' . $testId . '%', Factory::getUserFactory());
     $result = Factory::getUserFactory()->filter([Factory::FILTER => [$qF, $existsFilter]]);
-    
+
     $this->assertCount(1, $result);
     $this->assertEquals($user1->getId(), $result[0]->getId());
   }
-  
+
   /**
    * Integration test: NOT EXISTS across User -> AccessGroupUser constrained to a specific group.
    * createUser() adds every user to the default access group, so we constrain
@@ -443,7 +443,7 @@ final class ExistsFilterTest extends TestBase {
     $user2 = $this->createUser('u2_' . $testId);
     $group = $this->createAccessGroup('ag_' . $testId);
     $this->createAccessGroupUser($user1, $group);
-    
+
     $notExists = new ExistsFilter(
       Factory::getAccessGroupUserFactory(),
       AccessGroupUser::USER_ID,
@@ -454,7 +454,7 @@ final class ExistsFilterTest extends TestBase {
     );
     $qF = new LikeFilter(User::USERNAME, '%' . $testId . '%', Factory::getUserFactory());
     $result = Factory::getUserFactory()->filter([Factory::FILTER => [$qF, $notExists]]);
-    
+
     $this->assertCount(1, $result);
     $this->assertEquals($user2->getId(), $result[0]->getId());
   }

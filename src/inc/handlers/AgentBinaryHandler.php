@@ -10,11 +10,10 @@ use Hashtopolis\inc\Login;
 use Hashtopolis\inc\UI;
 
 class AgentBinaryHandler implements Handler {
-  
   public function __construct($id = null) {
     //nothing
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {

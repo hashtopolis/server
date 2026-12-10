@@ -32,7 +32,7 @@ foreach (StartupConfig::getInstance()->getDirectories() as $name => $path) {
       exit(-1);
     }
   }
-  elseif (!is_writable($path)) {
+  else if (!is_writable($path)) {
     echo "Directory '$path' is not writable!\n";
     exit(-1);
   }
@@ -70,13 +70,13 @@ if (!$initialSetup && StartupConfig::getInstance()->getDatabaseType() == "mysql"
 if (!$initialSetup) {
   // retrieve the oldest migration
   $oF = new OrderFilter(_sqlx_migrations::VERSION, "ASC");
-  $firstEntry = Factory::get_sqlx_migrationsFactory()->filter([Factory::ORDER => $oF], true);
-  
+  $firstEntry = Factory::getSqlxMigrationsFactory()->filter([Factory::ORDER => $oF], true);
+
   if ($firstEntry == null) {
     echo "Unable to identify migrations position!\n";
     exit(-1);
   }
-  
+
   // identify the generation we are on
   $allGenerations = MigrationUtils::getAllGenerations(StartupConfig::getInstance()->getDatabaseType());
   $generation = -1;
@@ -89,35 +89,35 @@ if (!$initialSetup) {
       break;
     }
   }
-  
+
   if ($generation == -1) {
     echo "Could not determine current migrations generation, aborting...\n";
     exit(-1);
   }
-  
+
   try {
     while ($generation > 0) {
       echo "Upgrading to a new sqlx migrations generation (current $generation)...\n";
-      
+
       // we are on an older generation branch, we need to migrate
       // make sure we are up-to-date on this generation
       echo "Running migration on current generation to be up-to-date...\n";
       MigrationUtils::runDatabaseMigration($generation);
-      
+
       // jump to next migration
       $generation--;
       $entry = MigrationUtils::getMigrationStartEntry($generation);
       if ($entry === null) {
         throw new Exception("Failed to retrieve initial migration information for generation $generation!");
       }
-      
+
       // clear migration table
       echo "Clearing migration table...\n";
-      Factory::get_sqlx_migrationsFactory()->massDeletion([]);
-      
+      Factory::getSqlxMigrationsFactory()->massDeletion([]);
+
       // add first entry
       echo "Add initial migration entry...\n";
-      Factory::get_sqlx_migrationsFactory()->save($entry);
+      Factory::getSqlxMigrationsFactory()->save($entry);
       echo "Generation switch from " . ($generation + 1) . " to $generation completed!\n";
     }
   }
@@ -139,7 +139,7 @@ if ($initialSetup === true) {
       Util::randomString(32),
       Util::randomString(32)
     ];
-    
+
     $json_config_filepath = StartupConfig::getInstance()->getDirectoryConfig() . "/config.json";
     if (file_put_contents($json_config_filepath, json_encode(array('PEPPER' => $pepper))) === false) {
       echo "Cannot write configuration file '$json_config_filepath'!\n";
@@ -147,13 +147,13 @@ if ($initialSetup === true) {
     }
     StartupConfig::reload();
   }
-  
+
   // save version and build
   $version = new StoredValue("version", explode("+", StartupConfig::getInstance()->getVersion())[0]);
   Factory::getStoredValueFactory()->save($version);
   $build = new StoredValue("build", StartupConfig::getInstance()->getBuild());
   Factory::getStoredValueFactory()->save($build);
-  
+
   // create default user
   $username = "admin";
   if (getenv('HASHTOPOLIS_ADMIN_USER') !== false) {
@@ -164,16 +164,16 @@ if ($initialSetup === true) {
     $password = getenv('HASHTOPOLIS_ADMIN_PASSWORD');
   }
   $email = "htp-admin@localhost.local";
-  
+
   // load initial json data
   $objects = json_decode(file_get_contents(__DIR__ . "/setup.json"), true);
   $hashtypes = json_decode(file_get_contents(__DIR__ . "/hashtypes.json"), true);
-  
+
   Factory::getAgentFactory()->getDB()->beginTransaction();
-  
+
   // insert right group
   Util::checkOrCreateInitialObject(Factory::getRightGroupFactory(), $objects[Factory::getRightGroupFactory()->getModelName()][0]);
-  
+
   $qF = new QueryFilter(RightGroup::GROUP_NAME, "Administrator", "=");
   $group = Factory::getRightGroupFactory()->filter([Factory::FILTER => $qF]);
   $group = $group[0];
@@ -181,15 +181,15 @@ if ($initialSetup === true) {
   $CIPHER = StartupConfig::getInstance()->getPepper(1) . $password . $newSalt;
   $options = array('cost' => 12);
   $newHash = password_hash($CIPHER, PASSWORD_BCRYPT, $options);
-  
+
   $user = new User(null, $username, $email, $newHash, $newSalt, 1, 1, 0, time(), RefreshTokenUtils::MIN_LIFETIME_SECONDS, $group->getId());
   $user = Factory::getUserFactory()->save($user);
-  
+
   // create default access group and associate admin user to it
   $group = AccessUtils::getOrCreateDefaultAccessGroup();
   $groupUser = new AccessGroupUser(null, $group->getId(), $user->getId());
   Factory::getAccessGroupUserFactory()->save($groupUser);
-  
+
   // insert additional initial data
   $factories = [
     Factory::getConfigSectionFactory(),
@@ -218,7 +218,7 @@ if ($initialSetup === true) {
   foreach ($hashtypes as $hashtype) {
     Util::checkOrCreateInitialObject(Factory::getHashTypeFactory(), $hashtype);
   }
-  
+
   Factory::getAgentFactory()->getDB()->commit();
 }
 

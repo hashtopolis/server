@@ -16,8 +16,8 @@ class User extends AbstractModel {
   private ?int $registeredSince;
   private ?int $sessionLifetime;
   private ?int $rightGroupId;
-  
-  function __construct(?int $userId, ?string $username, ?string $email, ?string $passwordHash, ?string $passwordSalt, ?int $isValid, ?int $isComputedPassword, ?int $lastLoginDate, ?int $registeredSince, ?int $sessionLifetime, ?int $rightGroupId) {
+
+  public function __construct(?int $userId, ?string $username, ?string $email, ?string $passwordHash, ?string $passwordSalt, ?int $isValid, ?int $isComputedPassword, ?int $lastLoginDate, ?int $registeredSince, ?int $sessionLifetime, ?int $rightGroupId) {
     $this->userId = $userId;
     $this->username = $username;
     $this->email = $email;
@@ -30,8 +30,8 @@ class User extends AbstractModel {
     $this->sessionLifetime = $sessionLifetime;
     $this->rightGroupId = $rightGroupId;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['userId'] = $this->userId;
     $dict['username'] = $this->username;
@@ -44,43 +44,43 @@ class User extends AbstractModel {
     $dict['registeredSince'] = $this->registeredSince;
     $dict['sessionLifetime'] = $this->sessionLifetime;
     $dict['rightGroupId'] = $this->rightGroupId;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['userId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "userId", "public" => True, "dba_mapping" => False];
-    $dict['username'] = ['read_only' => True, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "name", "public" => True, "dba_mapping" => False];
-    $dict['email'] = ['read_only' => False, "type" => "str(150)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "email", "public" => False, "dba_mapping" => False];
-    $dict['passwordHash'] = ['read_only' => True, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => True, "alias" => "passwordHash", "public" => False, "dba_mapping" => False];
-    $dict['passwordSalt'] = ['read_only' => True, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => True, "alias" => "passwordSalt", "public" => False, "dba_mapping" => False];
-    $dict['isValid'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isValid", "public" => False, "dba_mapping" => False];
-    $dict['isComputedPassword'] = ['read_only' => True, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "isComputedPassword", "public" => False, "dba_mapping" => False];
-    $dict['lastLoginDate'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "lastLoginDate", "public" => False, "dba_mapping" => False];
-    $dict['registeredSince'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "registeredSince", "public" => False, "dba_mapping" => False];
-    $dict['sessionLifetime'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "sessionLifetime", "public" => False, "dba_mapping" => False];
-    $dict['rightGroupId'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "globalPermissionGroupId", "public" => False, "dba_mapping" => False];
+    $dict['userId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "userId", "public" => true, "dba_mapping" => false];
+    $dict['username'] = ['read_only' => true, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "name", "public" => true, "dba_mapping" => false];
+    $dict['email'] = ['read_only' => false, "type" => "str(150)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "email", "public" => false, "dba_mapping" => false];
+    $dict['passwordHash'] = ['read_only' => true, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => true, "alias" => "passwordHash", "public" => false, "dba_mapping" => false];
+    $dict['passwordSalt'] = ['read_only' => true, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => true, "alias" => "passwordSalt", "public" => false, "dba_mapping" => false];
+    $dict['isValid'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isValid", "public" => false, "dba_mapping" => false];
+    $dict['isComputedPassword'] = ['read_only' => true, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "isComputedPassword", "public" => false, "dba_mapping" => false];
+    $dict['lastLoginDate'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "lastLoginDate", "public" => false, "dba_mapping" => false];
+    $dict['registeredSince'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "registeredSince", "public" => false, "dba_mapping" => false];
+    $dict['sessionLifetime'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "sessionLifetime", "public" => false, "dba_mapping" => false];
+    $dict['rightGroupId'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "globalPermissionGroupId", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "userId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->userId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->userId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->userId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -88,101 +88,101 @@ class User extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getUsername(): ?string {
+
+  public function getUsername(): ?string {
     return $this->username;
   }
-  
-  function setUsername(?string $username): void {
+
+  public function setUsername(?string $username): void {
     $this->username = $username;
   }
-  
-  function getEmail(): ?string {
+
+  public function getEmail(): ?string {
     return $this->email;
   }
-  
-  function setEmail(?string $email): void {
+
+  public function setEmail(?string $email): void {
     $this->email = $email;
   }
-  
-  function getPasswordHash(): ?string {
+
+  public function getPasswordHash(): ?string {
     return $this->passwordHash;
   }
-  
-  function setPasswordHash(?string $passwordHash): void {
+
+  public function setPasswordHash(?string $passwordHash): void {
     $this->passwordHash = $passwordHash;
   }
-  
-  function getPasswordSalt(): ?string {
+
+  public function getPasswordSalt(): ?string {
     return $this->passwordSalt;
   }
-  
-  function setPasswordSalt(?string $passwordSalt): void {
+
+  public function setPasswordSalt(?string $passwordSalt): void {
     $this->passwordSalt = $passwordSalt;
   }
-  
-  function getIsValid(): ?int {
+
+  public function getIsValid(): ?int {
     return $this->isValid;
   }
-  
-  function setIsValid(?int $isValid): void {
+
+  public function setIsValid(?int $isValid): void {
     $this->isValid = $isValid;
   }
-  
-  function getIsComputedPassword(): ?int {
+
+  public function getIsComputedPassword(): ?int {
     return $this->isComputedPassword;
   }
-  
-  function setIsComputedPassword(?int $isComputedPassword): void {
+
+  public function setIsComputedPassword(?int $isComputedPassword): void {
     $this->isComputedPassword = $isComputedPassword;
   }
-  
-  function getLastLoginDate(): ?int {
+
+  public function getLastLoginDate(): ?int {
     return $this->lastLoginDate;
   }
-  
-  function setLastLoginDate(?int $lastLoginDate): void {
+
+  public function setLastLoginDate(?int $lastLoginDate): void {
     $this->lastLoginDate = $lastLoginDate;
   }
-  
-  function getRegisteredSince(): ?int {
+
+  public function getRegisteredSince(): ?int {
     return $this->registeredSince;
   }
-  
-  function setRegisteredSince(?int $registeredSince): void {
+
+  public function setRegisteredSince(?int $registeredSince): void {
     $this->registeredSince = $registeredSince;
   }
-  
-  function getSessionLifetime(): ?int {
+
+  public function getSessionLifetime(): ?int {
     return $this->sessionLifetime;
   }
-  
-  function setSessionLifetime(?int $sessionLifetime): void {
+
+  public function setSessionLifetime(?int $sessionLifetime): void {
     $this->sessionLifetime = $sessionLifetime;
   }
-  
-  function getRightGroupId(): ?int {
+
+  public function getRightGroupId(): ?int {
     return $this->rightGroupId;
   }
-  
-  function setRightGroupId(?int $rightGroupId): void {
+
+  public function setRightGroupId(?int $rightGroupId): void {
     $this->rightGroupId = $rightGroupId;
   }
-  
-  const USER_ID = "userId";
-  const USERNAME = "username";
-  const EMAIL = "email";
-  const PASSWORD_HASH = "passwordHash";
-  const PASSWORD_SALT = "passwordSalt";
-  const IS_VALID = "isValid";
-  const IS_COMPUTED_PASSWORD = "isComputedPassword";
-  const LAST_LOGIN_DATE = "lastLoginDate";
-  const REGISTERED_SINCE = "registeredSince";
-  const SESSION_LIFETIME = "sessionLifetime";
-  const RIGHT_GROUP_ID = "rightGroupId";
 
-  const PERM_CREATE = "permUserCreate";
-  const PERM_READ = "permUserRead";
-  const PERM_UPDATE = "permUserUpdate";
-  const PERM_DELETE = "permUserDelete";
+  public const USER_ID = "userId";
+  public const USERNAME = "username";
+  public const EMAIL = "email";
+  public const PASSWORD_HASH = "passwordHash";
+  public const PASSWORD_SALT = "passwordSalt";
+  public const IS_VALID = "isValid";
+  public const IS_COMPUTED_PASSWORD = "isComputedPassword";
+  public const LAST_LOGIN_DATE = "lastLoginDate";
+  public const REGISTERED_SINCE = "registeredSince";
+  public const SESSION_LIFETIME = "sessionLifetime";
+  public const RIGHT_GROUP_ID = "rightGroupId";
+
+  public const PERM_CREATE = "permUserCreate";
+  public const PERM_READ = "permUserRead";
+  public const PERM_UPDATE = "permUserUpdate";
+  public const PERM_DELETE = "permUserDelete";
 }

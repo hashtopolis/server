@@ -21,7 +21,7 @@ class ExistsFilter extends Filter {
    *     AND aga.accessGroupId IN (?, ?)
    * )
    */
-  function __construct(
+  public function __construct(
     AbstractModelFactory $subqueryFactory,
     string $subqueryMatchKey,
     string $outerMatchKey,
@@ -38,7 +38,7 @@ class ExistsFilter extends Filter {
     $this->inverse = $inverse;
   }
 
-  function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
+  public function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
     $outerTable = $factory->getMappedModelTable();
     $subqueryTable = $this->subqueryFactory->getMappedModelTable();
 
@@ -62,7 +62,7 @@ class ExistsFilter extends Filter {
     return $query;
   }
 
-  function getValue(): array {
+  public function getValue(): array {
     $values = [];
     foreach ($this->filters as $filter) {
       if (!$filter->getHasValue()) {
@@ -82,7 +82,7 @@ class ExistsFilter extends Filter {
     return $values;
   }
 
-  function getHasValue(): bool {
+  public function getHasValue(): bool {
     foreach ($this->filters as $filter) {
       if ($filter->getHasValue()) {
         return true;

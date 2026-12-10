@@ -33,11 +33,16 @@ class NotificationUtils {
     if ($user == null) {
       $user = Login::getInstance()->getUser();
     }
-    return self::createNotificationSetting($actionType, $notification, $receiver, $post, $user,
+    return self::createNotificationSetting(
+      $actionType,
+      $notification,
+      $receiver,
+      $post,
+      $user,
       fn(string|array $perm): bool => AccessControl::getInstance()->hasPermission($perm)
     );
   }
-  
+
   /**
    * @param string $actionType one of DNotificationType
    * @param string $notification name of the HashtopolisNotification to send through
@@ -99,11 +104,11 @@ class NotificationUtils {
         $objectId = $task->getId();
         break;
     }
-    
+
     $notificationSetting = new NotificationSetting(null, $actionType, $objectId, $notification, $user->getId(), $receiver, 1);
     return Factory::getNotificationSettingFactory()->save($notificationSetting);
   }
-  
+
   /**
    * @param int $notification
    * @param boolean $isActive
@@ -130,7 +135,7 @@ class NotificationUtils {
     }
     Factory::getNotificationSettingFactory()->update($notification);
   }
-  
+
   /**
    * @param int $notification
    * @param User $user
@@ -144,7 +149,7 @@ class NotificationUtils {
     }
     Factory::getNotificationSettingFactory()->delete($notification);
   }
-  
+
   /**
    * @param int $notification
    * @return NotificationSetting

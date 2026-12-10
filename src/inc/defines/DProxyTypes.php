@@ -3,8 +3,8 @@
 namespace Hashtopolis\inc\defines;
 
 class DProxyTypes {
-  const HTTP   = 'HTTP';
-  const HTTPS  = 'HTTPS';
-  const SOCKS4 = 'SOCKS4';
-  const SOCKS5 = 'SOCKS5';
+  public const HTTP   = 'HTTP';
+  public const HTTPS  = 'HTTPS';
+  public const SOCKS4 = 'SOCKS4';
+  public const SOCKS5 = 'SOCKS5';
 }

@@ -3,7 +3,7 @@
 namespace Hashtopolis\inc\defines;
 
 class DDeviceCompress {
-  const COMPRESSION = array(
+  public const COMPRESSION = array(
     "Advanced Micro Devices, Inc. [AMD/ATI]" => "AMD",
     "CPU @" => "",
     "Intel Corporation" => "Intel",

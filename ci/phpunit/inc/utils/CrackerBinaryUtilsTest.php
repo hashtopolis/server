@@ -10,7 +10,6 @@ use Hashtopolis\dba\models\AccessGroupUser;
 use Hashtopolis\inc\HTException;
 use Hashtopolis\TestBase;
 
-
 require_once(dirname(__FILE__) . '/../../TestBase.php');
 require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
 
@@ -20,7 +19,6 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
  * TestBase::tearDown() cleans up all registered objects in reverse order (binaries before type).
  */
 final class CrackerBinaryUtilsTest extends TestBase {
-
   private ?AbstractModel $type = null;
 
   protected function setUp(): void {

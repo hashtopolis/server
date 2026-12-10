@@ -13,7 +13,7 @@ class SupertaskHandler implements Handler {
   public function __construct($supertaskId = null) {
     //nothing
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {

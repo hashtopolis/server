@@ -59,7 +59,7 @@ switch ($format) {
         $qF1 = new QueryFilter(Hash::HASHLIST_ID, $hashlist->getId(), "=");
         $qF2 = new QueryFilter(Hash::IS_CRACKED, 1, "=");
         $current = Factory::getHashFactory()->filter([Factory::FILTER => [$qF1, $qF2], Factory::ORDER => $oF]);
-        
+
         $output = "";
         foreach ($current as $entry) {
           $output .= $entry->getHash();
@@ -69,7 +69,7 @@ switch ($format) {
           $output .= "\tFF" . $lineDelimiter;
         }
         echo $output;
-        
+
         $limit += $size;
       } while (sizeof($current) > 0);
     }

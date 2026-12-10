@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<Session>
  */
 class SessionFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "Session";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "Session";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "Session";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return Session
    */
-  function getNullObject(): Session {
+  public function getNullObject(): Session {
     return new Session(-1, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return Session
    */
-  function createObjectFromDict(array $dict): Session {
+  public function createObjectFromDict(array $dict): Session {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

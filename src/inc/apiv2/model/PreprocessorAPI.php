@@ -10,7 +10,6 @@ use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\HTException;
 use Hashtopolis\inc\utils\PreprocessorUtils;
 
-
 /**
  * @extends AbstractModelAPI<Preprocessor>
  */
@@ -18,11 +17,11 @@ class PreprocessorAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/preprocessors";
   }
-  
+
   public static function getDBAclass(): string {
     return Preprocessor::class;
   }
-  
+
   /**
    * @throws HttpError
    * @throws HttpConflict
@@ -38,7 +37,7 @@ class PreprocessorAPI extends AbstractModelAPI {
     );
     return $preprocessor->getId();
   }
-  
+
   protected function getUpdateHandlers($id, $current_user): array {
     return [
       Preprocessor::NAME => fn($value) => PreprocessorUtils::editName($id, $value),
@@ -48,7 +47,7 @@ class PreprocessorAPI extends AbstractModelAPI {
       Preprocessor::SKIP_COMMAND => fn($value) => PreprocessorUtils::editSkipCommand($id, $value),
     ];
   }
-  
+
   /**
    * @param Preprocessor $object
    * @throws HttpError

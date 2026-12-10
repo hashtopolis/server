@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<ruleset name="Hashtopolis">
+    <description>Hashtopolis PHP house style: PSR12, 2-space indent, K&amp;R braces, continuation keywords on their own line.</description>
+
+    <file>src/</file>
+    <file>ci/phpunit/</file>
+    <file>ci/tools/</file>
+
+    <arg name="extensions" value="php"/>
+    <arg name="cache" value=".phpcs-cache"/>
+    <arg name="parallel" value="32"/>
+
+    <!-- match composer.json: "php": "^8.2" -->
+    <config name="php_version" value="80200"/>
+
+    <!-- project sniff standard: else/elseif/catch/finally on their own line -->
+    <config name="installed_paths" value="ci/phpcs-standard"/>
+
+    <!-- house rule: warnings (line length, bootstrap side effects) are advisory
+         and must not fail CI or composer cs-check; only errors do -->
+    <config name="ignore_warnings_on_exit" value="1"/>
+
+    <rule ref="PSR12">
+        <!-- K&amp;R: classes keep the opening brace on the declaration line -->
+        <exclude name="PSR2.Classes.ClassDeclaration.OpenBraceNewLine"/>
+        <!-- K&amp;R: functions/methods keep the opening brace on the signature line -->
+        <exclude name="Squiz.Functions.MultiLineFunctionDeclaration.BraceOnSameLine"/>
+        <!-- else/elseif/catch/finally go on their own line (see Hashtopolis.ControlStructures.ControlContinuationNewline) -->
+        <exclude name="Squiz.ControlStructures.ControlSignature.SpaceAfterCloseBrace"/>
+        <!-- two-keyword else if is the house form (see Hashtopolis.ControlStructures.RequiresElseIf) -->
+        <exclude name="PSR2.ControlStructures.ElseIfDeclaration"/>
+    </rule>
+
+    <!-- continuation keywords must start on a new line after the closing brace -->
+    <rule ref="Hashtopolis.ControlStructures.ControlContinuationNewline"/>
+
+    <!-- two-keyword else if instead of elseif -->
+    <rule ref="Hashtopolis.ControlStructures.RequiresElseIf"/>
+
+    <!-- 2-space indentation (house convention) -->
+    <rule ref="Generic.WhiteSpace.ScopeIndent">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+    <rule ref="Generic.WhiteSpace.DisallowTabIndent"/>
+
+    <!-- the switch sniff defaults to PSR-2's 4-space step; align it with the
+         2-space house indent so break/terminating statements sit at case-body level -->
+    <rule ref="PSR2.ControlStructures.SwitchDeclaration">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+
+    <!-- the remaining bundled sniffs also default to PSR-2's 4-space step;
+         align them all with the 2-space house indent: multi-line call
+         arguments, declaration params, condition continuations and
+         extends/implements lists -->
+    <rule ref="PSR2.Methods.FunctionCallSignature">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+    <rule ref="Squiz.Functions.MultiLineFunctionDeclaration">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+    <rule ref="PSR12.ControlStructures.ControlStructureSpacing">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+    <rule ref="PSR2.Classes.ClassDeclaration">
+        <properties>
+            <property name="indent" value="2"/>
+        </properties>
+    </rule>
+
+    <!-- soft 200-char limit; absoluteLineLimit 0 disables the hard error -->
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="200"/>
+            <property name="absoluteLineLimit" value="0"/>
+        </properties>
+    </rule>
+
+    <!-- test bootstraps require files; that is not a side-effect bug -->
+    <rule ref="PSR1.Files.SideEffects">
+        <exclude-pattern>*/ci/phpunit/*</exclude-pattern>
+    </rule>
+
+    <!-- tests may colocate fixtures/stubs with the test class -->
+    <rule ref="PSR1.Classes.ClassDeclaration">
+        <exclude-pattern>*/ci/phpunit/*</exclude-pattern>
+    </rule>
+
+    <!-- frozen / generated code -->
+    <exclude-pattern>*/src/install/updates/*</exclude-pattern>
+    <exclude-pattern>*/src/dba/models/_sqlx_migrations*.php</exclude-pattern>
+</ruleset>

@@ -8,47 +8,47 @@ class AccessGroupAgent extends AbstractModel {
   private ?int $accessGroupAgentId;
   private ?int $accessGroupId;
   private ?int $agentId;
-  
-  function __construct(?int $accessGroupAgentId, ?int $accessGroupId, ?int $agentId) {
+
+  public function __construct(?int $accessGroupAgentId, ?int $accessGroupId, ?int $agentId) {
     $this->accessGroupAgentId = $accessGroupAgentId;
     $this->accessGroupId = $accessGroupId;
     $this->agentId = $agentId;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['accessGroupAgentId'] = $this->accessGroupAgentId;
     $dict['accessGroupId'] = $this->accessGroupId;
     $dict['agentId'] = $this->agentId;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['accessGroupAgentId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "accessGroupAgentId", "public" => False, "dba_mapping" => False];
-    $dict['accessGroupId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "accessGroupId", "public" => False, "dba_mapping" => False];
-    $dict['agentId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "agentId", "public" => False, "dba_mapping" => False];
+    $dict['accessGroupAgentId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "accessGroupAgentId", "public" => false, "dba_mapping" => false];
+    $dict['accessGroupId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "accessGroupId", "public" => false, "dba_mapping" => false];
+    $dict['agentId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "agentId", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "accessGroupAgentId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->accessGroupAgentId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->accessGroupAgentId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->accessGroupAgentId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -56,29 +56,29 @@ class AccessGroupAgent extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getAccessGroupId(): ?int {
+
+  public function getAccessGroupId(): ?int {
     return $this->accessGroupId;
   }
-  
-  function setAccessGroupId(?int $accessGroupId): void {
+
+  public function setAccessGroupId(?int $accessGroupId): void {
     $this->accessGroupId = $accessGroupId;
   }
-  
-  function getAgentId(): ?int {
+
+  public function getAgentId(): ?int {
     return $this->agentId;
   }
-  
-  function setAgentId(?int $agentId): void {
+
+  public function setAgentId(?int $agentId): void {
     $this->agentId = $agentId;
   }
-  
-  const ACCESS_GROUP_AGENT_ID = "accessGroupAgentId";
-  const ACCESS_GROUP_ID = "accessGroupId";
-  const AGENT_ID = "agentId";
 
-  const PERM_CREATE = "permAccessGroupAgentCreate";
-  const PERM_READ = "permAccessGroupAgentRead";
-  const PERM_UPDATE = "permAccessGroupAgentUpdate";
-  const PERM_DELETE = "permAccessGroupAgentDelete";
+  public const ACCESS_GROUP_AGENT_ID = "accessGroupAgentId";
+  public const ACCESS_GROUP_ID = "accessGroupId";
+  public const AGENT_ID = "agentId";
+
+  public const PERM_CREATE = "permAccessGroupAgentCreate";
+  public const PERM_READ = "permAccessGroupAgentRead";
+  public const PERM_UPDATE = "permAccessGroupAgentUpdate";
+  public const PERM_DELETE = "permAccessGroupAgentDelete";
 }

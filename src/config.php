@@ -52,7 +52,3 @@ UI::add('pageTitle', "Configuration");
 UI::add('configuration', $configuration);
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

@@ -61,7 +61,7 @@ class HelperApiPathBuilder {
         ]
       ];
     }
-    elseif ($method == "get") {
+    else if ($method == "get") {
       $paths[$path][$method]["parameters"] = $class->getParamsSwagger();
     }
 

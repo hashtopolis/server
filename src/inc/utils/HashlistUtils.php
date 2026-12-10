@@ -58,7 +58,7 @@ class HashlistUtils {
     }
     Factory::getHashlistFactory()->set($hashlist, Hashlist::NOTES, $notes);
   }
-  
+
   /**
    * @param string $hash
    * @param User $user
@@ -81,7 +81,7 @@ class HashlistUtils {
     }
     return null;
   }
-  
+
   /**
    * @param User $user
    * @param bool $archived
@@ -94,7 +94,7 @@ class HashlistUtils {
     $qF3 = new QueryFilter(Hashlist::IS_ARCHIVED, $archived ? 1 : 0, "=");
     return Factory::getHashlistFactory()->filter([Factory::FILTER => [$qF1, $qF2, $qF3]]);
   }
-  
+
   /**
    * @param User $user
    * @return Hashlist[]
@@ -105,7 +105,7 @@ class HashlistUtils {
     $qF2 = new ContainFilter(Hashlist::ACCESS_GROUP_ID, Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($user)));
     return Factory::getHashlistFactory()->filter([Factory::FILTER => [$qF1, $qF2]]);
   }
-  
+
   /**
    * @param int $hashlistId
    * @param int[] $pretasks
@@ -119,7 +119,7 @@ class HashlistUtils {
     if (!AccessUtils::userCanAccessHashlists($hashlist, $user)) {
       throw new HTException("No access to hashlist!");
     }
-    
+
     $addCount = 0;
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $oF = new OrderFilter(Task::PRIORITY, "DESC LIMIT 1");
@@ -153,7 +153,7 @@ class HashlistUtils {
         $taskMaxAgent = $task->getMaxAgents();
         $taskWrapper = new TaskWrapper(null, $taskPriority, $taskMaxAgent, DTaskTypes::NORMAL, $hashlist->getId(), $hashlist->getAccessGroupId(), "", 0, 0);
         $taskWrapper = Factory::getTaskWrapperFactory()->save($taskWrapper);
-        
+
         $newTask = new Task(
           null,
           $task->getTaskName(),
@@ -182,9 +182,9 @@ class HashlistUtils {
         );
         $newTask = Factory::getTaskFactory()->save($newTask);
         $addCount++;
-        
+
         TaskUtils::copyPretaskFiles($task, $newTask);
-        
+
         $payload = new DataSet(array(DPayloadKeys::TASK => $newTask));
         NotificationHandler::checkNotifications(DNotificationType::NEW_TASK, $payload);
       }
@@ -195,7 +195,7 @@ class HashlistUtils {
     }
     return $addCount;
   }
-  
+
   /**
    * @param int $hashlistId
    * @param User $user
@@ -214,7 +214,7 @@ class HashlistUtils {
     else if (!AccessUtils::userCanAccessHashlists($lists, $user)) {
       throw new HTException("No access to hashlist!");
     }
-    
+
     $wordlistName = "Wordlist_" . $hashlist->getId() . "_" . date("d.m.Y_H.i.s") . ".txt";
     $wordlistFilename = Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/" . $wordlistName;
     $wordlistFile = fopen($wordlistFilename, "wb");
@@ -256,7 +256,7 @@ class HashlistUtils {
       unlink($wordlistFilename);
       throw new HttpError("There are no cracked hashes to create a wordlist from!");
     }
-    
+
     //add file to files list
     $file = new File(null, $wordlistName, Util::filesize($wordlistFilename), $hashlist->getIsSecret(), DFileType::WORDLIST, $hashlist->getAccessGroupId(), $wordCount, null);
     $file = Factory::getFileFactory()->save($file);
@@ -266,7 +266,7 @@ class HashlistUtils {
     # TODO: returning wordCount and wordlistName are not really required here as the name and the count are already given in the file object
     return [$wordCount, $wordlistName, $file];
   }
-  
+
   /**
    * @param int $hashlistId
    * @param int $isSecret
@@ -298,7 +298,7 @@ class HashlistUtils {
       }
     }
   }
-  
+
   /**
    * @param int $hashlistId
    * @param int $isArchived
@@ -312,7 +312,7 @@ class HashlistUtils {
     if (!AccessUtils::userCanAccessHashlists($hashlist, $user)) {
       throw new HTException("No access to hashlist!");
     }
-    
+
     // check if there is any task which is not archived yet
     $qF1 = new QueryFilter(TaskWrapper::IS_ARCHIVED, 0, "=");
     $qF2 = new QueryFilter(TaskWrapper::HASHLIST_ID, $hashlist->getId(), "=");
@@ -320,17 +320,17 @@ class HashlistUtils {
     if ($count > 0) {
       throw new HTException("Hashlist cannot be archived as there are still unarchived tasks belonging to it!");
     }
-    
+
     // check if the hashlist is part of a superhashlist
     $qF = new QueryFilter(HashlistHashlist::HASHLIST_ID, $hashlist->getId(), "=");
     $count = Factory::getHashlistHashlistFactory()->countFilter([Factory::FILTER => $qF]);
     if ($count > 0) {
       throw new HTException("Hashlist cannot be archived as it is part of an existing superhashlist!");
     }
-    
+
     Factory::getHashlistFactory()->set($hashlist, Hashlist::IS_ARCHIVED, $isArchived);
   }
-  
+
   /**
    * @param int $hashlistId
    * @param string $name
@@ -346,7 +346,7 @@ class HashlistUtils {
     }
     Factory::getHashlistFactory()->set($hashlist, Hashlist::HASHLIST_NAME, htmlentities($name, ENT_QUOTES, "UTF-8"));
   }
-  
+
   /**
    * @param int $hashlistId
    * @param string $separator
@@ -366,7 +366,7 @@ class HashlistUtils {
       throw new HTException("No access to hashlist!");
     }
     $salted = $hashlist->getIsSalted();
-    
+
     // check which source was used
     $sourcedata = "";
     switch ($source) {
@@ -383,7 +383,7 @@ class HashlistUtils {
         $sourcedata = $post["url"];
         break;
     }
-    
+
     //put input into a temp file
     $tmpfile = "/tmp/zaplist_" . $hashlist->getId();
     if (!Util::uploadFile($tmpfile, $source, $sourcedata)) {
@@ -398,11 +398,11 @@ class HashlistUtils {
       throw new HTException("Processing of temporary file failed!");
     }
     $startTime = time();
-    
+
     //find the line separator
     $lineSeparators = array("\r\n", "\n", "\r");
     $lineSeparator = "";
-    
+
     // This will loop through the buffer until it finds a line separator
     while (!feof($file)) {
       $buffer = fread($file, 1024);
@@ -489,7 +489,7 @@ class HashlistUtils {
           $tooLong++;
           continue;
         }
-        
+
         if ($hashEntry->getIsCracked() != 1) {
           $newCracked++;
           $crackedIn[$hashEntry->getHashlistId()]++;
@@ -533,14 +533,14 @@ class HashlistUtils {
               continue;
             }
           }
-          
+
           $plain = str_replace($hash . $separator, "", $data);
-          
+
           if (strlen($plain) > SConfig::getInstance()->getVal(DConfig::PLAINTEXT_MAX_LENGTH)) {
             $tooLong++;
             continue;
           }
-          
+
           if ($hashEntry->getIsCracked() != 1) {
             $newCracked++;
             $crackedIn[$hashEntry->getHashlistId()]++;
@@ -576,7 +576,7 @@ class HashlistUtils {
     if (file_exists($tmpfile)) {
       unlink($tmpfile);
     }
-    
+
     //finish
     foreach ($hashlists as $l) {
       $ll = Factory::getHashlistFactory()->get($l->getId());
@@ -587,7 +587,7 @@ class HashlistUtils {
     if (sizeof($zaps) > 0) {
       Factory::getZapFactory()->massSave($zaps);
     }
-    
+
     if ($hashlist->getFormat() == DHashlistFormat::SUPERHASHLIST && array_sum($crackedIn) > 0) {
       $hashlist = Factory::getHashlistFactory()->get($hashlist->getId());
       Factory::getHashlistFactory()->inc($hashlist, Hashlist::CRACKED, array_sum($crackedIn));
@@ -602,7 +602,7 @@ class HashlistUtils {
     Factory::getAgentFactory()->getDB()->commit();
     return [$totalLines, $newCracked, $alreadyCracked, $invalid, $notFound, ($endTime - $startTime), $tooLong];
   }
-  
+
   /**
    * @param int $hashlistId
    * @param User $user
@@ -615,9 +615,9 @@ class HashlistUtils {
     if (!AccessUtils::userCanAccessHashlists($hashlist, $user)) {
       throw new HTException("No access to this hashlist!");
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
-    
+
     $qF = new QueryFilter(HashlistHashlist::HASHLIST_ID, $hashlist->getId(), "=", Factory::getHashlistHashlistFactory());
     $jF = new JoinFilter(Factory::getHashlistFactory(), HashlistHashlist::PARENT_HASHLIST_ID, Hashlist::HASHLIST_ID, Factory::getHashlistHashlistFactory());
     $joined = Factory::getHashlistHashlistFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
@@ -630,14 +630,14 @@ class HashlistUtils {
       if ($hashlist->getCracked() > 0) {
         Factory::getHashlistFactory()->dec($superHashlist, Hashlist::CRACKED, $hashlist->getCracked());
       }
-      
+
       /** @var Hashlist $superHashlist */
       if ($superHashlist->getHashCount() <= 0) {
         // this superhashlist has no hashlist which belongs to it anymore -> delete it
         $toDelete[] = $superHashlist;
       }
     }
-    
+
     // when we delete all zaps, we have to make sure that from agentZap, there are no references to zaps of this hashlist
     $qF = new QueryFilter(Zap::HASHLIST_ID, $hashlist->getId(), "=");
     $zapIds = Util::arrayOfIds(Factory::getZapFactory()->filter([Factory::FILTER => $qF]));
@@ -645,12 +645,12 @@ class HashlistUtils {
     $uS = new UpdateSet(AgentZap::LAST_ZAP_ID, null);
     Factory::getAgentZapFactory()->massUpdate([Factory::UPDATE => $uS, Factory::FILTER => $qF1]);
     Factory::getZapFactory()->massDeletion([Factory::FILTER => $qF]);
-    
+
     Factory::getHashlistHashlistFactory()->massDeletion([Factory::FILTER => $qF]);
-    
+
     $payload = new DataSet(array(DPayloadKeys::HASHLIST => $hashlist));
     NotificationHandler::checkNotifications(DNotificationType::DELETE_HASHLIST, $payload);
-    
+
     $qF = new QueryFilter(NotificationSetting::OBJECT_ID, $hashlist->getId(), "=");
     $notifications = Factory::getNotificationSettingFactory()->filter([Factory::FILTER => $qF]);
     foreach ($notifications as $notification) {
@@ -658,7 +658,7 @@ class HashlistUtils {
         Factory::getNotificationSettingFactory()->delete($notification);
       }
     }
-    
+
     $qF = new QueryFilter(TaskWrapper::HASHLIST_ID, $hashlist->getId(), "=");
     $taskWrappers = Factory::getTaskWrapperFactory()->filter([Factory::FILTER => $qF]);
     $taskList = array();
@@ -669,7 +669,7 @@ class HashlistUtils {
         $taskList[] = $task;
       }
     }
-    
+
     switch ($hashlist->getFormat()) {
       case 0:
         $qF = new QueryFilter(Hash::HASHLIST_ID, $hashlist->getId(), "=");
@@ -685,7 +685,7 @@ class HashlistUtils {
         Factory::getHashlistHashlistFactory()->massDeletion([Factory::FILTER => $qF]);
         break;
     }
-    
+
     if (sizeof($taskList) > 0) {
       $qF = new ContainFilter(FileTask::TASK_ID, Util::arrayOfIds($taskList));
       Factory::getFileTaskFactory()->massDeletion([Factory::FILTER => $qF]);
@@ -701,22 +701,22 @@ class HashlistUtils {
     foreach ($taskList as $task) {
       Factory::getTaskFactory()->delete($task);
     }
-    
+
     foreach ($taskWrappers as $taskWrapper) {
       Factory::getTaskWrapperFactory()->delete($taskWrapper);
     }
-    
+
     // delete superhashlists (this must wait until here because of constraints)
     foreach ($toDelete as $hl) {
       Factory::getHashlistFactory()->delete($hl);
     }
-    
+
     Factory::getHashlistFactory()->delete($hashlist);
-    
+
     Factory::getAgentFactory()->getDB()->commit();
     return $hashlist->getFormat();
   }
-  
+
   /**
    * @param int $hashlistId
    * @return Hashlist
@@ -730,7 +730,7 @@ class HashlistUtils {
     }
     return $hashlist;
   }
-  
+
   /**
    * @param int $hashlistId
    * @param User $user
@@ -743,11 +743,11 @@ class HashlistUtils {
     // export cracked hashes to a file
     $hashlist = HashlistUtils::getHashlist($hashlistId);
     $hashlists = Util::checkSuperHashlist($hashlist);
-    
+
     if (!AccessUtils::userCanAccessHashlists($hashlists, $user)) {
       throw new HTException("No access to the hashlists!");
     }
-    
+
     $tmpname = "Pre-cracked_" . $hashlist->getId() . "_" . date("d-m-Y_H-i-s") . ".txt";
     $tmpfile = Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/$tmpname";
     $factory = Factory::getHashFactory();
@@ -767,7 +767,7 @@ class HashlistUtils {
     if ($count == 0) {
       throw new HttpError("There are no cracked hashes to export!");
     }
-    
+
     $file = fopen($tmpfile, "wb");
     if (!$file) {
       throw new HTException("Failed to write file!");
@@ -806,7 +806,7 @@ class HashlistUtils {
     }
     fclose($file);
     usleep(1000000);
-    
+
     $file = new File(null, $tmpname, Util::filesize($tmpfile), $hashlist->getIsSecret(), DFileType::OTHER, $hashlist->getAccessGroupId(), $numEntries, null);
     $file = Factory::getFileFactory()->save($file);
     if ($file !== null) {
@@ -814,7 +814,7 @@ class HashlistUtils {
     }
     return $file;
   }
-  
+
   /**
    * @param string $name
    * @param boolean $isSalted
@@ -842,7 +842,7 @@ class HashlistUtils {
     $hexsalted = ($isHexSalted) ? "1" : "0";
     $brainId = ($brainId) ? "1" : "0";
     $accessGroup = Factory::getAccessGroupFactory()->get($accessGroupId);
-    
+
     if ($format < DHashlistFormat::PLAIN || $format > DHashlistFormat::BINARY) {
       throw new HttpError("Invalid hashlist format!");
     }
@@ -864,12 +864,12 @@ class HashlistUtils {
     else if ($brainId && $brainFeatures < 1 || $brainFeatures > 3) {
       throw new HttpError("Invalid brain features selected!");
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
-    
+
     $hashlist = new Hashlist(null, $name, $format, $hashtype, 0, $separator, 0, $secret, $hexsalted, $salted, $accessGroup->getId(), '', $brainId, $brainFeatures, 0);
     $hashlist = Factory::getHashlistFactory()->save($hashlist);
-    
+
     $dataSource = "";
     switch ($source) {
       case "paste":
@@ -894,8 +894,8 @@ class HashlistUtils {
       Factory::getAgentFactory()->getDB()->rollback();
       throw new HttpError("Required file does not exist!");
     }
-    // replace countLines with fileLineCount? Seems like a better option, not OS-dependent
     else if (Util::countLines($tmpfile) > SConfig::getInstance()->getVal(DConfig::MAX_HASHLIST_SIZE)) {
+      // replace countLines with fileLineCount? Seems like a better option, not OS-dependent
       Factory::getAgentFactory()->getDB()->rollback();
       throw new HttpError("Hashlist has too many lines!");
     }
@@ -906,7 +906,7 @@ class HashlistUtils {
     }
     $added = 0;
     $preFound = 0;
-    
+
     switch ($format) {
       case DHashlistFormat::PLAIN:
         if ($salted) {
@@ -941,7 +941,7 @@ class HashlistUtils {
             continue;
           }
           //TODO: check hash length here
-          
+
           // if selected check if it is cracked
           $found = null;
           if (SConfig::getInstance()->getVal(DConfig::HASHLIST_IMPORT_CHECK)) {
@@ -977,7 +977,7 @@ class HashlistUtils {
         unlink($tmpfile);
         $hashlist = Factory::getHashlistFactory()->mset($hashlist, [Hashlist::HASH_COUNT => $added, Hashlist::CRACKED => $preFound]);
         Util::createLogEntry("User", $user->getId(), DLogEntry::INFO, "New Hashlist created: " . $hashlist->getHashlistName());
-        
+
         NotificationHandler::checkNotifications(DNotificationType::NEW_HASHLIST, new DataSet(array(DPayloadKeys::HASHLIST => $hashlist)));
         break;
       case DHashlistFormat::WPA:
@@ -1041,10 +1041,10 @@ class HashlistUtils {
         }
         fclose($file);
         unlink($tmpfile);
-        
+
         $hashlist = Factory::getHashlistFactory()->set($hashlist, Hashlist::HASH_COUNT, $added);
         Util::createLogEntry("User", $user->getId(), DLogEntry::INFO, "New Hashlist created: " . $hashlist->getHashlistName());
-        
+
         NotificationHandler::checkNotifications(DNotificationType::NEW_HASHLIST, new DataSet(array(DPayloadKeys::HASHLIST => $hashlist)));
         break;
       case DHashlistFormat::BINARY:
@@ -1057,14 +1057,14 @@ class HashlistUtils {
         unlink($tmpfile);
         $hashlist = Factory::getHashlistFactory()->set($hashlist, Hashlist::HASH_COUNT, 1);
         Util::createLogEntry("User", $user->getId(), DLogEntry::INFO, "New Hashlist created: " . $hashlist->getHashlistName());
-        
+
         NotificationHandler::checkNotifications(DNotificationType::NEW_HASHLIST, new DataSet(array(DPayloadKeys::HASHLIST => $hashlist)));
         break;
     }
     Factory::getAgentFactory()->getDB()->commit();
     return $hashlist;
   }
-  
+
   /**
    * @param int[] $hashlists
    * @param string $name
@@ -1113,7 +1113,7 @@ class HashlistUtils {
         throw new HTException("You cannot create a superhashlist containing archived hashlists!");
       }
     }
-    
+
     $superhashlist = new Hashlist(null, $name, DHashlistFormat::SUPERHASHLIST, $lists[0]->getHashtypeId(), $hashcount, $lists[0]->getSaltSeparator(), $cracked, 0, $lists[0]->getHexSalt(), $lists[0]->getIsSalted(), $accessGroupId, '', 0, 0, 0);
     $superhashlist = Factory::getHashlistFactory()->save($superhashlist);
     $relations = array();
@@ -1123,7 +1123,7 @@ class HashlistUtils {
     Factory::getHashlistHashlistFactory()->massSave($relations);
     Factory::getAgentFactory()->getDB()->commit();
   }
-  
+
   /**
    * @param int $hashlistId
    * @param User $user
@@ -1144,22 +1144,22 @@ class HashlistUtils {
     if ($hashlists[0]->getFormat() != DHashlistFormat::PLAIN) {
       throw new HTException("You cannot create left lists for binary hashes!");
     }
-    
+
     $hashlistIds = array();
     foreach ($hashlists as $hl) {
       $hashlistIds[] = $hl->getId();
     }
-    
+
     $qF1 = new ContainFilter(Hash::HASHLIST_ID, $hashlistIds);
     $qF2 = new QueryFilter(Hash::IS_CRACKED, "0", "=");
     $count = Factory::getHashFactory()->countFilter([Factory::FILTER => [$qF1, $qF2]]);
     if ($count == 0) {
       throw new HttpError("There are no hashes left to export!");
     }
-    
+
     $tmpname = "Leftlist_" . $hashlist->getId() . "_" . date("d-m-Y_H-i-s") . ".txt";
     $tmpfile = Factory::getStoredValueFactory()->get(DDirectories::FILES)->getVal() . "/$tmpname";
-    
+
     $file = fopen($tmpfile, "wb");
     if (!$file) {
       throw new HTException("Failed to write file!");
@@ -1186,7 +1186,7 @@ class HashlistUtils {
     }
     fclose($file);
     usleep(1000000);
-    
+
     $file = new File(null, $tmpname, Util::filesize($tmpfile), $hashlist->getIsSecret(), DFileType::OTHER, $hashlist->getAccessGroupId(), $numEntries, null);
     $file = Factory::getFileFactory()->save($file);
     if ($file !== null) {
@@ -1194,7 +1194,7 @@ class HashlistUtils {
     }
     return $file;
   }
-  
+
   /**
    * @param $hashlistId int
    * @param $user User
@@ -1230,7 +1230,7 @@ class HashlistUtils {
     }
     return $hashes;
   }
-  
+
   /**
    * @param $hashlistId int
    * @param $accessGroupId int
@@ -1241,16 +1241,16 @@ class HashlistUtils {
   public static function changeAccessGroup(int $hashlistId, int $accessGroupId, User $user): void {
     $hashlist = HashlistUtils::getHashlist($hashlistId);
     $accessGroup = AccessGroupUtils::getGroup($accessGroupId);
-    
+
     $userAccessGroupIds = Util::getAccessGroupIds($user->getId());
     if (!in_array($accessGroupId, $userAccessGroupIds) || !in_array($hashlist->getAccessGroupId(), $userAccessGroupIds)) {
       throw new HTException("No access to this group!");
     }
-    
+
     $qF = new QueryFilter(Hashlist::HASHLIST_ID, $hashlist->getId(), "=");
     $uS = new UpdateSet(Hashlist::ACCESS_GROUP_ID, $accessGroup->getId());
     Factory::getHashlistFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
-    
+
     $qF = new QueryFilter(TaskWrapper::HASHLIST_ID, $hashlist->getId(), "=");
     $uS = new UpdateSet(TaskWrapper::ACCESS_GROUP_ID, $accessGroup->getId());
     Factory::getTaskWrapperFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);

@@ -32,19 +32,19 @@ use Hashtopolis\inc\Util;
 
 class TaskHandler implements Handler {
   private $task;
-  
+
   public function __construct($taskId = null) {
     if ($taskId == null) {
       $this->task = null;
       return;
     }
-    
+
     $this->task = Factory::getAgentFactory()->get($taskId);
     if ($this->task == null) {
       UI::printError("FATAL", "Task with ID $taskId not found!");
     }
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {
@@ -157,7 +157,7 @@ class TaskHandler implements Handler {
       UI::addMessage(UI::ERROR, $e->getMessage());
     }
   }
-  
+
   /**
    * @throws HTException
    * @throws Exception
@@ -183,7 +183,7 @@ class TaskHandler implements Handler {
     $enforcePipe = intval(@$_POST['enforcePipe']);
     $usePreprocessor = intval(@$_POST['usePreprocessor']);
     $preprocessorCommand = @$_POST['preprocessorCommand'];
-    
+
     $crackerBinaryType = Factory::getCrackerBinaryTypeFactory()->get($crackerBinaryTypeId);
     $crackerBinary = Factory::getCrackerBinaryFactory()->get($crackerBinaryVersionId);
     $hashlist = Factory::getHashlistFactory()->get($_POST["hashlist"]);
@@ -202,7 +202,7 @@ class TaskHandler implements Handler {
     else if ($usePreprocessor > 0) {
       PreprocessorUtils::getPreprocessor($usePreprocessor);
     }
-    
+
     if (!str_contains($cmdline, SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) ?? "")) {
       UI::addMessage(UI::ERROR, "Command line must contain hashlist (" . SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . ")!");
       return;
@@ -251,7 +251,7 @@ class TaskHandler implements Handler {
       UI::addMessage(UI::ERROR, "Chunk time must be higher than status timer!");
       return;
     }
-    
+
     $qF1 = new QueryFilter(AccessGroupUser::ACCESS_GROUP_ID, $accessGroup->getId(), "=");
     $qF2 = new QueryFilter(AccessGroupUser::USER_ID, Login::getInstance()->getUserID(), "=");
     $accessGroupUser = Factory::getAccessGroupUserFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
@@ -259,7 +259,7 @@ class TaskHandler implements Handler {
       UI::addMessage(UI::ERROR, "No access to this access group!");
       return;
     }
-    
+
     if ($skipKeyspace < 0) {
       $skipKeyspace = 0;
     }
@@ -284,11 +284,11 @@ class TaskHandler implements Handler {
     if ($hashlistId != null && $hashlist->getHexSalt() == 1 && !str_contains($cmdline, "--hex-salt")) {
       $cmdline = "--hex-salt $cmdline"; // put the --hex-salt if the user was not clever enough to put it there :D
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $taskWrapper = new TaskWrapper(null, $priority, $maxAgents, DTaskTypes::NORMAL, $hashlistId, $accessGroup->getId(), "", 0, 0);
     $taskWrapper = Factory::getTaskWrapperFactory()->save($taskWrapper);
-    
+
     if (AccessControl::getInstance()->hasPermission(DAccessControl::CREATE_TASK_ACCESS)) {
       $task = new Task(
         null,
@@ -352,7 +352,7 @@ class TaskHandler implements Handler {
       );
       $forward = "pretasks.php";
     }
-    
+
     $task = Factory::getTaskFactory()->save($task);
     if (isset($_POST["adfile"])) {
       $adfile = array_unique($_POST['adfile']);
@@ -363,10 +363,10 @@ class TaskHandler implements Handler {
       }
     }
     Factory::getAgentFactory()->getDB()->commit();
-    
+
     $payload = new DataSet(array(DPayloadKeys::TASK => $task));
     NotificationHandler::checkNotifications(DNotificationType::NEW_TASK, $payload);
-    
+
     header("Location: $forward");
     die();
   }

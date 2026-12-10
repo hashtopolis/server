@@ -4,16 +4,16 @@ namespace Hashtopolis\inc\utils;
 
 enum MagicBytes
 {
-  const MAGIC_BYTES_LENGTH_GZIP = 3;
-  const MAGIC_BYTES_LENGTH_XZ = 6;
-  const MAGIC_BYTES_LENGTH_ZSTD = 4;
-  
+  public const MAGIC_BYTES_LENGTH_GZIP = 3;
+  public const MAGIC_BYTES_LENGTH_XZ = 6;
+  public const MAGIC_BYTES_LENGTH_ZSTD = 4;
+
   case Gzip;
   case Xz;
   case Zstd;
   case Unknown;
-  
-  
+
+
   /**
    * detectFormat checks the file header and detects format
    * note: The implementation of this method is similar to hashcat code (https://gist.github.com/four-random-common-words/967f8aa399ce191de17ab556ab884df9)
@@ -30,7 +30,7 @@ enum MagicBytes
       default => self::Unknown,
     };
   }
-  
+
   /**
    * This fct. returns the required magic bytes length for the specific format case.
    *
@@ -45,7 +45,7 @@ enum MagicBytes
       default => -1,
     };
   }
- 
+
   /**
    * isZstdFrameSkippable checks if it is a skippable frame
    * @param string $header file header
@@ -57,4 +57,3 @@ enum MagicBytes
       && substr($header, 1, 3) === "\x2a\x4d\x18";
   }
 }
-

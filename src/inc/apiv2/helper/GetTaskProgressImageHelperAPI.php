@@ -25,23 +25,23 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/getTaskProgressImage";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [Task::PERM_READ, TaskWrapper::PERM_READ];
   }
-  
+
   /**
    * getfile is different because it returns actual binary data.
    */
   public static function getResponse(): null {
     return null;
   }
-  
-  
+
+
   /**
    * @param array $data
    * @return AbstractModel|array|null
@@ -50,7 +50,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
   public function actionPost(array $data): AbstractModel|array|null {
     throw new HttpErrorException("GetTaskProgressImage has no POST");
   }
-  
+
   /**
    * Description of get params for swagger.
    */
@@ -80,7 +80,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
       ]
     ];
   }
-  
+
   /**
    * Endpoint to download files
    * @param Request $request
@@ -95,7 +95,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
     $this->preCommon($request);
     $task_id = $request->getQueryParams()['task'] ?? null;
     $supertask_id = $request->getQueryParams()['supertask'] ?? null;
-    
+
     //check if task exists and get information
     if ($task_id) {
       $task = Factory::getTaskFactory()->get($task_id);
@@ -116,13 +116,13 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
     else {
       throw new HttpError("No task or super task has been provided");
     }
-    
+
     $size = array(1500, 32);
-    
+
     //create image
     $image = imagecreatetruecolor($size[0], $size[1]);
     imagesavealpha($image, true);
-    
+
     //set colors
     $transparency = imagecolorallocatealpha($image, 0, 0, 0, 127);
     $yellow = imagecolorallocate($image, 255, 255, 0);
@@ -130,10 +130,10 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
     $grey = imagecolorallocate($image, 192, 192, 192);
     $green = imagecolorallocate($image, 0, 255, 0);
     $blue = imagecolorallocate($image, 60, 60, 245);
-    
+
     //prepare image
     imagefill($image, 0, 0, $transparency);
-    
+
     if ($taskWrapper->getTaskType() == DTaskTypes::SUPERTASK && isset($supertask_id)) {
       // handle supertask progress drawing here
       $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=");
@@ -169,7 +169,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
     }
     else if (isset($task)) {
       $keyspace = max($task->getKeyspace(), 1);
-      
+
       //load chunks
       $qF = new QueryFilter(Task::TASK_ID, $task->getId(), "=");
       $chunks = Factory::getChunkFactory()->filter([Factory::FILTER => $qF]);
@@ -181,11 +181,11 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
         $end = floor(($size[0] - 1) * ($chunk->getSkip() + $chunk->getLength()) / $keyspace) - 1;
         //division by 10000 is required because rprogress is saved in percents with two decimals
         $current = floor(($size[0] - 1) * ($chunk->getSkip() + $chunk->getLength() * $chunk->getProgress() / 10000) / $keyspace) - 1;
-        
+
         if ($current > $end) {
           $current = $end;
         }
-        
+
         if ($end - $start < 3) {
           if (in_array($chunk->getState(), DHashcatStatus::ABORTED_STATES, true)) {
             imagefilledrectangle($image, $start, 0, $end, $size[1] - 1, $red);
@@ -213,7 +213,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
         }
       }
     }
-    
+
     //send image data to output
     ob_start();
     imagepng($image);
@@ -224,10 +224,10 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
       ->withHeader("Content-Type", "image/png")
       ->withHeader("Cache-Control", "no-cache");
   }
-  
-  static public function register($app): void {
+
+  public static function register($app): void {
     $baseUri = GetTaskProgressImageHelperAPI::getBaseUri();
-    
+
     /* Allow CORS preflight requests */
     $app->options($baseUri, function (Request $request, Response $response): Response {
       return $response;

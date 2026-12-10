@@ -28,7 +28,6 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
  * TestBase::tearDown() cleans them up in reverse registration order (binary before type).
  */
 final class CrackerUtilsTest extends TestBase {
-
   private ?AbstractModel $type = null;
   private ?AbstractModel $binary = null;
   private string|false $savedBackendUrl = false;
@@ -581,8 +580,15 @@ final class CrackerUtilsTest extends TestBase {
     $archivesBefore = glob($archivePattern) ?: [];
 
     try {
-      CrackerUtils::createBinaryFromUpload('1.0.0', 'testcracker', $this->type->getId(), 'inline',
-        base64_encode(self::SEVEN_ZIP_MAGIC . 'content'), $group->getId(), $user);
+      CrackerUtils::createBinaryFromUpload(
+        '1.0.0',
+        'testcracker',
+        $this->type->getId(),
+        'inline',
+        base64_encode(self::SEVEN_ZIP_MAGIC . 'content'),
+        $group->getId(),
+        $user
+      );
       $this->fail('Expected HttpError when the user is not a member of the access group');
     }
     catch (HttpError $e) {
@@ -594,8 +600,15 @@ final class CrackerUtilsTest extends TestBase {
       Factory::getAccessGroupUserFactory(),
       new AccessGroupUser(null, $group->getId(), $user->getId())
     );
-    $binary = CrackerUtils::createBinaryFromUpload('1.0.0', 'testcracker', $this->type->getId(), 'inline',
-      base64_encode(self::SEVEN_ZIP_MAGIC . 'content'), $group->getId(), $user);
+    $binary = CrackerUtils::createBinaryFromUpload(
+      '1.0.0',
+      'testcracker',
+      $this->type->getId(),
+      'inline',
+      base64_encode(self::SEVEN_ZIP_MAGIC . 'content'),
+      $group->getId(),
+      $user
+    );
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
     $this->assertEquals($group->getId(), $binary->getAccessGroupId());
     unlink(CrackerUtils::getCrackersPath() . $binary->getId() . '_' . $binary->getFilename());
@@ -697,8 +710,13 @@ final class CrackerUtilsTest extends TestBase {
    */
   private function pendingScanJobCount(int $binaryId): int {
     $count = 0;
-    foreach (Factory::getBackgroundJobFactory()->filter([Factory::FILTER => new QueryFilter(
-      \Hashtopolis\dba\models\BackgroundJob::JOB_TYPE, 'scan_cracker', "=")]) as $job) {
+    foreach (
+        Factory::getBackgroundJobFactory()->filter([Factory::FILTER => new QueryFilter(
+          \Hashtopolis\dba\models\BackgroundJob::JOB_TYPE,
+          'scan_cracker',
+          "="
+        )]) as $job
+    ) {
       $payload = json_decode($job->getPayload() ?? "{}", true);
       if (($payload[CrackerBinary::CRACKER_BINARY_ID] ?? null) === $binaryId && $job->getStatus() == 0) {
         $count++;
@@ -712,8 +730,13 @@ final class CrackerUtilsTest extends TestBase {
    * binaries is left behind.
    */
   private function cleanupScanJobs(int $binaryId): void {
-    foreach (Factory::getBackgroundJobFactory()->filter([Factory::FILTER => new QueryFilter(
-      \Hashtopolis\dba\models\BackgroundJob::JOB_TYPE, 'scan_cracker', "=")]) as $job) {
+    foreach (
+        Factory::getBackgroundJobFactory()->filter([Factory::FILTER => new QueryFilter(
+          \Hashtopolis\dba\models\BackgroundJob::JOB_TYPE,
+          'scan_cracker',
+          "="
+        )]) as $job
+    ) {
       $payload = json_decode($job->getPayload() ?? "{}", true);
       if (($payload[CrackerBinary::CRACKER_BINARY_ID] ?? null) === $binaryId) {
         Factory::getBackgroundJobFactory()->delete($job);
@@ -898,7 +921,8 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::addHashtypeToBinary($this->binary->getId(), $hashtype2->getId());
 
     [$added, $removed] = CrackerUtils::setHashtypesOfBinary(
-      $this->binary->getId(), [$hashtype1->getId(), $hashtype2->getId()]
+      $this->binary->getId(),
+      [$hashtype1->getId(), $hashtype2->getId()]
     );
 
     $this->assertSame(0, $added);

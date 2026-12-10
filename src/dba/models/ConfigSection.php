@@ -7,44 +7,44 @@ use Hashtopolis\dba\AbstractModel;
 class ConfigSection extends AbstractModel {
   private ?int $configSectionId;
   private ?string $sectionName;
-  
-  function __construct(?int $configSectionId, ?string $sectionName) {
+
+  public function __construct(?int $configSectionId, ?string $sectionName) {
     $this->configSectionId = $configSectionId;
     $this->sectionName = $sectionName;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['configSectionId'] = $this->configSectionId;
     $dict['sectionName'] = $this->sectionName;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['configSectionId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "configSectionId", "public" => False, "dba_mapping" => False];
-    $dict['sectionName'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "sectionName", "public" => False, "dba_mapping" => False];
+    $dict['configSectionId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "configSectionId", "public" => false, "dba_mapping" => false];
+    $dict['sectionName'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "sectionName", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "configSectionId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->configSectionId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->configSectionId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->configSectionId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -52,20 +52,20 @@ class ConfigSection extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getSectionName(): ?string {
+
+  public function getSectionName(): ?string {
     return $this->sectionName;
   }
-  
-  function setSectionName(?string $sectionName): void {
+
+  public function setSectionName(?string $sectionName): void {
     $this->sectionName = $sectionName;
   }
-  
-  const CONFIG_SECTION_ID = "configSectionId";
-  const SECTION_NAME = "sectionName";
 
-  const PERM_CREATE = "permConfigSectionCreate";
-  const PERM_READ = "permConfigSectionRead";
-  const PERM_UPDATE = "permConfigSectionUpdate";
-  const PERM_DELETE = "permConfigSectionDelete";
+  public const CONFIG_SECTION_ID = "configSectionId";
+  public const SECTION_NAME = "sectionName";
+
+  public const PERM_CREATE = "permConfigSectionCreate";
+  public const PERM_READ = "permConfigSectionRead";
+  public const PERM_UPDATE = "permConfigSectionUpdate";
+  public const PERM_DELETE = "permConfigSectionDelete";
 }

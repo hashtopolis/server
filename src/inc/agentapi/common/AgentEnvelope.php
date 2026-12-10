@@ -23,12 +23,12 @@ final class AgentEnvelope {
      * @param array<string,mixed> $fields  Additional fields to include.
      * @return array<string,mixed>
      */
-    public static function success(string $action, array $fields = []): array {
-        return array_merge(
-            [PResponse::ACTION => $action, PResponse::RESPONSE => PValues::SUCCESS],
-            $fields,
-        );
-    }
+  public static function success(string $action, array $fields = []): array {
+      return array_merge(
+        [PResponse::ACTION => $action, PResponse::RESPONSE => PValues::SUCCESS],
+        $fields,
+      );
+  }
 
     /**
      * Build an error envelope: ``{"action":<action>, "response":"ERROR", "message":<msg>}``.
@@ -38,11 +38,11 @@ final class AgentEnvelope {
      * @param string $message  The error message.
      * @return array<string,mixed>
      */
-    public static function error(string $action, string $message): array {
-        return [
-            PResponse::ACTION        => $action,
-            PResponse::RESPONSE      => PValues::ERROR,
-            PResponseErrorMessage::MESSAGE => $message,
-        ];
-    }
+  public static function error(string $action, string $message): array {
+      return [
+          PResponse::ACTION        => $action,
+          PResponse::RESPONSE      => PValues::ERROR,
+          PResponseErrorMessage::MESSAGE => $message,
+      ];
+  }
 }

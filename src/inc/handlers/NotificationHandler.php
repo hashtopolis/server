@@ -23,11 +23,10 @@ use Throwable;
 use Hashtopolis\inc\UI;
 
 class NotificationHandler implements Handler {
-  
   public function __construct($id = null) {
     // nothing required here
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {
@@ -52,7 +51,7 @@ class NotificationHandler implements Handler {
       UI::addMessage(UI::ERROR, $e->getMessage());
     }
   }
-  
+
   /**
    * @param $action
    * @param $payload DataSet
@@ -64,8 +63,7 @@ class NotificationHandler implements Handler {
     $notifications = Factory::getNotificationSettingFactory()->filter([Factory::FILTER => [$qF1, $qF2]]);
     foreach ($notifications as $notification) {
       DServerLog::log(DServerLog::TRACE, "Checking if we should send notification: "
-        . $action . ":" . $notification->getUserId()
-      );
+        . $action . ":" . $notification->getUserId());
       try {
         if ($notification->getObjectId() != null) {
           if (!self::matchesObjectInNotification($notification, $payload)) {
@@ -83,7 +81,7 @@ class NotificationHandler implements Handler {
           DServerLog::log(DServerLog::TRACE, "Discarding notification. User not authorized.");
           continue;
         }
-        
+
         DServerLog::log(DServerLog::TRACE, "Sending notification", [$notification, $payload]);
         HashtopolisNotification::getInstances()[$notification->getNotification()]->execute($action, $payload, $notification);
       }
@@ -92,7 +90,7 @@ class NotificationHandler implements Handler {
       }
     }
   }
-  
+
   private static function isAuthorizedToReceiveNotification($action, $notification, $payload): bool {
     switch ($action) {
       // Hashlists
@@ -102,7 +100,7 @@ class NotificationHandler implements Handler {
       case DNotificationType::NEW_HASHLIST:
         $hashlist = $payload->getVal(DPayloadKeys::HASHLIST);
         return AccessUtils::userCanAccessHashlists($hashlist, self::getUserFromNotification($notification));
-      
+
       // Tasks
       case DNotificationType::TASK_COMPLETE:
       case DNotificationType::DELETE_TASK:
@@ -110,35 +108,35 @@ class NotificationHandler implements Handler {
         $task = $payload->getVal(DPayloadKeys::TASK);
         $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
         return AccessUtils::userCanAccessTask($taskWrapper, self::getUserFromNotification($notification));
-      
+
       // Agents
       case DNotificationType::AGENT_ERROR:
       case DNotificationType::OWN_AGENT_ERROR:
       case DNotificationType::DELETE_AGENT:
         $agent = $payload->getVal(DPayloadKeys::AGENT);
         return AccessUtils::userCanAccessAgent($agent, self::getUserFromNotification($notification));
-      
+
       case DNotificationType::NEW_AGENT:
         $accessControl = AccessControl::getInstance(self::getUserFromNotification($notification));
         return $accessControl->hasPermission(DAccessControl::MANAGE_AGENT_ACCESS);
-      
+
       // Users
       case DNotificationType::USER_DELETED:
       case DNotificationType::USER_LOGIN_FAILED:
       case DNotificationType::USER_CREATED:
         $accessControl = AccessControl::getInstance(self::getUserFromNotification($notification));
         return $accessControl->hasPermission(DAccessControl::USER_CONFIG_ACCESS);
-      
+
       case DNotificationType::LOG_ERROR:
       case DNotificationType::LOG_WARN:
       case DNotificationType::LOG_FATAL:
         $accessControl = AccessControl::getInstance(self::getUserFromNotification($notification));
         return $accessControl->hasPermission(DAccessControl::SERVER_CONFIG_ACCESS);
     }
-    
+
     return false;
   }
-  
+
   private static function matchesObjectInNotification($notification, $payload): bool {
     $obj = 0;
     switch (DNotificationType::getObjectType($notification->getAction())) {
@@ -157,7 +155,7 @@ class NotificationHandler implements Handler {
     }
     return $obj != 0 && $obj == $notification->getObjectId();
   }
-  
+
   private static function getUserFromNotification($notification): User {
     return Factory::getUserFactory()->get($notification->getUserId());
   }

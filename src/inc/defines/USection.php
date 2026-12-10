@@ -3,21 +3,21 @@
 namespace Hashtopolis\inc\defines;
 
 class USection extends UApi {
-  const TEST          = "test";
-  const AGENT         = "agent";
-  const TASK          = "task";
-  const PRETASK       = "pretask";
-  const SUPERTASK     = "supertask";
-  const HASHLIST      = "hashlist";
-  const SUPERHASHLIST = "superhashlist";
-  const FILE          = "file";
-  const CRACKER       = "cracker";
-  const CONFIG        = "config";
-  const USER          = "user";
-  const GROUP         = "group";
-  const ACCESS        = "access";
-  const ACCOUNT       = "account";
-  
+  public const TEST          = "test";
+  public const AGENT         = "agent";
+  public const TASK          = "task";
+  public const PRETASK       = "pretask";
+  public const SUPERTASK     = "supertask";
+  public const HASHLIST      = "hashlist";
+  public const SUPERHASHLIST = "superhashlist";
+  public const FILE          = "file";
+  public const CRACKER       = "cracker";
+  public const CONFIG        = "config";
+  public const USER          = "user";
+  public const GROUP         = "group";
+  public const ACCESS        = "access";
+  public const ACCOUNT       = "account";
+
   public function describe($section) {
     // placeholder
     return $section;
