@@ -3,10 +3,10 @@
 namespace Hashtopolis\inc\defines;
 
 class DPlatforms {
-  const LINUX   = "linux";
-  const WINDOWS = "win";
-  const MAC_OSX = "osx";
-  
+  public const LINUX   = "linux";
+  public const WINDOWS = "win";
+  public const MAC_OSX = "osx";
+
   public static function getName(string $type): string {
     return match ($type) {
       DPlatforms::LINUX => "Linux",

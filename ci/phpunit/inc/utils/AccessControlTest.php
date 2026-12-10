@@ -43,7 +43,7 @@ final class AccessControlTest extends TestBase {
 
     $this->assertInstanceOf(AccessControl::class, $second);
     $this->assertNull($second->getUser());
-    
+
     $this->assertNotSame($first, $second);
   }
 
@@ -56,7 +56,7 @@ final class AccessControlTest extends TestBase {
 
     $this->assertInstanceOf(AccessControl::class, $second);
     $this->assertEquals($this->adminUser, $second->getUser());
-    
+
     $this->assertNotSame($first, $second);
   }
 
@@ -125,7 +125,7 @@ final class AccessControlTest extends TestBase {
 
   public function testUninitializedAccessControlDenies() {
     $accessControl = AccessControl::getInstance();
-    foreach(DAccessControl::getConstants() as $constant) {
+    foreach (DAccessControl::getConstants() as $constant) {
       $permission = is_array($constant) ? $constant[0] : $constant;
       if ($permission != DAccessControl::PUBLIC_ACCESS) {
         $this->assertFalse($accessControl->hasPermission($permission));
@@ -165,7 +165,7 @@ final class AccessControlTest extends TestBase {
 
   public function testALLUserPermissionPermitsAllPermissions(): void {
     $accessControl = AccessControl::getInstance($this->adminUser);
-    foreach(DAccessControl::getConstants() as $constant) {
+    foreach (DAccessControl::getConstants() as $constant) {
       $permission = is_array($constant) ? $constant[0] : $constant;
       $this->assertTrue($accessControl->hasPermission($permission));
     }
@@ -282,7 +282,7 @@ final class AccessControlTest extends TestBase {
     $instanceProperty = $reflection->getProperty('instance');
     $instanceProperty->setValue(null, null);
   }
-  
+
   private function setLoginState(bool $valid, ?User $user = null): void {
     $reflection = new ReflectionClass(\Hashtopolis\inc\Login::class);
     $instanceProperty = $reflection->getProperty('instance');

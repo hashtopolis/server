@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<CrackerBinary>
  */
 class CrackerBinaryFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "CrackerBinary";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "CrackerBinary";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "CrackerBinary";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return CrackerBinary
    */
-  function getNullObject(): CrackerBinary {
+  public function getNullObject(): CrackerBinary {
     return new CrackerBinary(-1, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return CrackerBinary
    */
-  function createObjectFromDict(array $dict): CrackerBinary {
+  public function createObjectFromDict(array $dict): CrackerBinary {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

@@ -73,7 +73,7 @@ switch ($format) {
         else {
           $current = Factory::getHashFactory()->filter([Factory::FILTER => [$qF1, $qF2], Factory::ORDER => $oF]);
         }
-        
+
         $output = "";
         $count += sizeof($current);
         foreach ($current as $entry) {
@@ -84,7 +84,7 @@ switch ($format) {
           $output .= $lineDelimiter;
         }
         echo $output;
-        
+
         $limit += $size;
       } while (sizeof($current) > 0);
     }

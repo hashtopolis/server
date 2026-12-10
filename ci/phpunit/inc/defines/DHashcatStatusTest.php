@@ -48,7 +48,7 @@ final class DHashcatStatusTest extends TestCase {
         DHashcatStatus::ABORTED_RUNTIME,
         DHashcatStatus::ERROR,
         DHashcatStatus::ABORTED_FINISH,
-      ],
+        ],
       DHashcatStatus::ABORTED_STATES
     );
     $this->assertNotContains(DHashcatStatus::EXHAUSTED, DHashcatStatus::ABORTED_STATES);

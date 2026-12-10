@@ -6,41 +6,41 @@ use Hashtopolis\dba\AbstractModel;
 
 class __MODEL_NAME__ extends AbstractModel {
   __MODEL_VARS__
-  
-  function __construct(__MODEL_PARAMS__) {
+
+  public function __construct(__MODEL_PARAMS__) {
     __MODEL_PARAMS_INIT__
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     __MODEL_KEY_VAL__
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
     __MODEL_FEATURES__
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "__MODEL_PK__";
   }
-  
-  function getPrimaryKeyValue(): ?__MODEL_PK_TYPE__ {
+
+  public function getPrimaryKeyValue(): ?__MODEL_PK_TYPE__ {
     return $this->__MODEL_PK__;
   }
-  
-  function getId(): ?__MODEL_PK_TYPE__ {
+
+  public function getId(): ?__MODEL_PK_TYPE__ {
     return $this->__MODEL_PK__;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->__MODEL_PK__ = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -48,9 +48,9 @@ class __MODEL_NAME__ extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
+
   __MODEL_GETTER_SETTER__
-  
+
   __MODEL_VARIABLE_NAMES__
 
   __MODEL_PERMISSION_DEFINES__

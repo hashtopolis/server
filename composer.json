@@ -65,6 +65,8 @@
     "scripts": {
         "start": "php -S localhost:8080 -t src",
         "test": "phpunit",
+        "cs-check": "phpcs",
+        "cs-fix": "phpcbf",
         "openapi": "php ci/tools/generate-openapi.php"
     }
 }

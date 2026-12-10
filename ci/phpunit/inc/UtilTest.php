@@ -3,12 +3,15 @@
 namespace Hashtopolis\inc;
 
 use Exception;
-use Override;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\models\StoredValue;
-use Hashtopolis\TestBase;
 use Hashtopolis\inc\defines\DConfig;
 use Hashtopolis\inc\defines\DHashcatStatus;
+use Hashtopolis\inc\utils\MagicBytes;
+use Hashtopolis\inc\utils\StreamWrapper;
+use Hashtopolis\TestBase;
+use Override;
+use PHPUnit\Framework\Attributes\TestWith;
 
 require_once(dirname(__FILE__) . '/../TestBase.php');
 
@@ -16,7 +19,7 @@ final class UtilTest extends TestBase {
   private string|false $savedBackendUrl = false;
   private mixed $savedBaseHost = null;
   private array $savedServer = [];
-  
+
   #[Override]
   protected function setUp(): void {
     parent::setUp();
@@ -28,7 +31,7 @@ final class UtilTest extends TestBase {
       'HTTPS' => $_SERVER['HTTPS'] ?? null,
     ];
   }
-  
+
   #[Override]
   protected function tearDown(): void {
     if ($this->savedBackendUrl === false) {
@@ -55,245 +58,245 @@ final class UtilTest extends TestBase {
   public function testExtractFileExtensionNoExtension(): void {
     $this->assertEquals("", Util::extractFileExtension("filename"));
   }
-  
+
   /**
    * extractFileExtension returns the substring after the last dot.
    */
   public function testExtractFileExtensionSimple(): void {
     $this->assertEquals("txt", Util::extractFileExtension("file.txt"));
   }
-  
+
   /**
    * extractFileExtension handles multiple dots (returns last segment).
    */
   public function testExtractFileExtensionMultipleDots(): void {
     $this->assertEquals("gz", Util::extractFileExtension("archive.tar.gz"));
   }
-  
+
   /**
    * extractFileExtension returns the full name after the dot for hidden files.
    */
   public function testExtractFileExtensionHiddenFile(): void {
     $this->assertEquals("htaccess", Util::extractFileExtension(".htaccess"));
   }
-  
+
   /**
    * extractFileExtension returns empty string for empty input.
    */
   public function testExtractFileExtensionEmpty(): void {
     $this->assertEquals("", Util::extractFileExtension(""));
   }
-  
+
   /**
    * texEscape leaves normal text unchanged.
    */
   public function testTexEscapeNormalText(): void {
     $this->assertEquals("hello world", Util::texEscape("hello world"));
   }
-  
+
   /**
    * texEscape escapes hash characters.
    */
   public function testTexEscapeHash(): void {
     $this->assertEquals("\\#", Util::texEscape("#"));
   }
-  
+
   /**
    * texEscape escapes backslashes.
    */
   public function testTexEscapeBackslash(): void {
     $this->assertEquals("\\textbackslash", Util::texEscape("\\"));
   }
-  
+
   /**
    * texEscape escapes underscores.
    */
   public function testTexEscapeUnderscore(): void {
     $this->assertEquals("\\_", Util::texEscape("_"));
   }
-  
+
   /**
    * texEscape handles mixed special characters.
    */
   public function testTexEscapeMixed(): void {
     $this->assertEquals("\\_\\#\\textbackslash", Util::texEscape("_#\\"));
   }
-  
+
   /**
    * texEscape returns empty string for empty input.
    */
   public function testTexEscapeEmpty(): void {
     $this->assertEquals("", Util::texEscape(""));
   }
-  
+
   /**
    * bintohex converts binary string to hex pairs.
    */
   public function testBintohex(): void {
     $this->assertEquals("48656c6c6f", Util::bintohex("Hello"));
   }
-  
+
   /**
    * bintohex returns empty string for empty input.
    */
   public function testBintohexEmpty(): void {
     $this->assertEquals("", Util::bintohex(""));
   }
-  
+
   /**
    * bintohex zero-pads single-digit hex values.
    */
   public function testBintohexZeroPad(): void {
     $this->assertEquals("00ff", Util::bintohex("\x00\xff"));
   }
-  
+
   /**
    * tickdone returns empty string when progress is less than total.
    */
   public function testTickdoneIncomplete(): void {
     $this->assertEquals("", Util::tickdone(5, 10));
   }
-  
+
   /**
    * tickdone returns check span when progress equals total.
    */
   public function testTickdoneComplete(): void {
     $this->assertEquals(' <span class="fas fa-check" aria-hidden="true"></span>', Util::tickdone(10, 10));
   }
-  
+
   /**
    * tickdone returns check span when progress exceeds total.
    */
   public function testTickdoneOverflow(): void {
     $this->assertEquals(' <span class="fas fa-check" aria-hidden="true"></span>', Util::tickdone(15, 10));
   }
-  
+
   /**
    * tickdone returns empty string when total is zero (avoid division by zero).
    */
   public function testTickdoneZeroTotal(): void {
     $this->assertEquals("", Util::tickdone(0, 0));
   }
-  
+
   /**
    * sectotime formats zero seconds.
    */
   public function testSectotimeZero(): void {
     $this->assertEquals("00:00:00", Util::sectotime(0));
   }
-  
+
   /**
    * sectotime formats less than one day.
    */
   public function testSectotimeLessThanDay(): void {
     $this->assertEquals("12:34:56", Util::sectotime(12 * 3600 + 34 * 60 + 56));
   }
-  
+
   /**
    * sectotime formats exactly one day (condition uses > 86400, so 86401 triggers it).
    */
   public function testSectotimeJustOverOneDay(): void {
     $this->assertEquals("1d 00:00:01", Util::sectotime(86401));
   }
-  
+
   /**
    * sectotime formats more than one day.
    */
   public function testSectotimeMultipleDays(): void {
     $this->assertEquals("3d 05:30:00", Util::sectotime(3 * 86400 + 5 * 3600 + 1800));
   }
-  
+
   /**
    * escapeSpecial escapes double quotes to HTML entity (htmlentities converts " to &quot; first).
    */
   public function testEscapeSpecialDoubleQuote(): void {
     $this->assertStringContainsString("&quot;", Util::escapeSpecial('"'));
   }
-  
+
   /**
    * escapeSpecial escapes single quotes to HTML entity (htmlentities converts ' to &#039; first).
    */
   public function testEscapeSpecialSingleQuote(): void {
     $this->assertStringContainsString("&#039;", Util::escapeSpecial("'"));
   }
-  
+
   /**
    * escapeSpecial escapes backticks to HTML entity.
    */
   public function testEscapeSpecialBacktick(): void {
     $this->assertStringContainsString("&#96;", Util::escapeSpecial("`"));
   }
-  
+
   /**
    * escapeSpecial returns htmlentities for normal text.
    */
   public function testEscapeSpecialNormal(): void {
     $this->assertEquals("a &amp; b", Util::escapeSpecial("a & b"));
   }
-  
+
   /**
    * nicenum returns 0.00 with default scale (always rounded to 2 decimals).
    */
   public function testNicenumZero(): void {
     $this->assertEquals("0.00 ", Util::nicenum(0));
   }
-  
+
   /**
    * nicenum stays in base unit below threshold (condition uses >, not >=).
    */
   public function testNicenumBelowThreshold(): void {
     $this->assertEquals("1023.00 ", Util::nicenum(1023));
   }
-  
+
   /**
    * nicenum stays in base unit at exact threshold because condition is > not >=.
    */
   public function testNicenumAtThreshold(): void {
     $this->assertEquals("1024.00 ", Util::nicenum(1024));
   }
-  
+
   /**
    * nicenum switches to k above threshold.
    */
   public function testNicenumK(): void {
     $this->assertEquals("1.00 k", Util::nicenum(1025));
   }
-  
+
   /**
    * nicenum switches to M.
    */
   public function testNicenumM(): void {
     $this->assertEquals("1.00 M", Util::nicenum(1048576 + 1));
   }
-  
+
   /**
    * nicenum switches to G.
    */
   public function testNicenumG(): void {
     $this->assertEquals("1.00 G", Util::nicenum(1073741824 + 1));
   }
-  
+
   /**
    * nicenum uses optional threshold and divider (e.g., 1000-based).
    */
   public function testNicenumCustomScale(): void {
     $this->assertEquals("1.00 k", Util::nicenum(1001, 1000, 1000));
   }
-  
+
   /**
    * showperc returns 0.00 for zero total.
    */
   public function testShowpercZeroTotal(): void {
     $this->assertEquals("0.00", Util::showperc(0, 0));
   }
-  
+
   /**
    * showperc returns 100.00 for equal values.
    */
   public function testShowpercFull(): void {
     $this->assertEquals("100.00", Util::showperc(100, 100));
   }
-  
+
   /**
    * showperc clamps below 100% when part < total due to rounding.
    */
@@ -302,7 +305,7 @@ final class UtilTest extends TestBase {
     $this->assertNotEquals("100.00", $percent);
     $this->assertEquals("99.00", $percent);
   }
-  
+
   /**
    * showperc clamps above 0% when part > 0 due to rounding.
    */
@@ -311,56 +314,56 @@ final class UtilTest extends TestBase {
     $this->assertNotEquals("0.00", $percent);
     $this->assertEquals("0.01", $percent);
   }
-  
+
   /**
    * showperc handles normal values.
    */
   public function testShowpercNormal(): void {
     $this->assertEquals("50.00", Util::showperc(50, 100));
   }
-  
+
   /**
    * showperc uses custom decimal places.
    */
   public function testShowpercCustomDecimals(): void {
     $this->assertEquals("33.333", Util::showperc(1, 3, 3));
   }
-  
+
   /**
    * niceround rounds normally.
    */
   public function testNiceroundNormal(): void {
     $this->assertEquals("3.14", Util::niceround(3.14159, 2));
   }
-  
+
   /**
    * niceround with zero decimals rounds to integer.
    */
   public function testNiceroundZeroDecimals(): void {
     $this->assertEquals("3", Util::niceround(3.14159, 0));
   }
-  
+
   /**
    * niceround pads trailing zeros.
    */
   public function testNiceroundPadZeros(): void {
     $this->assertEquals("5.000", Util::niceround(5, 3));
   }
-  
+
   /**
    * niceround handles non-rounding values that still need padding.
    */
   public function testNiceroundExactDecimal(): void {
     $this->assertEquals("2.5", Util::niceround(2.5, 1));
   }
-  
+
   /**
    * shortenstring returns the full string if shorter than limit.
    */
   public function testShortenstringShort(): void {
     $this->assertEquals("<span title='hello'>hello</span>", Util::shortenstring("hello", 10));
   }
-  
+
   /**
    * shortenstring truncates with ellipsis if longer than limit.
    */
@@ -369,154 +372,154 @@ final class UtilTest extends TestBase {
     $this->assertStringContainsString("...", $result);
     $this->assertStringContainsString("<span", $result);
   }
-  
+
   /**
    * shortenstring returns exact string if length matches limit.
    */
   public function testShortenstringExact(): void {
     $this->assertEquals("<span title='hello'>hello</span>", Util::shortenstring("hello", 5));
   }
-  
+
   /**
    * prefixNum pads with leading zeros.
    */
   public function testPrefixNumPad(): void {
     $this->assertEquals("005", Util::prefixNum(5, 3));
   }
-  
+
   /**
    * prefixNum does not pad when already at length.
    */
   public function testPrefixNumExact(): void {
     $this->assertEquals("100", Util::prefixNum(100, 3));
   }
-  
+
   /**
    * prefixNum does not truncate when longer than size.
    */
   public function testPrefixNumLonger(): void {
     $this->assertEquals("1000", Util::prefixNum(1000, 3));
   }
-  
+
   /**
    * prefixNum pads zero.
    */
   public function testPrefixNumZero(): void {
     $this->assertEquals("000", Util::prefixNum(0, 3));
   }
-  
+
   /**
    * strToHex converts a string to hex.
    */
   public function testStrToHex(): void {
     $this->assertEquals("48656c6c6f", Util::strToHex("Hello"));
   }
-  
+
   /**
    * strToHex returns empty string for empty input.
    */
   public function testStrToHexEmpty(): void {
     $this->assertEquals("", Util::strToHex(""));
   }
-  
+
   /**
    * hextobin converts hex back to binary string.
    */
   public function testHextobin(): void {
     $this->assertEquals("Hello", Util::hextobin("48656c6c6f"));
   }
-  
+
   /**
    * hextobin handles odd-length hex strings by skipping the last character.
    */
   public function testHextobinOddLength(): void {
     $this->assertEquals("\x48\x65", Util::hextobin("4865l"));
   }
-  
+
   /**
    * hextobin returns empty for empty input.
    */
   public function testHextobinEmpty(): void {
     $this->assertEquals("", Util::hextobin(""));
   }
-  
+
   /**
    * startsWith returns true for an exact prefix match.
    */
   public function testStartsWithExact(): void {
     $this->assertTrue(Util::startsWith("hello world", "hello"));
   }
-  
+
   /**
    * startsWith returns false when the pattern is not at the start.
    */
   public function testStartsWithNoMatch(): void {
     $this->assertFalse(Util::startsWith("hello world", "world"));
   }
-  
+
   /**
    * startsWith returns true for an empty pattern.
    */
   public function testStartsWithEmptyPattern(): void {
     $this->assertTrue(Util::startsWith("hello", ""));
   }
-  
+
   /**
    * startsWith is case-sensitive.
    */
   public function testStartsWithCaseSensitive(): void {
     $this->assertFalse(Util::startsWith("Hello", "hello"));
   }
-  
+
   /**
    * endsWith returns true for an exact suffix match.
    */
   public function testEndsWithExact(): void {
     $this->assertTrue(Util::endsWith("hello world", "world"));
   }
-  
+
   /**
    * endsWith returns false when the pattern is not at the end.
    */
   public function testEndsWithNoMatch(): void {
     $this->assertFalse(Util::endsWith("hello world", "hello"));
   }
-  
+
   /**
    * endsWith returns true for an empty pattern.
    */
   public function testEndsWithEmptyPattern(): void {
     $this->assertTrue(Util::endsWith("hello", ""));
   }
-  
+
   /**
    * endsWith is case-sensitive.
    */
   public function testEndsWithCaseSensitive(): void {
     $this->assertFalse(Util::endsWith("Hello", "hello"));
   }
-  
+
   /**
    * getMinorVersion extracts major.minor from a full semver string.
    */
   public function testGetMinorVersion(): void {
     $this->assertEquals("1.2", Util::getMinorVersion("1.2.3"));
   }
-  
+
   /**
    * getMinorVersion handles two-part versions.
    */
   public function testGetMinorVersionTwoParts(): void {
     $this->assertEquals("1.0", Util::getMinorVersion("1.0"));
   }
-  
+
   /**
    * getMinorVersion handles larger numbers.
    */
   public function testGetMinorVersionLarge(): void {
     $this->assertEquals("10.20", Util::getMinorVersion("10.20.30"));
   }
-  
+
   /**
    * randomString generates a string of the requested length.
    */
@@ -524,7 +527,7 @@ final class UtilTest extends TestBase {
     $result = Util::randomString(15);
     $this->assertEquals(15, strlen($result));
   }
-  
+
   /**
    * randomString generates characters only from the given charset.
    */
@@ -535,14 +538,14 @@ final class UtilTest extends TestBase {
       $this->assertStringContainsString($result[$i], $charset);
     }
   }
-  
+
   /**
    * randomString with empty length returns empty string.
    */
   public function testRandomStringZeroLength(): void {
     $this->assertEquals("", Util::randomString(0));
   }
-  
+
   /**
    * randomString with default charset uses alphanumeric characters.
    */
@@ -550,14 +553,14 @@ final class UtilTest extends TestBase {
     $result = Util::randomString(50);
     $this->assertMatchesRegularExpression('/^[a-zA-Z0-9]+$/', $result);
   }
-  
+
   /**
    * compressDevices returns an empty array for empty input.
    */
   public function testCompressDevicesEmpty(): void {
     $this->assertSame([], Util::compressDevices([]));
   }
-  
+
   /**
    * compressDevices replaces known patterns via str_replace (only the matched portion).
    */
@@ -570,35 +573,35 @@ final class UtilTest extends TestBase {
     $result = Util::compressDevices($input);
     $this->assertSame(["NVIDIA RTX 3080", "Core i7-10700K  3.80GHz", "Generic Device"], $result);
   }
-  
+
   /**
    * getFileExtension returns .bin for Linux.
    */
   public function testGetFileExtensionLinux(): void {
     $this->assertEquals(".bin", Util::getFileExtension(0));
   }
-  
+
   /**
    * getFileExtension returns .exe for Windows.
    */
   public function testGetFileExtensionWindows(): void {
     $this->assertEquals(".exe", Util::getFileExtension(1));
   }
-  
+
   /**
    * getFileExtension returns .osx for OSX.
    */
   public function testGetFileExtensionOsx(): void {
     $this->assertEquals(".osx", Util::getFileExtension(2));
   }
-  
+
   /**
    * getFileExtension returns empty string for unknown OS.
    */
   public function testGetFileExtensionUnknown(): void {
     $this->assertEquals("", Util::getFileExtension(99));
   }
-  
+
   /**
    * getStaticArray returns the OS icon for each OS enum value.
    */
@@ -607,14 +610,14 @@ final class UtilTest extends TestBase {
     $this->assertStringContainsString("fa-windows", Util::getStaticArray("1", "os"));
     $this->assertStringContainsString("fa-apple", Util::getStaticArray("2", "os"));
   }
-  
+
   /**
    * getStaticArray returns "unknown" for OS with val -1.
    */
   public function testGetStaticArrayOsUnknown(): void {
     $this->assertEquals("unknown", Util::getStaticArray("-1", "os"));
   }
-  
+
   /**
    * getStaticArray returns the state label for each chunk state.
    */
@@ -627,7 +630,7 @@ final class UtilTest extends TestBase {
     $this->assertEquals("Autodetect", Util::getStaticArray(DHashcatStatus::AUTODETECT, "states"));
     $this->assertEquals("Unknown", Util::getStaticArray(12, "states"));
   }
-  
+
   /**
    * getStaticArray returns the format label for each format enum.
    */
@@ -635,7 +638,7 @@ final class UtilTest extends TestBase {
     $this->assertEquals("Text", Util::getStaticArray("0", "formats"));
     $this->assertEquals("Superhashlist", Util::getStaticArray("3", "formats"));
   }
-  
+
   /**
    * getStaticArray returns the format table name.
    */
@@ -643,7 +646,7 @@ final class UtilTest extends TestBase {
     $this->assertEquals("hashes", Util::getStaticArray("0", "formattables"));
     $this->assertEquals("hashes_binary", Util::getStaticArray("1", "formattables"));
   }
-  
+
   /**
    * getStaticArray returns the platform label.
    */
@@ -651,49 +654,49 @@ final class UtilTest extends TestBase {
     $this->assertEquals("unknown", Util::getStaticArray("-1", "platforms"));
     $this->assertEquals("NVidia", Util::getStaticArray("1", "platforms"));
   }
-  
+
   /**
    * getStaticArray returns empty string for unknown ID.
    */
   public function testGetStaticArrayUnknown(): void {
     $this->assertEquals("", Util::getStaticArray("0", "nonexistent"));
   }
-  
+
   /**
    * updateVersionComparison returns 1 when version2 is newer.
    */
   public function testUpdateVersionComparisonNewer(): void {
     $this->assertEquals(1, Util::updateVersionComparison("update_v0.13.0_v0.14.0", "update_v0.14.0_v0.15.0"));
   }
-  
+
   /**
    * updateVersionComparison returns -1 when version2 is older.
    */
   public function testUpdateVersionComparisonOlder(): void {
     $this->assertEquals(-1, Util::updateVersionComparison("update_v0.14.0_v0.15.0", "update_v0.13.0_v0.14.0"));
   }
-  
+
   /**
    * updateVersionComparison returns 0 for equal versions.
    */
   public function testUpdateVersionComparisonEqual(): void {
     $this->assertEquals(0, Util::updateVersionComparison("update_v0.14.0_v0.15.0", "update_v0.14.0_v0.15.0"));
   }
-  
+
   /**
    * updateVersionComparison treats an invalid prefix as older than a valid one.
    */
   public function testUpdateVersionComparisonInvalidPrefix(): void {
     $this->assertEquals(1, Util::updateVersionComparison("invalid_v0.14.0_v0.15.0", "update_v0.14.0_v0.15.0"));
   }
-  
+
   /**
    * updateVersionComparison handles single-digit version components.
    */
   public function testUpdateVersionComparisonSingleDigit(): void {
     $this->assertEquals(1, Util::updateVersionComparison("update_v1.0.0_v1.1.0", "update_v1.1.0_v2.0.0"));
   }
-  
+
   /**
    * updateVersionComparison extracts and compares versions with +dev build metadata.
    * Composer's semver library considers 1.0.0 > 1.0.0+dev, so the release version
@@ -702,7 +705,7 @@ final class UtilTest extends TestBase {
   public function testUpdateVersionComparisonWithDevBuildMetadata(): void {
     $this->assertEquals(1, Util::updateVersionComparison("update_v1.0.0+dev_v1.1.0", "update_v1.0.0_v1.1.0"));
   }
-  
+
   /**
    * updateVersionComparison treats a +dev migration as older than the next release.
    * 1.0.0+dev < 1.1.0 (build metadata ignored, then minor bump).
@@ -710,7 +713,7 @@ final class UtilTest extends TestBase {
   public function testUpdateVersionComparisonDevIsOlderThanNext(): void {
     $this->assertEquals(1, Util::updateVersionComparison("update_v1.0.0+dev_v1.0.1", "update_v1.0.1_v1.1.0"));
   }
-  
+
   /**
    * updateVersionComparison treats a pre-release (e.g. -rc1) as older than the final release.
    * Per semver: 1.0.0-rc1 < 1.0.0.
@@ -718,14 +721,14 @@ final class UtilTest extends TestBase {
   public function testUpdateVersionComparisonPrereleaseOlderThanFinal(): void {
     $this->assertEquals(1, Util::updateVersionComparison("update_v1.0.0-rc1_v1.0.0", "update_v1.0.0_v1.0.1"));
   }
-  
+
   /**
    * updateVersionComparison treats an older pre-release as older than a newer pre-release.
    */
   public function testUpdateVersionComparisonPrereleaseNewer(): void {
     $this->assertEquals(1, Util::updateVersionComparison("update_v1.0.0-beta_v1.0.0-rc1", "update_v1.0.0-rc1_v1.0.0"));
   }
-  
+
   /**
    * updateVersionComparison treats a +dev version as different from a -rc pre-release
    * even when the numeric portion is the same (dev < rc in semver convention).
@@ -733,7 +736,7 @@ final class UtilTest extends TestBase {
   public function testUpdateVersionComparisonDevVsPrerelease(): void {
     $this->assertEquals(1, Util::updateVersionComparison("update_v1.0.0+dev_v1.0.0-rc1", "update_v1.0.0-rc1_v1.0.0"));
   }
-  
+
   /**
    * arrayOfIds extracts IDs from an array of models created in the database.
    */
@@ -745,14 +748,14 @@ final class UtilTest extends TestBase {
     $this->assertContains($ag1->getId(), $result);
     $this->assertContains($ag2->getId(), $result);
   }
-  
+
   /**
    * arrayOfIds returns an empty array for an empty input.
    */
   public function testArrayOfIdsEmpty(): void {
     $this->assertSame([], Util::arrayOfIds([]));
   }
-  
+
   /**
    * calculate returns the input unchanged (identity function).
    */
@@ -762,7 +765,7 @@ final class UtilTest extends TestBase {
     $this->assertSame(null, Util::calculate(null));
     $this->assertSame([1, 2, 3], Util::calculate([1, 2, 3]));
   }
-  
+
   /**
    * getHashtypeById returns the description for an existing hashtype.
    */
@@ -771,14 +774,14 @@ final class UtilTest extends TestBase {
     $result = Util::getHashtypeById($hashtype->getId());
     $this->assertEquals($hashtype->getDescription(), $result);
   }
-  
+
   /**
    * getHashtypeById returns "N/A" for a non-existent ID.
    */
   public function testGetHashtypeByIdNotFound(): void {
     $this->assertEquals("N/A", Util::getHashtypeById(99999999));
   }
-  
+
   /**
    * getUsernameById returns the username for an existing user.
    */
@@ -787,7 +790,7 @@ final class UtilTest extends TestBase {
     $result = Util::getUsernameById($user->getId());
     $this->assertEquals($user->getUsername(), $result);
   }
-  
+
   /**
    * getUsernameById returns just the ID (with dash prefix) for a non-existent ID
    * due to ternary operator precedence: "Unknown" . (strlen($id) > 0) is evaluated
@@ -797,7 +800,7 @@ final class UtilTest extends TestBase {
     $result = Util::getUsernameById(99999999);
     $this->assertEquals("Unknown-99999999", $result);
   }
-  
+
   /**
    * checkDataDirectory creates a new StoredValue if the key does not exist.
    *
@@ -812,7 +815,7 @@ final class UtilTest extends TestBase {
     $this->assertEquals($dir, $stored->getVal());
     Factory::getStoredValueFactory()->delete($stored);
   }
-  
+
   /**
    * checkDataDirectory updates an existing StoredValue if the value changed.
    *
@@ -828,7 +831,7 @@ final class UtilTest extends TestBase {
     $this->assertEquals($newDir, $stored->getVal());
     Factory::getStoredValueFactory()->delete($stored);
   }
-  
+
   /**
    * checkDataDirectory does not update if the value is already correct.
    *
@@ -1263,39 +1266,120 @@ final class UtilTest extends TestBase {
   }
 
   /**
-   * fileLineCount counts the lines of the decompressed stream of a .gz file
-   * (it is assumed that the archive contains exactly one file).
+   * testIsCompressedFileReadGenuineFile checks if file is a genuine-compressed file
+   * @param string $extension file extension
+   * @param string $streamWrapper php stream wrapper
+   * @param MagicBytes $magicBytesCase magic byte case, which should be tested
+   * @param string $errorMsg error message
+   * @return void
    */
-  public function testFileLineCountGzFile(): void {
-    $path = tempnam(sys_get_temp_dir(), 'hashtopolis_util_') . '.gz';
-    $plainPath = tempnam(sys_get_temp_dir(), 'hashtopolis_util_');
-    file_put_contents($plainPath, "line1\nline2\nline3\n");
-    $gz = gzopen($path, 'wb');
-    gzwrite($gz, file_get_contents($plainPath));
-    gzclose($gz);
-    unlink($plainPath);
-    $this->assertEquals(3, Util::fileLineCount($path));
+  #[TestWith(['.gz', StreamWrapper::Gzip->value, MagicBytes::Gzip, "This is no genuine .gz-file!"])]
+  #[TestWith(['.zst', StreamWrapper::Zstd->value, MagicBytes::Zstd, "This is no genuine .zst-file!"])]
+  #[TestWith(['.xz', StreamWrapper::Xz->value, MagicBytes::Xz, "This is no genuine .xz-file!"])]
+  public function testIsCompressedFileReadGenuineFile(string $extension, string $streamWrapper, MagicBytes $magicBytesCase, string $errorMsg): void {
+    $path = $this->renameSysTempName('hashtopolis_util_', $extension);
+    $fp = fopen($streamWrapper . $path, 'wb');
+    fwrite($fp, "line1\nline2\nline3\n");
+    fclose($fp);
+    $this->assertTrue(Util::isCompressedFile($path, $magicBytesCase), $errorMsg);
     unlink($path);
   }
 
   /**
-   * fileLineCount counts zero lines for an empty .gz file.
+   * isCompressedFile reads a text file
+   * @param MagicBytes $magicBytesCase magic byte case, which should be tested
+   * @param bool $expected expected value from is gzip
+   * @param string $msg error message
+   * @return void
    */
-  public function testFileLineCountGzFileEmpty(): void {
-    $path = tempnam(sys_get_temp_dir(), 'hashtopolis_util_') . '.gz';
-    $gz = gzopen($path, 'wb');
-    gzclose($gz);
-    $this->assertEquals(0, Util::fileLineCount($path));
+  #[TestWith([MagicBytes::Gzip, false, "This is no .gz-file! There exists only a plain text file!"])]
+  #[TestWith([MagicBytes::Xz, false, "This is no .xz-file! There exists only a plain text file!"])]
+  #[TestWith([MagicBytes::Zstd, false, "This is no .zst-file! There exists only a plain text file!"])]
+  public function testIsCompressedFileReadTextFile(MagicBytes $magicBytesCase, bool $expected, string $msg): void {
+    $path = tempnam(sys_get_temp_dir(), 'hashtopolis_util_');
+    file_put_contents($path, "line1\nline2\nline3\n");
+    $this->assertEquals($expected, Util::isCompressedFile($path, $magicBytesCase), $msg);
     unlink($path);
   }
 
   /**
-   * fileLineCount returns -1 for a corrupted .gz file which cannot be decompressed.
+   * IsCompressedFile reads a none existing file
+   * @param MagicBytes $magicBytesCase magic byte case, which should be tested
+   * @param bool $expected expected value from is gzip
+   * @param string $msg error message
+   * @return void
    */
-  public function testFileLineCountGzFileCorrupted(): void {
-    $path = tempnam(sys_get_temp_dir(), 'hashtopolis_util_') . '.gz';
-    file_put_contents($path, "this is not gzip data\n");
-    $this->assertEquals(-1, Util::fileLineCount($path));
+  #[TestWith([MagicBytes::Gzip, false, "This is no .gz-file! There exists no file!"])]
+  #[TestWith([MagicBytes::Xz, false, "This is no .xz-file! There exists no file!"])]
+  #[TestWith([MagicBytes::Zstd, false, "This is no .zst-file! There exists no file!"])]
+  public function testIsCompressedFileNotExists(MagicBytes $magicBytesCase, bool $expected, string $msg): void {
+    $path = sys_get_temp_dir() . 'hashtopolis_util_';
+    $this->assertEquals($expected, Util::isCompressedFile($path, $magicBytesCase), $msg);
+  }
+
+  /**
+   * fileLineCount counts the lines of the decompressed stream of a compressed file
+   * @param string $extension file extension
+   * @param string $streamWrapper php stream wrapper
+   * @param string $errorMsg error message
+   * @return void
+   */
+  #[TestWith(['.gz', StreamWrapper::Gzip->value, "The line count from .gz-file isn't 3!"])]
+  #[TestWith(['.zst', StreamWrapper::Zstd->value, "The line count from .zst-file isn't 3!"])]
+  #[TestWith(['.xz', StreamWrapper::Xz->value, "The line count from .xz-file isn't 3!"])]
+  public function testFileLineCountForCompressedFile(string $extension, string $streamWrapper, string $errorMsg): void {
+    $path = $this->renameSysTempName('hashtopolis_util_', $extension);
+    $fp = fopen($streamWrapper . $path, 'w');
+    fwrite($fp, "line1\nline2\nline3");
+    fclose($fp);
+
+    $this->assertEquals(3, Util::fileLineCount($path), $errorMsg);
     unlink($path);
+  }
+
+  /**
+   * fileLineCount counts zero lines in a compressed file
+   * @param string $extension file extension
+   * @param string $streamWrapper php stream wrapper
+   * @param string $errorMsg error message
+   * @return void
+   */
+  #[TestWith(['.gz', StreamWrapper::Gzip->value, "The line count from .gz-file isn't 3!"])]
+  #[TestWith(['.zst', StreamWrapper::Zstd->value, "The line count from .zst-file isn't 3!"])]
+  #[TestWith(['.xz', StreamWrapper::Xz->value, "The line count from .xz-file isn't 3!"])]
+  public function testFileLineCountForEmptyFile(string $extension, string $streamWrapper, string $errorMsg): void {
+    $path = $this->renameSysTempName('hashtopolis_util_', $extension);
+    $fp = fopen($streamWrapper . $path, 'wb');
+    fclose($fp);
+
+    $this->assertEquals(0, Util::fileLineCount($path), $errorMsg);
+    unlink($path);
+  }
+
+
+  /**
+   * fileLineCount returns 1 for a corrupted compressed file which cannot be decompressed,
+   * (note: lines are counted with default line count in this case)
+   */
+  #[TestWith(['.gz', "this is not gzip data\n", "The line count from .gz-file isn't 1!"])]
+  #[TestWith(['.zst', "this is not zstd data\n", "The line count from .zst-file isn't 1!"])]
+  #[TestWith(['.xz', "this is not xz data\n", "The line count from .xz-file isn't 1!"])]
+  public function testFileLineCountGzFileCorrupted(string $extension, string $content, string $errorMsg): void {
+    $path = $this->renameSysTempName('hashtopolis_util_', $extension);
+    file_put_contents($path, $content);
+    $this->assertEquals(1, Util::fileLineCount($path), $errorMsg);
+    unlink($path);
+  }
+
+  /**
+   * rename temp file by adding an extension
+   * @param string $prefix
+   * @param string $extension
+   * @return string
+   */
+  private function renameSysTempName(string $prefix, string $extension): string {
+    $path = tempnam(sys_get_temp_dir(), $prefix);
+    rename($path, $path . $extension);
+    return $path . $extension;
   }
 }

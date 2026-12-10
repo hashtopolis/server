@@ -28,23 +28,23 @@ class GetCracksOfTaskHelper extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/getCracksOfTask";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [Hashlist::PERM_READ, Hash::PERM_READ, Task::PERM_READ];
   }
-  
+
   public static function getResponse(): string {
     /* Technically a lie: for binary hashlists handleGet answers with HashBinary
        resources, not Hash. Historically that case is not expected to occur, so
        we declare Hash[] rather than a union. */
     return "Hash[]";
   }
-  
-  
+
+
   /**
    * @param array $data
    * @return AbstractModel|array|null
@@ -53,7 +53,7 @@ class GetCracksOfTaskHelper extends AbstractHelperAPI {
   public function actionPost(array $data): AbstractModel|array|null {
     throw new HttpErrorException("getCracksOfTask has no POST");
   }
-  
+
   /**
    * Description of get params for swagger.
    */
@@ -72,7 +72,7 @@ class GetCracksOfTaskHelper extends AbstractHelperAPI {
       ]
     ];
   }
-  
+
   /**
    * Endpoint to get the cracked hashes of a certain task
    * @param Request $request
@@ -108,17 +108,17 @@ class GetCracksOfTaskHelper extends AbstractHelperAPI {
       $converted[] = self::obj2Resource($hash);
     }
     $ret = self::createJsonResponse(data: $converted);
-    
+
     $body = $response->getBody();
     $body->write($this->ret2json($ret));
-    
+
     return $response->withStatus(200)
       ->withHeader("Content-Type", 'application/vnd.api+json;');
   }
-  
-  static public function register($app): void {
+
+  public static function register($app): void {
     $baseUri = GetCracksOfTaskHelper::getBaseUri();
-    
+
     /* Allow CORS preflight requests */
     $app->options($baseUri, function (Request $request, Response $response): Response {
       return $response;

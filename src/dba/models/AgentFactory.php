@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<Agent>
  */
 class AgentFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "Agent";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "Agent";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "Agent";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return Agent
    */
-  function getNullObject(): Agent {
+  public function getNullObject(): Agent {
     return new Agent(-1, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return Agent
    */
-  function createObjectFromDict(array $dict): Agent {
+  public function createObjectFromDict(array $dict): Agent {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

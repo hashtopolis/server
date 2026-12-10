@@ -9,7 +9,6 @@ use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\apiv2\error\HttpForbidden;
 
 class JwtTokenUtils {
-  
   /**
    * @param int $userId
    * @param int $startValid
@@ -31,7 +30,7 @@ class JwtTokenUtils {
     Factory::getJwtApiKeyFactory()->save($key);
     return $key;
   }
-  
+
   /**
    * @param JwtApiKey $JwtToken
    * @return void
@@ -44,6 +43,5 @@ class JwtTokenUtils {
       throw new HttpForbidden("Cannot delete API key before it expires; revoke it instead.");
     }
     Factory::getJwtApiKeyFactory()->delete($JwtToken);
-
   }
 }

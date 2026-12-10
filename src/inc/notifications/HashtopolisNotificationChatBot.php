@@ -8,30 +8,29 @@ use Hashtopolis\inc\defines\DProxyTypes;
 use Hashtopolis\inc\SConfig;
 
 class HashtopolisNotificationChatBot extends HashtopolisNotification {
-  protected string     $receiver;
+  protected string $receiver;
   public static string $name = "ChatBot";
-  
-  function getTemplateName(): string {
+
+  public function getTemplateName(): string {
     return "notifications/chatbot";
   }
-  
-  function getObjects(): array {
+
+  public function getObjects(): array {
     return array();
   }
-  
+
   /**
    * @throws Exception
    */
-  function sendMessage($message, $subject = ""): bool|string {
+  public function sendMessage($message, $subject = ""): bool|string {
     $username = APP_NAME;
     $data = "payload=" . json_encode(array(
           "username" => $username,
           "text" => $message
-        )
-      );
-    
+        ));
+
     $ch = curl_init($this->receiver);
-    
+
     if (SConfig::getInstance()->getVal(DConfig::NOTIFICATIONS_PROXY_ENABLE) == 1) {
       curl_setopt($ch, CURLOPT_PROXY, SConfig::getInstance()->getVal(DConfig::NOTIFICATIONS_PROXY_SERVER));
       curl_setopt($ch, CURLOPT_PROXYPORT, SConfig::getInstance()->getVal(DConfig::NOTIFICATIONS_PROXY_PORT));
@@ -50,14 +49,13 @@ class HashtopolisNotificationChatBot extends HashtopolisNotification {
       curl_setopt($ch, CURLOPT_PROXYTYPE, $type);
       curl_setopt($ch, CURLOPT_HTTPPROXYTUNNEL, "true");
     }
-    
+
     curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
     curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     $result = curl_exec($ch);
     curl_close($ch);
-    
+
     return $result;
   }
 }
-

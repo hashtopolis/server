@@ -6,17 +6,17 @@ class ConcatColumn {
   private string $value;
   private AbstractModelFactory $factory;
 
-  function __construct($value, $factory)
+  public function __construct($value, $factory)
   {
     $this->value = $value;
     $this->factory = $factory;
   }
 
-  function getValue(): string {
+  public function getValue(): string {
     return $this->value;
   }
 
-  function getFactory(): AbstractModelFactory {
+  public function getFactory(): AbstractModelFactory {
     return $this->factory;
   }
 }

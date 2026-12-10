@@ -133,7 +133,6 @@ header("Content-Length: " . $length);
 
 $buffer = 1024 * 100;
 while (!feof($fp) && ($p = ftell($fp)) <= $end) {
-  
   if ($p + $buffer > $end) {
     $buffer = $end - $p + 1;
   }

@@ -16,6 +16,10 @@ inputs:
     options:
       - "synthetic"
       - "realworld"
+  fix_src_permissions:
+    description: "Fix ownership and permissions of /var/www/html/src so the web server can write to it (needed for test runs which write through Apache)"
+    required: false
+    default: "false"
 
 runs:
   using: "composite"
@@ -50,4 +54,8 @@ runs:
 #      shell: bash
     - name: Wait until entrypoint is finished and Hashtopolis is started
       run: bash .github/scripts/await-hashtopolis-startup.sh
+      shell: bash
+    - name: Give Apache permissions on necessary directories # for the tests, only src/files and src/inc/utils/locks seem necessary
+      if: ${{ inputs.fix_src_permissions == 'true' }}
+      run: docker exec -u root hashtopolis-server-dev bash -c "chown -R www-data:www-data /var/www/html/src && chmod -R g+w /var/www/html/src"
       shell: bash

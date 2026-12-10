@@ -25,20 +25,20 @@ class HashtypeUtils {
     if ($hashtype == null) {
       throw new HTException("Invalid hashtype!");
     }
-    
+
     $qF = new QueryFilter(Hashlist::HASH_TYPE_ID, $hashtype->getId(), "=");
     $hashlists = Factory::getHashlistFactory()->filter([Factory::FILTER => $qF]);
     if (sizeof($hashlists) > 0) {
       throw new HTException("You cannot delete this hashtype! There are hashlists present which are of this type!");
     }
-    
+
     // remove the associations of this hashtype with cracker binaries
     $qF = new QueryFilter(CrackerBinaryHashtype::HASH_TYPE_ID, $hashtype->getId(), "=");
     Factory::getCrackerBinaryHashtypeFactory()->massDeletion([Factory::FILTER => $qF]);
-    
+
     Factory::getHashTypeFactory()->delete($hashtype);
   }
-  
+
   /**
    * @param int $hashtypeId
    * @param string $description

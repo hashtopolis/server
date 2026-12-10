@@ -7,8 +7,6 @@ use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\ContainFilter;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\inc\utils\CrackerUtils;
-use Hashtopolis\inc\utils\AccessUtils;
-
 use Hashtopolis\dba\models\CrackerBinary;
 use Hashtopolis\dba\models\CrackerBinaryHashtype;
 use Hashtopolis\dba\models\AccessGroup;
@@ -21,10 +19,8 @@ use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\apiv2\error\HttpForbidden;
 use Hashtopolis\inc\apiv2\error\ResourceNotFoundError;
 use Hashtopolis\inc\HTException;
-use Hashtopolis\inc\Util;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-
 
 /**
  * @extends AbstractModelAPI<CrackerBinary>
@@ -33,7 +29,7 @@ class CrackerBinaryAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/crackers";
   }
-  
+
   public static function getDBAclass(): string {
     return CrackerBinary::class;
   }
@@ -42,10 +38,10 @@ class CrackerBinaryAPI extends AbstractModelAPI {
    * @param CrackerBinary $object
    * @throws Exception
    */
-  protected function getSingleACL(User $user, AbstractModel $object): bool {
+  protected function getSingleACL(AbstractModel $object): bool {
     return in_array(
       $object->getAccessGroupId(),
-      Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($user))
+      $this->getCurrentUserAccessGroupIds()
     );
   }
 
@@ -57,7 +53,7 @@ class CrackerBinaryAPI extends AbstractModelAPI {
       Factory::FILTER => [
         new ContainFilter(
           CrackerBinary::ACCESS_GROUP_ID,
-          Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($this->getCurrentUser()))
+          $this->getCurrentUserAccessGroupIds()
         )
       ]
     ];
@@ -70,21 +66,21 @@ class CrackerBinaryAPI extends AbstractModelAPI {
    */
   public function getFormFields(): array {
     return [
-      "sourceType" => ['type' => 'str', 'null' => True,
+      "sourceType" => ['type' => 'str', 'null' => true,
         'choices' => [
           "inline" => "Archive provided as base64 data in sourceData",
           "import" => "Archive taken from the import directory, sourceData is the filename",
           "url" => "Archive fetched from an http(s) url given in sourceData"
         ]],
-      "sourceData" => ['type' => 'str', 'null' => True]
+      "sourceData" => ['type' => 'str', 'null' => true]
     ];
   }
-  
+
   public static function getToOneRelationships(): array {
     return [
       'crackerBinaryType' => [
         'key' => CrackerBinary::CRACKER_BINARY_TYPE_ID,
-        
+
         'relationType' => CrackerBinaryType::class,
         'relationKey' => CrackerBinaryType::CRACKER_BINARY_TYPE_ID,
       ],
@@ -96,12 +92,12 @@ class CrackerBinaryAPI extends AbstractModelAPI {
       ],
     ];
   }
-  
+
   public static function getToManyRelationships(): array {
     return [
       'tasks' => [
         'key' => CrackerBinary::CRACKER_BINARY_ID,
-        
+
         'relationType' => Task::class,
         'relationKey' => Task::CRACKER_BINARY_ID,
       ],
@@ -117,7 +113,7 @@ class CrackerBinaryAPI extends AbstractModelAPI {
       ],
     ];
   }
-  
+
   /**
    * @throws HttpError
    * @throws HTException
@@ -154,7 +150,7 @@ class CrackerBinaryAPI extends AbstractModelAPI {
     );
     return $binary->getId();
   }
-  
+
   /**
    * @param CrackerBinary $object
    * @throws HTException

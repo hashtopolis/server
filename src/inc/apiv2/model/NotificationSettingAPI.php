@@ -21,11 +21,11 @@ class NotificationSettingAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/notifications";
   }
-  
+
   public static function getDBAclass(): string {
     return NotificationSetting::class;
   }
-  
+
   public static function getToOneRelationships(): array {
     return [
       'user' => [
@@ -33,20 +33,19 @@ class NotificationSettingAPI extends AbstractModelAPI {
         // the owner of a notification setting cannot be changed,
         // delete the setting and create a new one instead
         'readonly' => true,
-        
         'relationType' => User::class,
         'relationKey' => User::USER_ID,
       ],
     ];
   }
-  
+
   /**
    * Notification settings are personal settings of the owning user, only the
    * owner (or an administrator, right group with permissions 'ALL') can see
    * and manage them.
    */
   protected function getFilterACL(): array {
-    if ($this->getRightGroup($this->getCurrentUser()->getRightGroupId())->getPermissions() == 'ALL') {
+    if ($this->currentUserIsAdmin()) {
       return [];
     }
     return [
@@ -55,18 +54,18 @@ class NotificationSettingAPI extends AbstractModelAPI {
       ]
     ];
   }
-  
+
   /**
    * @param NotificationSetting $object
    */
-  protected function getSingleACL(User $user, AbstractModel $object): bool {
-    return $object->getUserId() == $user->getId();
+  protected function getSingleACL(AbstractModel $object): bool {
+    return $object->getUserId() == $this->getCurrentUser()->getId();
   }
-  
+
   public function getFormFields(): array {
     return ['actionFilter' => ['type' => 'str(256)']];
   }
-  
+
   /**
    * @throws HTException
    * @throws HttpError
@@ -87,18 +86,19 @@ class NotificationSettingAPI extends AbstractModelAPI {
         $dummyPost['tasks'] = $data['actionFilter'];
         break;
     }
-    
-    $notification = NotificationUtils::createNotification(
+
+    $notification = NotificationUtils::createNotificationSetting(
       $data[NotificationSetting::ACTION],
       $data[NotificationSetting::NOTIFICATION],
       $data[NotificationSetting::RECEIVER],
       $dummyPost,
       $this->getCurrentUser(),
+      fn(string|array $perm): bool => $this->hasLegacyPermission($perm),
       $data[NotificationSetting::IS_ACTIVE],
     );
     return $notification->getId();
   }
-  
+
   /**
    * @param NotificationSetting $object
    * @throws HTException
@@ -106,7 +106,7 @@ class NotificationSettingAPI extends AbstractModelAPI {
   protected function deleteObject(AbstractModel $object): void {
     NotificationUtils::delete($object->getId(), $this->getCurrentUser());
   }
-  
+
   /**
    * The update handlers persist every attribute on its own, so all requested
    * changes are validated up front here: a rejected PATCH (or bulk PATCH)

@@ -7,11 +7,10 @@ use Hashtopolis\TestBase;
 require_once(dirname(__FILE__) . '/../../TestBase.php');
 
 final class HashtopolisNotificationEmailTest extends TestBase {
-  
   public function testSendMessageDoesNotCallSendMailWhenMailIsNotConfigured(): void {
     $mailCallCount = 0;
     $errorLogMessages = [];
-    
+
     \hashtopolis_set_test_mock('Hashtopolis\\inc\\is_file', static function ($path): bool {
       return false;
     });
@@ -19,17 +18,17 @@ final class HashtopolisNotificationEmailTest extends TestBase {
       $mailCallCount++;
       return true;
     });
-    
+
     $notification = $this->createNotification();
     $notification->sendMessage('<p>html</p>##########plain', 'Subject');
-    
+
     $this->assertSame(0, $mailCallCount);
   }
-  
+
   public function testSendMessageCallsSendMailWhenMailIsConfigured(): void {
     $mailCalls = [];
     $errorLogMessages = [];
-    
+
     \hashtopolis_set_test_mock('Hashtopolis\\inc\\is_file', static function ($path): bool {
       return true;
     });
@@ -37,20 +36,20 @@ final class HashtopolisNotificationEmailTest extends TestBase {
       $mailCalls[] = [$to, $subject, $message, $additionalHeaders, $additionalParams];
       return true;
     });
-    
+
     $notification = $this->createNotification();
     $notification->sendMessage('<p>html</p>##########plain', 'Subject');
-    
+
     $this->assertCount(1, $mailCalls);
     $this->assertSame('receiver@example.com', $mailCalls[0][0]);
     $this->assertSame('Subject', $mailCalls[0][1]);
     $this->assertStringContainsString('<p>html</p>', $mailCalls[0][2]);
     $this->assertStringContainsString('plain', $mailCalls[0][2]);
   }
-  
+
   public function testSendMessageThrowsWhenConfiguredSendMailFails(): void {
     $mailCallCount = 0;
-    
+
     \hashtopolis_set_test_mock('Hashtopolis\\inc\\is_file', static function ($path): bool {
       return true;
     });
@@ -58,7 +57,7 @@ final class HashtopolisNotificationEmailTest extends TestBase {
       $mailCallCount++;
       return false;
     });
-    
+
     $notification = $this->createNotification();
     $this->expectException(\Exception::class);
     try {
@@ -68,7 +67,7 @@ final class HashtopolisNotificationEmailTest extends TestBase {
       $this->assertSame(1, $mailCallCount);
     }
   }
-  
+
   private function createNotification(): HashtopolisNotificationEmail {
     $notification = new HashtopolisNotificationEmail();
     $receiverProperty = new \ReflectionProperty($notification, 'receiver');
@@ -76,4 +75,3 @@ final class HashtopolisNotificationEmailTest extends TestBase {
     return $notification;
   }
 }
-

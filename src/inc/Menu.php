@@ -1,22 +1,23 @@
 <?php
 
 namespace Hashtopolis\inc;
+
 /**
  * This class is a small workaround to make it possible for the menu to request which page
  * is active through a object passed to the template system.
  */
 class Menu {
   private $active;
-  
+
   private static $instance = null;
-  
+
   public static function get($name = "") {
     if (self::$instance == null) {
       self::$instance = new Menu($name);
     }
     return self::$instance;
   }
-  
+
   /**
    * Construct a new Menu class.
    *
@@ -25,7 +26,7 @@ class Menu {
   private function __construct($name = "") {
     $this->active = $name;
   }
-  
+
   /**
    * Set which menu point should be active
    *
@@ -34,7 +35,7 @@ class Menu {
   public function setActive($name) {
     $this->active = $name;
   }
-  
+
   /**
    * Request for a identifier if it is active or no.
    *
@@ -56,11 +57,3 @@ class Menu {
     return "";
   }
 }
-
-
-
-
-
-
-
-

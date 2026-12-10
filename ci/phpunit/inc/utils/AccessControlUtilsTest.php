@@ -44,7 +44,7 @@ final class AccessControlUtilsTest extends TestBase {
     parent::tearDown();
   }
 
-  
+
 
   public function testGetMembersOfGroupReturnsOnlyMembersOfGroup(): void {
     $firstMember = $this->createDatabaseObject(
@@ -110,9 +110,9 @@ final class AccessControlUtilsTest extends TestBase {
 
   public function testAddPermissionToGroup(): void {
      AccessControlUtils::addToPermissions(
-      $this->group->getId(),
-      [DAccessControl::MANAGE_TASK_ACCESS => true],
-    );
+       $this->group->getId(),
+       [DAccessControl::MANAGE_TASK_ACCESS => true],
+     );
 
     $updatedGroup = Factory::getRightGroupFactory()->get($this->group->getId());
     $permissions = json_decode($updatedGroup->getPermissions(), true);
@@ -200,7 +200,7 @@ final class AccessControlUtilsTest extends TestBase {
       [
         DAccessControl::MANAGE_AGENT_ACCESS . '-1',
         DAccessControl::VIEW_AGENT_ACCESS[0] . '-0'
-      ]
+        ]
     );
 
     $updatedGroup = Factory::getRightGroupFactory()->get($this->group->getId());
@@ -265,5 +265,4 @@ final class AccessControlUtilsTest extends TestBase {
     $this->expectException(HTException::class);
     AccessControlUtils::getGroup($groupId);
   }
-
 }

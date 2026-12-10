@@ -59,7 +59,7 @@ if (isset($_GET['id'])) {
 else {
   $oF = new OrderFilter(HealthCheck::TIME, "DESC");
   UI::add('checks', Factory::getHealthCheckFactory()->filter([Factory::ORDER => $oF]));
-  
+
   // load cracker info
   $oF = new OrderFilter(CrackerBinary::CRACKER_BINARY_ID, "DESC");
   UI::add('binaries', Factory::getCrackerBinaryTypeFactory()->filter([]));
@@ -69,7 +69,3 @@ else {
 }
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

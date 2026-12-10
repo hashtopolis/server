@@ -12,8 +12,8 @@ class ApiKey extends AbstractModel {
   private ?int $accessCount;
   private ?int $userId;
   private ?int $apiGroupId;
-  
-  function __construct(?int $apiKeyId, ?int $startValid, ?int $endValid, ?string $accessKey, ?int $accessCount, ?int $userId, ?int $apiGroupId) {
+
+  public function __construct(?int $apiKeyId, ?int $startValid, ?int $endValid, ?string $accessKey, ?int $accessCount, ?int $userId, ?int $apiGroupId) {
     $this->apiKeyId = $apiKeyId;
     $this->startValid = $startValid;
     $this->endValid = $endValid;
@@ -22,8 +22,8 @@ class ApiKey extends AbstractModel {
     $this->userId = $userId;
     $this->apiGroupId = $apiGroupId;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['apiKeyId'] = $this->apiKeyId;
     $dict['startValid'] = $this->startValid;
@@ -32,39 +32,39 @@ class ApiKey extends AbstractModel {
     $dict['accessCount'] = $this->accessCount;
     $dict['userId'] = $this->userId;
     $dict['apiGroupId'] = $this->apiGroupId;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['apiKeyId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "apiKeyId", "public" => False, "dba_mapping" => False];
-    $dict['startValid'] = ['read_only' => False, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "startValid", "public" => False, "dba_mapping" => False];
-    $dict['endValid'] = ['read_only' => False, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "endValid", "public" => False, "dba_mapping" => False];
-    $dict['accessKey'] = ['read_only' => True, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "accessKey", "public" => False, "dba_mapping" => False];
-    $dict['accessCount'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "accessCount", "public" => False, "dba_mapping" => False];
-    $dict['userId'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "userId", "public" => False, "dba_mapping" => False];
-    $dict['apiGroupId'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "apiGroupId", "public" => False, "dba_mapping" => False];
+    $dict['apiKeyId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "apiKeyId", "public" => false, "dba_mapping" => false];
+    $dict['startValid'] = ['read_only' => false, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "startValid", "public" => false, "dba_mapping" => false];
+    $dict['endValid'] = ['read_only' => false, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "endValid", "public" => false, "dba_mapping" => false];
+    $dict['accessKey'] = ['read_only' => true, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "accessKey", "public" => false, "dba_mapping" => false];
+    $dict['accessCount'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "accessCount", "public" => false, "dba_mapping" => false];
+    $dict['userId'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "userId", "public" => false, "dba_mapping" => false];
+    $dict['apiGroupId'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "apiGroupId", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "apiKeyId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->apiKeyId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->apiKeyId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->apiKeyId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -72,65 +72,65 @@ class ApiKey extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getStartValid(): ?int {
+
+  public function getStartValid(): ?int {
     return $this->startValid;
   }
-  
-  function setStartValid(?int $startValid): void {
+
+  public function setStartValid(?int $startValid): void {
     $this->startValid = $startValid;
   }
-  
-  function getEndValid(): ?int {
+
+  public function getEndValid(): ?int {
     return $this->endValid;
   }
-  
-  function setEndValid(?int $endValid): void {
+
+  public function setEndValid(?int $endValid): void {
     $this->endValid = $endValid;
   }
-  
-  function getAccessKey(): ?string {
+
+  public function getAccessKey(): ?string {
     return $this->accessKey;
   }
-  
-  function setAccessKey(?string $accessKey): void {
+
+  public function setAccessKey(?string $accessKey): void {
     $this->accessKey = $accessKey;
   }
-  
-  function getAccessCount(): ?int {
+
+  public function getAccessCount(): ?int {
     return $this->accessCount;
   }
-  
-  function setAccessCount(?int $accessCount): void {
+
+  public function setAccessCount(?int $accessCount): void {
     $this->accessCount = $accessCount;
   }
-  
-  function getUserId(): ?int {
+
+  public function getUserId(): ?int {
     return $this->userId;
   }
-  
-  function setUserId(?int $userId): void {
+
+  public function setUserId(?int $userId): void {
     $this->userId = $userId;
   }
-  
-  function getApiGroupId(): ?int {
+
+  public function getApiGroupId(): ?int {
     return $this->apiGroupId;
   }
-  
-  function setApiGroupId(?int $apiGroupId): void {
+
+  public function setApiGroupId(?int $apiGroupId): void {
     $this->apiGroupId = $apiGroupId;
   }
-  
-  const API_KEY_ID = "apiKeyId";
-  const START_VALID = "startValid";
-  const END_VALID = "endValid";
-  const ACCESS_KEY = "accessKey";
-  const ACCESS_COUNT = "accessCount";
-  const USER_ID = "userId";
-  const API_GROUP_ID = "apiGroupId";
 
-  const PERM_CREATE = "permApiKeyCreate";
-  const PERM_READ = "permApiKeyRead";
-  const PERM_UPDATE = "permApiKeyUpdate";
-  const PERM_DELETE = "permApiKeyDelete";
+  public const API_KEY_ID = "apiKeyId";
+  public const START_VALID = "startValid";
+  public const END_VALID = "endValid";
+  public const ACCESS_KEY = "accessKey";
+  public const ACCESS_COUNT = "accessCount";
+  public const USER_ID = "userId";
+  public const API_GROUP_ID = "apiGroupId";
+
+  public const PERM_CREATE = "permApiKeyCreate";
+  public const PERM_READ = "permApiKeyRead";
+  public const PERM_UPDATE = "permApiKeyUpdate";
+  public const PERM_DELETE = "permApiKeyDelete";
 }

@@ -223,7 +223,7 @@ class JsonApiFragments {
             "maxItems" => 0,
             "description" => "Always empty: the count is reported under meta."
           ]
-        ]
+          ]
       )
     ];
   }
@@ -292,7 +292,7 @@ class JsonApiFragments {
             "maxItems" => 0,
             "description" => "Always empty: a helper answers with meta only."
           ]
-        ]
+          ]
       )
     ];
   }

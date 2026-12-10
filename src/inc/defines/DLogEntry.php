@@ -3,8 +3,8 @@
 namespace Hashtopolis\inc\defines;
 
 class DLogEntry {
-  const WARN  = "warning";
-  const ERROR = "error";
-  const FATAL = "fatal error";
-  const INFO  = "information";
+  public const WARN  = "warning";
+  public const ERROR = "error";
+  public const FATAL = "fatal error";
+  public const INFO  = "information";
 }

@@ -21,15 +21,15 @@ use Psr\Http\Server\RequestHandlerInterface as RequestHandler;
  * handler can access it via ``$request->getParsedBody()``.
  */
 final class AgentBodyParserMiddleware implements MiddlewareInterface {
-    public function process(Request $request, RequestHandler $handler): ResponseInterface {
-        if ($request->getParsedBody() === null) {
-            $raw = file_get_contents('php://input');
-            $parsed = json_decode($raw, true);
-            if (!is_array($parsed)) {
-                $parsed = [];
-            }
-            $request = $request->withParsedBody($parsed);
-        }
-        return $handler->handle($request);
+  public function process(Request $request, RequestHandler $handler): ResponseInterface {
+    if ($request->getParsedBody() === null) {
+        $raw = file_get_contents('php://input');
+        $parsed = json_decode($raw, true);
+      if (!is_array($parsed)) {
+        $parsed = [];
+      }
+        $request = $request->withParsedBody($parsed);
     }
+      return $handler->handle($request);
+  }
 }

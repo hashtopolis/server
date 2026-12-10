@@ -51,7 +51,7 @@ class UserAPIGroup extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -63,7 +63,7 @@ class UserAPIGroup extends UserAPIBasic {
     AccessGroupUtils::removeUser($QUERY[UQueryGroup::USER_ID], $QUERY[UQueryGroup::GROUP_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -75,7 +75,7 @@ class UserAPIGroup extends UserAPIBasic {
     AccessGroupUtils::removeAgent($QUERY[UQueryGroup::AGENT_ID], $QUERY[UQueryGroup::GROUP_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -87,7 +87,7 @@ class UserAPIGroup extends UserAPIBasic {
     AccessGroupUtils::addUser($QUERY[UQueryGroup::USER_ID], $QUERY[UQueryGroup::GROUP_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -99,7 +99,7 @@ class UserAPIGroup extends UserAPIBasic {
     AccessGroupUtils::addAgent($QUERY[UQueryGroup::AGENT_ID], $QUERY[UQueryGroup::GROUP_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -111,7 +111,7 @@ class UserAPIGroup extends UserAPIBasic {
     AccessGroupUtils::deleteGroup($QUERY[UQueryGroup::GROUP_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -123,7 +123,7 @@ class UserAPIGroup extends UserAPIBasic {
     AccessGroupUtils::createGroup($QUERY[UQueryGroup::GROUP_NAME]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -135,7 +135,7 @@ class UserAPIGroup extends UserAPIBasic {
     AccessGroupUtils::abortChunksGroup($QUERY[UQueryGroup::GROUP_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -166,7 +166,7 @@ class UserAPIGroup extends UserAPIBasic {
     $response[UResponseGroup::AGENTS] = $list;
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

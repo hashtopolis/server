@@ -17,7 +17,7 @@ class MigrationUtils {
     if ($generation > 0) {
       $generationPath = ".$generation";
     }
-    
+
     $output = [];
     $database_uri = StartupConfig::getInstance()->getDatabaseType() . "://" . rawurlencode(StartupConfig::getInstance()->getDatabaseUser()) . ":" . rawurlencode(StartupConfig::getInstance()->getDatabasePassword()) . "@" . StartupConfig::getInstance()->getDatabaseServer() . ":" . StartupConfig::getInstance()->getDatabasePort() . "/" . StartupConfig::getInstance()->getDatabaseDB();
     exec('/usr/bin/sqlx migrate run --source ' . escapeshellarg(dirname(__FILE__) . '/../../migrations/' . StartupConfig::getInstance()->getDatabaseType() . $generationPath . '/') . ' -D ' . escapeshellarg($database_uri), $output, $retval);
@@ -26,7 +26,7 @@ class MigrationUtils {
       exit(-1);
     }
   }
-  
+
   /**
    * Get an array with all existing generations and their migrations steps existing.
    *
@@ -52,7 +52,7 @@ class MigrationUtils {
     }
     return $generations;
   }
-  
+
   /**
    * Get the first migration entry of a given generation. This is needed to start with a new initial migration on an
    * already existing database from an earlier migration.

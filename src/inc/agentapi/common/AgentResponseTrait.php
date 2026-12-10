@@ -24,32 +24,32 @@ trait AgentResponseTrait {
      *
      * @param array<string,mixed> $fields
      */
-    private function success(Response $response, string $action, array $fields = []): ResponseInterface {
-        $envelope = AgentEnvelope::success($action, $fields);
-        $response = $response->withHeader('Content-Type', 'application/json');
-        $response->getBody()->write(json_encode($envelope));
-        return $response;
-    }
+  private function success(Response $response, string $action, array $fields = []): ResponseInterface {
+      $envelope = AgentEnvelope::success($action, $fields);
+      $response = $response->withHeader('Content-Type', 'application/json');
+      $response->getBody()->write(json_encode($envelope));
+      return $response;
+  }
 
     /**
      * Build and write an error envelope to the response.
      */
-    private function error(Response $response, string $action, string $message): ResponseInterface {
-        $envelope = AgentEnvelope::error($action, $message);
-        $response = $response->withHeader('Content-Type', 'application/json');
-        $response->getBody()->write(json_encode($envelope));
-        return $response;
-    }
-  
+  private function error(Response $response, string $action, string $message): ResponseInterface {
+      $envelope = AgentEnvelope::error($action, $message);
+      $response = $response->withHeader('Content-Type', 'application/json');
+      $response->getBody()->write(json_encode($envelope));
+      return $response;
+  }
+
   /**
    * Update the agent's last-IP / last-action / last-time fields.
    * @throws Exception
    */
-    private function updateAgent(Agent $agent, string $action): Agent {
-        return Factory::getAgentFactory()->mset($agent, [
-            Agent::LAST_IP   => Util::getIP(),
-            Agent::LAST_ACT  => $action,
-            Agent::LAST_TIME => time(),
-        ]);
-    }
+  private function updateAgent(Agent $agent, string $action): Agent {
+      return Factory::getAgentFactory()->mset($agent, [
+          Agent::LAST_IP   => Util::getIP(),
+          Agent::LAST_ACT  => $action,
+          Agent::LAST_TIME => time(),
+      ]);
+  }
 }

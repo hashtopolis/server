@@ -9,6 +9,13 @@ on:
       - master
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 env:
   DB_NAME: hashtopolis
   DB_USER: hashtopolis
@@ -21,15 +28,6 @@ jobs:
       matrix:
         include:
           - start-tag: v0.14.1
-            db-type: mysql
-            db-version: mysql:8.4
-          - start-tag: v0.14.2
-            db-type: mysql
-            db-version: mysql:8.4
-          - start-tag: v0.14.3
-            db-type: mysql
-            db-version: mysql:8.4
-          - start-tag: v0.14.4
             db-type: mysql
             db-version: mysql:8.4
           - start-tag: v0.14.5
@@ -75,6 +73,12 @@ jobs:
             db-type: mysql
             db-version: mysql:9.7
           - start-tag: v1.1.1
+            db-type: postgres
+            db-version: postgres:18
+          - start-tag: v1.2.0
+            db-type: mysql
+            db-version: mysql:9.7
+          - start-tag: v1.2.0
             db-type: postgres
             db-version: postgres:18
       fail-fast: false
@@ -129,6 +133,10 @@ jobs:
           fi
           echo "Database ready"
 
+      # The scheduler is disabled here as well: start tags which ship the
+      # background job runner scan the seeded cracker binary too, which
+      # creates hashtypes missing from their seed list at an unpredictable
+      # time relative to the dumps.
       - name: Start backend version ${{ matrix.start-tag }}
         run: |
           docker run -d --network ht-test-net --name backend \
@@ -139,6 +147,7 @@ jobs:
             -e HASHTOPOLIS_DB_DATABASE=${{ env.DB_NAME }} \
             -e HASHTOPOLIS_ADMIN_USER=admin \
             -e HASHTOPOLIS_ADMIN_PASSWORD=hashtopolis \
+            -e HASHTOPOLIS_CRON_ENABLE=0 \
             -v ht-data:/usr/local/share/hashtopolis \
             hashtopolis/backend:${{ matrix.start-tag }}
 

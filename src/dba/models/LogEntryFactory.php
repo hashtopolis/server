@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<LogEntry>
  */
 class LogEntryFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "LogEntry";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "LogEntry";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "LogEntry";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return LogEntry
    */
-  function getNullObject(): LogEntry {
+  public function getNullObject(): LogEntry {
     return new LogEntry(-1, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return LogEntry
    */
-  function createObjectFromDict(array $dict): LogEntry {
+  public function createObjectFromDict(array $dict): LogEntry {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

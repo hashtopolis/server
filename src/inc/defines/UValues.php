@@ -3,8 +3,8 @@
 namespace Hashtopolis\inc\defines;
 
 abstract class UValues {
-  const SUCCESS = "SUCCESS";
-  const OK      = "OK";
-  const NONE    = null;
-  const ERROR   = "ERROR";
+  public const SUCCESS = "SUCCESS";
+  public const OK      = "OK";
+  public const NONE    = null;
+  public const ERROR   = "ERROR";
 }

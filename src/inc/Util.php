@@ -2,37 +2,37 @@
 
 namespace Hashtopolis\inc;
 
+use Composer\Semver\Comparator;
 use Exception;
+use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\AbstractModelFactory;
 use Hashtopolis\dba\Aggregation;
-use Hashtopolis\dba\AbstractModel;
+use Hashtopolis\dba\ContainFilter;
+use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\JoinFilter;
 use Hashtopolis\dba\models\AccessGroup;
 use Hashtopolis\dba\models\AccessGroupUser;
+use Hashtopolis\dba\models\AgentBinary;
+use Hashtopolis\dba\models\AgentStat;
 use Hashtopolis\dba\models\AgentZap;
 use Hashtopolis\dba\models\Assignment;
 use Hashtopolis\dba\models\Chunk;
-use Hashtopolis\dba\ContainFilter;
 use Hashtopolis\dba\models\CrackerBinary;
 use Hashtopolis\dba\models\File;
+use Hashtopolis\dba\models\FileDelete;
 use Hashtopolis\dba\models\FileTask;
 use Hashtopolis\dba\models\Hash;
 use Hashtopolis\dba\models\Hashlist;
 use Hashtopolis\dba\models\HashlistHashlist;
-use Hashtopolis\dba\JoinFilter;
 use Hashtopolis\dba\models\LogEntry;
-use Hashtopolis\dba\OrderFilter;
-use Hashtopolis\dba\QueryFilter;
+use Hashtopolis\dba\models\Speed;
 use Hashtopolis\dba\models\StoredValue;
 use Hashtopolis\dba\models\Task;
 use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\dba\models\Zap;
-use Hashtopolis\dba\models\AgentBinary;
-use Hashtopolis\dba\models\AgentStat;
-use Hashtopolis\dba\models\FileDelete;
-use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\OrderFilter;
+use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\UpdateSet;
-use Hashtopolis\dba\models\Speed;
-use Composer\Semver\Comparator;
 use Hashtopolis\inc\defines\DConfig;
 use Hashtopolis\inc\defines\DDeviceCompress;
 use Hashtopolis\inc\defines\DDirectories;
@@ -49,6 +49,8 @@ use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\inc\handlers\NotificationHandler;
 use Hashtopolis\inc\utils\AccessUtils;
 use Hashtopolis\inc\utils\FileChecksumUtils;
+use Hashtopolis\inc\utils\MagicBytes;
+use Hashtopolis\inc\utils\StreamWrapper;
 use PDO;
 use Random\RandomException;
 use SplFileObject;
@@ -61,8 +63,8 @@ use SplFileObject;
  */
 class Util {
   /** grace period in seconds before an expired TUS upload is reclaimed */
-  const TUS_EXPIRY_GRACE = 300;
-  
+  public const TUS_EXPIRY_GRACE = 300;
+
   /**
    * Determines the file extension of the given file name (based on the last dot).
    * Returns an empty string if no extension was found.
@@ -77,7 +79,7 @@ class Util {
     }
     return $split[sizeof($split) - 1];
   }
-  
+
   /**
    * Downloads the data at the given url and saves it at the specified destination.
    * It will overwrite files if they already exist.
@@ -105,7 +107,7 @@ class Util {
     fclose($fileLocation);
     fclose($furl);
   }
-  
+
   /**
    * Loads the last speed data on a specific task. Either for the full task, or a specific agent.
    * The data is provided as an associative array with the timestamps as keys.
@@ -126,7 +128,7 @@ class Util {
       $agentCount = Factory::getAssignmentFactory()->countFilter([Factory::FILTER => $qF]) + 1;
       $requestLimit = $agentCount * $limit * $delta / 5;
     }
-    
+
     $qF1 = new QueryFilter(Speed::TASK_ID, $taskId, "=");
     $oF = new OrderFilter(Speed::SPEED_ID, "DESC LIMIT $requestLimit");
     if ($agentId > 0) {
@@ -136,18 +138,18 @@ class Util {
     else {
       $entries = Factory::getSpeedFactory()->filter([Factory::FILTER => $qF1, Factory::ORDER => $oF]);
     }
-    
+
     if (sizeof($entries) == 0) {
       return [];
     }
-    
+
     $data = [];
     $used = [];
     for ($i = 0; $i < $limit; $i++) {
       $data[$i] = 0;
       $used[$i] = [];
     }
-    
+
     $first = $entries[0]->getTime();
     foreach ($entries as $entry) {
       $pos = intval($limit - 1 - floor(($first - $entry->getTime()) / $delta));
@@ -160,7 +162,7 @@ class Util {
       $data[$pos] += $entry->getSpeed();
       $used[$pos][] = $entry->getAgentId();
     }
-    
+
     // prepare with timestamps
     $first = intval(round($first, -log10($delta)));
     $timestampData = [];
@@ -169,7 +171,7 @@ class Util {
     }
     return $timestampData;
   }
-  
+
   /**
    * Get the hashtype name by its ID
    *
@@ -184,7 +186,7 @@ class Util {
     }
     return $hashtype->getDescription();
   }
-  
+
   /**
    * Get the commit hash and branch (if available) of the Hashtopolis server.
    *
@@ -214,7 +216,7 @@ class Util {
     }
     return $gitcommit;
   }
-  
+
   /**
    * function to check agent version for older update scripts, that still has
    * the 'type' field in AgentBinary instead of 'binaryType'
@@ -226,31 +228,31 @@ class Util {
     unset($dict["binaryType"]);
     $dict["type"] = null;
     $keys = array_keys($dict);
-    
+
     $query = "SELECT " . implode(", ", $keys) . " FROM " . $agentBinaryFactory->getModelTable();
     $query .= " WHERE type=?";
     $dbh = $agentBinaryFactory->getDB();
     $stmt = $dbh->prepare($query);
     $vals = [$type];
     $stmt->execute($vals);
-    
+
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     if ($row != null) {
       $row["binaryType"] = $row["type"];
       $binary = $agentBinaryFactory->createObjectFromDict($row);
-      
+
       if (Comparator::lessThan($binary->getVersion(), $version)) {
         if (!$silent) {
           echo "update $type version... ";
         }
-        
+
         $query = "UPDATE " . $agentBinaryFactory->getModelTable() . " SET " . AgentBinary::VERSION . "=?";
-        
+
         $values = [];
         $query = $query . " WHERE " . $binary->getPrimaryKey() . "=?";
         $values[] = $version;
         $values[] = $binary->getPrimaryKeyValue();
-        
+
         $stmt = $dbh->prepare($query);
         $stmt->execute($values);
         if (!$silent) {
@@ -259,7 +261,7 @@ class Util {
       }
     }
   }
-  
+
   /**
    * @param string $type
    * @param string $version
@@ -281,7 +283,7 @@ class Util {
       }
     }
   }
-  
+
   /**
    * @param $issuer string API or User
    * @param $issuerId string either the ID of the user or the token of the client
@@ -297,10 +299,10 @@ class Util {
       $oF = new OrderFilter(LogEntry::TIME, "ASC LIMIT $toDelete");
       Factory::getLogEntryFactory()->massDeletion([Factory::ORDER => $oF]);
     }
-    
+
     $entry = new LogEntry(null, $issuer, $issuerId, $level, $message, time());
     Factory::getLogEntryFactory()->save($entry);
-    
+
     switch ($level) {
       case DLogEntry::ERROR:
         NotificationHandler::checkNotifications(DNotificationType::LOG_ERROR, new DataSet(array(DPayloadKeys::LOG_ENTRY => $entry)));
@@ -313,7 +315,7 @@ class Util {
         break;
     }
   }
-  
+
   /**
    * Scan the report template directory for templates. If no type is specified it will return all found.
    *
@@ -343,7 +345,7 @@ class Util {
     }
     return [];
   }
-  
+
   /**
    * Escapes special chars before they can be entered into the report template to avoid mess-up with latex
    *
@@ -369,7 +371,7 @@ class Util {
     }
     return $output;
   }
-  
+
   /**
    * Scans the import-directory for files. Directories are ignored.
    * @return array of all files in the top-level directory /../import
@@ -390,7 +392,7 @@ class Util {
     }
     return array();
   }
-  
+
   /**
    * Calculates variable. Used in Templates.
    * @param $in mixed calculation to be done
@@ -399,7 +401,7 @@ class Util {
   public static function calculate(mixed $in): mixed {
     return $in;
   }
-  
+
   /**
    * Saves a file into the DB using the FileFactory.
    * @param $path string
@@ -417,7 +419,7 @@ class Util {
     else if ($type == 'dict') {
       $fileType = DFileType::WORDLIST;
     }
-    
+
     // check if there is an old deletion request for the same filename
     $qF = new QueryFilter(FileDelete::FILENAME, $name, "=");
     Factory::getFileDeleteFactory()->massDeletion([Factory::FILTER => $qF]);
@@ -436,7 +438,7 @@ class Util {
     FileChecksumUtils::enqueue($file->getId());
     return true;
   }
-  
+
   /**
    * @param $task Task
    * @return array
@@ -444,7 +446,7 @@ class Util {
    */
   public static function getTaskInfo(Task $task): array {
     $qF1 = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
-    
+
     $agg1 = new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM);
     $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM);
     $agg3 = new Aggregation(Chunk::CRACKED, Aggregation::SUM);
@@ -454,24 +456,24 @@ class Util {
     $agg7 = new Aggregation(Chunk::CHUNK_ID, Aggregation::COUNT);
     $agg8 = new Aggregation(Chunk::SOLVE_TIME, Aggregation::SUM);
     $agg9 = new Aggregation(Chunk::DISPATCH_TIME, Aggregation::SUM);
-    
+
     $results = Factory::getChunkFactory()->multicolAggregationFilter([Factory::FILTER => $qF1], [$agg1, $agg2, $agg3, $agg4, $agg5, $agg6, $agg7, $agg8, $agg9]);
-    
+
     $totalTimeSpent = $results[$agg8->getName()] - $results[$agg9->getName()];
-    
+
     $progress = $results[$agg1->getName()] - $results[$agg2->getName()];
     $cracked = $results[$agg3->getName()];
     $speed = $results[$agg4->getName()];
     $maxTime = max($results[$agg5->getName()], $results[$agg6->getName()]);
     $numChunks = $results[$agg7->getName()];
-    
+
     $isActive = false;
     if (time() - $maxTime < SConfig::getInstance()->getVal(DConfig::CHUNK_TIMEOUT) && ($progress < $task->getKeyspace() || $task->getUsePreprocessor() && $task->getKeyspace() == DPrince::PRINCE_KEYSPACE)) {
       $isActive = true;
     }
     return array($progress, $cracked, $isActive, $numChunks, ($totalTimeSpent > 0) ? round($cracked * 60 / $totalTimeSpent, 2) : 0, $speed);
   }
-  
+
   /**
    * @param $task Task
    * @param $accessGroups AccessGroup[]
@@ -498,7 +500,7 @@ class Util {
     }
     return array(sizeof($files), $fileSecret, $sizeFiles, $files, $noAccess);
   }
-  
+
   /**
    * @param $task Task
    * @return array
@@ -509,16 +511,16 @@ class Util {
     $agg1 = new Aggregation(Chunk::CRACKED, "SUM");
     $agg2 = new Aggregation(Chunk::CHUNK_ID, "COUNT");
     $results = Factory::getChunkFactory()->multicolAggregationFilter([Factory::FILTER => $qF], [$agg1, $agg2]);
-    
+
     $cracked = $results[$agg1->getName()];
     $numChunks = $results[$agg2->getName()];
-    
+
     $qF = new QueryFilter(Assignment::TASK_ID, $task->getId(), "=");
     $numAssignments = Factory::getAssignmentFactory()->countFilter([Factory::FILTER => $qF]);
-    
+
     return array($numChunks, $cracked, $numAssignments);
   }
-  
+
   /**
    * @param $userId int
    * @return array
@@ -532,7 +534,7 @@ class Util {
     $accessGroups = $joined[Factory::getAccessGroupFactory()->getModelName()];
     return Util::arrayOfIds($accessGroups);
   }
-  
+
   /**
    * @param bool $archived
    * @return void
@@ -541,25 +543,25 @@ class Util {
   public static function loadTasks(bool $archived = false): void {
     $accessGroupIds = Util::getAccessGroupIds(Login::getInstance()->getUserID());
     $accessGroups = AccessUtils::getAccessGroupsOfUser(Login::getInstance()->getUser());
-    
+
     $qF1 = new ContainFilter(TaskWrapper::ACCESS_GROUP_ID, $accessGroupIds);
     $qF2 = new QueryFilter(TaskWrapper::IS_ARCHIVED, ($archived) ? 1 : 0, "=");
     $oF1 = new OrderFilter(TaskWrapper::PRIORITY, "DESC");
     $oF2 = new OrderFilter(TaskWrapper::TASK_WRAPPER_ID, "DESC");
     $taskWrappers = Factory::getTaskWrapperFactory()->filter([Factory::FILTER => [$qF1, $qF2], Factory::ORDER => [$oF1, $oF2]]);
-    
+
     $taskList = array();
     foreach ($taskWrappers as $taskWrapper) {
       $set = new DataSet();
       $set->addValue('taskType', $taskWrapper->getTaskType());
-      
+
       $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=");
       if ($taskWrapper->getTaskType() == DTaskTypes::SUPERTASK) {
         // supertask
         $set->addValue('supertaskName', $taskWrapper->getTaskWrapperName());
-        
+
         $hashlist = Factory::getHashlistFactory()->get($taskWrapper->getHashlistId());
-        
+
         $set->addValue('hashlistId', $hashlist->getId());
         $set->addValue('taskWrapperId', $taskWrapper->getId());
         $set->addValue('hashlistName', $hashlist->getHashlistName());
@@ -569,7 +571,6 @@ class Util {
         $set->addValue('priority', $taskWrapper->getPriority());
         $set->addValue('maxAgents', $taskWrapper->getMaxAgents());
         $set->addValue('cracked', $taskWrapper->getCracked());
-        
       }
       else {
         // normal task
@@ -583,7 +584,7 @@ class Util {
         if ($fileInfo[4]) {
           continue;
         }
-        
+
         $chunkInfo = Util::getChunkInfo($task);
         $hashlist = Factory::getHashlistFactory()->get($taskWrapper->getHashlistId());
         $set->addValue('taskId', $task->getId());
@@ -619,7 +620,7 @@ class Util {
     }
     UI::add('taskList', $taskList);
   }
-  
+
   /**
    * @param $taskWrapper TaskWrapper
    * @return bool
@@ -646,7 +647,7 @@ class Util {
     }
     return true;
   }
-  
+
   /**
    * Deletes agent utilisation, temperature and speed entries which are older than the
    * configured agent data lifetime. Run periodically by the CleaningJob.
@@ -661,13 +662,13 @@ class Util {
     }
     $qF = new QueryFilter(AgentStat::TIME, time() - $lifetime, "<=");
     $deleted = Factory::getAgentStatFactory()->massDeletion([Factory::FILTER => $qF])->rowCount();
-    
+
     $qF = new QueryFilter(Speed::TIME, time() - $lifetime, "<=");
     $deleted += Factory::getSpeedFactory()->massDeletion([Factory::FILTER => $qF])->rowCount();
-    
+
     return $deleted;
   }
-  
+
   /**
    * Cleans the zap queue, dropping entries which were solved long enough ago that every
    * agent had the chance to pick them up. Run periodically by the CleaningJob.
@@ -677,17 +678,17 @@ class Util {
    */
   public static function zapCleaning(): int {
     $zapFilter = new QueryFilter(Zap::SOLVE_TIME, time() - 600, "<=");
-    
+
     // delete dependencies on AgentZap
     $zaps = Factory::getZapFactory()->filter([Factory::FILTER => $zapFilter]);
     $zapIds = Util::arrayOfIds($zaps);
     $uS = new UpdateSet(AgentZap::LAST_ZAP_ID, null);
     $qF = new ContainFilter(AgentZap::LAST_ZAP_ID, $zapIds);
     Factory::getAgentZapFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
-    
+
     return Factory::getZapFactory()->massDeletion([Factory::FILTER => $zapFilter])->rowCount();
   }
-  
+
   /**
    * Cleans up stale TUS upload files.
    *
@@ -702,7 +703,7 @@ class Util {
   public static function tusFileCleaning(): int {
     $tusDirectory = Factory::getStoredValueFactory()->get(DDirectories::TUS);
     $deleted = 0;
-    
+
     if ($tusDirectory !== null) {
       $tusDirectory = $tusDirectory->getVal();
       $uploadDirectory = $tusDirectory . DIRECTORY_SEPARATOR . "uploads" . DIRECTORY_SEPARATOR;
@@ -741,7 +742,7 @@ class Util {
     }
     return $deleted;
   }
-  
+
   /**
    * This filesize is able to determine the file size of a given file, also if it's bigger than 4GB which causes
    * some problems with the built-in filesize() function of PHP.
@@ -761,7 +762,7 @@ class Util {
     fseek($fp, 0);
     while ($size > 1) {
       fseek($fp, $size, SEEK_CUR);
-      
+
       if (fgetc($fp) === false) {
         fseek($fp, -$size, SEEK_CUR);
         $size = (int)($size / 2);
@@ -771,14 +772,14 @@ class Util {
         $pos += $size;
       }
     }
-    
+
     while (fgetc($fp) !== false) {
       $pos++;
     }
-    
+
     return $pos;
   }
-  
+
   /**
    * This counts the number of lines in a given file
    * @param $file string Filepath you want to get the size from
@@ -790,38 +791,90 @@ class Util {
     }
     // find out what a prettier solution for this would be, as opposed to setting the max execution time to an arbitrary two hours
     ini_set('max_execution_time', '7200');
-    if (str_ends_with($file, '.gz')) {
-      // gzip files are counted on the decompressed stream. It is assumed that the archive contains exactly one file.
-      $raw = @fopen($file, 'rb');
-      if ($raw === false) {
-        return -1;
-      }
-      $magic = fread($raw, 2);
-      fclose($raw);
-      if ($magic !== "\x1f\x8b") {
-        return -1;
-      }
-      $handle = @fopen('compress.zlib://' . $file, 'rb');
-      if ($handle === false) {
-        return -1;
-      }
-      $count = 0;
-      while (($line = @fgets($handle)) !== false) {
-        $count++;
-      }
-      if (!feof($handle)) {
+
+    return match (true) {
+      Util::isCompressedFile($file, MagicBytes::Gzip) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Gzip),
+      Util::isCompressedFile($file, MagicBytes::Xz) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Xz),
+      Util::isCompressedFile($file, MagicBytes::Zstd) =>  Util::fileLineCountForCompressedFile($file, StreamWrapper::Zstd),
+      default => Util::fileLineCountForDefaultCase($file)
+    };
+  }
+
+  /**
+   * This counts the number of lines in a given compressed file
+   * @param $file string Filepath you want to get the size from
+   * @param $streamWrapper StreamWrapper stream wrapper for compressed file
+   * @return int -1 if the file doesn't exist, else filesize
+   */
+  private static function fileLineCountForCompressedFile(string $file, StreamWrapper $streamWrapper): int {
+    // notes:
+    // * due to a bug with feof() function handling in php extension ext-zstd feof() is not used here
+    // * It is assumed that the archive contains exactly one file.
+    if (($handle = @fopen($streamWrapper->value . $file, 'rb')) === false) {
+      return -1;
+    }
+
+    $count = 0;
+    $lastChar = '';
+
+    while (true) {
+      $chunk = fread($handle, 65536);
+      if ($chunk === false) {
         fclose($handle);
         return -1;
       }
-      fclose($handle);
-      return $count;
+      // file end reached: php extension ext-zstd returns '', but feof() is not true. This is a known bug.
+      if ($chunk === '') {
+        break;
+      }
+
+      $count += substr_count($chunk, "\n");
+      $lastChar = $chunk[strlen($chunk) - 1];
     }
+
+    if ($lastChar !== '' && $lastChar !== "\n") {
+      $count++;
+    }
+
+    fclose($handle);
+    return $count;
+  }
+
+  /**
+   * This counts the number of lines in a given file for default case
+   * @param $file string Filepath you want to get the size from
+   * @return int -1 if the file doesn't exist, else filesize
+   */
+  private static function fileLineCountForDefaultCase(string $file): int {
     $file = new SplFileObject($file, 'r');
     $file->seek(PHP_INT_MAX);
-    
+
     return $file->key();
   }
-  
+
+  /**
+   * This tests if file is a compressed file (like e.g .gz, .zst or .xz)
+   * @param string $filepath Filepath from file
+   * @param MagicBytes $magicBytesCase the magic case to compare with
+   * @return bool true of file is a .gzip file. Otherwise false.
+   */
+  public static function isCompressedFile(string $filepath, MagicBytes $magicBytesCase): bool
+  {
+    if ($magicBytesCase === MagicBytes::Unknown || !is_readable($filepath)) {
+      return false;
+    }
+
+    if (($handle = @fopen($filepath, 'rb')) === false) {
+       return false;
+    }
+
+    // Read first x bytes
+    $header = fread($handle, $magicBytesCase->getRequiredMagicBytesLength());
+    fclose($handle);
+
+    return MagicBytes::detectFormat($header) === $magicBytesCase;
+  }
+
   /**
    * This counts the number of lines in a rule file, excluding lines starting with # and empty lines
    * @param $file string Filepath you want to get the size from
@@ -841,17 +894,17 @@ class Util {
         $lineCount = $lineCount + 1;
       }
     }
-    
+
     fclose($handle);
     return $lineCount;
   }
-  
+
   /**
    * Refreshes the page with the current url, also includes the query string.
    */
   public static function refresh(): void {
     global $_SERVER;
-    
+
     $url = $_SERVER['PHP_SELF'];
     if (strlen($_SERVER['QUERY_STRING']) > 0) {
       $url .= "?" . $_SERVER['QUERY_STRING'];
@@ -859,7 +912,7 @@ class Util {
     header("Location: $url");
     die();
   }
-  
+
   /**
    * Checks if the given list is a superhashlist and returns an array containing all hashlists belonging to this superhashlist.
    * If the hashlist is not a superhashlist it just returns an array containing the list itself.
@@ -877,7 +930,7 @@ class Util {
     }
     return array($hashlist);
   }
-  
+
   /**
    * @param $hashlist Hashlist
    * @return Hashlist[] all superhashlists which the hashlist is part of
@@ -892,7 +945,7 @@ class Util {
     $joined = Factory::getHashlistHashlistFactory()->filter([Factory::JOIN => $jF, Factory::FILTER => $qF]);
     return $joined[Factory::getHashlistFactory()->getModelName()];
   }
-  
+
   /**
    * Tries to determine the IP of the client.
    * @return string 0.0.0.0 or the client IP
@@ -912,7 +965,7 @@ class Util {
     }
     return $ip;
   }
-  
+
   /**
    * Checks if files are writable. If at least one of the files in the list is not writable it returns false.
    * @param $arr array of files to check
@@ -926,7 +979,7 @@ class Util {
     }
     return true;
   }
-  
+
   /**
    * Iterates through all chars, converts them to 0x__ and concats the hexes
    * @param $binString String you want to convert
@@ -943,7 +996,7 @@ class Util {
     }
     return $return;
   }
-  
+
   /**
    * Checks if the task is completed and returns the html tick image if this is the case.
    * @param int|null $prog int progress so far
@@ -960,7 +1013,7 @@ class Util {
     }
     return "";
   }
-  
+
   /**
    * Returns the username from the given userId
    * @param $id int ID for the user
@@ -974,7 +1027,7 @@ class Util {
     }
     return $user->getUsername();
   }
-  
+
   /**
    * Used in Template. Converts seconds to human readable format
    * @param int $seconds
@@ -990,7 +1043,7 @@ class Util {
     $return .= gmdate("H:i:s", $seconds);
     return $return;
   }
-  
+
   /**
    * Escapes some special string which should be put as value in form fields to avoid breaking. This function should still be used
    * together with htmlentities(), this function just cares about some special cases which are not handled by htmlentities().
@@ -1003,7 +1056,7 @@ class Util {
     $string = str_replace("'", "&#39;", $string);
     return str_replace('`', '&#96;', $string);
   }
-  
+
   /**
    * Checks if the given string contains characters which are blacklisted
    * @param $string string
@@ -1019,7 +1072,7 @@ class Util {
     }
     return false;
   }
-  
+
   /**
    * Used in Template
    * TODO: this should be made a bit better
@@ -1087,7 +1140,7 @@ class Util {
     }
     return "";
   }
-  
+
   /**
    * @param $binary1 CrackerBinary
    * @param $binary2 CrackerBinary
@@ -1102,7 +1155,7 @@ class Util {
     }
     return 0;
   }
-  
+
   /**
    * @param string $versionString1
    * @param string $versionString2
@@ -1115,7 +1168,7 @@ class Util {
     }
     $version1 = substr($versionString1, 8, strpos($versionString1, "_", 7) - 8);
     $version2 = substr($versionString2, 8, strpos($versionString2, "_", 7) - 8);
-    
+
     if (Comparator::greaterThan($version2, $version1)) {
       return 1;
     }
@@ -1124,7 +1177,7 @@ class Util {
     }
     return 0;
   }
-  
+
   /**
    * Shows big numbers with the right suffixes (k, M, G)
    * @param int $num integer you want formatted
@@ -1146,7 +1199,7 @@ class Util {
     );
     return Util::niceround($num, 2) . " " . $scales[$r];
   }
-  
+
   /**
    * Formats percentage nicely
    * @param $part int progress
@@ -1169,7 +1222,7 @@ class Util {
     }
     return Util::niceround($percentage, $decs);
   }
-  
+
   /**
    * Puts a given file at the right place, depending on which action is used to add a file.
    * TODO: this function can be improved, some else blocks can be removed when handling a bit differently
@@ -1192,7 +1245,7 @@ class Util {
             $msg = "Unable to save pasted content!";
           }
           break;
-        
+
         case "upload":
           $hashfile = $sourcedata;
           if ($hashfile["error"] == 0) {
@@ -1207,7 +1260,7 @@ class Util {
             $msg = "File upload failed: " . $hashfile['error'];
           }
           break;
-        
+
         case "import":
           if (file_exists(Factory::getStoredValueFactory()->get(DDirectories::IMPORT)->getVal() . "/" . $sourcedata)) {
             if (is_readable(Factory::getStoredValueFactory()->get(DDirectories::IMPORT)->getVal() . "/" . $sourcedata)) {
@@ -1227,7 +1280,7 @@ class Util {
             $msg = "Source file in import directory does not exist!";
           }
           break;
-        
+
         case "url":
           error_clear_last();
           $furl = @fopen($sourcedata, "rb");
@@ -1292,7 +1345,7 @@ class Util {
             fclose($furl);
           }
           break;
-        
+
         default:
           $msg = "Unknown import type!";
           break;
@@ -1303,7 +1356,7 @@ class Util {
     }
     return array($success, $msg);
   }
-  
+
   public static function getFileExtension(int $os): string {
     return match ($os) {
       DOperatingSystem::LINUX => ".bin",
@@ -1312,7 +1365,7 @@ class Util {
       default => "",
     };
   }
-  
+
   /**
    * This function determines the protocol, domain and port of the webserver and puts it together as baseurl.
    * @return string basic server url
@@ -1323,11 +1376,11 @@ class Util {
     if (strlen(SConfig::getInstance()->getVal(DConfig::BASE_HOST)) > 0) {
       return SConfig::getInstance()->getVal(DConfig::BASE_HOST);
     }
-    
+
     $protocol = (isset($_SERVER['HTTPS']) && (strcasecmp('off', $_SERVER['HTTPS']) !== 0)) ? "https://" : "http://";
     $hostname = $_SERVER['HTTP_HOST'];
     $port = $_SERVER['SERVER_PORT'];
-    
+
     if ($protocol == "https://" && $port == 443 || $protocol == "http://" && $port == 80) {
       $port = "";
     }
@@ -1337,7 +1390,7 @@ class Util {
     }
     return $protocol . $hostname . $port;
   }
-  
+
   /**
    * Determines the base URL of the backend as it is reachable from the outside.
    * If HASHTOPOLIS_BACKEND_URL is set in the environment, scheme, host, port and
@@ -1367,11 +1420,13 @@ class Util {
       throw new Exception("The configured backend URL is invalid");
     }
     $parts = parse_url($backendUrl);
-    if ($parts === false || !isset($parts['scheme'], $parts['host'])
-      || !in_array(strtolower($parts['scheme']), ['http', 'https'], true)
-      || isset($parts['user']) || isset($parts['pass'])
-      || isset($parts['query']) || isset($parts['fragment'])
-      || (!$fromEnvironment && isset($parts['path']) && $parts['path'] !== '' && $parts['path'] !== '/')) {
+    if (
+        $parts === false || !isset($parts['scheme'], $parts['host'])
+        || !in_array(strtolower($parts['scheme']), ['http', 'https'], true)
+        || isset($parts['user']) || isset($parts['pass'])
+        || isset($parts['query']) || isset($parts['fragment'])
+        || (!$fromEnvironment && isset($parts['path']) && $parts['path'] !== '' && $parts['path'] !== '/')
+    ) {
       throw new Exception("The configured backend URL is invalid");
     }
     $url = strtolower($parts['scheme']) . '://' . $parts['host'];
@@ -1400,7 +1455,7 @@ class Util {
     }
     return rtrim($url, '/');
   }
-  
+
   /**
    * Round to a specific amount of decimal points
    * @param $num Number
@@ -1423,7 +1478,7 @@ class Util {
     }
     return $return;
   }
-  
+
   /**
    * Cut a string to a certain number of letters. If the string is too long, instead replaces the last three letters with ...
    * @param string $string String you want to short
@@ -1442,7 +1497,7 @@ class Util {
     $return .= "</span>";
     return $return;
   }
-  
+
   /**
    * Adds 0s to the beginning of a number until it reaches size.
    * @param int $number
@@ -1456,7 +1511,7 @@ class Util {
     }
     return $formatted;
   }
-  
+
   /**
    * Converts a given string to hex code.
    *
@@ -1467,7 +1522,7 @@ class Util {
   public static function strToHex(string $string): string {
     return implode(unpack("H*", $string));
   }
-  
+
   /**
    * @param $a Chunk
    * @param $b Chunk
@@ -1479,7 +1534,7 @@ class Util {
     }
     return ($a->getDispatchTime() < $b->getDispatchTime()) ? -1 : 1;
   }
-  
+
   /**
    * Check if email sending is configured by looking for config file
    * @return bool true if configured, false if not.
@@ -1488,7 +1543,7 @@ class Util {
     $path = '/etc/ssmtp/ssmtp.conf';
     return is_file($path);
   }
-  
+
   /**
    * This sends a given email with text and subject to the address.
    *
@@ -1507,28 +1562,28 @@ class Util {
       error_log(("Mail notification is not configured. No message sent."));
       return false;
     }
-    
+
     $boundary = uniqid('np');
-    
+
     $headers = "MIME-Version: 1.0\r\n";
     $headers .= "From: " . SConfig::getInstance()->getVal(DConfig::EMAIL_SENDER_NAME) . " <" . SConfig::getInstance()->getVal(DConfig::EMAIL_SENDER) . ">\r\n";
     $headers .= "Content-Type: multipart/alternative;boundary=" . $boundary . "\r\n";
-    
+
     $plainMessage = "\r\n\r\n--" . $boundary . "\r\n";
     $plainMessage .= "Content-type: text/plain;charset=utf-8\r\n\r\n";
     $plainMessage .= $plaintext;
-    
+
     $htmlMessage = "\r\n\r\n--" . $boundary . "\r\n";
     $htmlMessage .= "Content-type: text/html;charset=utf-8\r\n\r\n";
     $htmlMessage .= $text;
     $htmlMessage .= "\r\n\r\n--" . $boundary . "--";
-    
+
     if (!mail($address, $subject, $plainMessage . $htmlMessage, $headers)) {
       return false;
     }
     return true;
   }
-  
+
   /**
    * Generates a random string with mixedalphanumeric chars
    *
@@ -1545,7 +1600,7 @@ class Util {
     }
     return $result;
   }
-  
+
   /**
    * @param $search
    * @param $pattern
@@ -1560,7 +1615,7 @@ class Util {
     }
     return false;
   }
-  
+
   /**
    * @param $search
    * @param $pattern
@@ -1572,7 +1627,7 @@ class Util {
   public static function endsWith($search, $pattern): bool {
     return str_ends_with($search, $pattern);
   }
-  
+
   /**
    * Converts a hex to binary
    * @param string $data
@@ -1585,7 +1640,7 @@ class Util {
     }
     return $res;
   }
-  
+
   /**
    * @param $limit int limit for hash length
    * @return bool true on success
@@ -1599,7 +1654,7 @@ class Util {
     if ($limit < 1) {
       return false;
     }
-    
+
     $DB = Factory::getAgentFactory()->getDB();
     $result = $DB->query("SELECT MAX(LENGTH(" . Hash::HASH . ")) as maxLength FROM " . Factory::getHashFactory()->getModelTable());
     $maxLength = $result->fetch()['maxLength'];
@@ -1617,7 +1672,7 @@ class Util {
     }
     return true;
   }
-  
+
   /**
    * Sets the max length of plaintexts in the database
    * @param $limit int limit for hash length
@@ -1630,7 +1685,7 @@ class Util {
     if ($limit < 1) {
       return false;
     }
-    
+
     $DB = Factory::getAgentFactory()->getDB();
     $result = $DB->query("SELECT MAX(LENGTH(" . Hash::PLAINTEXT . ")) as maxLength FROM " . Factory::getHashFactory()->getModelTable());
     $maxLength = $result->fetch()['maxLength'];
@@ -1645,7 +1700,7 @@ class Util {
     }
     return true;
   }
-  
+
   /**
    * @param $array AbstractModel[]
    * @return array
@@ -1657,7 +1712,7 @@ class Util {
     }
     return $arr;
   }
-  
+
   /**
    * @param string $tmpfile
    * @return int
@@ -1673,7 +1728,7 @@ class Util {
     }
     return intval(exec("wc -l '$tmpfile'"));
   }
-  
+
   /**
    * Checks a given array of device names to see if they can be shortened with the defined patterns and replacements.
    *
@@ -1692,7 +1747,7 @@ class Util {
     }
     return $compressed;
   }
-  
+
   /**
    * @param string $version
    * @return string
@@ -1703,7 +1758,7 @@ class Util {
     $split = explode(".", $version);
     return $split[0] . "." . $split[1];
   }
-  
+
   /**
    * Does not use prepared statements, make sure input is sanitized!
    *
@@ -1713,7 +1768,7 @@ class Util {
     $result = Factory::getAgentFactory()->getDB()->query("SHOW COLUMNS FROM `$table` LIKE '$column'");
     return $result->rowCount() > 0;
   }
-  
+
   /**
    * Does not use prepared statements, make sure input is sanitized!
    *
@@ -1723,7 +1778,7 @@ class Util {
     $result = Factory::getAgentFactory()->getDB()->query("SHOW TABLES LIKE '$table';");
     return $result->rowCount() > 0;
   }
-  
+
   /**
    * Does not use prepared statements, make sure input is sanitized!
    *
@@ -1733,7 +1788,7 @@ class Util {
     $result = Factory::getAgentFactory()->getDB()->query("SHOW INDEX FROM `$table` WHERE Column_name='$column'");
     return $result->rowCount() > 0;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -1751,7 +1806,7 @@ class Util {
       }
     }
   }
-  
+
   /**
    * Checks if a given initial object data with this ID exists and if not, creates it.
    * If it exists and $updateIfExists is set, the existing entry is updated with the given data.

@@ -61,7 +61,7 @@ final class BackgroundJobPayloadValidatorTest extends TestBase {
       [
         'fileId' => new JobPayloadField(JobPayloadField::TYPE_INT),
         'note' => new JobPayloadField(JobPayloadField::TYPE_STRING, false),
-      ]
+        ]
     );
     $this->expectNotToPerformAssertions();
   }

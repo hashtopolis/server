@@ -1,7 +1,6 @@
 <?php
 
 use Firebase\JWT\JWT;
-
 use Hashtopolis\inc\apiv2\auth\RefreshTokenCookie;
 use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\defines\DTokenType;
@@ -10,11 +9,9 @@ use Hashtopolis\inc\StartupConfig;
 use Hashtopolis\inc\utils\RefreshTokenUtils;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-
 use Random\RandomException;
 use Slim\App;
 use Slim\Routing\RouteCollectorProxy;
-
 use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\models\User;
 use Hashtopolis\dba\Factory;
@@ -49,18 +46,22 @@ function generateAccessToken(User $user, int $expires): string {
   if ($user->getIsValid() !== 1) {
     throw new HttpForbidden("User is set to invalid");
   }
-  
+
   $group = Factory::getRightGroupFactory()->get($user->getRightGroupId());
   if ($group === null) {
     throw new HttpError("No rightgroup found for this user");
   }
-  
+
   $secret = StartupConfig::getInstance()->getPepper(0);
   $payload = [
     "iat" => time(),
     "exp" => $expires,
     "jti" => bin2hex(random_bytes(16)),
     "userId" => $user->getId(),
+    // The user fields APIv2 works with, so a request can be served without reading the user back from the
+    // database. They are as fresh as the token: a change to the user shows up at the next refresh.
+    "username" => $user->getUsername(),
+    "rightGroupId" => $user->getRightGroupId(),
     "scope" => $group->getPermissions(),
     "iss" => "Hashtopolis",
     "kid" => hash("sha256", $secret),
@@ -68,7 +69,7 @@ function generateAccessToken(User $user, int $expires): string {
     // Says what this token authorises, so it cannot be presented where a different type is expected
     "type" => DTokenType::ACCESS
   ];
-  
+
   return JWT::encode($payload, $secret, "HS256");
 }
 
@@ -84,7 +85,7 @@ function findUserByName(string $userName): User {
   if ($user === null) {
     throw new HttpError("No user with this userName in the database");
   }
-  
+
   return $user;
 }
 
@@ -114,7 +115,7 @@ function generateTokenForUser(string $userName, int $expires): string {
  */
 function accessTokenResponse(Response $response, string $token, int $expires): Response {
   $response->getBody()->write(json_encode(["token" => $token, "expires" => $expires], JSON_UNESCAPED_SLASHES));
-  
+
   return $response->withStatus(201)
     ->withHeader("Content-Type", "application/json");
 }
@@ -122,13 +123,13 @@ function accessTokenResponse(Response $response, string $token, int $expires): R
 function extractBearerToken(Request $request): ?string {
     $header = $request->getHeaderLine('Authorization');
 
-    if (!$header) {
-        return null;
-    }
+  if (!$header) {
+      return null;
+  }
 
-    if (!preg_match('/^Bearer\s+(.+)$/i', $header, $matches)) {
-        return null;
-    }
+  if (!preg_match('/^Bearer\s+(.+)$/i', $header, $matches)) {
+      return null;
+  }
 
     return trim($matches[1]);
 }
@@ -154,7 +155,7 @@ $app->group("/api/v2/auth/oauth-token", function (RouteCollectorProxy $group) {
     }
     $decoded_jwt = JWT::decode($jwt, $keys);
 
-    if(!property_exists($decoded_jwt, "preferred_username")) {
+    if (!property_exists($decoded_jwt, "preferred_username")) {
       throw new HttpError("The OAUTH token doesnt have a 'preferred_username' claim, which is needed to validate the user");
     }
     $userName = $decoded_jwt->preferred_username;
@@ -162,7 +163,7 @@ $app->group("/api/v2/auth/oauth-token", function (RouteCollectorProxy $group) {
     $user = findUserByName($userName);
     $expires = time() + ACCESS_TOKEN_LIFETIME;
     $response = accessTokenResponse($response, generateAccessToken($user, $expires), $expires);
-    
+
     return RefreshTokenCookie::attach($request, $response, RefreshTokenUtils::issue($user), $user);
   });
 });
@@ -173,14 +174,14 @@ $app->group("/api/v2/auth/token", function (RouteCollectorProxy $group) {
   $group->options('', function (Request $request, Response $response, array $args): Response {
     return $response;
   });
-  
+
   $group->post('', function (Request $request, Response $response, array $args): Response {
     $userName = $request->getAttribute('user');
-    
+
     $user = findUserByName($userName);
     $expires = time() + ACCESS_TOKEN_LIFETIME;
     $response = accessTokenResponse($response, generateAccessToken($user, $expires), $expires);
-    
+
     /* Starts a new refresh token family, so logging in again leaves sessions on other devices alone. */
     return RefreshTokenCookie::attach($request, $response, RefreshTokenUtils::issue($user), $user);
   });
@@ -196,7 +197,7 @@ $app->group("/api/v2/auth/refresh", function (RouteCollectorProxy $group) {
   $group->options('', function (Request $request, Response $response, array $args): Response {
     return $response;
   });
-  
+
   $group->post('', function (Request $request, Response $response, array $args): Response {
     /* This handler acts on the cookie alone, so a page on another origin could otherwise have a
        visitor's browser spend their refresh token. The attacker never gets to read the reply, but
@@ -208,15 +209,15 @@ $app->group("/api/v2/auth/refresh", function (RouteCollectorProxy $group) {
     if ($presented === null) {
       throw new HttpUnauthorized("No refresh token supplied");
     }
-    
+
     $rotated = RefreshTokenUtils::rotate($presented);
-    
+
     $expires = time() + ACCESS_TOKEN_LIFETIME;
     $response = accessTokenResponse($response, generateAccessToken($rotated["user"], $expires), $expires);
-    
+
     return RefreshTokenCookie::attach($request, $response, $rotated["token"], $rotated["user"]);
   });
-  
+
   /* Logout: ends the session the cookie belongs to and drops the cookie. */
   $group->delete('', function (Request $request, Response $response, array $args): Response {
     // Likewise: ending somebody's session on their behalf is a forced logout
@@ -226,7 +227,7 @@ $app->group("/api/v2/auth/refresh", function (RouteCollectorProxy $group) {
     if ($presented !== null) {
       RefreshTokenUtils::revoke($presented);
     }
-    
+
     return RefreshTokenCookie::clear($request, $response)->withStatus(204);
   });
 });

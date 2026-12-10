@@ -12,7 +12,3 @@ AccessControl::getInstance()->checkPermission(DViewControl::HELP_VIEW_PERM);
 Template::loadInstance("static/help");
 UI::add('pageTitle', "Help");
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

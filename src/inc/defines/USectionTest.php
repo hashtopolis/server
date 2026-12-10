@@ -3,9 +3,9 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionTest extends UApi {
-  const CONNECTION = "connection";
-  const ACCESS     = "access";
-  
+  public const CONNECTION = "connection";
+  public const ACCESS     = "access";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionTest::CONNECTION => "Connection testing",

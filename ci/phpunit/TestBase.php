@@ -49,35 +49,35 @@ require_once(dirname(__FILE__) . '/../../src/inc/startup/include.php');
 
 
 class TestBase extends TestCase {
-  private array  $databaseObjects;
+  private array $databaseObjects;
   private string $savedDbType;
   /** @var array<int, array{proc: resource, docroot: string}> HTTP file servers started by serveHttpFile() */
   private array $httpFileServers = [];
   protected User $adminUser;
-  
+
   #[Override]
   protected function setUp(): void {
     parent::setUp();
-    
+
     $this->databaseObjects = [];
     $this->httpFileServers = [];
     $this->savedDbType = (string)getenv('HASHTOPOLIS_DB_TYPE');
     $this->adminUser = new User(1, 'admin', 'admin@example.com', 'hash', 'salt', 1, 0, 0, time(), 3600, 1);
-    
+
     // Avoid test warnings
     $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_HOST'] ?? 'localhost';
     $_SERVER['SERVER_PORT'] = $_SERVER['SERVER_PORT'] ?? 80;
-    
+
     \hashtopolis_clear_test_mocks();
   }
-  
+
   /**
    * @throws HTException
    */
   #[Override]
   protected function tearDown(): void {
     \hashtopolis_clear_test_mocks();
-    
+
     // shut down the HTTP file servers started by serveHttpFile()
     foreach ($this->httpFileServers as $server) {
       proc_terminate($server['proc']);
@@ -88,7 +88,7 @@ class TestBase extends TestCase {
       rmdir($server['docroot']);
     }
     $this->httpFileServers = [];
-    
+
     $numObjects = sizeof($this->databaseObjects);
     for ($i = $numObjects - 1; $i >= 0; $i--) {
       $factory = $this->databaseObjects[$i]["factory"];
@@ -105,14 +105,14 @@ class TestBase extends TestCase {
           $qF = new QueryFilter(CrackerBinaryHashtype::CRACKER_BINARY_ID, $object->getId(), "=");
           Factory::getCrackerBinaryHashtypeFactory()->massDeletion([Factory::FILTER => $qF]);
         }
-        elseif ($object instanceof HashType) {
+        else if ($object instanceof HashType) {
           $qF = new QueryFilter(CrackerBinaryHashtype::HASH_TYPE_ID, $object->getId(), "=");
           Factory::getCrackerBinaryHashtypeFactory()->massDeletion([Factory::FILTER => $qF]);
         }
         $factory->delete($object);
       }
     }
-    
+
     // Restore the DB type environment variable so putenv() in one test
     // does not leak into the next test (affects LikeFilter etc.)
     if ($this->savedDbType !== '') {
@@ -122,10 +122,10 @@ class TestBase extends TestCase {
       putenv('HASHTOPOLIS_DB_TYPE');
     }
     StartupConfig::getInstance(true);
-    
+
     parent::tearDown();
   }
-  
+
   /**
    * @throws Exception
    */
@@ -137,7 +137,7 @@ class TestBase extends TestCase {
     $this->assertTrue($chunk instanceof Chunk);
     return $chunk;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -149,7 +149,7 @@ class TestBase extends TestCase {
     $this->assertTrue($group instanceof AccessGroup);
     return $group;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -161,7 +161,7 @@ class TestBase extends TestCase {
     $this->assertTrue($relation instanceof AccessGroupUser);
     return $relation;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -173,7 +173,7 @@ class TestBase extends TestCase {
     $this->assertTrue($group instanceof RightGroup);
     return $group;
   }
-  
+
   /**
    * @throws InternalError
    * @throws HTException
@@ -186,7 +186,7 @@ class TestBase extends TestCase {
     $this->registerDatabaseObject(Factory::getUserFactory(), $user);
     return $user;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -198,7 +198,7 @@ class TestBase extends TestCase {
     $this->assertTrue($hashType instanceof HashType);
     return $hashType;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -210,7 +210,7 @@ class TestBase extends TestCase {
     $this->assertTrue($hashlist instanceof Hashlist);
     return $hashlist;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -222,7 +222,7 @@ class TestBase extends TestCase {
     $this->assertTrue($taskWrapper instanceof TaskWrapper);
     return $taskWrapper;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -234,7 +234,7 @@ class TestBase extends TestCase {
     $this->assertTrue($crackerBinaryType instanceof CrackerBinaryType);
     return $crackerBinaryType;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -246,7 +246,7 @@ class TestBase extends TestCase {
     $this->assertTrue($crackerBinary instanceof CrackerBinary);
     return $crackerBinary;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -258,7 +258,7 @@ class TestBase extends TestCase {
     $this->assertTrue($task instanceof Task);
     return $task;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -270,7 +270,7 @@ class TestBase extends TestCase {
     $this->assertTrue($key instanceof JwtApiKey);
     return $key;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -282,7 +282,7 @@ class TestBase extends TestCase {
     $this->assertTrue($check instanceof HealthCheck);
     return $check;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -294,7 +294,7 @@ class TestBase extends TestCase {
     $this->assertTrue($agentCheck instanceof HealthCheckAgent);
     return $agentCheck;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -306,7 +306,7 @@ class TestBase extends TestCase {
     $this->assertTrue($file instanceof File);
     return $file;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -318,7 +318,7 @@ class TestBase extends TestCase {
     $this->assertTrue($fileTask instanceof FileTask);
     return $fileTask;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -330,7 +330,7 @@ class TestBase extends TestCase {
     $this->assertTrue($fileDownload instanceof FileDownload);
     return $fileDownload;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -343,24 +343,24 @@ class TestBase extends TestCase {
     $this->assertTrue($agent instanceof Agent);
     return $agent;
   }
-  
+
   public function createTaskHelper(): array {
     $user = $this->createUser("phpunit");
     $accessGroup = $this->createAccessGroup("phpunit");
     $this->createAccessGroupUser($user, $accessGroup);
-    
+
     $hashType = $this->createHashType();
     $hashlist = $this->createHashlist($accessGroup, $hashType);
-    
+
     $taskWrapper = $this->createTaskWrapper($accessGroup, $hashlist);
-    
+
     $crackerBinaryType = $this->createCrackerBinaryType();
     $crackerBinary = $this->createCrackerBinary($crackerBinaryType);
     $task = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
-    
-    return array("user"=> $user, "accessGroup"=>$accessGroup, "hashType"=>$hashType, "hashlist"=>$hashlist, "taskWrapper"=>$taskWrapper, "crackerBinaryType"=>$crackerBinaryType, "crackerBinary"=>$crackerBinary, "task"=>$task);
+
+    return array("user" => $user, "accessGroup" => $accessGroup, "hashType" => $hashType, "hashlist" => $hashlist, "taskWrapper" => $taskWrapper, "crackerBinaryType" => $crackerBinaryType, "crackerBinary" => $crackerBinary, "task" => $task);
   }
-  
+
   /**
    * used to create an object in the database and then register it directly for deletion to be cleaned up after the test
    *
@@ -375,7 +375,7 @@ class TestBase extends TestCase {
     $this->registerDatabaseObject($factory, $obj);
     return $obj;
   }
-  
+
   /**
    * used to just register an already existing database object during the tests to be deleted at the end
    *
@@ -386,7 +386,7 @@ class TestBase extends TestCase {
   public function registerDatabaseObject(AbstractModelFactory $factory, AbstractModel $obj): void {
     $this->databaseObjects[] = ["factory" => $factory, "object" => $obj];
   }
-  
+
   /**
    * used to just register already existing database objects during the tests to be deleted at the end
    *

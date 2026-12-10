@@ -31,7 +31,7 @@ class HealthUtils {
     if ($checkAgent == null) {
       throw new HTException("Invalid health check agent ID!");
     }
-    
+
     // check if we also need to "un-complete" the health check because of this
     $check = Factory::getHealthCheckFactory()->get($checkAgent->getHealthCheckId());
     if ($check->getStatus() == DHealthCheckStatus::COMPLETED) {
@@ -41,7 +41,7 @@ class HealthUtils {
       throw new HTException("You cannot restart an agent check of an aborted health check!");
     }
     Factory::getHealthCheckFactory()->update($check);
-    
+
     Factory::getHealthCheckAgentFactory()->mset($checkAgent, [
         HealthCheckAgent::STATUS => DHealthCheckAgentStatus::PENDING,
         HealthCheckAgent::START => 0,
@@ -49,10 +49,9 @@ class HealthUtils {
         HealthCheckAgent::ERRORS => "",
         HealthCheckAgent::CRACKED => 0,
         HealthCheckAgent::NUM_GPUS => 0
-      ]
-    );
+      ]);
   }
-  
+
   /**
    * Checks if there is a running health check which the agent has not completed yet.
    * @param Agent $agent
@@ -75,7 +74,7 @@ class HealthUtils {
     }
     return false;
   }
-  
+
   /**
    * Check if the health check is completed (all agents sent a response)
    * @param HealthCheck $healthCheck
@@ -91,7 +90,7 @@ class HealthUtils {
     }
     Factory::getHealthCheckFactory()->set($healthCheck, HealthCheck::STATUS, DHealthCheckStatus::COMPLETED);
   }
-  
+
   /**
    * @param int $type
    * @return string
@@ -103,7 +102,7 @@ class HealthUtils {
     }
     throw new HTException("Not able to get attack mode for this type!");
   }
-  
+
   /**
    * @param int $hashtypeId
    * @param int $type
@@ -119,7 +118,7 @@ class HealthUtils {
     }
     throw new HTException("Not able to get attack input for this type!");
   }
-  
+
   /**
    * @param int $hashtypeId
    * @param int $type
@@ -137,7 +136,7 @@ class HealthUtils {
     }
     throw new HTException("Not able to get attack plain for attack $type and hashtype $hashtypeId ($crackable)");
   }
-  
+
   /**
    * @param int $hashtypeId
    * @return integer
@@ -149,7 +148,7 @@ class HealthUtils {
       default => DHealthCheck::NUM_HASHES,
     };
   }
-  
+
   /**
    * @param int $hashtypeId
    * @param int $type
@@ -167,7 +166,7 @@ class HealthUtils {
     else if ($type != DHealthCheckType::BRUTE_FORCE) {
       throw new HttpError("Invalid health check type!");
     }
-    
+
     // we use len 5 here, but this can be adjusted depending on the agents abilities
     $hashes = [];
     $numHashes = HealthUtils::getAttackNumHashes($hashtypeId);
@@ -175,11 +174,12 @@ class HealthUtils {
     for ($i = 0; $i < $numHashes; $i++) {
       $hashes[] = HealthUtils::generateHash($hashtypeId, HealthUtils::getAttackPlain($hashtypeId, $type, $i < $expected));
     }
-    
+
     $cmd = SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS) . HealthUtils::getAttackMode($type) . HealthUtils::getAttackInput($hashtypeId, $type);
-    
+
     // create check
-    $healthCheck = new HealthCheck(null,
+    $healthCheck = new HealthCheck(
+      null,
       time(),
       DHealthCheckStatus::PENDING,
       $type,
@@ -189,17 +189,17 @@ class HealthUtils {
       $cmd
     );
     $healthCheck = Factory::getHealthCheckFactory()->save($healthCheck);
-    
+
     // save hashes
     $filename = "/tmp/health-check-" . $healthCheck->getId() . ".txt";
     file_put_contents($filename, implode("\n", $hashes));
-    
+
     // check if file actually exists
     if (!file_exists($filename)) {
       Factory::getHealthCheckFactory()->delete($healthCheck);
       throw new HttpError("Failed to create hashes in tmp directory!");
     }
-    
+
     // apply it to all agents
     $agents = Factory::getAgentFactory()->filter([]);
     $entries = [];
@@ -209,7 +209,7 @@ class HealthUtils {
     Factory::getHealthCheckAgentFactory()->massSave($entries);
     return $healthCheck;
   }
-  
+
   /**
    * @param int $hashtypeId
    * @param string $plain
@@ -223,7 +223,7 @@ class HealthUtils {
       default => throw new HTException("No implementation for this hash type available to generate hashes!"),
     };
   }
-  
+
   /**
    * @param int $healthCheckId
    * @throws HTException

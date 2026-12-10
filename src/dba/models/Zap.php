@@ -10,53 +10,53 @@ class Zap extends AbstractModel {
   private ?int $solveTime;
   private ?int $agentId;
   private ?int $hashlistId;
-  
-  function __construct(?int $zapId, ?string $hash, ?int $solveTime, ?int $agentId, ?int $hashlistId) {
+
+  public function __construct(?int $zapId, ?string $hash, ?int $solveTime, ?int $agentId, ?int $hashlistId) {
     $this->zapId = $zapId;
     $this->hash = $hash;
     $this->solveTime = $solveTime;
     $this->agentId = $agentId;
     $this->hashlistId = $hashlistId;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['zapId'] = $this->zapId;
     $dict['hash'] = $this->hash;
     $dict['solveTime'] = $this->solveTime;
     $dict['agentId'] = $this->agentId;
     $dict['hashlistId'] = $this->hashlistId;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['zapId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "zapId", "public" => False, "dba_mapping" => False];
-    $dict['hash'] = ['read_only' => True, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "hash", "public" => False, "dba_mapping" => False];
-    $dict['solveTime'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "solveTime", "public" => False, "dba_mapping" => False];
-    $dict['agentId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "agentId", "public" => False, "dba_mapping" => False];
-    $dict['hashlistId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "hashlistId", "public" => False, "dba_mapping" => False];
+    $dict['zapId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "zapId", "public" => false, "dba_mapping" => false];
+    $dict['hash'] = ['read_only' => true, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "hash", "public" => false, "dba_mapping" => false];
+    $dict['solveTime'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "solveTime", "public" => false, "dba_mapping" => false];
+    $dict['agentId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "agentId", "public" => false, "dba_mapping" => false];
+    $dict['hashlistId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "hashlistId", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "zapId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->zapId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->zapId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->zapId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -64,47 +64,47 @@ class Zap extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getHash(): ?string {
+
+  public function getHash(): ?string {
     return $this->hash;
   }
-  
-  function setHash(?string $hash): void {
+
+  public function setHash(?string $hash): void {
     $this->hash = $hash;
   }
-  
-  function getSolveTime(): ?int {
+
+  public function getSolveTime(): ?int {
     return $this->solveTime;
   }
-  
-  function setSolveTime(?int $solveTime): void {
+
+  public function setSolveTime(?int $solveTime): void {
     $this->solveTime = $solveTime;
   }
-  
-  function getAgentId(): ?int {
+
+  public function getAgentId(): ?int {
     return $this->agentId;
   }
-  
-  function setAgentId(?int $agentId): void {
+
+  public function setAgentId(?int $agentId): void {
     $this->agentId = $agentId;
   }
-  
-  function getHashlistId(): ?int {
+
+  public function getHashlistId(): ?int {
     return $this->hashlistId;
   }
-  
-  function setHashlistId(?int $hashlistId): void {
+
+  public function setHashlistId(?int $hashlistId): void {
     $this->hashlistId = $hashlistId;
   }
-  
-  const ZAP_ID = "zapId";
-  const HASH = "hash";
-  const SOLVE_TIME = "solveTime";
-  const AGENT_ID = "agentId";
-  const HASHLIST_ID = "hashlistId";
 
-  const PERM_CREATE = "permZapCreate";
-  const PERM_READ = "permZapRead";
-  const PERM_UPDATE = "permZapUpdate";
-  const PERM_DELETE = "permZapDelete";
+  public const ZAP_ID = "zapId";
+  public const HASH = "hash";
+  public const SOLVE_TIME = "solveTime";
+  public const AGENT_ID = "agentId";
+  public const HASHLIST_ID = "hashlistId";
+
+  public const PERM_CREATE = "permZapCreate";
+  public const PERM_READ = "permZapRead";
+  public const PERM_UPDATE = "permZapUpdate";
+  public const PERM_DELETE = "permZapDelete";
 }

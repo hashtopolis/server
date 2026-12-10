@@ -45,7 +45,7 @@ class UserAPIUser extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -57,7 +57,7 @@ class UserAPIUser extends UserAPIBasic {
     UserUtils::setRights($QUERY[UQueryUser::USER_ID], $QUERY[UQueryUser::USER_RIGHT_GROUP_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -69,7 +69,7 @@ class UserAPIUser extends UserAPIBasic {
     UserUtils::setPassword($QUERY[UQueryUser::USER_ID], $QUERY[UQueryUser::USER_PASSWORD], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -81,7 +81,7 @@ class UserAPIUser extends UserAPIBasic {
     UserUtils::enableUser($QUERY[UQueryUser::USER_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -93,7 +93,7 @@ class UserAPIUser extends UserAPIBasic {
     UserUtils::disableUser($QUERY[UQueryUser::USER_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -117,7 +117,7 @@ class UserAPIUser extends UserAPIBasic {
     );
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -142,7 +142,7 @@ class UserAPIUser extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

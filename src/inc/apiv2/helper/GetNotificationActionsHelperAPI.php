@@ -7,7 +7,6 @@ use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\inc\apiv2\common\AbstractHelperAPI;
 use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\defines\DNotificationType;
-use Hashtopolis\inc\utils\AccessControl;
 use JsonException;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -110,7 +109,7 @@ class GetNotificationActionsHelperAPI extends AbstractHelperAPI {
         "action" => $action,
         "objectType" => DNotificationType::getObjectType($action),
         "requiredPermission" => is_array($requiredPermission) ? $requiredPermission : [$requiredPermission],
-        "allowed" => AccessControl::getInstance()->hasPermission($requiredPermission),
+        "allowed" => $this->hasLegacyPermission($requiredPermission),
       ];
     }
 

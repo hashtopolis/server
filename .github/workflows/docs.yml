@@ -1,4 +1,4 @@
-name: Generate MkDocs and upload
+name: Generate MkDocs
 
 on:
   push:
@@ -6,8 +6,21 @@ on:
       - master
     paths:
       - 'doc/**'
-      - '.github/workflows/docs-build.yml'
       - '.github/workflows/docs.yml'
+  pull_request:
+    branches:
+      - master
+    paths:
+      - 'doc/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -27,10 +40,7 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r doc/requirements.txt
         sudo apt-get update
-        sudo apt-get install php
-        sudo apt-get install -y lftp
-        sudo apt-get install nodejs
-        sudo apt-get install npm
+        sudo apt-get install -y php lftp nodejs npm
     - name: Start Hashtopolis server
       uses: ./.github/actions/start-hashtopolis
       with:
@@ -55,10 +65,33 @@ jobs:
     - name: Build MkDocs site
       run: |
         mkdocs build
+    - name: Compute site content hash
+      id: sitehash
+      run: |
+        hash="$(cd site && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+        echo "hash=$hash" >> "$GITHUB_OUTPUT"
+    - name: Check if this site content was already uploaded
+      id: uploaded
+      uses: actions/cache/restore@v4
+      with:
+        path: .docs-upload-stamp
+        key: docs-uploaded-v1-${{ steps.sitehash.outputs.hash }}
     - name: Upload HTML files to FTP server
+      if: >-
+        github.ref == 'refs/heads/master' &&
+        (github.event_name == 'workflow_dispatch' || steps.uploaded.outputs.cache-hit != 'true')
       env:
         FTP_SERVER: ${{ secrets.FTP_SERVER }}
         FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
         FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       run: |
-        lftp -e "mirror -R site/ /; quit" -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER
+        touch .docs-upload-stamp
+        lftp -e "mirror -R -P 10 site/ /; quit" -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER"
+    - name: Record upload in cache
+      if: >-
+        github.ref == 'refs/heads/master' &&
+        (github.event_name == 'workflow_dispatch' || steps.uploaded.outputs.cache-hit != 'true')
+      uses: actions/cache/save@v4
+      with:
+        path: .docs-upload-stamp
+        key: docs-uploaded-v1-${{ steps.sitehash.outputs.hash }}

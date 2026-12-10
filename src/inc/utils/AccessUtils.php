@@ -30,7 +30,7 @@ class AccessUtils {
     if (!is_array($hashlists)) {
       $hashlists = array($hashlists);
     }
-    
+
     $accessGroupIds = Util::getAccessGroupIds($user->getId());
     foreach ($hashlists as $hashlist) {
       if (!in_array($hashlist->getAccessGroupId(), $accessGroupIds)) {
@@ -39,14 +39,14 @@ class AccessUtils {
     }
     return true;
   }
-  
+
   /**
    * @param $val string permission as they are stored in the legacy way in the DB in the RightGroup table
    * @return array
    */
   public static function getPermissionArrayConverted(string $val): array {
     $all_perms = array_unique(array_merge(...array_values(AbstractBaseAPI::$acl_mapping)));
-    
+
     if ($val == 'ALL') {
       // Special case ALL should set all permissions to true
       $retval_perms = array_combine($all_perms, array_fill(0, count($all_perms), true));
@@ -59,18 +59,18 @@ class AccessUtils {
           $user_available_perms = array_unique(array_merge($user_available_perms, AbstractBaseAPI::$acl_mapping[$rightgroup_perm]));
         }
       }
-      
+
       // Create output document
       $retval_perms = array_combine($all_perms, array_fill(0, count($all_perms), false));
       foreach ($user_available_perms as $perm) {
-        $retval_perms[$perm] = True;
+        $retval_perms[$perm] = true;
       }
     }
     // Ensure output is sorted for easy debugging
     ksort($retval_perms);
     return $retval_perms;
   }
-  
+
   /**
    * @param $agent Agent
    * @param $user User
@@ -83,16 +83,16 @@ class AccessUtils {
     $joined = Factory::getAccessGroupFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
     /** @var AccessGroup[] $accessGroupsAgent */
     $accessGroupsAgent = $joined[Factory::getAccessGroupFactory()->getModelName()];
-    
+
     $qF = new QueryFilter(AccessGroupUser::USER_ID, $user->getId(), "=", Factory::getAccessGroupUserFactory());
     $jF = new JoinFilter(Factory::getAccessGroupUserFactory(), AccessGroup::ACCESS_GROUP_ID, AccessGroupUser::ACCESS_GROUP_ID);
     $joined = Factory::getAccessGroupFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
     /** @var AccessGroup[] $accessGroupsUser */
     $accessGroupsUser = $joined[Factory::getAccessGroupFactory()->getModelName()];
-    
+
     return sizeof(AccessUtils::intersection($accessGroupsAgent, $accessGroupsUser)) > 0;
   }
-  
+
   /**
    * @param TaskWrapper $taskWrapper
    * @param User $user
@@ -106,7 +106,7 @@ class AccessUtils {
     }
     return true;
   }
-  
+
   /**
    * @param File $file
    * @param User $user
@@ -127,7 +127,7 @@ class AccessUtils {
   public static function userCanAccessCrackerBinary(CrackerBinary $binary, User $user): bool {
     return in_array($binary->getAccessGroupId(), Util::getAccessGroupIds($user->getId()));
   }
-  
+
   /**
    * @param $accessGroupsAgent AccessGroup[]
    * @param $accessGroupsUser AccessGroup[]
@@ -148,7 +148,7 @@ class AccessUtils {
     }
     return $intersect;
   }
-  
+
   /**
    * @param $user User
    * @return AccessGroup[]
@@ -160,7 +160,20 @@ class AccessUtils {
     $joined = Factory::getAccessGroupFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
     return $joined[Factory::getAccessGroupFactory()->getModelName()];
   }
-  
+
+  /**
+   * Ids of the access groups a user is a member of, read from the membership table alone.
+   *
+   * @param int $userId
+   * @return int[]
+   * @throws Exception
+   */
+  public static function getAccessGroupIdsOfUser(int $userId): array {
+    $qF = new QueryFilter(AccessGroupUser::USER_ID, $userId, "=");
+    $memberships = Factory::getAccessGroupUserFactory()->filter([Factory::FILTER => $qF]);
+    return array_map(fn(AccessGroupUser $membership) => $membership->getAccessGroupId(), $memberships);
+  }
+
   /**
    * @param Agent $agent
    * @return AccessGroup[]
@@ -172,7 +185,7 @@ class AccessUtils {
     $joined = Factory::getAccessGroupFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
     return $joined[Factory::getAccessGroupFactory()->getModelName()];
   }
-  
+
   /**
    * Gets the first access group (which is the default access group. If it does not exist, it created the default access group.
    *
@@ -188,7 +201,7 @@ class AccessUtils {
     }
     return $accessGroup;
   }
-  
+
   /**
    * @param $agent Agent
    * @param $task Task
@@ -199,7 +212,7 @@ class AccessUtils {
     // load access groups of agent
     $accessGroups = AccessUtils::getAccessGroupsOfAgent($agent);
     $accessGroupsIds = Util::arrayOfIds($accessGroups);
-    
+
     // load task info
     $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
     if (!in_array($taskWrapper->getAccessGroupId(), $accessGroupsIds)) {
@@ -210,7 +223,7 @@ class AccessUtils {
     if ($crackerBinary === null || !in_array($crackerBinary->getAccessGroupId(), $accessGroupsIds)) {
       return false;
     }
-    
+
     $hashlists = Util::checkSuperHashlist(Factory::getHashlistFactory()->get($taskWrapper->getHashlistId()));
     foreach ($hashlists as $hashlist) {
       if ($hashlist->getIsSecret() > $agent->getIsTrusted()) {
@@ -220,7 +233,7 @@ class AccessUtils {
         return false; // agent is not in the access group to which the hashlist is assigned
       }
     }
-    
+
     $files = TaskUtils::getFilesOfTask($task);
     foreach ($files as $file) {
       if ($file->getIsSecret() > $agent->getIsTrusted()) {

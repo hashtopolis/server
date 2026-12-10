@@ -7,7 +7,7 @@ use Hashtopolis\dba\Factory;
 
 class SConfig {
   private static ?DataSet $instance = null;
-  
+
   /**
    * @param bool $force
    * @return ?DataSet
@@ -23,7 +23,7 @@ class SConfig {
     }
     return self::$instance;
   }
-  
+
   /**
    * Force reloading the config from the database
    * @throws Exception

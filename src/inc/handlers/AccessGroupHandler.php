@@ -12,7 +12,7 @@ class AccessGroupHandler implements Handler {
   public function __construct($configId = null) {
     //we need nothing to load
   }
-  
+
   public function handle(string $action): void {
     try {
       switch ($action) {

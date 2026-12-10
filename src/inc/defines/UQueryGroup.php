@@ -3,9 +3,9 @@
 namespace Hashtopolis\inc\defines;
 
 class UQueryGroup extends UQuery {
-  const GROUP_ID   = "groupId";
-  const GROUP_NAME = "name";
-  
-  const AGENT_ID = "agentId";
-  const USER_ID  = "userId";
+  public const GROUP_ID   = "groupId";
+  public const GROUP_NAME = "name";
+
+  public const AGENT_ID = "agentId";
+  public const USER_ID  = "userId";
 }

@@ -22,11 +22,11 @@ class AccountUtils {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
       throw new HTException("Invalid email address!");
     }
-    
+
     $user = Factory::getUserFactory()->set($user, User::EMAIL, $email);
     Util::createLogEntry(DLogEntryIssuer::USER, $user->getId(), DLogEntry::INFO, "User changed email!");
   }
-  
+
   /**
    * Rejects a session lifetime (in seconds) a user may not have.
    *
@@ -50,10 +50,10 @@ class AccountUtils {
    */
   public static function updateSessionLifetime(int $lifetime, User $user): void {
     self::validateSessionLifetime($lifetime);
-    
+
     Factory::getUserFactory()->set($user, User::SESSION_LIFETIME, $lifetime);
   }
-  
+
   /**
    * @param string $oldPassword
    * @param string $newPassword
@@ -75,13 +75,13 @@ class AccountUtils {
     else if ($newPassword == $oldPassword) {
       throw new HTException("Your new password is the same as the old one!");
     }
-    
+
     $newSalt = Util::randomString(20);
     $newHash = Encryption::passwordHash($newPassword, $newSalt);
-    
+
     $user = Factory::getUserFactory()->mset($user, [User::PASSWORD_HASH => $newHash, User::PASSWORD_SALT => $newSalt, USer::IS_COMPUTED_PASSWORD => 0]);
     RefreshTokenUtils::revokeAllForUser($user->getId());
-    
+
     Util::createLogEntry(DLogEntryIssuer::USER, $user->getId(), DLogEntry::INFO, "User changed password!");
   }
 }

@@ -27,15 +27,15 @@ class CleaningJob implements PeriodicBackgroundJobHandler {
   private const DEFAULT_INTERVAL = 600;
   /** terminal background jobs older than this are dropped from the job history */
   private const JOB_HISTORY_LIFETIME = 2592000; // 30 days
-  
+
   public static function getJobType(): string {
     return DBackgroundJobType::CLEANING;
   }
-  
+
   public static function getPayloadDefinition(): array {
     return [];
   }
-  
+
   public function getIntervalSeconds(): int {
     $minutes = intval(SConfig::getInstance()->getVal(DConfig::CLEANING_INTERVAL));
     if ($minutes <= 0) {
@@ -44,7 +44,7 @@ class CleaningJob implements PeriodicBackgroundJobHandler {
     }
     return $minutes * 60;
   }
-  
+
   /**
    * This is not a timeout, as nothing interrupts a running job: the runner holds an
    * exclusive lock for its whole pass, so recoverStale() only ever sees running jobs whose
@@ -54,7 +54,7 @@ class CleaningJob implements PeriodicBackgroundJobHandler {
   public function getMaxRuntime(): int {
     return 1800;
   }
-  
+
   /**
    * Every step runs on its own, so a single failing one neither hides the results of the
    * others nor keeps them from running at all.
@@ -67,7 +67,7 @@ class CleaningJob implements PeriodicBackgroundJobHandler {
       "expired refresh tokens" => fn() => RefreshTokenUtils::purgeExpired() . " rows",
       "job history" => fn() => self::pruneJobHistory() . " rows",
     ];
-    
+
     $messages = [];
     $failed = 0;
     foreach ($steps as $name => $step) {
@@ -79,10 +79,10 @@ class CleaningJob implements PeriodicBackgroundJobHandler {
         $messages[] = "$name failed: " . $t->getMessage();
       }
     }
-    
+
     return new BackgroundJobResult(($failed === 0) ? 0 : -1, substr(implode("; ", $messages), 0, 1024));
   }
-  
+
   /**
    * Drops finished and failed jobs from the job history, which would otherwise grow by one
    * row per interval forever and bury the jobs someone actually triggered.

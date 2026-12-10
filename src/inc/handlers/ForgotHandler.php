@@ -11,7 +11,7 @@ class ForgotHandler implements Handler {
   public function __construct($configId = null) {
     //we need nothing to load
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {

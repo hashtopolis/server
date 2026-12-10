@@ -5,16 +5,16 @@ namespace Hashtopolis\inc\utils;
 use Exception;
 
 class Lock {
-  const CHUNKING       = "chunking.lock";
-  const LOG            = "log.lock";
-  const BACKGROUND_JOBS = "background-jobs.lock";
-  const PERIODIC_JOBS   = "periodic-jobs.lock";
+  public const CHUNKING       = "chunking.lock";
+  public const LOG            = "log.lock";
+  public const BACKGROUND_JOBS = "background-jobs.lock";
+  public const PERIODIC_JOBS   = "periodic-jobs.lock";
   /** prefix of the per-binary locks, the cracker binary id is appended */
-  const CRACKER_BINARY = "cracker-binary.lock";
-  
+  public const CRACKER_BINARY = "cracker-binary.lock";
+
   private string $lockFile;
-  private        $lock;
-  
+  private $lock;
+
   /**
    * Lock constructor.
    * @param $lockFile
@@ -29,7 +29,7 @@ class Lock {
     $this->lockFile = $lockFile;
     $this->lock = $lock;
   }
-  
+
   /**
    * @throws Exception
    */
@@ -40,7 +40,7 @@ class Lock {
       throw new Exception("Could not get lock on lockfile '" . $this->lockFile . "'!");
     }
   }
-  
+
   /**
    * @return bool true if the lock was acquired, false if it is currently held elsewhere
    */
@@ -48,7 +48,7 @@ class Lock {
     $ret = flock($this->lock, LOCK_EX | LOCK_NB);
     return $ret === true;
   }
-  
+
   /**
    * @throws Exception
    */

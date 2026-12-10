@@ -20,8 +20,8 @@ class Hashlist extends AbstractModel {
   private ?int $brainId;
   private ?int $brainFeatures;
   private ?int $isArchived;
-  
-  function __construct(?int $hashlistId, ?string $hashlistName, ?int $format, ?int $hashTypeId, ?int $hashCount, ?string $saltSeparator, ?int $cracked, ?int $isSecret, ?int $hexSalt, ?int $isSalted, ?int $accessGroupId, ?string $notes, ?int $brainId, ?int $brainFeatures, ?int $isArchived) {
+
+  public function __construct(?int $hashlistId, ?string $hashlistName, ?int $format, ?int $hashTypeId, ?int $hashCount, ?string $saltSeparator, ?int $cracked, ?int $isSecret, ?int $hexSalt, ?int $isSalted, ?int $accessGroupId, ?string $notes, ?int $brainId, ?int $brainFeatures, ?int $isArchived) {
     $this->hashlistId = $hashlistId;
     $this->hashlistName = $hashlistName;
     $this->format = $format;
@@ -38,8 +38,8 @@ class Hashlist extends AbstractModel {
     $this->brainFeatures = $brainFeatures;
     $this->isArchived = $isArchived;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['hashlistId'] = $this->hashlistId;
     $dict['hashlistName'] = $this->hashlistName;
@@ -56,47 +56,47 @@ class Hashlist extends AbstractModel {
     $dict['brainId'] = $this->brainId;
     $dict['brainFeatures'] = $this->brainFeatures;
     $dict['isArchived'] = $this->isArchived;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['hashlistId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "hashlistId", "public" => False, "dba_mapping" => False];
-    $dict['hashlistName'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "name", "public" => False, "dba_mapping" => False];
-    $dict['format'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => [0 => "Hashlist format is PLAIN", 1 => "Hashlist format is WPA", 2 => "Hashlist format is BINARY", 3 => "Hashlist is SUPERHASHLIST", ], "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "format", "public" => False, "dba_mapping" => False];
-    $dict['hashTypeId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "hashTypeId", "public" => False, "dba_mapping" => False];
-    $dict['hashCount'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "hashCount", "public" => False, "dba_mapping" => False];
-    $dict['saltSeparator'] = ['read_only' => True, "type" => "str(10)", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "separator", "public" => False, "dba_mapping" => False];
-    $dict['cracked'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "cracked", "public" => False, "dba_mapping" => False];
-    $dict['isSecret'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isSecret", "public" => False, "dba_mapping" => False];
-    $dict['hexSalt'] = ['read_only' => True, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isHexSalt", "public" => False, "dba_mapping" => False];
-    $dict['isSalted'] = ['read_only' => True, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isSalted", "public" => False, "dba_mapping" => False];
-    $dict['accessGroupId'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "accessGroupId", "public" => False, "dba_mapping" => False];
-    $dict['notes'] = ['read_only' => False, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "notes", "public" => False, "dba_mapping" => False];
-    $dict['brainId'] = ['read_only' => True, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "useBrain", "public" => False, "dba_mapping" => False];
-    $dict['brainFeatures'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "brainFeatures", "public" => False, "dba_mapping" => False];
-    $dict['isArchived'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isArchived", "public" => False, "dba_mapping" => False];
+    $dict['hashlistId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "hashlistId", "public" => false, "dba_mapping" => false];
+    $dict['hashlistName'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "name", "public" => false, "dba_mapping" => false];
+    $dict['format'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => [0 => "Hashlist format is PLAIN", 1 => "Hashlist format is WPA", 2 => "Hashlist format is BINARY", 3 => "Hashlist is SUPERHASHLIST", ], "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "format", "public" => false, "dba_mapping" => false];
+    $dict['hashTypeId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "hashTypeId", "public" => false, "dba_mapping" => false];
+    $dict['hashCount'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "hashCount", "public" => false, "dba_mapping" => false];
+    $dict['saltSeparator'] = ['read_only' => true, "type" => "str(10)", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "separator", "public" => false, "dba_mapping" => false];
+    $dict['cracked'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "cracked", "public" => false, "dba_mapping" => false];
+    $dict['isSecret'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isSecret", "public" => false, "dba_mapping" => false];
+    $dict['hexSalt'] = ['read_only' => true, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isHexSalt", "public" => false, "dba_mapping" => false];
+    $dict['isSalted'] = ['read_only' => true, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isSalted", "public" => false, "dba_mapping" => false];
+    $dict['accessGroupId'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "accessGroupId", "public" => false, "dba_mapping" => false];
+    $dict['notes'] = ['read_only' => false, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "notes", "public" => false, "dba_mapping" => false];
+    $dict['brainId'] = ['read_only' => true, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "useBrain", "public" => false, "dba_mapping" => false];
+    $dict['brainFeatures'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "brainFeatures", "public" => false, "dba_mapping" => false];
+    $dict['isArchived'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isArchived", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "hashlistId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->hashlistId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->hashlistId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->hashlistId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -104,137 +104,137 @@ class Hashlist extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getHashlistName(): ?string {
+
+  public function getHashlistName(): ?string {
     return $this->hashlistName;
   }
-  
-  function setHashlistName(?string $hashlistName): void {
+
+  public function setHashlistName(?string $hashlistName): void {
     $this->hashlistName = $hashlistName;
   }
-  
-  function getFormat(): ?int {
+
+  public function getFormat(): ?int {
     return $this->format;
   }
-  
-  function setFormat(?int $format): void {
+
+  public function setFormat(?int $format): void {
     $this->format = $format;
   }
-  
-  function getHashTypeId(): ?int {
+
+  public function getHashTypeId(): ?int {
     return $this->hashTypeId;
   }
-  
-  function setHashTypeId(?int $hashTypeId): void {
+
+  public function setHashTypeId(?int $hashTypeId): void {
     $this->hashTypeId = $hashTypeId;
   }
-  
-  function getHashCount(): ?int {
+
+  public function getHashCount(): ?int {
     return $this->hashCount;
   }
-  
-  function setHashCount(?int $hashCount): void {
+
+  public function setHashCount(?int $hashCount): void {
     $this->hashCount = $hashCount;
   }
-  
-  function getSaltSeparator(): ?string {
+
+  public function getSaltSeparator(): ?string {
     return $this->saltSeparator;
   }
-  
-  function setSaltSeparator(?string $saltSeparator): void {
+
+  public function setSaltSeparator(?string $saltSeparator): void {
     $this->saltSeparator = $saltSeparator;
   }
-  
-  function getCracked(): ?int {
+
+  public function getCracked(): ?int {
     return $this->cracked;
   }
-  
-  function setCracked(?int $cracked): void {
+
+  public function setCracked(?int $cracked): void {
     $this->cracked = $cracked;
   }
-  
-  function getIsSecret(): ?int {
+
+  public function getIsSecret(): ?int {
     return $this->isSecret;
   }
-  
-  function setIsSecret(?int $isSecret): void {
+
+  public function setIsSecret(?int $isSecret): void {
     $this->isSecret = $isSecret;
   }
-  
-  function getHexSalt(): ?int {
+
+  public function getHexSalt(): ?int {
     return $this->hexSalt;
   }
-  
-  function setHexSalt(?int $hexSalt): void {
+
+  public function setHexSalt(?int $hexSalt): void {
     $this->hexSalt = $hexSalt;
   }
-  
-  function getIsSalted(): ?int {
+
+  public function getIsSalted(): ?int {
     return $this->isSalted;
   }
-  
-  function setIsSalted(?int $isSalted): void {
+
+  public function setIsSalted(?int $isSalted): void {
     $this->isSalted = $isSalted;
   }
-  
-  function getAccessGroupId(): ?int {
+
+  public function getAccessGroupId(): ?int {
     return $this->accessGroupId;
   }
-  
-  function setAccessGroupId(?int $accessGroupId): void {
+
+  public function setAccessGroupId(?int $accessGroupId): void {
     $this->accessGroupId = $accessGroupId;
   }
-  
-  function getNotes(): ?string {
+
+  public function getNotes(): ?string {
     return $this->notes;
   }
-  
-  function setNotes(?string $notes): void {
+
+  public function setNotes(?string $notes): void {
     $this->notes = $notes;
   }
-  
-  function getBrainId(): ?int {
+
+  public function getBrainId(): ?int {
     return $this->brainId;
   }
-  
-  function setBrainId(?int $brainId): void {
+
+  public function setBrainId(?int $brainId): void {
     $this->brainId = $brainId;
   }
-  
-  function getBrainFeatures(): ?int {
+
+  public function getBrainFeatures(): ?int {
     return $this->brainFeatures;
   }
-  
-  function setBrainFeatures(?int $brainFeatures): void {
+
+  public function setBrainFeatures(?int $brainFeatures): void {
     $this->brainFeatures = $brainFeatures;
   }
-  
-  function getIsArchived(): ?int {
+
+  public function getIsArchived(): ?int {
     return $this->isArchived;
   }
-  
-  function setIsArchived(?int $isArchived): void {
+
+  public function setIsArchived(?int $isArchived): void {
     $this->isArchived = $isArchived;
   }
-  
-  const HASHLIST_ID = "hashlistId";
-  const HASHLIST_NAME = "hashlistName";
-  const FORMAT = "format";
-  const HASH_TYPE_ID = "hashTypeId";
-  const HASH_COUNT = "hashCount";
-  const SALT_SEPARATOR = "saltSeparator";
-  const CRACKED = "cracked";
-  const IS_SECRET = "isSecret";
-  const HEX_SALT = "hexSalt";
-  const IS_SALTED = "isSalted";
-  const ACCESS_GROUP_ID = "accessGroupId";
-  const NOTES = "notes";
-  const BRAIN_ID = "brainId";
-  const BRAIN_FEATURES = "brainFeatures";
-  const IS_ARCHIVED = "isArchived";
 
-  const PERM_CREATE = "permHashlistCreate";
-  const PERM_READ = "permHashlistRead";
-  const PERM_UPDATE = "permHashlistUpdate";
-  const PERM_DELETE = "permHashlistDelete";
+  public const HASHLIST_ID = "hashlistId";
+  public const HASHLIST_NAME = "hashlistName";
+  public const FORMAT = "format";
+  public const HASH_TYPE_ID = "hashTypeId";
+  public const HASH_COUNT = "hashCount";
+  public const SALT_SEPARATOR = "saltSeparator";
+  public const CRACKED = "cracked";
+  public const IS_SECRET = "isSecret";
+  public const HEX_SALT = "hexSalt";
+  public const IS_SALTED = "isSalted";
+  public const ACCESS_GROUP_ID = "accessGroupId";
+  public const NOTES = "notes";
+  public const BRAIN_ID = "brainId";
+  public const BRAIN_FEATURES = "brainFeatures";
+  public const IS_ARCHIVED = "isArchived";
+
+  public const PERM_CREATE = "permHashlistCreate";
+  public const PERM_READ = "permHashlistRead";
+  public const PERM_UPDATE = "permHashlistUpdate";
+  public const PERM_DELETE = "permHashlistDelete";
 }

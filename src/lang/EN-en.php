@@ -13,9 +13,3 @@ $LANG['EN-en']['hello'] = "Hello, I'm a text in English.";
 $LANG['EN-en']['lang_en'] = "Click here for English";
 $LANG['EN-en']['lang_de'] = "Click here for German";
 $LANG['EN-en']['lang_title'] = "Bricky - Language Example";
-
-
-
-
-
-

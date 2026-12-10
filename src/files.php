@@ -88,7 +88,3 @@ else {
 UI::add('view', $view);
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

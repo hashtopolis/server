@@ -29,7 +29,7 @@ $typeId = 0;
 $filename = "gen.pdf";
 if (isset($_GET['hashlistId'])) {
   AccessControl::getInstance()->checkPermission(DAccessControl::MANAGE_HASHLIST_ACCESS);
-  
+
   // load hashlist
   $hashlist = Factory::getHashlistFactory()->get($_GET['hashlistId']);
   if ($hashlist == null) {
@@ -38,20 +38,20 @@ if (isset($_GET['hashlistId'])) {
   else if (!AccessUtils::userCanAccessHashlists($hashlist, Login::getInstance()->getUser())) {
     UI::printError(UI::ERROR, "No access to hashlist!");
   }
-  
+
   // load task wrappers
   $qF = new QueryFilter(TaskWrapper::HASHLIST_ID, $hashlist->getId(), "=");
   $oF = new OrderFilter(TaskWrapper::TASK_WRAPPER_ID, "ASC");
   $taskWrappers = Factory::getTaskWrapperFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
-  
+
   // load tasks
   $qF = new ContainFilter(Task::TASK_WRAPPER_ID, Util::arrayOfIds($taskWrappers));
   $oF = new OrderFilter(Task::TASK_ID, "ASC");
   $tasks = Factory::getTaskFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
-  
+
   // load other data
   $hashtype = Factory::getHashTypeFactory()->get($hashlist->getHashTypeId());
-  
+
   // set settings
   $objects = ['hashlist' => $hashlist, 'tasks' => $tasks, 'hashtype' => $hashtype];
   $type = "hashlist";
@@ -60,24 +60,24 @@ if (isset($_GET['hashlistId'])) {
 }
 else if (isset($_GET['checkId'])) {
   AccessControl::getInstance()->checkPermission(DAccessControl::SERVER_CONFIG_ACCESS);
-  
+
   // load health check
   $check = Factory::getHealthCheckFactory()->get($_GET['checkId']);
   if ($check == null) {
     UI::printError(UI::ERROR, "Invalid health check!");
   }
-  
+
   // load agent checks
   $qF = new QueryFilter(HealthCheckAgent::HEALTH_CHECK_ID, $check->getId(), "=");
   $agentChecks = Factory::getHealthCheckAgentFactory()->filter([Factory::FILTER => $qF]);
-  
+
   // load agent data
   $agents = Factory::getAgentFactory()->filter([]);
   $agentData = new DataSet();
   foreach ($agents as $agent) {
     $agentData->addValue($agent->getId(), $agent);
   }
-  
+
   // set settings
   $objects = ['check' => $check, 'agentChecks' => $agentChecks, 'agents' => $agentData];
   $type = "health-check";

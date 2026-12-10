@@ -8,47 +8,47 @@ class FileDelete extends AbstractModel {
   private ?int $fileDeleteId;
   private ?string $filename;
   private ?int $time;
-  
-  function __construct(?int $fileDeleteId, ?string $filename, ?int $time) {
+
+  public function __construct(?int $fileDeleteId, ?string $filename, ?int $time) {
     $this->fileDeleteId = $fileDeleteId;
     $this->filename = $filename;
     $this->time = $time;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['fileDeleteId'] = $this->fileDeleteId;
     $dict['filename'] = $this->filename;
     $dict['time'] = $this->time;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['fileDeleteId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "fileDeleteId", "public" => False, "dba_mapping" => False];
-    $dict['filename'] = ['read_only' => True, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "filename", "public" => False, "dba_mapping" => False];
-    $dict['time'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "time", "public" => False, "dba_mapping" => False];
+    $dict['fileDeleteId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "fileDeleteId", "public" => false, "dba_mapping" => false];
+    $dict['filename'] = ['read_only' => true, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "filename", "public" => false, "dba_mapping" => false];
+    $dict['time'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "time", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "fileDeleteId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->fileDeleteId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->fileDeleteId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->fileDeleteId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -56,29 +56,29 @@ class FileDelete extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getFilename(): ?string {
+
+  public function getFilename(): ?string {
     return $this->filename;
   }
-  
-  function setFilename(?string $filename): void {
+
+  public function setFilename(?string $filename): void {
     $this->filename = $filename;
   }
-  
-  function getTime(): ?int {
+
+  public function getTime(): ?int {
     return $this->time;
   }
-  
-  function setTime(?int $time): void {
+
+  public function setTime(?int $time): void {
     $this->time = $time;
   }
-  
-  const FILE_DELETE_ID = "fileDeleteId";
-  const FILENAME = "filename";
-  const TIME = "time";
 
-  const PERM_CREATE = "permFileDeleteCreate";
-  const PERM_READ = "permFileDeleteRead";
-  const PERM_UPDATE = "permFileDeleteUpdate";
-  const PERM_DELETE = "permFileDeleteDelete";
+  public const FILE_DELETE_ID = "fileDeleteId";
+  public const FILENAME = "filename";
+  public const TIME = "time";
+
+  public const PERM_CREATE = "permFileDeleteCreate";
+  public const PERM_READ = "permFileDeleteRead";
+  public const PERM_UPDATE = "permFileDeleteUpdate";
+  public const PERM_DELETE = "permFileDeleteDelete";
 }

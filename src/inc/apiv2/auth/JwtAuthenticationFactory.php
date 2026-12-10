@@ -23,11 +23,11 @@ class JwtAuthenticationFactory {
     $decoder = new FirebaseDecoder(
       new Secret(StartupConfig::getInstance()->getPepper(0), 'HS256', hash("sha256", StartupConfig::getInstance()->getPepper(0)))
     );
-    
+
     $options = new Options(
       isSecure: false,
       attribute: null,
-      before: new JWTBeforeHandler
+      before: new JWTBeforeHandler()
     );
 
     $rules = [

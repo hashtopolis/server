@@ -46,7 +46,7 @@ class UserAPICracker extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -59,7 +59,7 @@ class UserAPICracker extends UserAPIBasic {
     CrackerUtils::updateBinary($QUERY[UQueryCracker::BINARY_VERSION], $QUERY[UQueryCracker::BINARY_NAME], $QUERY[UQueryCracker::BINARY_URL], $binary->getId());
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -72,7 +72,7 @@ class UserAPICracker extends UserAPIBasic {
     CrackerUtils::createBinary($QUERY[UQueryCracker::BINARY_VERSION], $QUERY[UQueryCracker::BINARY_NAME], $QUERY[UQueryCracker::BINARY_URL], $cracker->getId(), AccessUtils::getOrCreateDefaultAccessGroup()->getId(), $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -84,7 +84,7 @@ class UserAPICracker extends UserAPIBasic {
     CrackerUtils::createBinaryType($QUERY[UQueryCracker::CRACKER_NAME]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -96,7 +96,7 @@ class UserAPICracker extends UserAPIBasic {
     CrackerUtils::deleteBinary($QUERY[UQueryCracker::CRACKER_VERSION_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -108,7 +108,7 @@ class UserAPICracker extends UserAPIBasic {
     CrackerUtils::deleteBinaryType($QUERY[UQueryCracker::CRACKER_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -138,7 +138,7 @@ class UserAPICracker extends UserAPIBasic {
     $response[UResponseCracker::VERSIONS] = $list;
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException

@@ -87,7 +87,3 @@ foreach ($agents as $agent) {
 UI::add('agentNames', $agentNames);
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

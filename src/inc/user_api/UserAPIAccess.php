@@ -42,7 +42,7 @@ class UserAPIAccess extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -70,7 +70,7 @@ class UserAPIAccess extends UserAPIBasic {
       $this->sendSuccessResponse($QUERY);
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -83,7 +83,7 @@ class UserAPIAccess extends UserAPIBasic {
     AccessControlUtils::deleteGroup($QUERY[UQueryAccess::RIGHT_GROUP_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -97,7 +97,7 @@ class UserAPIAccess extends UserAPIBasic {
     AccessControlUtils::createGroup($QUERY[UQueryAccess::RIGHT_GROUP_NAME]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -123,7 +123,7 @@ class UserAPIAccess extends UserAPIBasic {
     $response[UResponseAccess::MEMBERS] = $list;
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

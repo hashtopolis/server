@@ -14,8 +14,8 @@ class Hash extends AbstractModel {
   private ?int $chunkId;
   private ?int $isCracked;
   private ?int $crackPos;
-  
-  function __construct(?int $hashId, ?int $hashlistId, ?string $hash, ?string $salt, ?string $plaintext, ?int $timeCracked, ?int $chunkId, ?int $isCracked, ?int $crackPos) {
+
+  public function __construct(?int $hashId, ?int $hashlistId, ?string $hash, ?string $salt, ?string $plaintext, ?int $timeCracked, ?int $chunkId, ?int $isCracked, ?int $crackPos) {
     $this->hashId = $hashId;
     $this->hashlistId = $hashlistId;
     $this->hash = $hash;
@@ -26,8 +26,8 @@ class Hash extends AbstractModel {
     $this->isCracked = $isCracked;
     $this->crackPos = $crackPos;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['hashId'] = $this->hashId;
     $dict['hashlistId'] = $this->hashlistId;
@@ -38,41 +38,41 @@ class Hash extends AbstractModel {
     $dict['chunkId'] = $this->chunkId;
     $dict['isCracked'] = $this->isCracked;
     $dict['crackPos'] = $this->crackPos;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['hashId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "hashId", "public" => False, "dba_mapping" => False];
-    $dict['hashlistId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "hashlistId", "public" => False, "dba_mapping" => False];
-    $dict['hash'] = ['read_only' => False, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "hash", "public" => False, "dba_mapping" => False, "sort_expression" => "LEFT(%s, 1024)"];
-    $dict['salt'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "salt", "public" => False, "dba_mapping" => False];
-    $dict['plaintext'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "plaintext", "public" => False, "dba_mapping" => False];
-    $dict['timeCracked'] = ['read_only' => False, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "timeCracked", "public" => False, "dba_mapping" => False];
-    $dict['chunkId'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "chunkId", "public" => False, "dba_mapping" => False];
-    $dict['isCracked'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isCracked", "public" => False, "dba_mapping" => False];
-    $dict['crackPos'] = ['read_only' => False, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "crackPos", "public" => False, "dba_mapping" => False];
+    $dict['hashId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "hashId", "public" => false, "dba_mapping" => false];
+    $dict['hashlistId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "hashlistId", "public" => false, "dba_mapping" => false];
+    $dict['hash'] = ['read_only' => false, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "hash", "public" => false, "dba_mapping" => false, "sort_expression" => "LEFT(%s, 1024)"];
+    $dict['salt'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "salt", "public" => false, "dba_mapping" => false];
+    $dict['plaintext'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "plaintext", "public" => false, "dba_mapping" => false];
+    $dict['timeCracked'] = ['read_only' => false, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "timeCracked", "public" => false, "dba_mapping" => false];
+    $dict['chunkId'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "chunkId", "public" => false, "dba_mapping" => false];
+    $dict['isCracked'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isCracked", "public" => false, "dba_mapping" => false];
+    $dict['crackPos'] = ['read_only' => false, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "crackPos", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "hashId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->hashId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->hashId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->hashId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -80,83 +80,83 @@ class Hash extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getHashlistId(): ?int {
+
+  public function getHashlistId(): ?int {
     return $this->hashlistId;
   }
-  
-  function setHashlistId(?int $hashlistId): void {
+
+  public function setHashlistId(?int $hashlistId): void {
     $this->hashlistId = $hashlistId;
   }
-  
-  function getHash(): ?string {
+
+  public function getHash(): ?string {
     return $this->hash;
   }
-  
-  function setHash(?string $hash): void {
+
+  public function setHash(?string $hash): void {
     $this->hash = $hash;
   }
-  
-  function getSalt(): ?string {
+
+  public function getSalt(): ?string {
     return $this->salt;
   }
-  
-  function setSalt(?string $salt): void {
+
+  public function setSalt(?string $salt): void {
     $this->salt = $salt;
   }
-  
-  function getPlaintext(): ?string {
+
+  public function getPlaintext(): ?string {
     return $this->plaintext;
   }
-  
-  function setPlaintext(?string $plaintext): void {
+
+  public function setPlaintext(?string $plaintext): void {
     $this->plaintext = $plaintext;
   }
-  
-  function getTimeCracked(): ?int {
+
+  public function getTimeCracked(): ?int {
     return $this->timeCracked;
   }
-  
-  function setTimeCracked(?int $timeCracked): void {
+
+  public function setTimeCracked(?int $timeCracked): void {
     $this->timeCracked = $timeCracked;
   }
-  
-  function getChunkId(): ?int {
+
+  public function getChunkId(): ?int {
     return $this->chunkId;
   }
-  
-  function setChunkId(?int $chunkId): void {
+
+  public function setChunkId(?int $chunkId): void {
     $this->chunkId = $chunkId;
   }
-  
-  function getIsCracked(): ?int {
+
+  public function getIsCracked(): ?int {
     return $this->isCracked;
   }
-  
-  function setIsCracked(?int $isCracked): void {
+
+  public function setIsCracked(?int $isCracked): void {
     $this->isCracked = $isCracked;
   }
-  
-  function getCrackPos(): ?int {
+
+  public function getCrackPos(): ?int {
     return $this->crackPos;
   }
-  
-  function setCrackPos(?int $crackPos): void {
+
+  public function setCrackPos(?int $crackPos): void {
     $this->crackPos = $crackPos;
   }
-  
-  const HASH_ID = "hashId";
-  const HASHLIST_ID = "hashlistId";
-  const HASH = "hash";
-  const SALT = "salt";
-  const PLAINTEXT = "plaintext";
-  const TIME_CRACKED = "timeCracked";
-  const CHUNK_ID = "chunkId";
-  const IS_CRACKED = "isCracked";
-  const CRACK_POS = "crackPos";
 
-  const PERM_CREATE = "permHashCreate";
-  const PERM_READ = "permHashRead";
-  const PERM_UPDATE = "permHashUpdate";
-  const PERM_DELETE = "permHashDelete";
+  public const HASH_ID = "hashId";
+  public const HASHLIST_ID = "hashlistId";
+  public const HASH = "hash";
+  public const SALT = "salt";
+  public const PLAINTEXT = "plaintext";
+  public const TIME_CRACKED = "timeCracked";
+  public const CHUNK_ID = "chunkId";
+  public const IS_CRACKED = "isCracked";
+  public const CRACK_POS = "crackPos";
+
+  public const PERM_CREATE = "permHashCreate";
+  public const PERM_READ = "permHashRead";
+  public const PERM_UPDATE = "permHashUpdate";
+  public const PERM_DELETE = "permHashDelete";
 }

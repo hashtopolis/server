@@ -68,7 +68,11 @@ final class QueryFilterWithNullTest extends TestBase {
   /** Verify overrideFactory changes column resolution. */
   public function testGetQueryStringOverrideFactory(): void {
     $filter = new QueryFilterWithNull(
-      AccessGroup::GROUP_NAME, 'test', '=', true, Factory::getAccessGroupFactory()
+      AccessGroup::GROUP_NAME,
+      'test',
+      '=',
+      true,
+      Factory::getAccessGroupFactory()
     );
     $this->assertEquals(
       '(groupName=? OR groupName IS NULL)',
@@ -79,7 +83,11 @@ final class QueryFilterWithNullTest extends TestBase {
   /** Verify overrideFactory with table prefix uses the override's table name. */
   public function testGetQueryStringOverrideFactoryWithTable(): void {
     $filter = new QueryFilterWithNull(
-      AccessGroup::GROUP_NAME, 'test', '=', true, Factory::getAccessGroupFactory()
+      AccessGroup::GROUP_NAME,
+      'test',
+      '=',
+      true,
+      Factory::getAccessGroupFactory()
     );
     $this->assertEquals(
       '(AccessGroup.groupName=? OR AccessGroup.groupName IS NULL)',

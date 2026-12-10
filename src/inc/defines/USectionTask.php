@@ -3,37 +3,37 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionTask extends UApi {
-  const LIST_TASKS    = "listTasks";
-  const GET_TASK      = "getTask";
-  const LIST_SUBTASKS = "listSubtasks";
-  const GET_CHUNK     = "getChunk";
-  const GET_CRACKED   = "getCracked";
-  
-  const CREATE_TASK   = "createTask";
-  const RUN_PRETASK   = "runPretask";
-  const RUN_SUPERTASK = "runSupertask";
-  
-  const SET_TASK_PRIORITY          = "setTaskPriority";
-  const SET_TASK_TOP_PRIORITY      = "setTaskTopPriority";
-  const SET_SUPERTASK_PRIORITY     = "setSupertaskPriority";
-  const SET_SUPERTASK_MAX_AGENTS   = "setSupertaskMaxAgents";
-  const SET_SUPERTASK_TOP_PRIORITY = "setSupertaskTopPriority";
-  const SET_TASK_NAME              = "setTaskName";
-  const SET_TASK_COLOR             = "setTaskColor";
-  const SET_TASK_CPU_ONLY          = "setTaskCpuOnly";
-  const SET_TASK_SMALL             = "setTaskSmall";
-  const SET_TASK_MAX_AGENTS        = "setTaskMaxAgents";
-  const TASK_UNASSIGN_AGENT        = "taskUnassignAgent";
-  const TASK_ASSIGN_AGENT          = "taskAssignAgent";
-  const DELETE_TASK                = "deleteTask";
-  const PURGE_TASK                 = "purgeTask";
-  
-  const SET_SUPERTASK_NAME = "setSupertaskName";
-  const DELETE_SUPERTASK   = "deleteSupertask";
-  
-  const ARCHIVE_TASK      = "archiveTask";
-  const ARCHIVE_SUPERTASK = "archiveSupertask";
-  
+  public const LIST_TASKS    = "listTasks";
+  public const GET_TASK      = "getTask";
+  public const LIST_SUBTASKS = "listSubtasks";
+  public const GET_CHUNK     = "getChunk";
+  public const GET_CRACKED   = "getCracked";
+
+  public const CREATE_TASK   = "createTask";
+  public const RUN_PRETASK   = "runPretask";
+  public const RUN_SUPERTASK = "runSupertask";
+
+  public const SET_TASK_PRIORITY          = "setTaskPriority";
+  public const SET_TASK_TOP_PRIORITY      = "setTaskTopPriority";
+  public const SET_SUPERTASK_PRIORITY     = "setSupertaskPriority";
+  public const SET_SUPERTASK_MAX_AGENTS   = "setSupertaskMaxAgents";
+  public const SET_SUPERTASK_TOP_PRIORITY = "setSupertaskTopPriority";
+  public const SET_TASK_NAME              = "setTaskName";
+  public const SET_TASK_COLOR             = "setTaskColor";
+  public const SET_TASK_CPU_ONLY          = "setTaskCpuOnly";
+  public const SET_TASK_SMALL             = "setTaskSmall";
+  public const SET_TASK_MAX_AGENTS        = "setTaskMaxAgents";
+  public const TASK_UNASSIGN_AGENT        = "taskUnassignAgent";
+  public const TASK_ASSIGN_AGENT          = "taskAssignAgent";
+  public const DELETE_TASK                = "deleteTask";
+  public const PURGE_TASK                 = "purgeTask";
+
+  public const SET_SUPERTASK_NAME = "setSupertaskName";
+  public const DELETE_SUPERTASK   = "deleteSupertask";
+
+  public const ARCHIVE_TASK      = "archiveTask";
+  public const ARCHIVE_SUPERTASK = "archiveSupertask";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionTask::LIST_TASKS => "List all tasks",

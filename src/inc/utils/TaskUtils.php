@@ -84,7 +84,7 @@ class TaskUtils {
       ''
     );
   }
-  
+
   /**
    * @return Task
    * @throws Exception
@@ -117,7 +117,7 @@ class TaskUtils {
       ''
     );
   }
-  
+
   /**
    * @param int $taskId
    * @param string $notes
@@ -129,7 +129,7 @@ class TaskUtils {
     $task = TaskUtils::getTask($taskId, $user);
     Factory::getTaskFactory()->set($task, Task::NOTES, $notes);
   }
-  
+
   /**
    * Function for taskwrapper api to determine based on the chunks if a task is running, idle or completed.
    *
@@ -165,9 +165,10 @@ class TaskUtils {
     if ($status !== DTaskStatus::COMPLETED) {
       $hashlist = Factory::getHashlistFactory()->get($taskWrapper->getHashlistId());
       if ($hashlist->getCracked() === $hashlist->getHashCount()) {
-        if($taskWrapper->getCracked() > 0) {
+        if ($taskWrapper->getCracked() > 0) {
           return DTaskStatus::COMPLETED;
-        } else {
+        }
+        else {
           // If all hashes are cracked and this task has not found a crack, turn it to skipped state
           return DTaskStatus::SKIPPED;
         }
@@ -175,7 +176,7 @@ class TaskUtils {
     }
     return $status;
   }
-  
+
   /**
    * @param User $user
    * @throws Exception
@@ -195,7 +196,7 @@ class TaskUtils {
       Factory::getAgentFactory()->getDB()->commit();
     }
   }
-  
+
   /**
    * @param int $taskId
    * @param string $attackCmd
@@ -214,7 +215,7 @@ class TaskUtils {
     else if (Util::containsBlacklistedChars($attackCmd)) {
       throw new HTException("The attack command must contain no blacklisted characters!");
     }
-    
+
     $task = TaskUtils::getTask($taskId, $user);
     if ($task->getAttackCmd() == $attackCmd) {
       // no change required, we avoid all the overhead
@@ -238,7 +239,7 @@ class TaskUtils {
     $task = TaskUtils::getTask($taskId, $user); // reload task, otherwise we overwrite purge changes
     Factory::getTaskFactory()->set($task, Task::PREPROCESSOR_COMMAND, $preprocessorCmd);
   }
-  
+
   /**
    * @param int $supertaskId
    * @param User $user
@@ -252,7 +253,7 @@ class TaskUtils {
     Factory::getTaskFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
     Factory::getTaskWrapperFactory()->set($taskWrapper, TaskWrapper::IS_ARCHIVED, 1);
   }
-  
+
   /**
    * @param int $taskId
    * @param User $user
@@ -267,7 +268,7 @@ class TaskUtils {
     }
     Factory::getTaskFactory()->set($task, Task::IS_ARCHIVED, 1);
   }
-  
+
   /**
    * @param int $taskId
    * @param bool $taskState
@@ -293,7 +294,7 @@ class TaskUtils {
     }
     Factory::getTaskWrapperFactory()->set($taskWrapper, TaskWrapper::IS_ARCHIVED, $taskState);
   }
-  
+
   /**
    * @param int $taskWrapperId
    * @param string $newName
@@ -305,7 +306,7 @@ class TaskUtils {
     $taskWrapper = TaskUtils::getTaskWrapper($taskWrapperId, $user);
     Factory::getTaskWrapperFactory()->set($taskWrapper, TaskWrapper::TASK_WRAPPER_NAME, $newName);
   }
-  
+
   /**
    * @param int $taskWrapperId
    * @return Task
@@ -315,7 +316,7 @@ class TaskUtils {
     $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapperId, "=");
     return Factory::getTaskFactory()->filter([Factory::FILTER => $qF], true);
   }
-  
+
   /**
    * @param int $taskWrapperId
    * @return Task[]
@@ -325,7 +326,7 @@ class TaskUtils {
     $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapperId, "=");
     return Factory::getTaskFactory()->filter([Factory::FILTER => $qF]);
   }
-  
+
   /**
    * @param User $user
    * @return TaskWrapper[]
@@ -333,13 +334,13 @@ class TaskUtils {
    */
   public static function getTaskWrappersForUser(User $user): array {
     $accessGroupIds = Util::getAccessGroupIds($user->getId());
-    
+
     $qF = new ContainFilter(TaskWrapper::ACCESS_GROUP_ID, $accessGroupIds);
     $oF1 = new OrderFilter(TaskWrapper::PRIORITY, "DESC");
     $oF2 = new OrderFilter(TaskWrapper::TASK_WRAPPER_ID, "DESC");
     return Factory::getTaskWrapperFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => [$oF1, $oF2]]);
   }
-  
+
   /**
    * @param int $taskId
    * @return Assignment[]
@@ -349,7 +350,7 @@ class TaskUtils {
     $qF = new QueryFilter(Assignment::TASK_ID, $taskId, "=");
     return Factory::getAssignmentFactory()->filter([Factory::FILTER => $qF]);
   }
-  
+
   /**
    * @param int $taskId
    * @return Chunk[]
@@ -360,7 +361,7 @@ class TaskUtils {
     $oF = new OrderFilter(Chunk::DISPATCH_TIME, "DESC");
     return Factory::getChunkFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
   }
-  
+
   /**
    * @param int $taskWrapperId
    * @param User $user
@@ -378,7 +379,7 @@ class TaskUtils {
     }
     return $taskWrapper;
   }
-  
+
   /**
    * @param int $taskId
    * @param User $user
@@ -397,7 +398,7 @@ class TaskUtils {
     }
     return $task;
   }
-  
+
   /**
    * @param Pretask $pretask
    * @param Task $task
@@ -412,7 +413,7 @@ class TaskUtils {
       FileDownloadUtils::addDownload($fileTask->getFileId());
     }
   }
-  
+
   /**
    * @param int $supertaskId
    * @param int $priority
@@ -430,7 +431,7 @@ class TaskUtils {
     $priority = self::getIntegerPriorityValue($priority, $topPriority, $user, $supertaskWrapper);
     Factory::getTaskWrapperFactory()->set($supertaskWrapper, TaskWrapper::PRIORITY, $priority);
   }
-  
+
   /**
    * @param int $priority
    * @param bool $topPriority
@@ -459,7 +460,7 @@ class TaskUtils {
     }
     return $priority;
   }
-  
+
   /**
    * @param int $taskId
    * @param bool $isCpuOnly
@@ -482,7 +483,7 @@ class TaskUtils {
     }
     Factory::getTaskFactory()->set($task, Task::IS_CPU_TASK, $isCpuTask);
   }
-  
+
   /**
    * @param User $user
    * @throws Exception
@@ -524,7 +525,7 @@ class TaskUtils {
       }
     }
   }
-  
+
   /**
    * @param int $taskId
    * @param int $chunkTime
@@ -557,7 +558,7 @@ class TaskUtils {
     Factory::getTaskFactory()->update($task);
     Factory::getAgentFactory()->getDB()->commit();
   }
-  
+
   /**
    * @param int $chunkId
    * @param User $user
@@ -577,7 +578,7 @@ class TaskUtils {
     }
     Factory::getChunkFactory()->set($chunk, Chunk::STATE, DHashcatStatus::ABORTED);
   }
-  
+
   /**
    * @param int $chunkId
    * @param User $user
@@ -602,10 +603,9 @@ class TaskUtils {
         Chunk::CHECKPOINT => $chunk->getSkip(),
         Chunk::DISPATCH_TIME => 0,
         Chunk::SOLVE_TIME => 0
-      ]
-    );
+      ]);
   }
-  
+
   /**
    * @param int $agentId
    * @param string $benchmark
@@ -626,7 +626,7 @@ class TaskUtils {
     // TODO: check benchmark validity
     Factory::getAssignmentFactory()->set($assignment, Assignment::BENCHMARK, $benchmark);
   }
-  
+
   /**
    * @param int $taskId
    * @param User $user
@@ -644,12 +644,12 @@ class TaskUtils {
       throw new HTException("No access to this task!");
     }
     Factory::getAgentFactory()->getDB()->beginTransaction();
-    
+
     // reset all benchmarks on assignments
     $qF = new QueryFilter(Assignment::TASK_ID, $task->getId(), "=");
     $uS = new UpdateSet(Assignment::BENCHMARK, 0);
     Factory::getAssignmentFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
-    
+
     // get all chunk ids of this task
     $chunks = Factory::getChunkFactory()->filter([Factory::FILTER => $qF]);
     $chunkIds = array();
@@ -663,18 +663,18 @@ class TaskUtils {
       Factory::getHashFactory()->massUpdate([Factory::FILTER => $qF2, Factory::UPDATE => $uS]);
       Factory::getHashBinaryFactory()->massUpdate([Factory::FILTER => $qF2, Factory::UPDATE => $uS]);
     }
-    
+
     // delete all chunks and set keyspace and progress of task to 0
     Factory::getChunkFactory()->massDeletion([Factory::FILTER => $qF]);
     Factory::getTaskFactory()->mset($task, [Task::KEYSPACE => 0, Task::KEYSPACE_PROGRESS => 0]);
-    
+
     // set cracked count of taskwrapper to 0
     $taskWrapper->setCracked(0);
     Factory::getTaskWrapperFactory()->update($taskWrapper);
-    
+
     Factory::getAgentFactory()->getDB()->commit();
   }
-  
+
   /**
    * @param int $taskId
    * @param User $user
@@ -692,12 +692,12 @@ class TaskUtils {
     if (!AccessUtils::userCanAccessTask($taskWrapper, $user)) {
       throw new HTException("No access to this task!");
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
-    
+
     $payload = new DataSet(array(DPayloadKeys::TASK => $task));
     NotificationHandler::checkNotifications(DNotificationType::DELETE_TASK, $payload);
-    
+
     TaskUtils::deleteTask($task);
     if ($taskWrapper->getTaskType() != DTaskTypes::SUPERTASK) {
       Factory::getTaskWrapperFactory()->delete($taskWrapper);
@@ -708,7 +708,7 @@ class TaskUtils {
       die();
     }
   }
-  
+
   /**
    * @param int $taskId
    * @param int $isSmall
@@ -723,7 +723,7 @@ class TaskUtils {
     }
     Factory::getTaskFactory()->set($task, Task::IS_SMALL, $isSmall);
   }
-  
+
   /**
    * @param int $taskId
    * @param int $maxAgents
@@ -739,7 +739,7 @@ class TaskUtils {
       Factory::getTaskWrapperFactory()->set($taskWrapper, TaskWrapper::MAX_AGENTS, $maxAgents);
     }
   }
-  
+
   /**
    * @param int $superTaskId
    * @param int $maxAgents
@@ -751,7 +751,7 @@ class TaskUtils {
     $taskWrapper = TaskUtils::getTaskWrapper($superTaskId, $user);
     Factory::getTaskWrapperFactory()->set($taskWrapper, TaskWrapper::MAX_AGENTS, $maxAgents);
   }
-  
+
   /**
    * @param int $taskId
    * @param string $color
@@ -767,7 +767,7 @@ class TaskUtils {
     }
     Factory::getTaskFactory()->set($task, Task::COLOR, $color);
   }
-  
+
   /**
    * @param int $taskId
    * @param string $name
@@ -780,7 +780,7 @@ class TaskUtils {
     $task = TaskUtils::getTask($taskId, $user);
     Factory::getTaskFactory()->set($task, Task::TASK_NAME, $name);
   }
-  
+
   /**
    * @param int $taskId
    * @param int $statusTimer
@@ -795,17 +795,17 @@ class TaskUtils {
     if (!AccessUtils::userCanAccessTask($taskWrapper, $user)) {
       throw new HTException("No access to this task!");
     }
-    
+
     if ($statusTimer <= 0) {
       throw new HTException("Invalid status interval!");
     }
     if ($statusTimer > $task->getChunkTime()) {
       throw new HTException("Chunk time must be higher than status timer!");
     }
-    
+
     Factory::getTaskFactory()->set($task, Task::STATUS_TIMER, $statusTimer);
   }
-  
+
   /**
    * @param int $taskId
    * @param int $priority
@@ -824,7 +824,7 @@ class TaskUtils {
       Factory::getTaskWrapperFactory()->set($taskWrapper, TaskWrapper::PRIORITY, $priority);
     }
   }
-  
+
   /**
    * @param int $taskId
    * @param int $maxAgents
@@ -846,7 +846,7 @@ class TaskUtils {
     }
     Factory::getTaskFactory()->set($task, Task::MAX_AGENTS, $maxAgents);
   }
-  
+
   /**
    * @param int $hashlistId
    * @param string $name
@@ -883,7 +883,7 @@ class TaskUtils {
     else if ($hashlist->getIsArchived()) {
       throw new HttpError("You cannot create a task for an archived hashlist!");
     }
-    
+
     if (strlen($name) == 0) {
       $name = "Task_" . $hashlist->getId() . "_" . date("Ymd_Hi");
     }
@@ -935,7 +935,7 @@ class TaskUtils {
     else if ($enforcePipe < 0 || $enforcePipe > 1) {
       throw new HttpError("Invalid enforce pipe value");
     }
-    
+
     if ($hashlist->getHexSalt() == 1 && !str_contains($attackCmd, "--hex-salt")) {
       $attackCmd = "--hex-salt " . $attackCmd;
     }
@@ -962,11 +962,11 @@ class TaskUtils {
       // enforce speed benchmark type when using preprocessor
       $benchtype = 1;
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $taskWrapper = new TaskWrapper(null, $priority, $maxAgents, DTaskTypes::NORMAL, $hashlist->getId(), $accessGroup->getId(), "", 0, 0);
     $taskWrapper = Factory::getTaskWrapperFactory()->save($taskWrapper);
-    
+
     $task = new Task(
       null,
       $name,
@@ -994,7 +994,7 @@ class TaskUtils {
       ($usePreprocessor > 0) ? $preprocessorCommand : ''
     );
     $task = Factory::getTaskFactory()->save($task);
-    
+
     if (sizeof($files) > 0) {
       foreach ($files as $fileId) {
         $taskFile = new FileTask(null, $fileId, $task->getId());
@@ -1003,12 +1003,12 @@ class TaskUtils {
       }
     }
     Factory::getAgentFactory()->getDB()->commit();
-    
+
     $payload = new DataSet(array(DPayloadKeys::TASK => $task));
     NotificationHandler::checkNotifications(DNotificationType::NEW_TASK, $payload);
     return $task;
   }
-  
+
   /**
    * @param $agent Agent
    * @param bool $all set true to get all matching tasks for this agent
@@ -1017,7 +1017,7 @@ class TaskUtils {
    */
   public static function getBestTask(Agent $agent, bool $all = false): Task|array|null {
     $allTasks = array();
-    
+
     // load all groups where this agent has access to
     $qF = new QueryFilter(AccessGroupAgent::AGENT_ID, $agent->getId(), "=", Factory::getAccessGroupAgentFactory());
     $jF = new JoinFilter(Factory::getAccessGroupAgentFactory(), AccessGroup::ACCESS_GROUP_ID, AccessGroupAgent::ACCESS_GROUP_ID);
@@ -1025,7 +1025,7 @@ class TaskUtils {
     /** @var AccessGroup[] $accessGroupAgent */
     $accessGroupAgent = $joined[Factory::getAccessGroupFactory()->getModelName()];
     $accessGroups = Util::arrayOfIds($accessGroupAgent);
-    
+
     // get all TaskWrappers which we have access to
     $qF1 = new ContainFilter(TaskWrapper::ACCESS_GROUP_ID, $accessGroups);
     $qF2 = new QueryFilter(TaskWrapper::PRIORITY, 0, (SConfig::getInstance()->getVal(DConfig::PRIORITY_0_START)) ? ">=" : ">");
@@ -1036,7 +1036,7 @@ class TaskUtils {
     }
     $oF = new OrderFilter(TaskWrapper::PRIORITY, "DESC");
     $taskWrappers = Factory::getTaskWrapperFactory()->filter([Factory::FILTER => [$qF1, $qF2, $qF3], Factory::ORDER => $oF]);
-    
+
     // go trough task wrappers and test if we have access
     foreach ($taskWrappers as $taskWrapper) {
       $hashlists = Util::checkSuperHashlist(Factory::getHashlistFactory()->get($taskWrapper->getHashlistId()));
@@ -1059,12 +1059,12 @@ class TaskUtils {
       else if ($fullyCracked) {
         continue; // all hashes of this hashlist are cracked, so we continue
       }
-      
+
       $candidateTasks = self::getCandidateTasks($agent, $accessGroups, $taskWrapper);
       if (!$all && !empty($candidateTasks)) {
         return current($candidateTasks);
       }
-      
+
       // These tasks are available for this user regarding permissions, assignments.
       $allTasks = array_merge($allTasks, $candidateTasks);
     }
@@ -1073,7 +1073,7 @@ class TaskUtils {
     }
     return null;
   }
-  
+
   /**
    * @param Agent $agent
    * @param array $accessGroups
@@ -1082,28 +1082,23 @@ class TaskUtils {
    * @throws Exception
    */
   private static function getCandidateTasks(Agent $agent, array $accessGroups, TaskWrapper $taskWrapper): array {
-    $totalAssignments = 0;
     $candidateTasks = [];
-    
+
+    // no task of this wrapper can be a candidate if the wrapper limit is already reached by other agents
+    if (self::isWrapperSaturatedByOtherAgents($taskWrapper, $agent)) {
+      return [];
+    }
+
     // load assigned tasks for this TaskWrapper
     $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=");
     $oF = new OrderFilter(Task::PRIORITY, "DESC");
     $tasks = Factory::getTaskFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
     foreach ($tasks as $task) {
-      // count number of other agents already working on the task,
-      // no tasks can be candidates if limit is already reached
-      $totalAssignments += self::numberOfOtherAssignedAgents($task, $agent);
-      if ($taskWrapper->getMaxAgents() > 0 && $totalAssignments >= $taskWrapper->getMaxAgents()) {
-        return [];
-      }
-      
       // check if it's a small task or maxAgents limits the number of assignments
-      if ($task->getIsSmall() == 1 || $task->getMaxAgents() > 0) {
-        if (self::isSaturatedByOtherAgents($task, $agent)) {
-          continue;
-        }
+      if (self::isTaskSaturatedByOtherAgents($task, $agent)) {
+        continue;
       }
-      
+
       // check if a task suits to this agent
       $files = TaskUtils::getFilesOfTask($task);
       $permitted = true;
@@ -1122,24 +1117,24 @@ class TaskUtils {
       if (!$permitted) {
         continue; // at least one of the files required for this task is secret and the agent not, so this task cannot be used
       }
-      
+
       // we need to check now if the task is already completed or fully dispatched
       $task = TaskUtils::checkTask($task, $agent);
       if ($task == null) {
         continue; // if it is completed we go to the next
       }
-      
+
       // check if it's a cpu/gpu task
       if ($task->getIsCpuTask() != $agent->getCpuOnly()) {
         continue;
       }
-      
+
       // accumulate all candidate tasks
       $candidateTasks[] = $task;
     }
     return $candidateTasks;
   }
-  
+
   /**
    * @param $task Task
    * @throws Exception
@@ -1147,7 +1142,7 @@ class TaskUtils {
   public static function deleteTask(Task $task): void {
     $qF = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
     $chunkIds = Util::arrayOfIds(Factory::getChunkFactory()->filter([Factory::FILTER => $qF]));
-    
+
     $qF = new QueryFilter(NotificationSetting::OBJECT_ID, $task->getId(), "=");
     $notifications = Factory::getNotificationSettingFactory()->filter([Factory::FILTER => $qF]);
     foreach ($notifications as $notification) {
@@ -1155,7 +1150,7 @@ class TaskUtils {
         Factory::getNotificationSettingFactory()->delete($notification);
       }
     }
-    
+
     $qF = new QueryFilter(Assignment::TASK_ID, $task->getId(), "=");
     Factory::getAssignmentFactory()->massDeletion([Factory::FILTER => $qF]);
     $qF = new QueryFilter(AgentError::TASK_ID, $task->getId(), "=");
@@ -1164,7 +1159,7 @@ class TaskUtils {
     Factory::getTaskDebugOutputFactory()->massDeletion([Factory::FILTER => $qF]);
     $qF = new QueryFilter(Speed::TASK_ID, $task->getId(), "=");
     Factory::getSpeedFactory()->massDeletion([Factory::FILTER => $qF]);
-    
+
     // test if this task used temporary files
     $qF = new QueryFilter(FileTask::TASK_ID, $task->getId(), "=", Factory::getFileTaskFactory());
     $jF = new JoinFilter(Factory::getFileTaskFactory(), File::FILE_ID, FileTask::FILE_ID);
@@ -1181,14 +1176,14 @@ class TaskUtils {
     Factory::getFileTaskFactory()->massDeletion([Factory::FILTER => $qF]);
     $cF = new ContainFilter(File::FILE_ID, Util::arrayOfIds($toDelete));
     Factory::getFileFactory()->massDeletion([Factory::FILTER => $cF]);
-    
+
     $uS = new UpdateSet(Hash::CHUNK_ID, null);
     if (sizeof($chunkIds) > 0) {
       $qF2 = new ContainFilter(Hash::CHUNK_ID, $chunkIds);
       Factory::getHashFactory()->massUpdate([Factory::FILTER => $qF2, Factory::UPDATE => $uS]);
       Factory::getHashBinaryFactory()->massUpdate([Factory::FILTER => $qF2, Factory::UPDATE => $uS]);
     }
-    
+
     $qF = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
     Factory::getChunkFactory()->massDeletion([Factory::FILTER => $qF]);
     Factory::getTaskFactory()->delete($task);
@@ -1199,7 +1194,7 @@ class TaskUtils {
     }
     LockUtils::deleteLockFile($task->getId());
   }
-  
+
   /**
    * @param int $chunkId
    * @param User $user
@@ -1219,7 +1214,7 @@ class TaskUtils {
     }
     return $chunk;
   }
-  
+
   /**
    * Checks if a task is completed or fully dispatched.
    *
@@ -1238,14 +1233,14 @@ class TaskUtils {
     else if ($task->getUsePreprocessor() && $task->getKeyspace() == DPrince::PRINCE_KEYSPACE) {
       return $task;
     }
-    
+
     $qF1 = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
     $qF2 = new QueryFilter(Chunk::PROGRESS, 10000, ">=");
     $sum = Factory::getChunkFactory()->sumFilter([Factory::FILTER => [$qF1, $qF2]], Chunk::LENGTH);
-    
+
     $dispatched = $task->getSkipKeyspace() + $sum;
     $completed = $task->getSkipKeyspace() + $sum;
-    
+
     // check chunks
     $qF1 = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
     $qF2 = new QueryFilter(Chunk::PROGRESS, 10000, "<");
@@ -1282,7 +1277,7 @@ class TaskUtils {
     }
     return $task;
   }
-  
+
   /**
    * @param Hashlist[] $hashlists
    * @throws Exception
@@ -1299,7 +1294,7 @@ class TaskUtils {
     $uS = new UpdateSet(TaskWrapper::PRIORITY, 0);
     Factory::getTaskWrapperFactory()->massUpdate([Factory::FILTER => $twFilter, Factory::UPDATE => $uS]);
   }
-  
+
   /**
    * @param ?Task $task1
    * @param ?Task $task2
@@ -1313,7 +1308,7 @@ class TaskUtils {
     else if ($task2 == null) {
       return $task1;
     }
-    
+
     $taskWrapper1 = Factory::getTaskWrapperFactory()->get($task1->getTaskWrapperId());
     $taskWrapper2 = Factory::getTaskWrapperFactory()->get($task2->getTaskWrapperId());
     if ($taskWrapper1->getPriority() > $taskWrapper2->getPriority()) {
@@ -1324,7 +1319,7 @@ class TaskUtils {
     }
     return $task2;
   }
-  
+
   /**
    * @param $hashlists Hashlist[]
    * @throws Exception
@@ -1340,7 +1335,7 @@ class TaskUtils {
       Factory::getTaskFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
     }
   }
-  
+
   /**
    * @param Task $task
    * @return File[]
@@ -1352,7 +1347,7 @@ class TaskUtils {
     $joined = Factory::getFileFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
     return $joined[Factory::getFileFactory()->getModelName()];
   }
-  
+
   /**
    * @param Pretask $pretask
    * @return File[]
@@ -1364,7 +1359,7 @@ class TaskUtils {
     $joined = Factory::getFileFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
     return $joined[Factory::getFileFactory()->getModelName()];
   }
-  
+
   /**
    * @param int $supertaskId
    * @param User $user
@@ -1379,7 +1374,7 @@ class TaskUtils {
     else if (!AccessUtils::userCanAccessTask($taskWrapper, $user)) {
       throw new HTException("No access to this supertask!");
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=");
     $tasks = Factory::getTaskFactory()->filter([Factory::FILTER => $qF]);
@@ -1389,7 +1384,7 @@ class TaskUtils {
     Factory::getTaskWrapperFactory()->delete($taskWrapper);
     Factory::getAgentFactory()->getDB()->commit();
   }
-  
+
   /**
    * @param int $taskId
    * @param User $user
@@ -1421,7 +1416,7 @@ class TaskUtils {
     }
     return $hashes;
   }
-  
+
   /**
    * @param Task $task
    * @return bool
@@ -1430,7 +1425,7 @@ class TaskUtils {
   public static function isFinished(Task $task): bool {
     return ($task->getKeyspace() > 0 && Util::getTaskInfo($task)[0] >= $task->getKeyspace());
   }
-  
+
   /**
    * @param Task $task
    * @param string $modifier
@@ -1445,7 +1440,7 @@ class TaskUtils {
         if ($modifier == "info") {
           return "Version: " . $binary->getVersion() . " — Binary Name: " . $binary->getBinaryName();
         }
-        elseif ($modifier == "id") {
+        else if ($modifier == "id") {
           return "" . $binary->getCrackerBinaryTypeId();
         }
         else {
@@ -1458,7 +1453,7 @@ class TaskUtils {
       return "Access denied";
     }
   }
-  
+
   /**
    * Get the number of agents - apart from given agent -.working on given task.
    *
@@ -1472,22 +1467,66 @@ class TaskUtils {
     $qF2 = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), "<>");
     return Factory::getAssignmentFactory()->countFilter([Factory::FILTER => [$qF1, $qF2]]);
   }
-  
+
   /**
    * Check if a task already has enough agents - apart from given agent - working on it,
-   * with respect to the 'maxAgents' configuration
+   * with respect to the 'maxAgents' configuration of the task itself and of its TaskWrapper
+   * (the latter is the limit set on a supertask).
    *
    * @param Task $task
    * @param Agent $agent
-   * @return boolean true if maxAgents != 0 and number of assigned agents >= maxAgents, false otherwise
+   * @return boolean true if the task or its TaskWrapper is saturated by other agents, false otherwise
    * @throws Exception
    */
   public static function isSaturatedByOtherAgents(Task $task, Agent $agent): bool {
+    if (self::isTaskSaturatedByOtherAgents($task, $agent)) {
+      return true;
+    }
+    $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
+    return $taskWrapper !== null && self::isWrapperSaturatedByOtherAgents($taskWrapper, $agent);
+  }
+
+  /**
+   * Check if a task already has enough agents - apart from given agent - working on it,
+   * with respect to the 'isSmall' and 'maxAgents' configuration of the task only.
+   *
+   * @param Task $task
+   * @param Agent $agent
+   * @return boolean true if the task is small and has another agent, or maxAgents > 0 and number of other assigned agents >= maxAgents
+   * @throws Exception
+   */
+  private static function isTaskSaturatedByOtherAgents(Task $task, Agent $agent): bool {
+    if ($task->getIsSmall() != 1 && $task->getMaxAgents() <= 0) {
+      return false; // no limit configured, avoid the query
+    }
     $numAssignments = self::numberOfOtherAssignedAgents($task, $agent);
     return ($task->getIsSmall() == 1 && $numAssignments > 0) || // at least one agent is already assigned here
       ($task->getMaxAgents() > 0 && $numAssignments >= $task->getMaxAgents()); // at least maxAgents agents are already assigned
   }
-  
+
+  /**
+   * Check if a TaskWrapper already has enough agents - apart from given agent - working on any of its tasks,
+   * with respect to the 'maxAgents' configuration of the TaskWrapper.
+   *
+   * Agents already working on a task of the wrapper are counted here as well, so an agent running on a
+   * supertask whose limit is reached (e.g. because the limit was lowered) is released again.
+   *
+   * @param TaskWrapper $taskWrapper
+   * @param Agent $agent
+   * @return boolean true if maxAgents > 0 and number of other agents assigned to tasks of the wrapper >= maxAgents
+   * @throws Exception
+   */
+  public static function isWrapperSaturatedByOtherAgents(TaskWrapper $taskWrapper, Agent $agent): bool {
+    if ($taskWrapper->getMaxAgents() <= 0) {
+      return false; // no wrapper limit configured
+    }
+    $qF1 = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=", Factory::getTaskFactory());
+    $qF2 = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), "<>");
+    $jF  = new JoinFilter(Factory::getTaskFactory(), Assignment::TASK_ID, Task::TASK_ID);
+    $numAssignments = Factory::getAssignmentFactory()->countFilter([Factory::FILTER => [$qF1, $qF2], Factory::JOIN => $jF]);
+    return $numAssignments >= $taskWrapper->getMaxAgents();
+  }
+
   /**
    * @param int $taskId
    * @param int|null $agentId
@@ -1502,7 +1541,7 @@ class TaskUtils {
     $results = Factory::getChunkFactory()->multicolAggregationFilter([Factory::FILTER => array_filter([$qF1, $qF2])], [$agg1, $agg2]);
     return $results[$agg1->getName()] - $results[$agg2->getName()];
   }
-  
+
   /**
    * Get the time spent on a task (not including parallel running).
    *
@@ -1516,10 +1555,10 @@ class TaskUtils {
     $qF3 = new QueryFilter(Chunk::DISPATCH_TIME, 0, ">");
     $oF = new OrderFilter(Chunk::DISPATCH_TIME, "ASC");
     $columnRows = Factory::getChunkFactory()->columnFilter([Factory::FILTER => [$qF1, $qF2, $qF3], Factory::ORDER => $oF], [Chunk::DISPATCH_TIME, Chunk::SOLVE_TIME]);
-    
+
     $timeSpent = 0;
     $current = 0;
-    
+
     foreach ($columnRows as $row) {
       if ($row[0] > $current) {
         $timeSpent += $row[1] - $row[0];
@@ -1532,7 +1571,7 @@ class TaskUtils {
     }
     return $timeSpent;
   }
-  
+
   /**
    *  Get the current speed of a task or (if agent ID is specified) that of a specific agent working on a task,
    *  in which case it's only one chunk that is being summed up over.
@@ -1566,22 +1605,22 @@ class TaskUtils {
     $differenceToChunk = $task->getChunkTime() / $timeTaken;
 
     // If the difference between the configured chunk duration time and the actual time taken
-    // is less than 20% don't make any adjustments, margin of error. We also disregard any 
+    // is less than 20% don't make any adjustments, margin of error. We also disregard any
     // adjustments that would result in a smaller chunk size (anything < 1.0), since we do not want to perform
     // automatic reductions in chunk size.
     $MIN_CHUNK_DIFFERENCE = 1.2;
     if ($differenceToChunk < $MIN_CHUNK_DIFFERENCE) {
       return;
     }
-    
+
     // Limit the multiplier used to adjust the benchmark score this prevents overshooting the time
     // an agent should work on a chunk. This value could be increased (to allow for faster ramping up),
     // but since the benchmark results and/or chunk calculation times for small chunks can be pretty
-    // inaccurate this is a pretty safe and reasonable multiplier. Keep in mind the chunk duration 
+    // inaccurate this is a pretty safe and reasonable multiplier. Keep in mind the chunk duration
     // will not be tuned down, only up. So once overshot, you're stuck with that time for the remainder of the task.
     $MAX_CHUNK_DIFFERENCE = 1.5;
     $differenceToChunk = ($differenceToChunk > $MAX_CHUNK_DIFFERENCE) ? $MAX_CHUNK_DIFFERENCE : $differenceToChunk;
-    
+
     $qF1 = new QueryFilter(Assignment::AGENT_ID, $chunk->getAgentId(), "=");
     $qF2 = new QueryFilter(Assignment::TASK_ID, $chunk->getTaskId(), "=");
     $assignment = Factory::getAssignmentFactory()->filter([Factory::FILTER => [$qF1, $qF2]])[0];
@@ -1592,9 +1631,9 @@ class TaskUtils {
       return;
     }
     $newBenchmark = $differenceToChunk * intval($benchmarkParts[0]);
-    $assignment->setBenchmark(round($newBenchmark).":".round($benchmarkParts[1]));
+    $assignment->setBenchmark(round($newBenchmark) . ":" . round($benchmarkParts[1]));
     DServerLog::log(DServerLog::INFO, "{$timeTaken}---{$task->getChunkTime()}", [$agent, $assignment]);
-    DServerLog::log(DServerLog::INFO, "Multiplied the benchmark of agent by ".round($differenceToChunk,2), [$agent, $assignment]);
+    DServerLog::log(DServerLog::INFO, "Multiplied the benchmark of agent by " . round($differenceToChunk, 2), [$agent, $assignment]);
     Factory::getAssignmentFactory()->update($assignment);
   }
 }

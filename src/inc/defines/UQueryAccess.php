@@ -3,7 +3,7 @@
 namespace Hashtopolis\inc\defines;
 
 class UQueryAccess extends UQuery {
-  const RIGHT_GROUP_ID   = "rightGroupId";
-  const RIGHT_GROUP_NAME = "name";
-  const PERMISSIONS      = "permissions";
+  public const RIGHT_GROUP_ID   = "rightGroupId";
+  public const RIGHT_GROUP_NAME = "name";
+  public const PERMISSIONS      = "permissions";
 }
