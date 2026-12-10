@@ -160,3 +160,31 @@ class NotificationTest(BaseTest):
         model_obj.delete()
         with self.assertRaises(Notification.DoesNotExist):
             Notification.objects.get(pk=model_obj.id)
+
+    def test_admin_cannot_grant_unauthorized_action_to_other_user(self):
+        """An admin must not set another user's setting to an action the owner has no permission for."""
+        auth = create_restricted_user(self, {'permNotificationSettingRead': True, 'permAgentRead': True})
+        # the owner may use agentError (view agents access), but not logError (server config access)
+        model_obj = Notification(**_notification_payload(action='agentError'))
+        self.conn.create(model_obj, auth=auth)
+
+        # an administrator cannot subscribe the owner to an action the owner may not use
+        model_obj.action = 'logError'
+        with self.assertRaises(HashtopolisError) as e:
+            model_obj.save()
+        self.assertIn(e.exception.status_code, [400, 403])
+
+        # the action was not changed
+        obj = Notification.objects.get(pk=model_obj.id)
+        self.assertEqual(obj.action, 'agentError')
+
+        # but the administrator can change it to another action the owner may use
+        model_obj.action = 'ownAgentError'
+        model_obj.save()
+        obj = Notification.objects.get(pk=model_obj.id)
+        self.assertEqual(obj.action, 'ownAgentError')
+
+        # teardown (running as admin) removes the setting
+        model_obj.delete()
+        with self.assertRaises(Notification.DoesNotExist):
+            Notification.objects.get(pk=model_obj.id)

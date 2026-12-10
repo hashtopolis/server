@@ -106,13 +106,32 @@ class AccessControl {
     else if ($this->rightGroup == null) {
       return false;
     }
-    else if ($this->rightGroup->getPermissions() == 'ALL') {
+    return self::hasPermissionFor($this->rightGroup, $perm);
+  }
+
+  /**
+   * Check if the given right group grants the permission, independent of who
+   * is currently logged in. Used to validate against users other than the
+   * acting one, e.g. the owner of an object an administrator acts on.
+   *
+   * @param RightGroup $rightGroup
+   * @param $perm string|string[]
+   * @return bool true if access is granted
+   */
+  public static function hasPermissionFor(RightGroup $rightGroup, string|array $perm): bool {
+    if ($perm == DAccessControl::PUBLIC_ACCESS) {
+      return true;
+    }
+    else if ($perm == DAccessControl::LOGIN_ACCESS) {
+      return true; // a stored user is by definition logged in when acting on the server
+    }
+    else if ($rightGroup->getPermissions() == 'ALL') {
       return true; // ALL denotes admin permissions which are independent of which access variables exactly exist
     }
     if (!is_array($perm)) {
       $perm = array($perm);
     }
-    $json = json_decode($this->rightGroup->getPermissions(), true);
+    $json = json_decode($rightGroup->getPermissions(), true);
     foreach ($perm as $p) {
       if (isset($json[$p]) && $json[$p]) {
         return true;

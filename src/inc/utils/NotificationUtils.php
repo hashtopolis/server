@@ -169,8 +169,11 @@ class NotificationUtils {
 
   /**
    * An action can only be changed to another action of the same object type
-   * while the setting is tied to an object, the permission required for the
-   * new action is checked again.
+   * while the setting is tied to an object, and only to an action the owner
+   * of the setting is allowed to use: the permission is checked against the
+   * owner's right group, not the acting user's, so an administrator managing
+   * another user's setting cannot subscribe that user to actions the user
+   * could not have created the setting with.
    *
    * @param NotificationSetting $notificationSetting
    * @param string $action
@@ -180,13 +183,28 @@ class NotificationUtils {
     if (!in_array($action, DNotificationType::getAll())) {
       throw new HttpError("This actionType is not available!");
     }
-    else if (!AccessControl::getInstance()->hasPermission(DNotificationType::getRequiredPermission($action))) {
-      throw new HttpError("You are not allowed to use this action type!");
+    else if (!NotificationUtils::ownerMayUseAction($notificationSetting, $action)) {
+      throw new HttpError("The owner of this notification is not allowed to use this action type!");
     }
     else if ($notificationSetting->getObjectId() != null
         && DNotificationType::getObjectType($action) != DNotificationType::getObjectType($notificationSetting->getAction())) {
       throw new HttpError("This notification is tied to an object, only actions of the same object type can be used!");
     }
+  }
+
+  /**
+   * @param NotificationSetting $notificationSetting
+   * @param string $action
+   * @return bool true if the owner of the setting has the permission required
+   *              to use the given action
+   */
+  public static function ownerMayUseAction(NotificationSetting $notificationSetting, string $action): bool {
+    $owner = Factory::getUserFactory()->get($notificationSetting->getUserId());
+    if ($owner == null) {
+      return false;
+    }
+    $rightGroup = Factory::getRightGroupFactory()->get($owner->getRightGroupId());
+    return AccessControl::hasPermissionFor($rightGroup, DNotificationType::getRequiredPermission($action));
   }
 
   /**
