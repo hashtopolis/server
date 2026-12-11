@@ -30,12 +30,6 @@ jobs:
           - start-tag: v0.14.1
             db-type: mysql
             db-version: mysql:8.4
-          - start-tag: v0.14.5
-            db-type: mysql
-            db-version: mysql:8.4
-          - start-tag: v0.14.6
-            db-type: mysql
-            db-version: mysql:8.4
           - start-tag: v0.14.7
             db-type: mysql
             db-version: mysql:8.4
@@ -79,6 +73,12 @@ jobs:
             db-type: mysql
             db-version: mysql:9.7
           - start-tag: v1.2.0
+            db-type: postgres
+            db-version: postgres:18
+          - start-tag: v1.2.1
+            db-type: mysql
+            db-version: mysql:9.7
+          - start-tag: v1.2.1
             db-type: postgres
             db-version: postgres:18
       fail-fast: false
