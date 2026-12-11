@@ -72715,6 +72715,15 @@
                                                     "oneOf": [
                                                         {
                                                             "const": 0,
+                                                            "title": "Brute-Force",
+                                                            "type": "integer"
+                                                        }
+                                                    ]
+                                                },
+                                                "hashtypeId": {
+                                                    "oneOf": [
+                                                        {
+                                                            "const": 0,
                                                             "title": "MD5",
                                                             "type": "integer"
                                                         },
@@ -72724,9 +72733,6 @@
                                                             "type": "integer"
                                                         }
                                                     ]
-                                                },
-                                                "hashtypeId": {
-                                                    "type": "integer"
                                                 },
                                                 "crackerBinaryId": {
                                                     "type": "integer"
@@ -73221,6 +73227,15 @@
                                                     "oneOf": [
                                                         {
                                                             "const": 0,
+                                                            "title": "Brute-Force",
+                                                            "type": "integer"
+                                                        }
+                                                    ]
+                                                },
+                                                "hashtypeId": {
+                                                    "oneOf": [
+                                                        {
+                                                            "const": 0,
                                                             "title": "MD5",
                                                             "type": "integer"
                                                         },
@@ -73230,9 +73245,6 @@
                                                             "type": "integer"
                                                         }
                                                     ]
-                                                },
-                                                "hashtypeId": {
-                                                    "type": "integer"
                                                 },
                                                 "crackerBinaryId": {
                                                     "type": "integer"
@@ -73448,6 +73460,15 @@
                                         "oneOf": [
                                             {
                                                 "const": 0,
+                                                "title": "Brute-Force",
+                                                "type": "integer"
+                                            }
+                                        ]
+                                    },
+                                    "hashtypeId": {
+                                        "oneOf": [
+                                            {
+                                                "const": 0,
                                                 "title": "MD5",
                                                 "type": "integer"
                                             },
@@ -73457,9 +73478,6 @@
                                                 "type": "integer"
                                             }
                                         ]
-                                    },
-                                    "hashtypeId": {
-                                        "type": "integer"
                                     },
                                     "crackerBinaryId": {
                                         "type": "integer"
@@ -73504,12 +73522,7 @@
                                         "oneOf": [
                                             {
                                                 "const": 0,
-                                                "title": "MD5",
-                                                "type": "integer"
-                                            },
-                                            {
-                                                "const": 3200,
-                                                "title": "Bcrypt",
+                                                "title": "Brute-Force",
                                                 "type": "integer"
                                             }
                                         ]
@@ -73551,12 +73564,7 @@
                                             "oneOf": [
                                                 {
                                                     "const": 0,
-                                                    "title": "MD5",
-                                                    "type": "integer"
-                                                },
-                                                {
-                                                    "const": 3200,
-                                                    "title": "Bcrypt",
+                                                    "title": "Brute-Force",
                                                     "type": "integer"
                                                 }
                                             ]
@@ -73694,6 +73702,15 @@
                                         "oneOf": [
                                             {
                                                 "const": 0,
+                                                "title": "Brute-Force",
+                                                "type": "integer"
+                                            }
+                                        ]
+                                    },
+                                    "hashtypeId": {
+                                        "oneOf": [
+                                            {
+                                                "const": 0,
                                                 "title": "MD5",
                                                 "type": "integer"
                                             },
@@ -73703,9 +73720,6 @@
                                                 "type": "integer"
                                             }
                                         ]
-                                    },
-                                    "hashtypeId": {
-                                        "type": "integer"
                                     },
                                     "crackerBinaryId": {
                                         "type": "integer"
@@ -74165,6 +74179,15 @@
                                         "oneOf": [
                                             {
                                                 "const": 0,
+                                                "title": "Brute-Force",
+                                                "type": "integer"
+                                            }
+                                        ]
+                                    },
+                                    "hashtypeId": {
+                                        "oneOf": [
+                                            {
+                                                "const": 0,
                                                 "title": "MD5",
                                                 "type": "integer"
                                             },
@@ -74174,9 +74197,6 @@
                                                 "type": "integer"
                                             }
                                         ]
-                                    },
-                                    "hashtypeId": {
-                                        "type": "integer"
                                     },
                                     "crackerBinaryId": {
                                         "type": "integer"
@@ -74687,6 +74707,15 @@
                                             "oneOf": [
                                                 {
                                                     "const": 0,
+                                                    "title": "Brute-Force",
+                                                    "type": "integer"
+                                                }
+                                            ]
+                                        },
+                                        "hashtypeId": {
+                                            "oneOf": [
+                                                {
+                                                    "const": 0,
                                                     "title": "MD5",
                                                     "type": "integer"
                                                 },
@@ -74696,9 +74725,6 @@
                                                     "type": "integer"
                                                 }
                                             ]
-                                        },
-                                        "hashtypeId": {
-                                            "type": "integer"
                                         },
                                         "crackerBinaryId": {
                                             "type": "integer"
