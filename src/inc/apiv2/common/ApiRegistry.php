@@ -14,9 +14,9 @@ use Hashtopolis\inc\apiv2\helper\ExportLeftHashesHelperAPI;
 use Hashtopolis\inc\apiv2\helper\ExportWordlistHelperAPI;
 use Hashtopolis\inc\apiv2\helper\GetAccessGroupsHelperAPI;
 use Hashtopolis\inc\apiv2\helper\GetAgentBinaryHelperAPI;
-use Hashtopolis\inc\apiv2\helper\GetBestTasksAgent;
+use Hashtopolis\inc\apiv2\helper\GetBestTasksAgentHelperAPI;
 use Hashtopolis\inc\apiv2\helper\GetCompletedCountHelperAPI;
-use Hashtopolis\inc\apiv2\helper\GetCracksOfTaskHelper;
+use Hashtopolis\inc\apiv2\helper\GetCracksOfTaskHelperAPI;
 use Hashtopolis\inc\apiv2\helper\GetCracksPerDayHelperAPI;
 use Hashtopolis\inc\apiv2\helper\GetFileHelperAPI;
 use Hashtopolis\inc\apiv2\helper\GetGlobalConfigHelperAPI;
@@ -127,9 +127,9 @@ final class ApiRegistry {
     ExportWordlistHelperAPI::class,
     GetAccessGroupsHelperAPI::class,
     GetAgentBinaryHelperAPI::class,
-    GetBestTasksAgent::class,
+    GetBestTasksAgentHelperAPI::class,
     GetCompletedCountHelperAPI::class,
-    GetCracksOfTaskHelper::class,
+    GetCracksOfTaskHelperAPI::class,
     GetCracksPerDayHelperAPI::class,
     GetFileHelperAPI::class,
     GetGlobalConfigHelperAPI::class,
