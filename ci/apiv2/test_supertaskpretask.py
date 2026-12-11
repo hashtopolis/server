@@ -85,7 +85,7 @@ class SupertaskPretaskTest(BaseTest):
         response = requests.post(f'{APIV2}/ui/supertasks/{supertask.id}/relationships/pretasks',
                                  headers=headers,
                                  json={'data': [{'type': 'pretask', 'id': added.id}]})
-        self.assertEqual(201, response.status_code, response.text)
+        self.assertEqual(204, response.status_code, response.text)
         self.assertEqual(23, self._association_of(supertask, added).priority)
 
     def test_patch_relationship_keeps_the_priority_of_a_kept_pretask(self):
