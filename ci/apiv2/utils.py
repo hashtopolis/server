@@ -367,7 +367,7 @@ def create_restricted_user(base_test, permissions):
     headers = {**connector._headers, 'Content-Type': 'application/json'}
     payload = {"data": [{"type": "User", "id": user.id}]}
     r = requests.delete(uri, headers=headers, data=json.dumps(payload))
-    assert r.status_code in [201], f"Failed to remove user from default access group: status={r.status_code} body={r.text}"
+    assert r.status_code == 204, f"Failed to remove user from default access group: status={r.status_code} body={r.text}"
 
     return (user.name, password)
 

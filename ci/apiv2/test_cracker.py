@@ -811,7 +811,7 @@ class TestCrackerHashtypes(BaseTest):
 
         # add the second hashtype to the association
         r = self.relationship_request(obj, 'POST', [{'type': 'hashType', 'id': hashtype2.id}])
-        self.assertIn(r.status_code, [201, 204], f'Adding failed: {r.text}')
+        self.assertEqual(204, r.status_code, f'Adding failed: {r.text}')
         self.assertListEqual(sorted([hashtype1.id, hashtype2.id]), self.hashtype_ids_of(obj))
 
         # adding the same hashtype again results in a conflict
@@ -849,7 +849,7 @@ class TestCrackerHashtypes(BaseTest):
             thread.join()
 
         statuses = sorted(r.status_code for r in results)
-        self.assertEqual([201, 409], statuses,
+        self.assertEqual([204, 409], statuses,
                          f'Concurrent adds should give exactly one success and one conflict: '
                          f'{[(r.status_code, r.text) for r in results]}')
         self.assertListEqual([hashtype.id], self.hashtype_ids_of(obj))
@@ -868,7 +868,7 @@ class TestCrackerHashtypes(BaseTest):
 
         # remove one of them
         r = self.relationship_request(obj, 'DELETE', [{'type': 'hashType', 'id': seeded_hashtype.id}])
-        self.assertIn(r.status_code, [201, 204], f'Removal failed: {r.text}')
+        self.assertEqual(204, r.status_code, f'Removal failed: {r.text}')
         self.assertListEqual([hashtype.id], self.hashtype_ids_of(obj))
 
     def test_association_is_readonly_from_hashtype_side(self):
@@ -973,14 +973,14 @@ class TestCrackerHashtypes(BaseTest):
         r = requests.post(f'{APIV2}/ui/accessgroups/1/relationships/userMembers',
                           headers=admin_headers,
                           json={'data': [{'type': 'user', 'id': user.id}]})
-        self.assertEqual(201, r.status_code, f'Could not add the user to the access group: {r.text}')
+        self.assertEqual(204, r.status_code, f'Could not add the user to the access group: {r.text}')
 
         r = requests.get(related_url, headers=auth_headers)
         self.assertEqual(200, r.status_code, f'Related resource listing should be allowed: {r.text}')
         r = requests.get(relationship_url, headers=auth_headers)
         self.assertEqual(200, r.status_code, f'Relationship link should be allowed: {r.text}')
         r = requests.delete(relationship_url, headers=headers, json={'data': data})
-        self.assertIn(r.status_code, [201, 204], f'Removing should be allowed: {r.text}')
+        self.assertEqual(204, r.status_code, f'Removing should be allowed: {r.text}')
         self.assertListEqual([], self.hashtype_ids_of(obj))
 
     def test_reverse_relation_filters_binaries_by_access_group(self):
@@ -1031,7 +1031,7 @@ class TestCrackerHashtypes(BaseTest):
         r = requests.post(f'{APIV2}/ui/accessgroups/1/relationships/userMembers',
                           headers=admin_headers,
                           json={'data': [{'type': 'user', 'id': user.id}]})
-        self.assertEqual(201, r.status_code, f'Could not add the user to the access group: {r.text}')
+        self.assertEqual(204, r.status_code, f'Could not add the user to the access group: {r.text}')
 
         hashtype_obj = HashType.objects.prefetch_related('crackerBinaries') \
             .authenticate((username, password)).get(pk=hashtype.id)

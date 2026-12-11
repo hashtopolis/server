@@ -789,14 +789,14 @@ class PermissionsTest(BaseTest):
             method='POST',
             payload=user_payload,
         )
-        self.assertEqual(user_seed.status_code, 201, user_seed.text)
+        self.assertEqual(user_seed.status_code, 204, user_seed.text)
         agent_seed = request_with_api_token(
             seed_token.token,
             f'/ui/accessgroups/{group.id}/relationships/agentMembers',
             method='POST',
             payload=agent_payload,
         )
-        self.assertEqual(agent_seed.status_code, 201, agent_seed.text)
+        self.assertEqual(agent_seed.status_code, 204, agent_seed.text)
 
         response = request_with_api_token(
             self.create_apitoken(extra_payload={'scopes': _all_scopes_except(self, [])}).token,
@@ -1468,7 +1468,7 @@ class PermissionsTest(BaseTest):
             method='POST',
             payload=self._relationship_payload('user', 1),
         )
-        self.assertEqual(admin_membership_response.status_code, 201, admin_membership_response.text)
+        self.assertEqual(admin_membership_response.status_code, 204, admin_membership_response.text)
 
         accessible_cracker = self.create_cracker(extra_payload={
             'crackerBinaryTypeId': cracker_type.id,
@@ -1491,7 +1491,7 @@ class PermissionsTest(BaseTest):
             method='POST',
             payload=self._relationship_payload('user', user.id),
         )
-        self.assertEqual(membership_response.status_code, 201, membership_response.text)
+        self.assertEqual(membership_response.status_code, 204, membership_response.text)
 
         token = create_apitoken_raw(self, auth, ['permCrackerBinaryTypeDelete'])
         response = request_with_api_token(
@@ -2418,7 +2418,7 @@ class PermissionsTest(BaseTest):
             method='POST',
             payload=payload,
         )
-        self.assertEqual(add_response.status_code, 201, add_response.text)
+        self.assertEqual(add_response.status_code, 204, add_response.text)
 
         get_response = request_with_api_token(
             self.create_apitoken(extra_payload={'scopes': ['permAccessGroupRead', 'permUserRead']}).token,
@@ -2433,7 +2433,7 @@ class PermissionsTest(BaseTest):
             method='DELETE',
             payload=payload,
         )
-        self.assertEqual(delete_response.status_code, 201, delete_response.text)
+        self.assertEqual(delete_response.status_code, 204, delete_response.text)
 
         get_after_delete_response = request_with_api_token(
             self.create_apitoken(extra_payload={'scopes': ['permAccessGroupRead', 'permUserRead']}).token,
@@ -2459,7 +2459,7 @@ class PermissionsTest(BaseTest):
             method='POST',
             payload=payload,
         )
-        self.assertEqual(add_response.status_code, 201, add_response.text)
+        self.assertEqual(add_response.status_code, 204, add_response.text)
 
         get_response = request_with_api_token(
             self.create_apitoken(extra_payload={'scopes': ['permAccessGroupRead', 'permAgentRead']}).token,
@@ -2474,7 +2474,7 @@ class PermissionsTest(BaseTest):
             method='DELETE',
             payload=payload,
         )
-        self.assertEqual(delete_response.status_code, 201, delete_response.text)
+        self.assertEqual(delete_response.status_code, 204, delete_response.text)
 
         get_after_delete_response = request_with_api_token(
             self.create_apitoken(extra_payload={'scopes': ['permAccessGroupRead', 'permAgentRead']}).token,
@@ -2531,7 +2531,7 @@ class PermissionsTest(BaseTest):
                 method='POST',
                 payload=payload,
             )
-            self.assertEqual(seed_response.status_code, 201, seed_response.text)
+            self.assertEqual(seed_response.status_code, 204, seed_response.text)
 
         for relationship, payload in cases.items():
             with self.subTest(relationship=relationship):

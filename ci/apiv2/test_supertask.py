@@ -168,7 +168,7 @@ class SupertaskTest(BaseTest):
         # adding a pretask of the same type is allowed
         response = requests.post(url, headers=headers,
                                  json={'data': [{'type': 'pretask', 'id': pretask_same_type.id}]})
-        self.assertEqual(201, response.status_code, response.text)
+        self.assertEqual(204, response.status_code, response.text)
         obj = Supertask.objects.prefetch_related('pretasks').get(pk=supertask.id)
         self.assertIn(pretask_same_type.id, [pretask.id for pretask in obj.pretasks_set])
 
@@ -190,7 +190,7 @@ class SupertaskTest(BaseTest):
         # deleting only some of them is allowed
         response = requests.delete(url, headers=headers,
                                     json={'data': [{'type': 'pretask', 'id': pretask_ids[0]}]})
-        self.assertIn(response.status_code, [201, 204], response.text)
+        self.assertEqual(204, response.status_code, response.text)
         obj = Supertask.objects.prefetch_related('pretasks').get(pk=supertask.id)
         self.assertListEqual(sorted(pretask_ids[1:]),
                               sorted(pretask.id for pretask in obj.pretasks_set))
