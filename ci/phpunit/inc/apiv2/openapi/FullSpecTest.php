@@ -7,8 +7,11 @@ use Hashtopolis\inc\apiv2\common\AbstractBaseAPI;
 use Hashtopolis\inc\apiv2\common\AbstractHelperAPI;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Hashtopolis\inc\apiv2\common\ApiRegistry;
+use Hashtopolis\inc\apiv2\error\HttpError;
+use Hashtopolis\inc\apiv2\error\HttpForbidden;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use ReflectionMethod;
 
 /**
  * Structural invariants of the full spec generated from all registered API
@@ -442,6 +445,62 @@ final class FullSpecTest extends TestCase {
     foreach ($counts as $kind => $count) {
       $this->assertGreaterThan(0, $count, "no $kind routes found");
     }
+  }
+
+  /**
+   * patchToOneRelationshipLink() writes the relationship's key on the model,
+   * with the checks of isAllowedToMutate(). The spec documents a to-one PATCH
+   * only where those checks can pass, and lets it send null data only where
+   * they let the key be set to NULL.
+   */
+  public function testToOnePatchesAreDocumentedWhereTheRuntimeAcceptsThem(): void {
+    $paths = self::$sanitized['paths'];
+    $schemas = self::$sanitized['components']['schemas'];
+    $checked = 0;
+    $documented = 0;
+
+    foreach (ApiRegistry::allApiClasses() as $class) {
+      if (!is_subclass_of($class, AbstractModelAPI::class)) {
+        continue;
+      }
+
+      $api = (new ReflectionClass($class))->newInstanceWithoutConstructor();
+      $features = (new ReflectionMethod($api, 'getFeatures'))->invoke($api);
+
+      foreach ($class::getToOneRelationships() as $relation => $config) {
+        $path = $class::getBaseUri() . "/{id}/relationships/$relation";
+        $isWritable = !($config['readonly'] ?? false) && $this->runtimeAllowsMutation($api, $features, $config['relationKey'], false);
+        $operation = $paths[$path]['patch'] ?? null;
+
+        $this->assertSame($isWritable, $operation !== null, "PATCH $path");
+        $checked++;
+
+        if ($operation === null) {
+          continue;
+        }
+
+        $ref = $operation['requestBody']['content']['application/vnd.api+json']['schema']['$ref'];
+        $data = $schemas[substr($ref, strlen('#/components/schemas/'))]['properties']['data'];
+        $acceptsNull = in_array(['type' => 'null'], $data['oneOf'] ?? [], true);
+
+        $this->assertSame($this->runtimeAllowsMutation($api, $features, $config['relationKey'], true), $acceptsNull, "PATCH $path null data");
+        $documented++;
+      }
+    }
+
+    $this->assertGreaterThan(20, $checked, 'to-one relationships checked');
+    $this->assertGreaterThan(0, $documented, 'writable to-one relationships documented');
+  }
+
+  private function runtimeAllowsMutation(AbstractModelAPI $api, array $features, string $key, bool $toNull): bool {
+    try {
+      (new ReflectionMethod($api, 'isAllowedToMutate'))->invoke($api, $features, $key, $toNull);
+    }
+    catch (HttpError | HttpForbidden) {
+      return false;
+    }
+
+    return true;
   }
 
   public function testCountRouteReportsTheCountUnderMeta(): void {
