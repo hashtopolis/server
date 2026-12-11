@@ -55,6 +55,37 @@ class NotificationTest(BaseTest):
             self.assertEqual(204, deleted.status_code, deleted.text)
         return response
 
+    def _create_as_admin(self, attributes):
+        """POST a notification with the given attributes, return the response and delete the notification
+        again when it was created."""
+        connector = Notification.objects.get_conn()
+        connector.authenticate()
+        uri = connector._api_endpoint + '/ui/notifications'
+        headers = {**connector._headers, 'Content-Type': 'application/json'}
+
+        base = {'action': 'agentError', 'actionFilter': 'ALL', 'notification': 'Example', 'receiver': 'foobar@example.org'}
+        payload = {'data': {'type': 'notificationSetting', 'attributes': {**base, **attributes}}}
+
+        response = requests.post(uri, headers=headers, data=json.dumps(payload))
+
+        if response.status_code == 201:
+            deleted = requests.delete(f"{uri}/{response.json()['data']['id']}", headers=connector._headers)
+            self.assertEqual(204, deleted.status_code, deleted.text)
+
+        return response
+
+    def test_is_active_is_optional_on_create(self):
+        response = self._create_as_admin({})
+
+        self.assertEqual(201, response.status_code, response.text)
+        self.assertTrue(response.json()['data']['attributes']['isActive'])
+
+    def test_is_active_is_stored_on_create(self):
+        response = self._create_as_admin({'isActive': False})
+
+        self.assertEqual(201, response.status_code, response.text)
+        self.assertFalse(response.json()['data']['attributes']['isActive'])
+
     def test_action_type_needs_its_permission(self):
         """Creating a notification checks the action type's permission against the caller's token."""
         notification_perms = {

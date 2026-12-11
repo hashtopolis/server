@@ -1486,11 +1486,14 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
 
     $allFeatures = $this->getAliasedFeatures();
 
+    /* The feature set the <Model>Create schema documents, so the spec and the check can't disagree */
+    $createFeatures = $this->getAllPostParameters($allFeatures);
+
     // Validate incoming parameters
-    $this->validateParameters($attributes, $allFeatures);
+    $this->validateParameters($attributes, $createFeatures);
 
     // Validate incoming data by value
-    $this->validateData($attributes, $allFeatures);
+    $this->validateData($attributes, $createFeatures);
 
     // Remove key aliases and sanitize to 'db values and request creation
     $mappedData = $this->unaliasData($attributes, $allFeatures);
