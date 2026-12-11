@@ -144,12 +144,14 @@ final class SpecOverridesTest extends TestCase {
   /**
    * Only User carries 'public' features, so it is the only model whose
    * responses arrive attribute-filtered and need optional corrections.
-   * CrackerBinary only carries creation documentation.
+   * CrackerBinary, CrackerBinaryType and Task only carry attribute descriptions.
    */
   public function testTheDefaultsContainTheExpectedModels(): void {
-    $this->assertTrue(SpecOverrides::defaults()->has('User'));
-    $this->assertTrue(SpecOverrides::defaults()->has('CrackerBinary'));
-    foreach (['Agent', 'Task', 'Hashlist', 'Config', 'ApiToken'] as $model) {
+    foreach (['User', 'CrackerBinary', 'CrackerBinaryType', 'Task'] as $model) {
+      $this->assertTrue(SpecOverrides::defaults()->has($model), $model);
+    }
+
+    foreach (['Agent', 'Hashlist', 'Config', 'ApiToken'] as $model) {
       $this->assertFalse(SpecOverrides::defaults()->has($model), $model);
     }
   }
