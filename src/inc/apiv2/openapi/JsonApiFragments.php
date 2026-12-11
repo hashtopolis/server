@@ -223,40 +223,49 @@ class JsonApiFragments {
             "maxItems" => 0,
             "description" => "Always empty: the count is reported under meta."
           ]
-          ]
+        ]
       )
     ];
   }
 
-  public function buildPatchPost($properties, $name, $id = null, $requiredAttributes = null): array {
-    $required = ["type", "attributes"];
-    if ($id) {
-      $required[] = "id";
-    }
+  /**
+   * The "data" member of a create or update request body.
+   *
+   * @param bool $withId whether the resource object carries a required id. An update
+   *   names the object it changes (JSON:API requires it, and AbstractModelAPI::patchOne
+   *   checks it against the URL); a create leaves the id to the server.
+   */
+  public function buildPatchPost($properties, $name, bool $withId = false, $requiredAttributes = null): array {
     $attributesSchema = [
       "type" => "object",
       "properties" => $properties
     ];
+
     if ($requiredAttributes !== null && count($requiredAttributes) > 0) {
       $attributesSchema["required"] = $requiredAttributes;
     }
-    $result = ["data" => [
-      "type" => "object",
-      "required" => $required,
-      "properties" => [
-        "type" => [
-          "type" => "string",
-          "const" => $name
-        ],
-        "attributes" => $attributesSchema
+
+    $required = ["type"];
+    $resourceProperties = [
+      "type" => [
+        "type" => "string",
+        "const" => $name
       ]
-    ]
     ];
 
-    if ($id) {
-      $result["data"]["properties"]["id"] = $this->resourceIdSchema();
+    if ($withId) {
+      $required[] = "id";
+      $resourceProperties["id"] = $this->resourceIdSchema();
     }
-    return $result;
+
+    $required[] = "attributes";
+    $resourceProperties["attributes"] = $attributesSchema;
+
+    return ["data" => [
+      "type" => "object",
+      "required" => $required,
+      "properties" => $resourceProperties
+    ]];
   }
 
   /**
@@ -292,7 +301,7 @@ class JsonApiFragments {
             "maxItems" => 0,
             "description" => "Always empty: a helper answers with meta only."
           ]
-          ]
+        ]
       )
     ];
   }
