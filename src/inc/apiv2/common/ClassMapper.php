@@ -13,4 +13,8 @@ class ClassMapper {
   public function get($key): string {
     return $this->store[$key];
   }
+
+  public function has($key): bool {
+    return array_key_exists($key, $this->store);
+  }
 }

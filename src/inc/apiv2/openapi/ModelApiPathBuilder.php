@@ -501,7 +501,7 @@ class ModelApiPathBuilder {
       ];
 
       if (!str_contains($pattern, "relation:")) {
-        $parameters[] = $this->makeIncludeParameter($class);
+        array_push($parameters, ...$this->makeSingleResourceParameters($class, $container));
       }
       else if (!$isRelation) {
         /**
@@ -512,7 +512,9 @@ class ModelApiPathBuilder {
          */
         assert($relationApiClassName !== null);
         $relatedApi = new $relationApiClassName($container);
-        $relatedParameters = $isToMany ? $this->makeListParameters($relatedApi) : [$this->makeIncludeParameter($relatedApi)];
+        $relatedParameters = $isToMany
+          ? $this->makeListParameters($relatedApi, $container)
+          : $this->makeSingleResourceParameters($relatedApi, $container);
         array_push($parameters, ...$relatedParameters);
       }
     }
@@ -538,7 +540,7 @@ class ModelApiPathBuilder {
           ];
           return;
         }
-        $parameters = $this->makeListParameters($class);
+        $parameters = $this->makeListParameters($class, $container);
       }
       else {
         $parameters = [];
@@ -615,7 +617,7 @@ class ModelApiPathBuilder {
    * reads them, and it serves both the collection route and the to-many related-resource routes
    * (/{id}/<relationship>) that list the related resources, so both declare them.
    */
-  private function makeListParameters($class): array {
+  private function makeListParameters($class, ContainerInterface $container): array {
     $primaryKey = $this->primaryKeyFeature($class);
     $exampleCursor = "{\"primary\":{\"" . ($primaryKey['alias'] ?? "id") . "\": 123}}";
         $parameters = [
@@ -659,38 +661,98 @@ class ModelApiPathBuilder {
           $this->makeIncludeParameter($class)
         ];
 
-        $aggregateFieldsets = $class->getAggregateFieldsets();
-        if (!empty($aggregateFieldsets)) {
-          $aggregateExamples = [];
-          $aggregateDescriptionParts = [];
-          foreach ($aggregateFieldsets as $fieldset => $options) {
-            if (empty($options)) {
-              continue;
-            }
-            $aggregateExamples["aggregate[" . $fieldset . "]"] = implode(",", array_keys($options));
-            $aggregateDescriptionParts[] = $fieldset . ": " . implode(", ", array_keys($options));
-          }
+        $aggregate = $this->makeAggregateParameter($this->aggregateFieldsets($class, $container));
 
-          if (!empty($aggregateExamples)) {
-            $parameters[] = [
+        if ($aggregate !== null) {
+          $parameters[] = $aggregate;
+        }
+
+        return $parameters;
+  }
+
+  /**
+   * The query parameters of a single resource of $class, which getOneResource() reads: include,
+   * and aggregate when the resource or one it can include has aggregates.
+   */
+  private function makeSingleResourceParameters($class, ContainerInterface $container): array {
+    $parameters = [$this->makeIncludeParameter($class)];
+    $aggregate = $this->makeAggregateParameter($this->aggregateFieldsets($class, $container));
+
+    if ($aggregate !== null) {
+      $parameters[] = $aggregate;
+    }
+
+    return $parameters;
+  }
+
+  /**
+   * The aggregate fieldsets a response about $class can contain: its own and those of the resources it
+   * can include. obj2Resource() computes the aggregates of every resource it renders with that
+   * resource's own API class, so an included resource's fieldset applies as well.
+   *
+   * @return array<string, string[]> fieldset key => aggregate names
+   */
+  private function aggregateFieldsets($class, ContainerInterface $container): array {
+    $classMapper = $container->get('classMapper');
+    $classes = [$class];
+
+    foreach (array_merge($class->getToOneRelationships(), $class->getToManyRelationships()) as $relation) {
+      /* Every API class is registered at runtime; a spec built for a subset of them (the fixture tests) skips the others */
+      if ($classMapper->has($relation['relationType'])) {
+        $classes[] = new ($classMapper->get($relation['relationType']))($container);
+      }
+    }
+
+    $fieldsets = [];
+
+    foreach ($classes as $api) {
+      foreach ($api->getAggregateFieldsets() as $key => $options) {
+        if (!empty($options)) {
+          $fieldsets[$key] = array_keys($options);
+        }
+      }
+    }
+
+    return $fieldsets;
+  }
+
+  /**
+   * The "aggregate" query parameter for the given fieldsets, or null without any. aggregateData() splits
+   * each value on commas and refuses an unknown name with 400, which the pattern states; a fieldset key
+   * that matches no rendered resource is ignored.
+   *
+   * @param array<string, string[]> $fieldsets fieldset key => aggregate names
+   */
+  private function makeAggregateParameter(array $fieldsets): ?array {
+    if (count($fieldsets) === 0) {
+      return null;
+    }
+
+    $properties = [];
+
+    foreach ($fieldsets as $key => $names) {
+      $alternatives = implode("|", array_map(fn(string $name) => preg_quote($name, "/"), $names));
+      $properties[$key] = [
+        "type" => "string",
+        "pattern" => "^($alternatives)(,($alternatives))*$",
+        "description" => "Comma separated, any of: " . implode(", ", $names),
+        "example" => implode(",", $names)
+      ];
+    }
+
+    return [
               "name" => "aggregate",
               "in" => "query",
+      "required" => false,
               "style" => "deepObject",
               "explode" => true,
               "schema" => [
                 "type" => "object",
-                "additionalProperties" => [
-                  "type" => "string"
-                ]
+        "properties" => $properties
               ],
-              "required" => false,
-              "description" => "Aggregated fields to include by type (comma separated values). Possible options: " . implode(" | ", $aggregateDescriptionParts),
-              "example" => $aggregateExamples
+              "description" => "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
+              "example" => array_map(fn(array $names) => implode(",", $names), $fieldsets)
             ];
-          }
-        }
-
-        return $parameters;
   }
 
   /**
@@ -898,6 +960,11 @@ class ModelApiPathBuilder {
         "required" => $requiredAttributes,
         "properties" => $attrProperties
       ]);
+      /* obj2Resource() computes an included resource's aggregates with its own API class as well */
+      $attributesSchema = $this->addAggregateProperties(
+        $attributesSchema,
+        $this->typeMapper->makeProperties($expandApiClass->getAggregateFeatures(), true)
+      );
       $properties[$typeName] = [
         "required" => ["id", "type", "attributes"],
         "properties" => [

@@ -352,7 +352,8 @@ final class FullSpecTest extends TestCase {
         $counts['to-many']++;
       }
       else {
-        $this->assertSame(['id', 'include'], $names, $path);
+        $this->assertSame(['id', 'include'], array_slice($names, 0, 2), $path);
+        $this->assertSame([], array_diff(array_slice($names, 2), ['aggregate']), $path);
         $counts['to-one']++;
       }
     }
@@ -476,6 +477,77 @@ final class FullSpecTest extends TestCase {
     }
 
     $this->assertGreaterThanOrEqual(25, $checked, 'Expected the registered APIs to offer aggregates');
+  }
+
+  /**
+   * obj2Resource() adds the requested aggregates to every resource it renders, included ones too,
+   * with that resource's own API class. So the list and the single GET of a resource declare the
+   * aggregate keys of the resource and of every resource it can include, and an included resource's
+   * schema carries its aggregate fields.
+   */
+  public function testAggregatesAreDeclaredWhereverTheResourceIsRendered(): void {
+    $container = new Container();
+    $paths = self::$sanitized['paths'];
+    $schemas = self::$sanitized['components']['schemas'];
+    $apiByModel = [];
+    $keysByApi = [];
+
+    foreach (ApiRegistry::MODEL_API_CLASSES as $apiClass) {
+      $apiByModel[$apiClass::getDBAclass()] = $apiClass;
+      $keysByApi[$apiClass] = array_keys(array_filter((new $apiClass($container))->getAggregateFieldsets()));
+    }
+
+    $routesChecked = 0;
+
+    foreach (ApiRegistry::MODEL_API_CLASSES as $apiClass) {
+      $expected = $keysByApi[$apiClass];
+
+      foreach (array_merge($apiClass::getToOneRelationships(), $apiClass::getToManyRelationships()) as $relation) {
+        array_push($expected, ...($keysByApi[$apiByModel[$relation['relationType']] ?? ''] ?? []));
+      }
+
+      $expected = array_values(array_unique($expected));
+      $collection = $apiClass::getBaseUri();
+
+      foreach ([$collection, "$collection/{id}"] as $path) {
+        if (!isset($paths[$path]['get'])) {
+          continue;
+        }
+
+        $aggregate = array_column($paths[$path]['get']['parameters'], null, 'name')['aggregate'] ?? null;
+
+        $this->assertEqualsCanonicalizing($expected, array_keys($aggregate['schema']['properties'] ?? []), "$path aggregate keys");
+
+        $routesChecked++;
+      }
+    }
+
+    $this->assertGreaterThan(50, $routesChecked, 'the collection and single GET of every model API');
+
+    $includedChecked = 0;
+
+    foreach ($schemas as $name => $schema) {
+      foreach ($schema['properties']['included']['items']['oneOf'] ?? [] as $branch) {
+        $apiClass = 'Hashtopolis\\inc\\apiv2\\model\\' . ucfirst($branch['properties']['type']['const']) . 'API';
+
+        if (!class_exists($apiClass) || count($apiClass::getAggregateFeatures()) === 0) {
+          continue;
+        }
+
+        $attributes = $branch['properties']['attributes'];
+
+        foreach ($attributes['oneOf'] ?? [$attributes] as $shape) {
+          foreach (array_keys($apiClass::getAggregateFeatures()) as $field) {
+            $this->assertArrayHasKey($field, $shape['properties'], "$name included {$branch['properties']['type']['const']} lacks aggregate '$field'");
+            $this->assertNotContains($field, $shape['required'] ?? [], "$name included aggregate '$field' must not be required");
+          }
+        }
+
+        $includedChecked++;
+      }
+    }
+
+    $this->assertGreaterThan(0, $includedChecked);
   }
 
   public function testNoSchemaIsNamedAfterAMissingRelation(): void {
