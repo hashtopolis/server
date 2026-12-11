@@ -73,6 +73,11 @@ class HelperApiPathBuilder {
         ]
       ];
     }
+    else if (($bodySchema = $class::getRequestBodySchema(strtoupper($method))) !== null) {
+      /* A helper that handles this method itself and reads a body states its schema */
+      $components[$name . ucfirst($method)] = $bodySchema;
+      $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody("#/components/schemas/" . $name . ucfirst($method));
+    }
     else if ($method == "get") {
       $paths[$path][$method]["parameters"] = $class->getParamsSwagger();
 
