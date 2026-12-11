@@ -66,6 +66,50 @@ class PastTenseTitlesTest(unittest.TestCase):
         self.assertIsNone(result.message)
 
 
+class IrregularPastTenseTitlesTest(unittest.TestCase):
+    def test_irregular_past_tense_accepted_by_default(self):
+        titles = [
+            "Built the documentation",
+            "Made the dialog accessible",
+            "Wrote regression tests",
+            "Ran the upgrade test",
+            "Kept the existing behavior",
+            "Brought the scripts in line with the new style",
+            "Got rid of the memory leak",
+            "Hid the debug output",
+            "Did the cleanup in two steps",
+            "Re-ran the flaky test",
+        ]
+        for title in titles:
+            with self.subTest(title=title):
+                result = check(title)
+                self.assertTrue(result.ok)
+                self.assertIsNone(result.code)
+                self.assertIsNone(result.message)
+
+    def test_irregular_past_tense_rejected_when_strict(self):
+        cases = {
+            "Built the documentation": "Build the documentation",
+            "Made the dialog accessible": "Make the dialog accessible",
+            "Wrote regression tests": "Write regression tests",
+            "Ran the upgrade test": "Run the upgrade test",
+        }
+        for title, suggestion in cases.items():
+            with self.subTest(title=title):
+                result = check(title, strict=True)
+                self.assertFalse(result.ok)
+                self.assertEqual(result.code, "past_tense")
+                self.assertIn(suggestion, result.message)
+
+    def test_irregular_past_forms_map_to_known_verbs(self):
+        for past, base in ptc.IRREGULAR_PAST.items():
+            with self.subTest(past=past):
+                self.assertIn(base, ptc.VERBS)
+                self.assertNotIn(past, ptc.VERBS)
+                self.assertEqual(past, past.lower())
+                self.assertTrue(all(c.isalpha() or c == "-" for c in past))
+
+
 class GerundTitlesTest(unittest.TestCase):
     def test_gerund_starts_fail(self):
         cases = {

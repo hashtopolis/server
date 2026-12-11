@@ -2,13 +2,13 @@ name: PR Title
 
 on:
   pull_request:
-    branches:
-    - master
+    branches: ['master']
     types:
-    - opened
-    - edited
-    - reopened
-    - ready_for_review
+      - opened
+      - edited
+      - reopened
+      - ready_for_review
+      - synchronize
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
@@ -19,11 +19,13 @@ permissions:
 
 jobs:
   title:
+    name: Check PR title
     runs-on: ubuntu-latest
     if: github.event.pull_request.draft == false
+
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
+      - name: Checkout source code
+        uses: actions/checkout@v7
 
       - name: Set up Python
         uses: actions/setup-python@v5

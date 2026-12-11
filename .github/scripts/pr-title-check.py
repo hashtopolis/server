@@ -26,6 +26,19 @@ VERBS = {
     "wrap", "write",
 }
 
+IRREGULAR_PAST = {
+    "brought": "bring",
+    "built": "build",
+    "did": "do",
+    "got": "get",
+    "hid": "hide",
+    "kept": "keep",
+    "made": "make",
+    "ran": "run",
+    "re-ran": "re-run",
+    "wrote": "write",
+}
+
 PUNCT = string.punctuation
 
 UNKNOWN_HINT = (
@@ -91,6 +104,19 @@ def check_title(title, strict_tense=False):
         return Result(False, "unknown", UNKNOWN_HINT.format(first=first_raw))
     if word in VERBS:
         return Result(True, None, None)
+    base = IRREGULAR_PAST.get(word)
+    if base is None and word.endswith("ed"):
+        base = next((s for s in _past_tense_stems(word) if s in VERBS), None)
+    if base:
+        if strict_tense:
+            suggestion = _suggest(title, first_raw, base)
+            return Result(
+                False,
+                "past_tense",
+                f"PR title starts with a past-tense verb ('{first_raw}'); "
+                f"use the imperative form instead: '{suggestion}'.",
+            )
+        return Result(True, None, None)
     if word.endswith("ing"):
         base = next((s for s in _gerund_stems(word) if s in VERBS), None)
         if base:
@@ -101,18 +127,6 @@ def check_title(title, strict_tense=False):
                 f"PR title starts with a gerund ('{first_raw}'); use the "
                 f"imperative form instead: '{suggestion}'.",
             )
-    if word.endswith("ed"):
-        base = next((s for s in _past_tense_stems(word) if s in VERBS), None)
-        if base:
-            if strict_tense:
-                suggestion = _suggest(title, first_raw, base)
-                return Result(
-                    False,
-                    "past_tense",
-                    f"PR title starts with a past-tense verb ('{first_raw}'); "
-                    f"use the imperative form instead: '{suggestion}'.",
-                )
-            return Result(True, None, None)
     if word.endswith("s"):
         base = next((s for s in _third_person_stems(word) if s in VERBS), None)
         if base:
