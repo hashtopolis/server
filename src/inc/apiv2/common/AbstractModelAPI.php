@@ -515,6 +515,28 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
   }
 
   /**
+   * The values a create takes for attributes it leaves out, keyed by attribute alias. Such an attribute
+   * is optional on create without being nullable: post() fills the value in before validating, so
+   * createObject() always receives it, and the <Model>Create schema states it as the default.
+   *
+   * A nullable attribute needs no entry: leaving it out already means null.
+   */
+  public static function getCreateDefaults(): array {
+    return [];
+  }
+
+  /**
+   * The attributes a create has to send: those requiredParameterKeys() asks for, minus the ones with a
+   * create default. The <Model>Create schema documents this list.
+   *
+   * @param array $createFeatures the result of getAllPostParameters(), keyed by alias
+   * @return string[]
+   */
+  public static function requiredCreateKeys(array $createFeatures): array {
+    return array_values(array_diff(self::requiredParameterKeys($createFeatures), array_keys(static::getCreateDefaults())));
+  }
+
+  /**
    * Helper function to determine if $resourceRecord is a valid resource record
    * returns true if it is a valid resource record and false if it is an invalid resource record
    *
@@ -1482,7 +1504,8 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     if (!isset($data['type'])) {
       throw new HttpError('No valid resource identifier object with type was given as data!', 403);
     }
-    $attributes = $data["attributes"];
+    /* Attributes left out take their create default, see getCreateDefaults() */
+    $attributes = ($data["attributes"] ?? []) + static::getCreateDefaults();
 
     $allFeatures = $this->getAliasedFeatures();
 

@@ -1,0 +1,83 @@
+import json
+from pathlib import Path
+
+import requests
+
+from hashtopolis import Task
+from utils import BaseTest, get_bearer_token, get_hashtopolis_uri
+
+APIV2 = get_hashtopolis_uri() + '/api/v2'
+
+
+class CreateDefaultsTest(BaseTest):
+    """Attributes with a create default (getCreateDefaults()) may be left out of a create."""
+    model_class = Task
+
+    def _delete_after_test(self, url):
+        """Delete what a raw request created; a DELETE carries no body, so no Content-Type either."""
+        def delete():
+            r = requests.delete(url, headers={'Authorization': f'Bearer {get_bearer_token()}'})
+            # 404: already deleted with its parent, e.g. a task with the test hashlist
+            self.assertIn(r.status_code, (200, 204, 404), f'cleanup of {url} failed: {r.text}')
+
+        self.addCleanup(delete)
+
+    def _headers(self):
+        return {'Authorization': f'Bearer {get_bearer_token()}', 'Content-Type': 'application/vnd.api+json'}
+
+    def _create(self, endpoint, resource_type, testfile, change):
+        attributes = json.loads(Path(__file__).parent.joinpath(f'testfiles/{testfile}').read_text('UTF-8'))
+        change(attributes)
+        body = {'data': {'type': resource_type, 'attributes': attributes}}
+
+        r = requests.post(f'{APIV2}/ui/{endpoint}', headers=self._headers(), data=json.dumps(body))
+
+        if r.status_code == 201:
+            self._delete_after_test(f"{APIV2}/ui/{endpoint}/{r.json()['data']['id']}")
+
+        return r
+
+    def _create_task(self, change):
+        hashlist = self.create_hashlist()
+
+        def with_hashlist(attributes):
+            attributes['hashlistId'] = int(hashlist.id)
+            change(attributes)
+
+        return self._create('tasks', 'task', 'task/create_task_001.json', with_hashlist)
+
+    def test_task_without_is_archived(self):
+        r = self._create_task(lambda attributes: attributes.pop('isArchived'))
+
+        self.assertEqual(r.status_code, 201, r.text)
+        self.assertFalse(r.json()['data']['attributes']['isArchived'])
+
+    def test_task_created_archived(self):
+        r = self._create_task(lambda attributes: attributes.update(isArchived=True))
+
+        self.assertEqual(r.status_code, 201, r.text)
+        self.assertTrue(r.json()['data']['attributes']['isArchived'])
+
+    def test_hashlist_without_hash_count(self):
+        r = self._create('hashlists', 'hashlist', 'hashlist/create_hashlist_001.json', lambda attributes: attributes.pop('hashCount'))
+
+        self.assertEqual(r.status_code, 201, r.text)
+        self.assertEqual(r.json()['data']['attributes']['hashCount'], 1)
+
+    def test_hashlist_hash_count_is_counted_by_the_server(self):
+        r = self._create('hashlists', 'hashlist', 'hashlist/create_hashlist_001.json', lambda attributes: attributes.update(hashCount=500))
+
+        self.assertEqual(r.status_code, 201, r.text)
+        self.assertEqual(r.json()['data']['attributes']['hashCount'], 1)
+
+    def test_pretask_without_is_mask_import(self):
+        r = self._create('pretasks', 'preTask', 'pretask/create_pretask_001.json', lambda attributes: attributes.pop('isMaskImport'))
+
+        self.assertEqual(r.status_code, 201, r.text)
+        self.assertFalse(r.json()['data']['attributes']['isMaskImport'])
+
+    def test_pretask_is_mask_import_is_set_by_the_server(self):
+        r = self._create('pretasks', 'preTask', 'pretask/create_pretask_001.json', lambda attributes: attributes.update(isMaskImport=True))
+
+        self.assertEqual(r.status_code, 201, r.text)
+        self.assertFalse(r.json()['data']['attributes']['isMaskImport'])

@@ -309,7 +309,13 @@ final class FullSpecTest extends TestCase {
       $attributes = $schemas[$name]['properties']['data']['properties']['attributes'];
 
       $this->assertEqualsCanonicalizing(AbstractBaseAPI::validParameterKeys($features), array_keys($attributes['properties']), "$name attributes");
-      $this->assertEqualsCanonicalizing(AbstractBaseAPI::requiredParameterKeys($features), $attributes['required'] ?? [], "$name required attributes");
+      $this->assertEqualsCanonicalizing($class::requiredCreateKeys($features), $attributes['required'] ?? [], "$name required attributes");
+
+      /* An attribute with a create default is optional without being nullable */
+      foreach ($class::getCreateDefaults() as $alias => $default) {
+        $this->assertSame($default, $attributes['properties'][$alias]['default'] ?? null, "$name.$alias default");
+        $this->assertNotContains('null', (array)($attributes['properties'][$alias]['type'] ?? []), "$name.$alias must not be nullable");
+      }
 
       $checked++;
     }
