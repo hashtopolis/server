@@ -68,19 +68,21 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
     /* Required calls for all custom requests */
     $this->preCommon($request);
 
-    $data = $request->getParsedBody();
+    /* A missing body is an empty object: helpers without form fields still need no body, and the
+       others report their required fields as missing instead of failing on them in actionPost() */
+    $data = $request->getParsedBody() ?? [];
+
+    if (!is_array($data) || ($data !== [] && array_is_list($data))) {
+      throw new HttpError("The request body has to be a JSON object of the helper's parameters");
+    }
+
     $allFeatures = $this->getAliasedFeatures();
 
-    if ($data !== null) {
       // Validate if correct parameters are sent
       $this->validateParameters($data, $allFeatures);
 
       /* Validate type of parameters */
       $this->validateData($data, $allFeatures);
-    }
-    else {
-      $data = [];
-    }
 
     /* All creation of object */
     $newObject = $this->actionPost($data);

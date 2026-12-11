@@ -36,6 +36,11 @@ final class SpecBuilderHelperApiTest extends TestCase {
       $post['responses']['200']['content']['application/vnd.api+json']['schema']
     );
 
+    // the body states what validateParameters() enforces: chunkId is required, nothing else is allowed
+    $body = $spec['components']['schemas'][AbortChunkHelperAPI::class];
+    $this->assertSame(['chunkId'], $body['required']);
+    $this->assertFalse($body['additionalProperties']);
+
     // getMetaResponse puts the sample map under meta and leaves data empty
     $responseSchema = $spec['components']['schemas'][AbortChunkHelperAPI::class . 'Response'];
     $this->assertSame(['jsonapi', 'meta', 'data'], $responseSchema['required']);

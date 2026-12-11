@@ -33,7 +33,7 @@ class SearchHashesHelperAPI extends AbstractHelperAPI {
 
   public function getFormFields(): array {
     return [
-      "searchData" => ["type" => "str"],  # base64 encoded search input
+      "searchData" => ["type" => "str", 'openapi_schema' => ['type' => 'string', 'contentEncoding' => 'base64']],
       "separator" => ['type' => 'str'],
       "isSalted" => ['type' => 'bool'],
     ];

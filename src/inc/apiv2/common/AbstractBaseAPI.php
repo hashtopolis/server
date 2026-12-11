@@ -1184,22 +1184,34 @@ abstract class AbstractBaseAPI {
   }
 
   /**
+   * The keys a request body MAY contain: every feature that is neither protected nor private.
+   * validateParameters() enforces it and the spec generator documents it, so both use this.
+   *
+   * @param array $features features keyed by alias
+   * @return string[]
+   */
+  public static function validParameterKeys(array $features): array {
+    return array_keys(array_filter($features, fn(array $feature) => !$feature['protected'] && !$feature['private']));
+  }
+
+  /**
+   * The keys a request body MUST contain: every feature that is not protected and not nullable.
+   * validateParameters() enforces it and the spec generator documents it, so both use this.
+   *
+   * @param array $features features keyed by alias
+   * @return string[]
+   */
+  public static function requiredParameterKeys(array $features): array {
+    return array_keys(array_filter($features, fn(array $feature) => !$feature['protected'] && !$feature['null']));
+  }
+
+  /**
    * Validate incoming parameter keys
    * @throws HttpError
    */
   protected function validateParameters(array $data, array $allFeatures): void {
-    // Features which MAY be present
-    $validFeatures = [];
-    // Features which MUST be present
-    $requiredFeatures = [];
-    foreach ($allFeatures as $key => $value) {
-      if (!$value['protected'] and !$value['private']) {
-        $validFeatures[] = $key;
-      }
-      if (!$value['protected'] and !$value['null']) {
-        $requiredFeatures[] = $key;
-      }
-    }
+    $validFeatures = self::validParameterKeys($allFeatures);
+    $requiredFeatures = self::requiredParameterKeys($allFeatures);
 
     // Find keys which are invalid
     $invalidKeys = array_diff(array_keys($data), $validFeatures);
