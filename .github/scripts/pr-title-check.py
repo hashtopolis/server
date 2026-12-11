@@ -11,7 +11,7 @@ VERBS = {
     "add", "adjust", "align", "allow", "apply", "avoid", "bring", "bump",
     "build", "cache", "change", "check", "clean", "combine", "configure",
     "copy", "correct", "create", "delete", "deprecate", "detect", "disable",
-    "do", "document", "download", "drop", "enable", "ensure", "export",
+    "do", "document", "download", "drop", "enable", "enhance", "ensure", "export",
     "expose", "extend", "extract", "fix", "format", "get", "group", "guard",
     "handle", "harden", "hide", "ignore", "implement", "import", "improve",
     "include", "increase", "initialize", "install", "introduce", "keep",
