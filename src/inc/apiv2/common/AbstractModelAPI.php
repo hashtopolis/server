@@ -1698,7 +1698,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       $this->databaseSet($object, $relationKey, $check->getId());
     }
 
-    return $response->withStatus(201)
+    return $response->withStatus(204)
       ->withHeader("Content-Type", "application/vnd.api+json");
   }
 
@@ -2031,7 +2031,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     }
     $factory->getDB()->commit();
 
-    return $response->withStatus(201)
+    return $response->withStatus(204)
       ->withHeader("Content-Type", "application/vnd.api+json");
   }
 
@@ -2109,7 +2109,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       throw new HttpError("Some resources failed updating");
     }
 
-    return $response->withStatus(201)
+    return $response->withStatus(204)
       ->withHeader("Content-Type", "application/vnd.api+json");
   }
 
