@@ -121,6 +121,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -1641,6 +1658,23 @@
                         "example": {
                             "agentId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -5010,6 +5044,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -6217,6 +6268,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -6897,6 +6965,23 @@
                         "example": {
                             "agentErrorId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -7589,6 +7674,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -8019,6 +8121,23 @@
                         "example": {
                             "jwtApiKeyId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -8961,6 +9080,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -9649,6 +9785,23 @@
                         "example": {
                             "chunkId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -10454,6 +10607,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -11198,6 +11368,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -11491,6 +11678,23 @@
                         "example": {
                             "crackerBinaryId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -13511,6 +13715,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -15033,6 +15254,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -15971,6 +16209,23 @@
                         "example": {
                             "rightGroupId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -17079,6 +17334,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -17880,6 +18152,23 @@
                         "example": {
                             "hashlistId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -20314,6 +20603,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -21166,6 +21472,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -21967,6 +22290,23 @@
                         "example": {
                             "healthCheckId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -23573,6 +23913,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -23866,6 +24223,23 @@
                         "example": {
                             "notificationSettingId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -24808,6 +25182,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -25488,6 +25879,23 @@
                         "example": {
                             "pretaskId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -26613,6 +27021,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -27414,6 +27839,23 @@
                         "example": {
                             "supertaskId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -28539,6 +28981,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -29006,6 +29465,23 @@
                         "example": {
                             "taskId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -31705,6 +32181,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -33387,6 +33880,23 @@
                         }
                     },
                     {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
+                    },
+                    {
                         "name": "include",
                         "in": "query",
                         "style": "form",
@@ -33867,6 +34377,23 @@
                         "example": {
                             "userId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",
@@ -35223,6 +35750,23 @@
                         "example": {
                             "regVoucherId__gt": "200"
                         }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. `id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+                        "example": [
+                            "-id"
+                        ]
                     },
                     {
                         "name": "include",

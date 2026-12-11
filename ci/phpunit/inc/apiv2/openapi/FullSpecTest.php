@@ -300,6 +300,32 @@ final class FullSpecTest extends TestCase {
     }
   }
 
+  /**
+   * AbstractModelAPI::getManyResources() sorts every paginated list by the comma separated
+   * "sort" parameter, so each list documents it, serialized the way the server splits it.
+   */
+  public function testEveryPaginatedListDeclaresSort(): void {
+    $lists = 0;
+
+    foreach (self::$sanitized['paths'] as $path => $operations) {
+      $parameters = array_column($operations['get']['parameters'] ?? [], null, 'name');
+
+      if (!isset($parameters['page[size]'])) {
+        continue;
+      }
+
+      $this->assertArrayHasKey('sort', $parameters, "$path does not declare sort");
+      $this->assertSame('query', $parameters['sort']['in'], $path);
+      $this->assertSame('form', $parameters['sort']['style'], $path);
+      $this->assertFalse($parameters['sort']['explode'], $path);
+      $this->assertSame(['type' => 'array', 'items' => ['type' => 'string']], $parameters['sort']['schema'], $path);
+
+      $lists++;
+    }
+
+    $this->assertGreaterThan(20, $lists);
+  }
+
   public function testCountRouteReportsTheCountUnderMeta(): void {
     $get = self::$sanitized['paths']['/api/v2/ui/accessgroups/count']['get'];
     $this->assertSame(
