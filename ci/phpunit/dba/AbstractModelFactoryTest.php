@@ -103,6 +103,30 @@ final class AbstractModelFactoryTest extends TestBase {
   }
 
   /**
+   * Test that a key which is not a field of the model is not returned unchanged but rejected
+   *
+   * @return void
+   */
+  public function testGetMappedModelKeyUnknownKey(): void {
+    $hashType = new HashType(null, 'placeholder', 0, 0);
+    $this->expectException(Exception::class);
+    AbstractModelFactory::getMappedModelKey($hashType, 'someUnknownField');
+  }
+
+  /**
+   * Test that a crafted key which tries to inject SQL is not returned unchanged but rejected.
+   * The mapped key is concatenated into the SQL query text, so an unknown key passing
+   * through unchanged would be an identifier injection.
+   *
+   * @return void
+   */
+  public function testGetMappedModelKeyCraftedKey(): void {
+    $hashType = new HashType(null, 'placeholder', 0, 0);
+    $this->expectException(Exception::class);
+    AbstractModelFactory::getMappedModelKey($hashType, 'isSalted AND (SELECT 1)=1');
+  }
+
+  /**
    * Test that for a key without sort expression the operand remains unchanged
    *
    * @return void

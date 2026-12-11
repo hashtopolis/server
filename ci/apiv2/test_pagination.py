@@ -1,4 +1,5 @@
 from hashtopolis import AccessGroup, Hash, Hashlist, HashType, User
+from hashtopolis import HashtopolisConnector, HashtopolisConfig
 from utils import BaseTest, create_apitoken_raw, create_restricted_user, request_with_api_token
 import json
 import requests
@@ -73,3 +74,106 @@ class PaginationTest(BaseTest):
         self.assertEqual(response.status_code, 200, response.text)
         returned_ids = [item['id'] for item in response.json()['data']]
         self.assertNotIn(hidden_hash.id, returned_ids)
+
+    def _get_with_cursor(self, cursor, model_uri='/ui/users', sort=None):
+        """GET the list endpoint of the model with the given page[after] cursor."""
+        config = HashtopolisConfig()
+        conn = HashtopolisConnector(model_uri, config)
+        conn.authenticate()
+        if not isinstance(cursor, str):
+            cursor = b64encode(json.dumps(cursor).encode('utf-8')).decode('utf-8')
+        params = {'page[after]': cursor}
+        if sort is not None:
+            params['sort'] = sort
+        return requests.get(conn._api_endpoint + conn._model_uri, headers=conn._headers, params=params)
+
+    def test_cursor_sql_injection_rejected(self):
+        """Crafted cursor field names must not reach the SQL WHERE clause.
+
+        The cursor field name is used as the column identifier of the pagination
+        comparison, so a crafted key like 'userId AND (SELECT ...)' is a blind SQL
+        injection: depending on the subquery the list comes back full or empty.
+        """
+        injection_key = 'userId AND (SELECT COUNT(*) FROM _sqlx_migrations WHERE version=1) = 1'
+        response = self._get_with_cursor({"primary": {injection_key: 0}})
+        self.assertEqual(response.status_code, 400, response.text)
+        self.assertIn('not valid', response.json().get('title'))
+
+    def test_cursor_private_field_rejected(self):
+        """Private fields must not be usable as cursor field.
+
+        They would leak their content character by character, and would bypass
+        the protection of filter[] and sort on private fields.
+        """
+        for field in ('passwordHash', 'passwordSalt'):
+            with self.subTest(field=field):
+                response = self._get_with_cursor({"primary": {field: '$2a$10$invalid'}})
+                self.assertEqual(response.status_code, 400, response.text)
+                self.assertIn('not valid', response.json().get('title'))
+
+    def test_cursor_sort_mismatch_rejected(self):
+        """The primary cursor field has to be the field the request is sorted on.
+
+        Otherwise the cursor forms an oracle on fields outside the visible
+        ordering, e.g. on the email addresses of other users.
+        """
+        response = self._get_with_cursor({"primary": {"username": "user"}}, sort='email')
+        self.assertEqual(response.status_code, 400, response.text)
+        self.assertIn('does not match', response.json().get('title'))
+
+    def test_cursor_secondary_mismatch_rejected(self):
+        """The secondary cursor field has to be the primary key, like in server-generated cursors."""
+        response = self._get_with_cursor({"primary": {"userId": 1}, "secondary": {"email": "user@example.com"}})
+        self.assertEqual(response.status_code, 400, response.text)
+        self.assertIn('does not match', response.json().get('title'))
+
+    def test_cursor_malformed_rejected(self):
+        """Malformed cursors have to be rejected instead of being interpreted loosely."""
+        for cursor in (
+            {},
+            {"primary": {}},
+            {"primary": {"userId": 1, "username": "user"}},
+            {"primary": {"userId": {"nested": 1}}},
+            {"primary": {"userId": None}},
+            {"secondary": {"userId": 1}},
+            b64encode(b'5').decode('utf-8'),
+            '!!!not-base64!!!',
+        ):
+            with self.subTest(cursor=cursor):
+                response = self._get_with_cursor(cursor)
+                self.assertEqual(response.status_code, 400, response.text)
+                self.assertIn('Invalid pagination cursor', response.json().get('title'))
+
+    def test_cursor_id_alias_accepted(self):
+        """'id' as primary and '_id' as secondary cursor field are remapped to the primary key."""
+        response = self._get_with_cursor({"primary": {"id": 0}, "secondary": {"_id": 0}})
+        self.assertEqual(response.status_code, 200, response.text)
+
+    def test_cursor_bool_value_accepted(self):
+        """Cursor values on bool-sorted fields stay valid, in both variants.
+
+        The server exposes bool-typed fields as int 0/1, so a server-generated
+        cursor carries an int. A client may also send a json bool, which has to
+        work as well: a php bool is bound by PDO pgsql as '' and would fail on
+        the integer column, so the value is normalized to int.
+        """
+        for value in (0, False):
+            with self.subTest(value=value):
+                response = self._get_with_cursor(
+                    {"primary": {"isSmall": value}, "secondary": {"taskId": 0}},
+                    model_uri='/ui/tasks',
+                    sort='isSmall',
+                )
+                self.assertEqual(response.status_code, 200, response.text)
+
+    def test_cursor_invalid_value_rejected(self):
+        """Cursor values which do not fit the type of the sorted field are rejected."""
+        for cursor, model_uri, sort in (
+            ({"primary": {"isSmall": "garbage"}}, '/ui/tasks', 'isSmall'),
+            ({"primary": {"userId": "garbage"}}, '/ui/users', None),
+            ({"primary": {"userId": 1.5}}, '/ui/users', None),
+        ):
+            with self.subTest(cursor=cursor):
+                response = self._get_with_cursor(cursor, model_uri=model_uri, sort=sort)
+                self.assertEqual(response.status_code, 400, response.text)
+                self.assertIn('Invalid pagination cursor', response.json().get('title'))
