@@ -16,7 +16,7 @@
 
 ## Pull Requests
 
-- **PR titles** should be phrased as an imperative sentence describing what was added, fixed, or changed (e.g., "Add user authentication", "Fix memory leak in worker pool", "Update dependency versions").
+- **PR titles** should be phrased as an imperative sentence describing what was added, fixed, or changed (e.g., "Add user authentication", "Fix memory leak in worker pool", "Update dependency versions"). The `PR Title` workflow enforces this: the title must start with a verb (past-tense starts are currently tolerated; gerund and third-person starts such as "Fixing ..." or "Fixes ..." are rejected) and must not begin with an issue number - reference issues in the description instead.
 
 - **Issues** — Every pull request that resolves an issue must reference it in the description using a closing keyword (e.g., `closes #123`, `fixes #456`).
 
