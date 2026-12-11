@@ -326,6 +326,42 @@ final class FullSpecTest extends TestCase {
     $this->assertGreaterThan(20, $lists);
   }
 
+  /**
+   * /{id}/<relationship> answers with the related resource's handler, so it takes that resource's
+   * query parameters: those of a paginated list for a to-many relationship, include for a to-one.
+   * The relationship route (/relationships/) reads no query parameters.
+   */
+  public function testRelatedRoutesDeclareTheParametersOfTheRelatedResource(): void {
+    $counts = ['to-many' => 0, 'to-one' => 0, 'relationship' => 0];
+    $listParameters = ['id', 'page[after]', 'page[before]', 'page[size]', 'filter', 'sort', 'include'];
+
+    foreach (self::$sanitized['paths'] as $path => $operations) {
+      if (!isset($operations['get']) || preg_match('#^/api/v2/ui/[a-zA-Z]+/\{id\}/(relationships/)?[a-zA-Z]+$#', $path) !== 1) {
+        continue;
+      }
+
+      $names = array_column($operations['get']['parameters'], 'name');
+      $ref = $operations['get']['responses']['200']['content']['application/vnd.api+json']['schema']['$ref'];
+
+      if (str_contains($path, '/relationships/')) {
+        $this->assertSame(['id'], $names, $path);
+        $counts['relationship']++;
+      }
+      else if (str_ends_with($ref, 'ListResponse')) {
+        $this->assertSame($listParameters, array_slice($names, 0, count($listParameters)), $path);
+        $counts['to-many']++;
+      }
+      else {
+        $this->assertSame(['id', 'include'], $names, $path);
+        $counts['to-one']++;
+      }
+    }
+
+    foreach ($counts as $kind => $count) {
+      $this->assertGreaterThan(0, $count, "no $kind routes found");
+    }
+  }
+
   public function testCountRouteReportsTheCountUnderMeta(): void {
     $get = self::$sanitized['paths']['/api/v2/ui/accessgroups/count']['get'];
     $this->assertSame(
