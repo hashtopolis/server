@@ -56,7 +56,7 @@ class HttpMethodsTest(BaseTest):
 
         self.assertEqual(r.status_code, 400)
         self.assertEqual(r.headers['Content-Type'], 'application/problem+json')
-        self.assertIn('numeric id', r.json().get('title'))
+        self.assertIn('integer id', r.json().get('title'))
         self.assertEqual(self._name_of(preprocessor), preprocessor.name)
 
     def test_patch_requires_the_attributes(self):
@@ -77,3 +77,25 @@ class HttpMethodsTest(BaseTest):
         self.assertIn('does not match', r.json().get('title'))
         self.assertEqual(self._name_of(preprocessor), preprocessor.name)
         self.assertEqual(self._name_of(other), other.name)
+
+    def test_patch_refuses_a_fractional_id(self):
+        """An (int) cast turned 1.9 into 1, so a body naming another object updated the one in the path."""
+        preprocessor = self._create_named_preprocessor('fractional-id')
+
+        for fractional_id in (int(preprocessor.id) + 0.9, f'{preprocessor.id}.9'):
+            with self.subTest(id=fractional_id):
+                r = self._patch(preprocessor, {'type': 'preprocessor', 'id': fractional_id, 'attributes': {'name': 'renamed'}})
+
+                self.assertEqual(r.status_code, 400, r.text)
+                self.assertIn('integer id', r.json().get('title'))
+
+        self.assertEqual(self._name_of(preprocessor), preprocessor.name)
+
+    def test_patch_accepts_the_id_as_a_string_of_digits(self):
+        preprocessor = self._create_named_preprocessor('string-id')
+        renamed = f'{preprocessor.name}-renamed'
+
+        r = self._patch(preprocessor, {'type': 'preprocessor', 'id': str(preprocessor.id), 'attributes': {'name': renamed}})
+
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(self._name_of(preprocessor), renamed)

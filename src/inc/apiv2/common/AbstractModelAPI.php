@@ -520,9 +520,18 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
    *
    * Both members are checked with isset first: reading a missing id raised a PHP warning, and
    * where warnings are displayed (the dev image) that output went out before the error status.
+   *
+   * The id has to be an integer, or a string of digits. is_numeric() let 1.9 and "1.9" through,
+   * which the callers' (int) cast then turned into 1, so they acted on another object.
    */
   final protected function validateResourceRecord(mixed $resourceRecord): bool {
-    return isset($resourceRecord['type'], $resourceRecord['id']) && is_numeric($resourceRecord['id']);
+    if (!isset($resourceRecord['type'], $resourceRecord['id'])) {
+      return false;
+    }
+
+    $id = $resourceRecord['id'];
+
+    return is_int($id) || (is_string($id) && ctype_digit($id));
   }
 
   /**
@@ -1305,7 +1314,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
   public function patchSingleObject(Request $request, Response $response, mixed $object, mixed $data): Response {
     /* The body has to name the object it changes, like the <Model>Patch schema says */
     if (!$this->validateResourceRecord($data) || !is_array($data['attributes'] ?? null)) {
-      return ErrorHandler::errorResponse($response, "PATCH data has to be a resource object with type, a numeric id and attributes", 400);
+      return ErrorHandler::errorResponse($response, "PATCH data has to be a resource object with type, an integer id and attributes", 400);
     }
 
     /* JSON:API: a body naming another object than the URL is a conflict, not an update of the URL's object */
