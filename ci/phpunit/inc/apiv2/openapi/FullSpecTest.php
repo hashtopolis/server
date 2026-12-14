@@ -363,6 +363,45 @@ final class FullSpecTest extends TestCase {
     }
   }
 
+  /**
+   * Apart from the id in its path, /{id}/<relationship> takes exactly the query parameters of the
+   * related resource's own route: its collection route for a to-many relationship, its /{id} route for
+   * a to-one. Comparing the whole parameters also checks that include, filter and the examples describe
+   * the related resource, not the one in the path.
+   */
+  public function testRelatedRoutesTakeTheQueryParametersOfTheRelatedResourcesOwnRoute(): void {
+    $ownRoutes = [];
+    foreach (self::$sanitized['paths'] as $path => $operations) {
+      if (isset($operations['get']) && preg_match('#^/api/v2/ui/[a-zA-Z]+(/\{id\})?$#', $path) === 1) {
+        $ownRoutes[$this->responseRef($operations['get'])] = $this->queryParameters($operations['get']);
+      }
+    }
+
+    $checked = 0;
+    foreach (self::$sanitized['paths'] as $path => $operations) {
+      if (!isset($operations['get']) || preg_match('#^/api/v2/ui/[a-zA-Z]+/\{id\}/[a-zA-Z]+$#', $path) !== 1) {
+        continue;
+      }
+
+      $ref = $this->responseRef($operations['get']);
+
+      $this->assertArrayHasKey($ref, $ownRoutes, "$path answers $ref, which no route of its own answers");
+      $this->assertEquals($ownRoutes[$ref], $this->queryParameters($operations['get']), $path);
+
+      $checked++;
+    }
+
+    $this->assertGreaterThan(50, $checked);
+  }
+
+  private function responseRef(array $operation): string {
+    return $operation['responses']['200']['content']['application/vnd.api+json']['schema']['$ref'];
+  }
+
+  private function queryParameters(array $operation): array {
+    return array_values(array_filter($operation['parameters'] ?? [], fn(array $parameter) => $parameter['in'] === 'query'));
+  }
+
   public function testCountRouteReportsTheCountUnderMeta(): void {
     $get = self::$sanitized['paths']['/api/v2/ui/accessgroups/count']['get'];
     $this->assertSame(

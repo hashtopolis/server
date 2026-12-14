@@ -518,14 +518,13 @@ class ModelApiPathBuilder {
     }
     else {
       if ($method == 'get') {
-        $primaryKey = $this->primaryKeyFeature($class);
         /**
          * The /count route counts the objects matching the filters, so it takes
          * the filters but neither pagination nor include (AbstractModelAPI::count).
          */
         if ($isCount) {
           $paths[$path][$method]["parameters"] = [
-            $this->makeFilterParameter($primaryKey),
+            $this->makeFilterParameter($this->primaryKeyFeature($class)),
             [
               "name" => "include_total",
               "in" => "query",
@@ -599,11 +598,6 @@ class ModelApiPathBuilder {
   }
 
   /**
-   * The JSON:API "include" query parameter. The API reads it as a single comma
-   * separated value, which is exactly how "style: form, explode: false"
-   * serializes a string array: `?include=a,b`.
-   */
-  /**
    * The primary key feature of an API class's model, for filter and cursor examples.
    */
   private function primaryKeyFeature($class): ?array {
@@ -618,79 +612,79 @@ class ModelApiPathBuilder {
   private function makeListParameters($class): array {
     $primaryKey = $this->primaryKeyFeature($class);
     $exampleCursor = "{\"primary\":{\"" . ($primaryKey['alias'] ?? "id") . "\": 123}}";
-        $parameters = [
-          [
-            "name" => "page[after]",
-            "in" => "query",
-            "required" => false,
-            "schema" => [
-              "type" => "string",
-              "pattern" => "^[A-Za-z0-9+/]*={0,2}$",
-            ],
-            "description" => "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.
+    $parameters = [
+      [
+        "name" => "page[after]",
+        "in" => "query",
+        "required" => false,
+        "schema" => [
+          "type" => "string",
+          "pattern" => "^[A-Za-z0-9+/]*={0,2}$",
+        ],
+        "description" => "Pointer to paginate to retrieve the data after the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.
             \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`
             \n\nExample: `$exampleCursor` -> `" . (base64_encode($exampleCursor)) . "`"
-          ],
-          [
-            "name" => "page[before]",
-            "in" => "query",
-            "required" => false,
-            "schema" => [
-              "type" => "string",
-              "pattern" => "^[A-Za-z0-9+/]*={0,2}$",
-            ],
-            "description" => "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.
+      ],
+      [
+        "name" => "page[before]",
+        "in" => "query",
+        "required" => false,
+        "schema" => [
+          "type" => "string",
+          "pattern" => "^[A-Za-z0-9+/]*={0,2}$",
+        ],
+        "description" => "Pointer to paginate to retrieve the data before the object provided. Specify the `base64` encoded JSON string in a **uniquely identifiable** manner (e.g. object IDs), i.e. by using one (primary) or two (primary and secondary) fields that allow for **stable** sorting.
             \n\nFormat: `{\"primary\":{\"someField\": 123},\"secondary\":{\"someOtherOptionalField\": \"Foo\"}}`
             \n\nExample: `$exampleCursor` -> `" . (base64_encode($exampleCursor)) . "`"
-          ],
-          [
-            "name" => "page[size]",
-            "in" => "query",
-            "required" => false,
-            "schema" => [
-              "type" => "integer",
-              "format" => "int32",
-              "minimum" => 1
-            ],
-            "description" => "Amount of data to retrieve inside a single page"
-          ],
-          $this->makeFilterParameter($primaryKey),
-          $this->makeSortParameter(),
-          $this->makeIncludeParameter($class)
-        ];
+      ],
+      [
+        "name" => "page[size]",
+        "in" => "query",
+        "required" => false,
+        "schema" => [
+          "type" => "integer",
+          "format" => "int32",
+          "minimum" => 1
+        ],
+        "description" => "Amount of data to retrieve inside a single page"
+      ],
+      $this->makeFilterParameter($primaryKey),
+      $this->makeSortParameter(),
+      $this->makeIncludeParameter($class)
+    ];
 
-        $aggregateFieldsets = $class->getAggregateFieldsets();
-        if (!empty($aggregateFieldsets)) {
-          $aggregateExamples = [];
-          $aggregateDescriptionParts = [];
-          foreach ($aggregateFieldsets as $fieldset => $options) {
-            if (empty($options)) {
-              continue;
-            }
-            $aggregateExamples["aggregate[" . $fieldset . "]"] = implode(",", array_keys($options));
-            $aggregateDescriptionParts[] = $fieldset . ": " . implode(", ", array_keys($options));
-          }
-
-          if (!empty($aggregateExamples)) {
-            $parameters[] = [
-              "name" => "aggregate",
-              "in" => "query",
-              "style" => "deepObject",
-              "explode" => true,
-              "schema" => [
-                "type" => "object",
-                "additionalProperties" => [
-                  "type" => "string"
-                ]
-              ],
-              "required" => false,
-              "description" => "Aggregated fields to include by type (comma separated values). Possible options: " . implode(" | ", $aggregateDescriptionParts),
-              "example" => $aggregateExamples
-            ];
-          }
+    $aggregateFieldsets = $class->getAggregateFieldsets();
+    if (!empty($aggregateFieldsets)) {
+      $aggregateExamples = [];
+      $aggregateDescriptionParts = [];
+      foreach ($aggregateFieldsets as $fieldset => $options) {
+        if (empty($options)) {
+          continue;
         }
+        $aggregateExamples["aggregate[" . $fieldset . "]"] = implode(",", array_keys($options));
+        $aggregateDescriptionParts[] = $fieldset . ": " . implode(", ", array_keys($options));
+      }
 
-        return $parameters;
+      if (!empty($aggregateExamples)) {
+        $parameters[] = [
+          "name" => "aggregate",
+          "in" => "query",
+          "style" => "deepObject",
+          "explode" => true,
+          "schema" => [
+            "type" => "object",
+            "additionalProperties" => [
+              "type" => "string"
+            ]
+          ],
+          "required" => false,
+          "description" => "Aggregated fields to include by type (comma separated values). Possible options: " . implode(" | ", $aggregateDescriptionParts),
+          "example" => $aggregateExamples
+        ];
+      }
+    }
+
+    return $parameters;
   }
 
   /**
@@ -719,6 +713,11 @@ class ModelApiPathBuilder {
     ];
   }
 
+  /**
+   * The JSON:API "include" query parameter. The API reads it as a single comma
+   * separated value, which is exactly how "style: form, explode: false"
+   * serializes a string array: `?include=a,b`.
+   */
   private function makeIncludeParameter($class): array {
     $expandables = $class->getExpandables();
     $parameter = [
