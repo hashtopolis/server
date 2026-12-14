@@ -1513,8 +1513,9 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     // Validate incoming data by value
     $this->validateData($attributes, $createFeatures);
 
-    // Remove key aliases and sanitize to 'db values and request creation
-    $mappedData = $this->unaliasData($attributes, $allFeatures);
+    /* Remove key aliases and sanitize to db values with the same features, so a value the create
+       features allow (null for an attribute that is nullable only on create) reaches createObject() unchanged */
+    $mappedData = $this->unaliasData($attributes, $createFeatures);
     $pk = $this->createObject($mappedData);
 
     // Request object again, since post-modified entries are not reflected into object.

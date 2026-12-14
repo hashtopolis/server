@@ -119,7 +119,7 @@ class SpecOverrides {
       ],
       'CrackerBinaryType' => [
         self::ATTRIBUTE_DESCRIPTIONS => [
-          'isChunkingAvailable' => 'Whether crackers of this type support chunking. Only such crackers are supported, so it is always true; a value sent on creation is ignored.',
+          'isChunkingAvailable' => 'Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent.',
         ],
       ],
       'CrackerBinary' => [
