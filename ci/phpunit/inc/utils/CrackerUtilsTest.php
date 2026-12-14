@@ -1133,17 +1133,19 @@ final class CrackerUtilsTest extends TestBase {
     file_put_contents($temporary, 'content');
     $this->assertFileExists($temporary);
 
-    try {
-      CrackerUtils::storeLocalCopy($binary);
-      $this->fail('Expected HttpError for a failed download');
-    }
-    catch (HttpError $e) {
-      $this->assertStringContainsString('Failed to download the archive', $e->getMessage());
-    }
+    $this->expectException(HttpError::class);
+    $this->expectExceptionMessage('Failed to download the archive');
+    CrackerUtils::storeLocalCopy($binary);
 
     // The temporary file should have been removed
     $this->assertFileDoesNotExist($temporary);
     CrackerUtils::deleteBinary($binary->getId());
+  }
+  
+  // Verifies that isSevenZipArchive() returns false when the file cannot be opened.
+  public function testIsSevenZipArchiveReturnsFalseForMissingFile(): void {
+    $method = new \ReflectionMethod(CrackerUtils::class, 'isSevenZipArchive');
+    $this->assertFalse($method->invoke(null, CrackerUtils::getCrackersPath().'/non_existent_file.7z'));
   }
 
   // Verifies specifically that an existing temporary file is not an obstacle
@@ -1171,9 +1173,30 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::deleteBinary($binary->getId());
   }
   
-  // Verifies that isSevenZipArchive() returns false when the file cannot be opened.
-  public function testIsSevenZipArchiveReturnsFalseForMissingFile(): void {
-    $method = new \ReflectionMethod(CrackerUtils::class, 'isSevenZipArchive');
-    $this->assertFalse($method->invoke(null, CrackerUtils::getCrackersPath().'/non_existent_file.7z'));
+
+  // Verifies that storeLocalCopy() throws HttpError when rename() fails,
+  // and that the temporary file is cleaned up.
+  public function testStoreLocalCopyThrowsHttpErrorOnRenameFailure(): void {
+    $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'content');
+    $binary = $this->createDatabaseObject(
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), '1.0.0', $url, 'testcracker', null, 1)
+    );
+    $target = CrackerUtils::getCrackersPath() . $binary->getId() . '_' . $this->type->getTypeName() . '-' . $binary->getVersion() . '.7z';
+    $temporary = $target . '.part';
+
+    // Create a directory at the target path to make rename() fail
+    mkdir($target);
+    $this->assertTrue(is_dir($target));
+    
+    $this->expectException(HttpError::class);
+    $this->expectExceptionMessage('Failed to store the downloaded archive!');
+    CrackerUtils::storeLocalCopy($binary);
+
+    $this->assertFileDoesNotExist($temporary);
+    
+    // Cleanup
+    rmdir($target);
+    CrackerUtils::deleteBinary($binary->getId());
   }
 }
