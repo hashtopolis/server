@@ -9,6 +9,9 @@ use Hashtopolis\dba\models\CrackerBinary;
 use Hashtopolis\dba\models\CrackerBinaryType;
 use Hashtopolis\dba\models\CrackerBinaryHashtype;
 use Hashtopolis\dba\models\AccessGroupUser;
+use Hashtopolis\dba\models\Hashlist;
+use Hashtopolis\dba\models\Task;
+use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\inc\Util;
 use Hashtopolis\inc\defines\DDirectories;
 use Hashtopolis\inc\apiv2\error\HttpConflict;
@@ -945,7 +948,7 @@ final class CrackerUtilsTest extends TestBase {
 
   // Verifies that removing an association works and leaves the other
   // associations untouched.
-  public function testRemoveHashtypeTFromBinary(): void {
+  public function testRemoveHashtypeFromBinary(): void {
     $hashtype1 = $this->createHashType();
     $hashtype2 = $this->createHashType();
     CrackerUtils::addHashtypeToBinary($this->binary->getId(), $hashtype1->getId());
@@ -1244,5 +1247,46 @@ final class CrackerUtilsTest extends TestBase {
     $this->assertSame(1, $this->pendingScanJobCount($binary->getId()));
     $this->cleanupScanJobs($binary->getId());
     unlink(CrackerUtils::getCrackersPath().$binary->getId().'_'.$this->hashcatType()->getTypeName().'-'.$binary->getVersion().'.7z');
+  }
+
+  // Verifies that deleteBinary() throws HTException when there are tasks using the binary.
+  public function testDeleteBinaryThrowsExceptionWhenTaskUsingBinary(): void {
+    $binary = $this->createDatabaseObject(
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com', 'testcracker', null, 1)
+    );
+
+    $hashtype = $this->createHashType();
+
+    $hashlist = $this->createDatabaseObject(
+      Factory::getHashlistFactory(),
+      new Hashlist(
+        null, 'test-hashlist', 0, $hashtype->getId(), 0, '', 0, 0, 0, 0, 1, 'notes', 0, 0, 0
+      )
+    );
+
+    $wrapper = $this->createDatabaseObject(
+      Factory::getTaskWrapperFactory(),
+      new TaskWrapper(
+        null, 0, 0, 0, $hashlist->getId(), 1, 'test-wrapper', 0, 0
+      )
+    );
+
+    // Create a task that uses this binary.
+    // Task constructor has 24 arguments. 15th is crackerBinaryId, 17th is taskWrapperId.
+    $task = $this->createDatabaseObject(
+      Factory::getTaskFactory(),
+      new Task(
+        null, 'test-task', 'test-cmd', 0, 0, 0, 0, 0, 0, 'white', 0, 0, 0, 0, 
+        $binary->getId(), 
+        $this->type->getId(), 
+        $wrapper->getId(), 
+        0, 'notes', 0, 0, 0, 0, 'cmd'
+      )
+    );
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage('There are tasks which use this binary!');
+    CrackerUtils::deleteBinary($binary->getId());
   }
 }
