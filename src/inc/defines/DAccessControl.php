@@ -5,41 +5,41 @@ namespace Hashtopolis\inc\defines;
 use ReflectionClass;
 
 class DAccessControl {
-  const VIEW_HASHLIST_ACCESS        = array("viewHashlistAccess", DAccessControl::CREATE_HASHLIST_ACCESS, DAccessControl::MANAGE_HASHLIST_ACCESS);
-  const MANAGE_HASHLIST_ACCESS      = "manageHashlistAccess";
-  const CREATE_HASHLIST_ACCESS      = "createHashlistAccess";
-  const CREATE_SUPERHASHLIST_ACCESS = "createSuperhashlistAccess";
-  const VIEW_HASHES_ACCESS          = "viewHashesAccess";
-  const VIEW_AGENT_ACCESS           = array("viewAgentsAccess", DAccessControl::MANAGE_AGENT_ACCESS, DAccessControl::CREATE_AGENT_ACCESS);
-  const MANAGE_AGENT_ACCESS         = "manageAgentAccess";
-  const CREATE_AGENT_ACCESS         = "createAgentAccess";
-  const VIEW_TASK_ACCESS            = array("viewTaskAccess", DAccessControl::CREATE_TASK_ACCESS[0], DAccessControl::MANAGE_TASK_ACCESS);
-  const RUN_TASK_ACCESS             = array("runTaskAccess");
-  const CREATE_TASK_ACCESS          = array("createTaskAccess");
-  const MANAGE_TASK_ACCESS          = "manageTaskAccess";
-  const VIEW_PRETASK_ACCESS         = array("viewPretaskAccess", DAccessControl::CREATE_PRETASK_ACCESS, DAccessControl::MANAGE_PRETASK_ACCESS, DAccessControl::RUN_TASK_ACCESS[0]);
-  const CREATE_PRETASK_ACCESS       = "createPretaskAccess";
-  const MANAGE_PRETASK_ACCESS       = "managePretaskAccess";
-  const VIEW_SUPERTASK_ACCESS       = array("viewSupertaskAccess", DAccessControl::CREATE_SUPERTASK_ACCESS, DAccessControl::MANAGE_SUPERTASK_ACCESS);
-  const CREATE_SUPERTASK_ACCESS     = "createSupertaskAccess";
-  const MANAGE_SUPERTASK_ACCESS     = "manageSupertaskAccess";
-  const VIEW_FILE_ACCESS            = array("viewFileAccess", DAccessControl::MANAGE_FILE_ACCESS, DAccessControl::ADD_FILE_ACCESS);
-  const MANAGE_FILE_ACCESS          = "manageFileAccess";
-  const ADD_FILE_ACCESS             = "addFileAccess";
-  const CRACKER_BINARY_ACCESS       = "crackerBinaryAccess";
-  const SERVER_CONFIG_ACCESS        = "serverConfigAccess";
-  const USER_CONFIG_ACCESS          = "userConfigAccess";
-  const MANAGE_ACCESS_GROUP_ACCESS  = "manageAccessGroupAccess";
-  
+  public const VIEW_HASHLIST_ACCESS        = array("viewHashlistAccess", DAccessControl::CREATE_HASHLIST_ACCESS, DAccessControl::MANAGE_HASHLIST_ACCESS);
+  public const MANAGE_HASHLIST_ACCESS      = "manageHashlistAccess";
+  public const CREATE_HASHLIST_ACCESS      = "createHashlistAccess";
+  public const CREATE_SUPERHASHLIST_ACCESS = "createSuperhashlistAccess";
+  public const VIEW_HASHES_ACCESS          = "viewHashesAccess";
+  public const VIEW_AGENT_ACCESS           = array("viewAgentsAccess", DAccessControl::MANAGE_AGENT_ACCESS, DAccessControl::CREATE_AGENT_ACCESS);
+  public const MANAGE_AGENT_ACCESS         = "manageAgentAccess";
+  public const CREATE_AGENT_ACCESS         = "createAgentAccess";
+  public const VIEW_TASK_ACCESS            = array("viewTaskAccess", DAccessControl::CREATE_TASK_ACCESS[0], DAccessControl::MANAGE_TASK_ACCESS);
+  public const RUN_TASK_ACCESS             = array("runTaskAccess");
+  public const CREATE_TASK_ACCESS          = array("createTaskAccess");
+  public const MANAGE_TASK_ACCESS          = "manageTaskAccess";
+  public const VIEW_PRETASK_ACCESS         = array("viewPretaskAccess", DAccessControl::CREATE_PRETASK_ACCESS, DAccessControl::MANAGE_PRETASK_ACCESS, DAccessControl::RUN_TASK_ACCESS[0]);
+  public const CREATE_PRETASK_ACCESS       = "createPretaskAccess";
+  public const MANAGE_PRETASK_ACCESS       = "managePretaskAccess";
+  public const VIEW_SUPERTASK_ACCESS       = array("viewSupertaskAccess", DAccessControl::CREATE_SUPERTASK_ACCESS, DAccessControl::MANAGE_SUPERTASK_ACCESS);
+  public const CREATE_SUPERTASK_ACCESS     = "createSupertaskAccess";
+  public const MANAGE_SUPERTASK_ACCESS     = "manageSupertaskAccess";
+  public const VIEW_FILE_ACCESS            = array("viewFileAccess", DAccessControl::MANAGE_FILE_ACCESS, DAccessControl::ADD_FILE_ACCESS);
+  public const MANAGE_FILE_ACCESS          = "manageFileAccess";
+  public const ADD_FILE_ACCESS             = "addFileAccess";
+  public const CRACKER_BINARY_ACCESS       = "crackerBinaryAccess";
+  public const SERVER_CONFIG_ACCESS        = "serverConfigAccess";
+  public const USER_CONFIG_ACCESS          = "userConfigAccess";
+  public const MANAGE_ACCESS_GROUP_ACCESS  = "manageAccessGroupAccess";
+
   // special access definitions for public access pages and pages which are viewable if logged in
-  const PUBLIC_ACCESS = "publicAccess";
-  const LOGIN_ACCESS  = "loginAccess";
-  
-  static function getConstants(): array {
+  public const PUBLIC_ACCESS = "publicAccess";
+  public const LOGIN_ACCESS  = "loginAccess";
+
+  public static function getConstants(): array {
     $oClass = new ReflectionClass(__CLASS__);
     return $oClass->getConstants();
   }
-  
+
   /**
    * @param mixed $access
    * @return string description

@@ -44,7 +44,7 @@ class UserAPISupertask extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -56,7 +56,7 @@ class UserAPISupertask extends UserAPIBasic {
     SupertaskUtils::deleteSupertask($QUERY[UQueryTask::SUPERTASK_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -68,7 +68,7 @@ class UserAPISupertask extends UserAPIBasic {
     SupertaskUtils::renameSupertask($QUERY[UQueryTask::SUPERTASK_ID], $QUERY[UQueryTask::SUPERTASK_NAME]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -103,7 +103,7 @@ class UserAPISupertask extends UserAPIBasic {
     );
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -135,7 +135,7 @@ class UserAPISupertask extends UserAPIBasic {
     );
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -147,7 +147,7 @@ class UserAPISupertask extends UserAPIBasic {
     SupertaskUtils::createSupertask($QUERY[UQueryTask::SUPERTASK_NAME], $QUERY[UQueryTask::PRETASKS], $QUERY[UQueryTask::TASK_CRACKER_TYPE]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -158,7 +158,7 @@ class UserAPISupertask extends UserAPIBasic {
     }
     $supertask = SupertaskUtils::getSupertask($QUERY[UQueryTask::SUPERTASK_ID]);
     $pretasks = SupertaskUtils::getPretasksOfSupertask($supertask->getId());
-    
+
     $taskList = array();
     $response = [
       UResponseTask::SECTION => $QUERY[UQueryTask::SECTION],
@@ -177,7 +177,7 @@ class UserAPISupertask extends UserAPIBasic {
     $response[UResponseTask::PRETASKS] = $taskList;
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

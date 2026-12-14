@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<RegVoucher>
  */
 class RegVoucherFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "RegVoucher";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "RegVoucher";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "RegVoucher";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return RegVoucher
    */
-  function getNullObject(): RegVoucher {
+  public function getNullObject(): RegVoucher {
     return new RegVoucher(-1, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return RegVoucher
    */
-  function createObjectFromDict(array $dict): RegVoucher {
+  public function createObjectFromDict(array $dict): RegVoucher {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

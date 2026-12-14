@@ -9,50 +9,50 @@ class HashType extends AbstractModel {
   private ?string $description;
   private ?int $isSalted;
   private ?int $isSlowHash;
-  
-  function __construct(?int $hashTypeId, ?string $description, ?int $isSalted, ?int $isSlowHash) {
+
+  public function __construct(?int $hashTypeId, ?string $description, ?int $isSalted, ?int $isSlowHash) {
     $this->hashTypeId = $hashTypeId;
     $this->description = $description;
     $this->isSalted = $isSalted;
     $this->isSlowHash = $isSlowHash;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['hashTypeId'] = $this->hashTypeId;
     $dict['description'] = $this->description;
     $dict['isSalted'] = $this->isSalted;
     $dict['isSlowHash'] = $this->isSlowHash;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['hashTypeId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => False, "private" => False, "alias" => "hashTypeId", "public" => False, "dba_mapping" => False];
-    $dict['description'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "description", "public" => False, "dba_mapping" => False];
-    $dict['isSalted'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isSalted", "public" => False, "dba_mapping" => False];
-    $dict['isSlowHash'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isSlowHash", "public" => False, "dba_mapping" => False];
+    $dict['hashTypeId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => false, "private" => false, "alias" => "hashTypeId", "public" => false, "dba_mapping" => false];
+    $dict['description'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "description", "public" => false, "dba_mapping" => false];
+    $dict['isSalted'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isSalted", "public" => false, "dba_mapping" => false];
+    $dict['isSlowHash'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isSlowHash", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "hashTypeId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->hashTypeId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->hashTypeId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->hashTypeId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -60,38 +60,38 @@ class HashType extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getDescription(): ?string {
+
+  public function getDescription(): ?string {
     return $this->description;
   }
-  
-  function setDescription(?string $description): void {
+
+  public function setDescription(?string $description): void {
     $this->description = $description;
   }
-  
-  function getIsSalted(): ?int {
+
+  public function getIsSalted(): ?int {
     return $this->isSalted;
   }
-  
-  function setIsSalted(?int $isSalted): void {
+
+  public function setIsSalted(?int $isSalted): void {
     $this->isSalted = $isSalted;
   }
-  
-  function getIsSlowHash(): ?int {
+
+  public function getIsSlowHash(): ?int {
     return $this->isSlowHash;
   }
-  
-  function setIsSlowHash(?int $isSlowHash): void {
+
+  public function setIsSlowHash(?int $isSlowHash): void {
     $this->isSlowHash = $isSlowHash;
   }
-  
-  const HASH_TYPE_ID = "hashTypeId";
-  const DESCRIPTION = "description";
-  const IS_SALTED = "isSalted";
-  const IS_SLOW_HASH = "isSlowHash";
 
-  const PERM_CREATE = "permHashTypeCreate";
-  const PERM_READ = "permHashTypeRead";
-  const PERM_UPDATE = "permHashTypeUpdate";
-  const PERM_DELETE = "permHashTypeDelete";
+  public const HASH_TYPE_ID = "hashTypeId";
+  public const DESCRIPTION = "description";
+  public const IS_SALTED = "isSalted";
+  public const IS_SLOW_HASH = "isSlowHash";
+
+  public const PERM_CREATE = "permHashTypeCreate";
+  public const PERM_READ = "permHashTypeRead";
+  public const PERM_UPDATE = "permHashTypeUpdate";
+  public const PERM_DELETE = "permHashTypeDelete";
 }

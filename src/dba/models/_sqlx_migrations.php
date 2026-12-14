@@ -11,8 +11,8 @@ class _sqlx_migrations extends AbstractModel {
   private ?int $success;
   private ?string $checksum;
   private ?int $execution_time;
-  
-  function __construct(?string $version, ?string $description, ?string $installed_on, ?int $success, ?string $checksum, ?int $execution_time) {
+
+  public function __construct(?string $version, ?string $description, ?string $installed_on, ?int $success, ?string $checksum, ?int $execution_time) {
     $this->version = $version;
     $this->description = $description;
     $this->installed_on = $installed_on;
@@ -20,8 +20,8 @@ class _sqlx_migrations extends AbstractModel {
     $this->checksum = $checksum;
     $this->execution_time = $execution_time;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['version'] = $this->version;
     $dict['description'] = $this->description;
@@ -29,38 +29,38 @@ class _sqlx_migrations extends AbstractModel {
     $dict['success'] = $this->success;
     $dict['checksum'] = $this->checksum;
     $dict['execution_time'] = $this->execution_time;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['version'] = ['read_only' => True, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "version", "public" => False, "dba_mapping" => False];
-    $dict['description'] = ['read_only' => True, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "description", "public" => False, "dba_mapping" => False];
-    $dict['installed_on'] = ['read_only' => True, "type" => "datetime", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "installed_on", "public" => False, "dba_mapping" => False];
-    $dict['success'] = ['read_only' => True, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "success", "public" => False, "dba_mapping" => False];
-    $dict['checksum'] = ['read_only' => True, "type" => "binary", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "checksum", "public" => False, "dba_mapping" => False];
-    $dict['execution_time'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "execution_time", "public" => False, "dba_mapping" => False];
+    $dict['version'] = ['read_only' => true, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "version", "public" => false, "dba_mapping" => false];
+    $dict['description'] = ['read_only' => true, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "description", "public" => false, "dba_mapping" => false];
+    $dict['installed_on'] = ['read_only' => true, "type" => "datetime", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "installed_on", "public" => false, "dba_mapping" => false];
+    $dict['success'] = ['read_only' => true, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "success", "public" => false, "dba_mapping" => false];
+    $dict['checksum'] = ['read_only' => true, "type" => "binary", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "checksum", "public" => false, "dba_mapping" => false];
+    $dict['execution_time'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "execution_time", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "version";
   }
-  
-  function getPrimaryKeyValue(): ?string {
+
+  public function getPrimaryKeyValue(): ?string {
     return $this->version;
   }
-  
-  function getId(): ?string {
+
+  public function getId(): ?string {
     return $this->version;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->version = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -68,56 +68,56 @@ class _sqlx_migrations extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getDescription(): ?string {
+
+  public function getDescription(): ?string {
     return $this->description;
   }
-  
-  function setDescription(?string $description): void {
+
+  public function setDescription(?string $description): void {
     $this->description = $description;
   }
-  
-  function getInstalled_on(): ?string {
+
+  public function getInstalled_on(): ?string {
     return $this->installed_on;
   }
-  
-  function setInstalled_on(?string $installed_on): void {
+
+  public function setInstalled_on(?string $installed_on): void {
     $this->installed_on = $installed_on;
   }
-  
-  function getSuccess(): ?int {
+
+  public function getSuccess(): ?int {
     return $this->success;
   }
-  
-  function setSuccess(?int $success): void {
+
+  public function setSuccess(?int $success): void {
     $this->success = $success;
   }
-  
-  function getChecksum(): ?string {
+
+  public function getChecksum(): ?string {
     return $this->checksum;
   }
-  
-  function setChecksum(?string $checksum): void {
+
+  public function setChecksum(?string $checksum): void {
     $this->checksum = $checksum;
   }
-  
-  function getExecution_time(): ?int {
+
+  public function getExecution_time(): ?int {
     return $this->execution_time;
   }
-  
-  function setExecution_time(?int $execution_time): void {
+
+  public function setExecution_time(?int $execution_time): void {
     $this->execution_time = $execution_time;
   }
-  
-  const VERSION = "version";
-  const DESCRIPTION = "description";
-  const INSTALLED__ON = "installed_on";
-  const SUCCESS = "success";
-  const CHECKSUM = "checksum";
-  const EXECUTION__TIME = "execution_time";
 
-  const PERM_CREATE = "perm_sqlx_migrationsCreate";
-  const PERM_READ = "perm_sqlx_migrationsRead";
-  const PERM_UPDATE = "perm_sqlx_migrationsUpdate";
-  const PERM_DELETE = "perm_sqlx_migrationsDelete";
+  public const VERSION = "version";
+  public const DESCRIPTION = "description";
+  public const INSTALLED__ON = "installed_on";
+  public const SUCCESS = "success";
+  public const CHECKSUM = "checksum";
+  public const EXECUTION__TIME = "execution_time";
+
+  public const PERM_CREATE = "perm_sqlx_migrationsCreate";
+  public const PERM_READ = "perm_sqlx_migrationsRead";
+  public const PERM_UPDATE = "perm_sqlx_migrationsUpdate";
+  public const PERM_DELETE = "perm_sqlx_migrationsDelete";
 }

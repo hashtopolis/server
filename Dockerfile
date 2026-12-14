@@ -71,6 +71,37 @@ RUN apt-get update \
     && apt-get clean -y \
     && rm -rf /var/lib/apt/lists/*
 
+# Install Pie, Xz and Zstd
+# PIE queries api.github.com to fetch the extension sources. Without a token,
+# the anonymous rate limit is shared between all workloads on the runner IP
+# and regularly exhausted on CI hosts, failing the build. The optional
+# composer_auth build secret (a COMPOSER_AUTH JSON with a github-oauth token,
+# passed with: docker build --secret id=composer_auth,env=COMPOSER_AUTH) makes
+# PIE authenticate with a per-repository limit instead. Local builds without
+# the secret fall back to anonymous access.
+RUN --mount=type=secret,id=composer_auth \
+    install_pie_ext() { \
+      for i in 1 2 3; do \
+        if pie install "$1"; then return 0; fi; \
+        echo "pie install $1 failed (attempt $i/3), retrying in 15s..." >&2; \
+        sleep 15; \
+      done; \
+      return 1; \
+    }; \
+    if [ -s /run/secrets/composer_auth ]; then \
+      export COMPOSER_AUTH="$(cat /run/secrets/composer_auth)"; \
+    fi; \
+    apt-get update \
+    && apt-get install -y --no-install-recommends liblzma-dev libzstd-dev \
+    && curl -fL --retry 3 --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.4.8/pie.phar \
+    && echo "ef9f19c2698334aa8ce8fc458c8cf2a31a2fd6a29230216dbde3422343cf952d  /tmp/pie.phar" | sha256sum -c - \
+    && chmod +x /tmp/pie.phar \
+    && mv /tmp/pie.phar /usr/local/bin/pie \
+    && install_pie_ext codemasher/php-ext-xz:1.2.2 \
+    && install_pie_ext kjdev/zstd:0.19.1 \
+    && apt-get purge -y liblzma-dev libzstd-dev \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN sed -i 's/KeepAliveTimeout 5/KeepAliveTimeout 10/' /etc/apache2/apache2.conf
 RUN echo "ServerTokens Prod" >> /etc/apache2/apache2.conf \
     && echo "ServerSignature Off" >> /etc/apache2/apache2.conf
@@ -121,14 +152,10 @@ FROM hashtopolis-server-base AS hashtopolis-server-dev
 
 # Install python (unittests)
 RUN apt-get update \
-    && apt-get install -y python3 python3-pip python3-requests python3-pytest libtool unzip
+    && apt-get install -y python3 python3-pip python3-requests python3-pytest libtool unzip zstd
 
 # Setting up development requirements, install xdebug via PIE (PECL is deprecated)
-RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download/1.4.8/pie.phar \
-    && echo "ef9f19c2698334aa8ce8fc458c8cf2a31a2fd6a29230216dbde3422343cf952d  /tmp/pie.phar" | sha256sum -c - \
-    && chmod +x /tmp/pie.phar \
-    && mv /tmp/pie.phar /usr/local/bin/pie \
-    && pie install --skip-enable-extension xdebug/xdebug:3.5.3 \
+RUN pie install --skip-enable-extension xdebug/xdebug:3.5.3 \
     && XDEBUG_SO="$(find /usr/local/lib/php/extensions/ -name xdebug.so -print -quit)" \
     && test -n "$XDEBUG_SO" \
     && echo "zend_extension=$XDEBUG_SO" > /usr/local/etc/php/conf.d/xdebug.ini \
@@ -144,7 +171,11 @@ RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/download
 	&& echo "upload_max_filesize = 256m" >> /usr/local/etc/php/conf.d/custom.ini \
 	&& echo "max_execution_time = 60" >> /usr/local/etc/php/conf.d/custom.ini \
 	&& echo "log_errors = On" >> /usr/local/etc/php/conf.d/custom.ini \
-	&& echo "error_log = /dev/stderr" >> /usr/local/etc/php/conf.d/custom.ini
+	&& echo "error_log = /dev/stderr" >> /usr/local/etc/php/conf.d/custom.ini \
+    # xz.max_memory caps the memory (in bytes) allocated for the decompression dictionary when reading .xz files, 
+    # preventing memory exhaustion from crafted or excessively compressed archives. 
+    # Max. memory is set here to value 128 MiB.
+    && echo "xz.max_memory = 134217728" >> /usr/local/etc/php/conf.d/custom.ini
 
 # Install python (unittests)
 RUN apt-get update \
@@ -188,7 +219,11 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && echo "memory_limit = 256m" >> /usr/local/etc/php/conf.d/custom.ini \
     && echo "upload_max_filesize = 256m" >> /usr/local/etc/php/conf.d/custom.ini \
     && echo "max_execution_time = 60" >> /usr/local/etc/php/conf.d/custom.ini \
-    && echo "display_errors = 0" >> /usr/local/etc/php/conf.d/custom.ini
+    && echo "display_errors = 0" >> /usr/local/etc/php/conf.d/custom.ini \
+    # xz.max_memory caps the memory (in bytes) allocated for the decompression dictionary when reading .xz files, 
+    # preventing memory exhaustion from crafted or excessively compressed archives. 
+    # Max. memory is set here to value 128 MiB.
+    && echo "xz.max_memory = 134217728" >> /usr/local/etc/php/conf.d/custom.ini
 
 USER www-data
 # ----END----

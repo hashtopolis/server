@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<Speed>
  */
 class SpeedFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "Speed";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "Speed";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "Speed";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return Speed
    */
-  function getNullObject(): Speed {
+  public function getNullObject(): Speed {
     return new Speed(-1, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return Speed
    */
-  function createObjectFromDict(array $dict): Speed {
+  public function createObjectFromDict(array $dict): Speed {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

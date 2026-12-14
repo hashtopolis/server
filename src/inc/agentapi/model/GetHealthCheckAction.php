@@ -30,38 +30,38 @@ use Slim\Psr7\Response;
 final class GetHealthCheckAction implements AgentAction {
     use AgentResponseTrait;
 
-    public function __invoke(Request $request, Response $response): ResponseInterface {
-        $body = $request->getParsedBody();
-        if (!is_array($body)) {
-            $body = [];
-        }
-
-        if (!isset($body[PQuery::TOKEN])) {
-            return $this->error($response, PActions::GET_HEALTH_CHECK, 'Invalid get health check query!');
-        }
-
-        /** @var Agent $agent */
-        $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
-
-        $agent = $this->updateAgent($agent, PActions::GET_HEALTH_CHECK);
-
-        $healthCheckAgent = HealthUtils::checkNeeded($agent);
-        if ($healthCheckAgent === false) {
-            return $this->error($response, PActions::GET_HEALTH_CHECK, 'No health check available for this agent!');
-        }
-        $healthCheck = Factory::getHealthCheckFactory()->get($healthCheckAgent->getHealthCheckId());
-
-        DServerLog::log(DServerLog::INFO, 'Received health check task', [$agent, $healthCheck]);
-
-        $hashes = file_get_contents('/tmp/health-check-' . $healthCheck->getId() . '.txt');
-        $hashes = explode("\n", $hashes);
-
-        return $this->success($response, PActions::GET_HEALTH_CHECK, [
-            PResponseGetHealthCheck::ATTACK            => ' --hash-type=' . $healthCheck->getHashtypeId() . ' ' . $healthCheck->getAttackCmd() . ' ' . $agent->getCmdPars(),
-            PResponseGetHealthCheck::CRACKER_BINARY_ID => (int)$healthCheck->getCrackerBinaryId(),
-            PResponseGetHealthCheck::HASHES            => $hashes,
-            PResponseGetHealthCheck::CHECK_ID          => (int)$healthCheck->getId(),
-            PResponseGetHealthCheck::HASHLIST_ALIAS    => SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS),
-        ]);
+  public function __invoke(Request $request, Response $response): ResponseInterface {
+      $body = $request->getParsedBody();
+    if (!is_array($body)) {
+        $body = [];
     }
+
+    if (!isset($body[PQuery::TOKEN])) {
+        return $this->error($response, PActions::GET_HEALTH_CHECK, 'Invalid get health check query!');
+    }
+
+      /** @var Agent $agent */
+      $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
+
+      $agent = $this->updateAgent($agent, PActions::GET_HEALTH_CHECK);
+
+      $healthCheckAgent = HealthUtils::checkNeeded($agent);
+    if ($healthCheckAgent === false) {
+        return $this->error($response, PActions::GET_HEALTH_CHECK, 'No health check available for this agent!');
+    }
+      $healthCheck = Factory::getHealthCheckFactory()->get($healthCheckAgent->getHealthCheckId());
+
+      DServerLog::log(DServerLog::INFO, 'Received health check task', [$agent, $healthCheck]);
+
+      $hashes = file_get_contents('/tmp/health-check-' . $healthCheck->getId() . '.txt');
+      $hashes = explode("\n", $hashes);
+
+      return $this->success($response, PActions::GET_HEALTH_CHECK, [
+          PResponseGetHealthCheck::ATTACK            => ' --hash-type=' . $healthCheck->getHashtypeId() . ' ' . $healthCheck->getAttackCmd() . ' ' . $agent->getCmdPars(),
+          PResponseGetHealthCheck::CRACKER_BINARY_ID => (int)$healthCheck->getCrackerBinaryId(),
+          PResponseGetHealthCheck::HASHES            => $hashes,
+          PResponseGetHealthCheck::CHECK_ID          => (int)$healthCheck->getId(),
+          PResponseGetHealthCheck::HASHLIST_ALIAS    => SConfig::getInstance()->getVal(DConfig::HASHLIST_ALIAS),
+      ]);
+  }
 }

@@ -3,6 +3,6 @@
 namespace Hashtopolis\inc\defines;
 
 class DTaskTypes {
-  const NORMAL    = 0;
-  const SUPERTASK = 1;
+  public const NORMAL    = 0;
+  public const SUPERTASK = 1;
 }

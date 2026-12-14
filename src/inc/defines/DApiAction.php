@@ -3,10 +3,10 @@
 namespace Hashtopolis\inc\defines;
 
 class DApiAction {
-  const DELETE_GROUP = "deleteGroup";
-  const EDIT         = "edit";
-  const CREATE_GROUP = "createGroup";
-  const DELETE_KEY   = "deleteKey";
-  const CREATE_KEY   = "createKey";
-  const EDIT_KEY     = "editKey";
+  public const DELETE_GROUP = "deleteGroup";
+  public const EDIT         = "edit";
+  public const CREATE_GROUP = "createGroup";
+  public const DELETE_KEY   = "deleteKey";
+  public const CREATE_KEY   = "createKey";
+  public const EDIT_KEY     = "editKey";
 }

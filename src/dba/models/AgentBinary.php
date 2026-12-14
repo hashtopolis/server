@@ -12,8 +12,8 @@ class AgentBinary extends AbstractModel {
   private ?string $filename;
   private ?string $updateTrack;
   private ?string $updateAvailable;
-  
-  function __construct(?int $agentBinaryId, ?string $binaryType, ?string $version, ?string $operatingSystems, ?string $filename, ?string $updateTrack, ?string $updateAvailable) {
+
+  public function __construct(?int $agentBinaryId, ?string $binaryType, ?string $version, ?string $operatingSystems, ?string $filename, ?string $updateTrack, ?string $updateAvailable) {
     $this->agentBinaryId = $agentBinaryId;
     $this->binaryType = $binaryType;
     $this->version = $version;
@@ -22,8 +22,8 @@ class AgentBinary extends AbstractModel {
     $this->updateTrack = $updateTrack;
     $this->updateAvailable = $updateAvailable;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['agentBinaryId'] = $this->agentBinaryId;
     $dict['binaryType'] = $this->binaryType;
@@ -32,39 +32,39 @@ class AgentBinary extends AbstractModel {
     $dict['filename'] = $this->filename;
     $dict['updateTrack'] = $this->updateTrack;
     $dict['updateAvailable'] = $this->updateAvailable;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['agentBinaryId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "agentBinaryId", "public" => False, "dba_mapping" => False];
-    $dict['binaryType'] = ['read_only' => False, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "binaryType", "public" => False, "dba_mapping" => False];
-    $dict['version'] = ['read_only' => False, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "version", "public" => False, "dba_mapping" => False];
-    $dict['operatingSystems'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "operatingSystems", "public" => False, "dba_mapping" => False];
-    $dict['filename'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "filename", "public" => False, "dba_mapping" => False];
-    $dict['updateTrack'] = ['read_only' => False, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "updateTrack", "public" => False, "dba_mapping" => False];
-    $dict['updateAvailable'] = ['read_only' => True, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "updateAvailable", "public" => False, "dba_mapping" => False];
+    $dict['agentBinaryId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "agentBinaryId", "public" => false, "dba_mapping" => false];
+    $dict['binaryType'] = ['read_only' => false, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "binaryType", "public" => false, "dba_mapping" => false];
+    $dict['version'] = ['read_only' => false, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "version", "public" => false, "dba_mapping" => false];
+    $dict['operatingSystems'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "operatingSystems", "public" => false, "dba_mapping" => false];
+    $dict['filename'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "filename", "public" => false, "dba_mapping" => false];
+    $dict['updateTrack'] = ['read_only' => false, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "updateTrack", "public" => false, "dba_mapping" => false];
+    $dict['updateAvailable'] = ['read_only' => true, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "updateAvailable", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "agentBinaryId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->agentBinaryId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->agentBinaryId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->agentBinaryId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -72,65 +72,65 @@ class AgentBinary extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getBinaryType(): ?string {
+
+  public function getBinaryType(): ?string {
     return $this->binaryType;
   }
-  
-  function setBinaryType(?string $binaryType): void {
+
+  public function setBinaryType(?string $binaryType): void {
     $this->binaryType = $binaryType;
   }
-  
-  function getVersion(): ?string {
+
+  public function getVersion(): ?string {
     return $this->version;
   }
-  
-  function setVersion(?string $version): void {
+
+  public function setVersion(?string $version): void {
     $this->version = $version;
   }
-  
-  function getOperatingSystems(): ?string {
+
+  public function getOperatingSystems(): ?string {
     return $this->operatingSystems;
   }
-  
-  function setOperatingSystems(?string $operatingSystems): void {
+
+  public function setOperatingSystems(?string $operatingSystems): void {
     $this->operatingSystems = $operatingSystems;
   }
-  
-  function getFilename(): ?string {
+
+  public function getFilename(): ?string {
     return $this->filename;
   }
-  
-  function setFilename(?string $filename): void {
+
+  public function setFilename(?string $filename): void {
     $this->filename = $filename;
   }
-  
-  function getUpdateTrack(): ?string {
+
+  public function getUpdateTrack(): ?string {
     return $this->updateTrack;
   }
-  
-  function setUpdateTrack(?string $updateTrack): void {
+
+  public function setUpdateTrack(?string $updateTrack): void {
     $this->updateTrack = $updateTrack;
   }
-  
-  function getUpdateAvailable(): ?string {
+
+  public function getUpdateAvailable(): ?string {
     return $this->updateAvailable;
   }
-  
-  function setUpdateAvailable(?string $updateAvailable): void {
+
+  public function setUpdateAvailable(?string $updateAvailable): void {
     $this->updateAvailable = $updateAvailable;
   }
-  
-  const AGENT_BINARY_ID = "agentBinaryId";
-  const BINARY_TYPE = "binaryType";
-  const VERSION = "version";
-  const OPERATING_SYSTEMS = "operatingSystems";
-  const FILENAME = "filename";
-  const UPDATE_TRACK = "updateTrack";
-  const UPDATE_AVAILABLE = "updateAvailable";
 
-  const PERM_CREATE = "permAgentBinaryCreate";
-  const PERM_READ = "permAgentBinaryRead";
-  const PERM_UPDATE = "permAgentBinaryUpdate";
-  const PERM_DELETE = "permAgentBinaryDelete";
+  public const AGENT_BINARY_ID = "agentBinaryId";
+  public const BINARY_TYPE = "binaryType";
+  public const VERSION = "version";
+  public const OPERATING_SYSTEMS = "operatingSystems";
+  public const FILENAME = "filename";
+  public const UPDATE_TRACK = "updateTrack";
+  public const UPDATE_AVAILABLE = "updateAvailable";
+
+  public const PERM_CREATE = "permAgentBinaryCreate";
+  public const PERM_READ = "permAgentBinaryRead";
+  public const PERM_UPDATE = "permAgentBinaryUpdate";
+  public const PERM_DELETE = "permAgentBinaryDelete";
 }

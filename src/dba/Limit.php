@@ -3,5 +3,5 @@
 namespace Hashtopolis\dba;
 
 abstract class Limit {
-  abstract function getQueryString(): string;
+  abstract public function getQueryString(): string;
 }

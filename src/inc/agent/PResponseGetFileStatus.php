@@ -3,5 +3,5 @@
 namespace Hashtopolis\inc\agent;
 
 class PResponseGetFileStatus extends PResponse {
-  const FILENAMES = "filenames";
+  public const FILENAMES = "filenames";
 }

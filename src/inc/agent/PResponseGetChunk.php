@@ -3,8 +3,8 @@
 namespace Hashtopolis\inc\agent;
 
 class PResponseGetChunk extends PResponse {
-  const CHUNK_STATUS    = "status";
-  const CHUNK_ID        = "chunkId";
-  const KEYSPACE_SKIP   = "skip";
-  const KEYSPACE_LENGTH = "length";
+  public const CHUNK_STATUS    = "status";
+  public const CHUNK_ID        = "chunkId";
+  public const KEYSPACE_SKIP   = "skip";
+  public const KEYSPACE_LENGTH = "length";
 }

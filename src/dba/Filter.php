@@ -8,9 +8,9 @@ abstract class Filter {
    * @param bool $includeTable
    * @return string
    */
-  abstract function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string;
-  
-  abstract function getValue();
-  
-  abstract function getHasValue();
+  abstract public function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string;
+
+  abstract public function getValue();
+
+  abstract public function getHasValue();
 }

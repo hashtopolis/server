@@ -3,11 +3,11 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionConfig extends UApi {
-  const LIST_SECTIONS = "listSections";
-  const LIST_CONFIG   = "listConfig";
-  const GET_CONFIG    = "getConfig";
-  const SET_CONFIG    = "setConfig";
-  
+  public const LIST_SECTIONS = "listSections";
+  public const LIST_CONFIG   = "listConfig";
+  public const GET_CONFIG    = "getConfig";
+  public const SET_CONFIG    = "setConfig";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionConfig::LIST_SECTIONS => "List available sections in config",

@@ -25,7 +25,3 @@ if (isset($_POST['action']) && CSRF::check($_POST['csrf'])) {
 UI::add('pageTitle', "Forgot Password");
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

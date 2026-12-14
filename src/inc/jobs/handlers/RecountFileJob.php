@@ -26,7 +26,7 @@ class RecountFileJob implements BackgroundJobHandler {
   public function getMaxRuntime(): int {
     return 7200;
   }
-  
+
   /**
    * @throws Exception
    */

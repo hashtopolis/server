@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<JwtApiKey>
  */
 class JwtApiKeyFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "JwtApiKey";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "JwtApiKey";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "JwtApiKey";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return JwtApiKey
    */
-  function getNullObject(): JwtApiKey {
+  public function getNullObject(): JwtApiKey {
     return new JwtApiKey(-1, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return JwtApiKey
    */
-  function createObjectFromDict(array $dict): JwtApiKey {
+  public function createObjectFromDict(array $dict): JwtApiKey {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

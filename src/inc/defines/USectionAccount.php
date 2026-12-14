@@ -3,11 +3,11 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionAccount extends UApi {
-  const GET_INFORMATION    = "getInformation";
-  const SET_EMAIL          = "setEmail";
-  const SET_SESSION_LENGTH = "setSessionLength";
-  const CHANGE_PASSWORD    = "changePassword";
-  
+  public const GET_INFORMATION    = "getInformation";
+  public const SET_EMAIL          = "setEmail";
+  public const SET_SESSION_LENGTH = "setSessionLength";
+  public const CHANGE_PASSWORD    = "changePassword";
+
   public function describe($constant) {
     return match ($constant) {
       USectionAccount::GET_INFORMATION => "Get account information",

@@ -7,82 +7,82 @@ use ReflectionClass;
 
 class DConfig {
   // Section: Cracking/Tasks
-  const BENCHMARK_TIME            = "benchtime";
-  const CHUNK_DURATION            = "chunktime";
-  const CHUNK_DURATION_AUTO_TUNE  = "chunktimeAutoTune";
-  const CHUNK_TIMEOUT             = "chunktimeout";
-  const AGENT_TIMEOUT             = "agenttimeout";
-  const FIELD_SEPARATOR           = "fieldseparator";
-  const HASHLIST_ALIAS            = "hashlistAlias";
-  const STATUS_TIMER              = "statustimer";
-  const BLACKLIST_CHARS           = "blacklistChars";
-  const DISP_TOLERANCE            = "disptolerance";
-  const DEFAULT_BENCH             = "defaultBenchmark";
-  const AGENT_DATA_LIFETIME       = "agentDataLifetime";
-  const DISABLE_TRIMMING          = "disableTrimming";
-  const PRIORITY_0_START          = "priority0Start";
-  const HASHCAT_BRAIN_ENABLE      = "hashcatBrainEnable";
-  const HASHCAT_BRAIN_HOST        = "hashcatBrainHost";
-  const HASHCAT_BRAIN_PORT        = "hashcatBrainPort";
-  const HASHCAT_BRAIN_PASS        = "hashcatBrainPass";
-  const HASHLIST_IMPORT_CHECK     = "hashlistImportCheck";
-  const HC_ERROR_IGNORE           = "hcErrorIgnore";
-  
+  public const BENCHMARK_TIME            = "benchtime";
+  public const CHUNK_DURATION            = "chunktime";
+  public const CHUNK_DURATION_AUTO_TUNE  = "chunktimeAutoTune";
+  public const CHUNK_TIMEOUT             = "chunktimeout";
+  public const AGENT_TIMEOUT             = "agenttimeout";
+  public const FIELD_SEPARATOR           = "fieldseparator";
+  public const HASHLIST_ALIAS            = "hashlistAlias";
+  public const STATUS_TIMER              = "statustimer";
+  public const BLACKLIST_CHARS           = "blacklistChars";
+  public const DISP_TOLERANCE            = "disptolerance";
+  public const DEFAULT_BENCH             = "defaultBenchmark";
+  public const AGENT_DATA_LIFETIME       = "agentDataLifetime";
+  public const DISABLE_TRIMMING          = "disableTrimming";
+  public const PRIORITY_0_START          = "priority0Start";
+  public const HASHCAT_BRAIN_ENABLE      = "hashcatBrainEnable";
+  public const HASHCAT_BRAIN_HOST        = "hashcatBrainHost";
+  public const HASHCAT_BRAIN_PORT        = "hashcatBrainPort";
+  public const HASHCAT_BRAIN_PASS        = "hashcatBrainPass";
+  public const HASHLIST_IMPORT_CHECK     = "hashlistImportCheck";
+  public const HC_ERROR_IGNORE           = "hcErrorIgnore";
+
   // Section: Finetuning
-  const HASHES_PAGE_SIZE           = "pagingSize";
-  const NUMBER_LOGENTRIES          = "numLogEntries";
-  const BATCH_SIZE                 = "batchSize";
-  const PLAINTEXT_MAX_LENGTH       = "plainTextMaxLength";
-  const HASH_MAX_LENGTH            = "hashMaxLength";
-  const MAX_HASHLIST_SIZE          = "maxHashlistSize";
-  const UAPI_SEND_TASK_IS_COMPLETE = "uApiSendTaskIsComplete";
-  const DEFAULT_PAGE_SIZE          = "defaultPageSize";
-  const MAX_PAGE_SIZE              = "maxPageSize";
-  
+  public const HASHES_PAGE_SIZE           = "pagingSize";
+  public const NUMBER_LOGENTRIES          = "numLogEntries";
+  public const BATCH_SIZE                 = "batchSize";
+  public const PLAINTEXT_MAX_LENGTH       = "plainTextMaxLength";
+  public const HASH_MAX_LENGTH            = "hashMaxLength";
+  public const MAX_HASHLIST_SIZE          = "maxHashlistSize";
+  public const UAPI_SEND_TASK_IS_COMPLETE = "uApiSendTaskIsComplete";
+  public const DEFAULT_PAGE_SIZE          = "defaultPageSize";
+  public const MAX_PAGE_SIZE              = "maxPageSize";
+
   // Section: UI
-  const TIME_FORMAT            = "timefmt";
-  const DONATE_OFF             = "donateOff";
-  const HIDE_IMPORT_MASKS      = "hideImportMasks";
-  const HASHES_PER_PAGE        = "hashesPerPage";
-  const HIDE_IP_INFO           = "hideIpInfo";
-  const SHOW_TASK_PERFORMANCE  = "showTaskPerformance";
-  const AGENT_STAT_LIMIT       = "agentStatLimit";
-  const AGENT_STAT_TENSION     = "agentStatTension";
-  const MAX_SESSION_LENGTH     = "maxSessionLength";
-  const AGENT_TEMP_THRESHOLD_1 = "agentTempThreshold1";
-  const AGENT_TEMP_THRESHOLD_2 = "agentTempThreshold2";
-  const AGENT_UTIL_THRESHOLD_1 = "agentUtilThreshold1";
-  const AGENT_UTIL_THRESHOLD_2 = "agentUtilThreshold2";
-  
+  public const TIME_FORMAT            = "timefmt";
+  public const DONATE_OFF             = "donateOff";
+  public const HIDE_IMPORT_MASKS      = "hideImportMasks";
+  public const HASHES_PER_PAGE        = "hashesPerPage";
+  public const HIDE_IP_INFO           = "hideIpInfo";
+  public const SHOW_TASK_PERFORMANCE  = "showTaskPerformance";
+  public const AGENT_STAT_LIMIT       = "agentStatLimit";
+  public const AGENT_STAT_TENSION     = "agentStatTension";
+  public const MAX_SESSION_LENGTH     = "maxSessionLength";
+  public const AGENT_TEMP_THRESHOLD_1 = "agentTempThreshold1";
+  public const AGENT_TEMP_THRESHOLD_2 = "agentTempThreshold2";
+  public const AGENT_UTIL_THRESHOLD_1 = "agentUtilThreshold1";
+  public const AGENT_UTIL_THRESHOLD_2 = "agentUtilThreshold2";
+
   // Section: Server
-  const BASE_URL          = "baseUrl";
-  const BASE_HOST         = "baseHost";
-  const EMAIL_SENDER      = "emailSender";
-  const EMAIL_SENDER_NAME = "emailSenderName";
-  const CONTACT_EMAIL     = "contactEmail";
-  const VOUCHER_DELETION  = "voucherDeletion";
-  const SERVER_LOG_LEVEL  = "serverLogLevel";
-  const ALLOW_DEREGISTER  = "allowDeregister";
-  const CLEANING_INTERVAL = "cleaningInterval";
-  
+  public const BASE_URL          = "baseUrl";
+  public const BASE_HOST         = "baseHost";
+  public const EMAIL_SENDER      = "emailSender";
+  public const EMAIL_SENDER_NAME = "emailSenderName";
+  public const CONTACT_EMAIL     = "contactEmail";
+  public const VOUCHER_DELETION  = "voucherDeletion";
+  public const SERVER_LOG_LEVEL  = "serverLogLevel";
+  public const ALLOW_DEREGISTER  = "allowDeregister";
+  public const CLEANING_INTERVAL = "cleaningInterval";
+
   // Section: Multicast
-  const MULTICAST_ENABLE    = "multicastEnable";
-  const MULTICAST_DEVICE    = "multicastDevice";
-  const MULTICAST_TR_ENABLE = "multicastTransferRateEnable";
-  const MULTICAST_TR        = "multicastTranserRate";
-  
+  public const MULTICAST_ENABLE    = "multicastEnable";
+  public const MULTICAST_DEVICE    = "multicastDevice";
+  public const MULTICAST_TR_ENABLE = "multicastTransferRateEnable";
+  public const MULTICAST_TR        = "multicastTranserRate";
+
   // Section: Notifications
-  const NOTIFICATIONS_PROXY_ENABLE = "notificationsProxyEnable";
-  const TELEGRAM_BOT_TOKEN         = "telegramBotToken";
-  const NOTIFICATIONS_PROXY_SERVER = "notificationsProxyServer";
-  const NOTIFICATIONS_PROXY_PORT   = "notificationsProxyPort";
-  const NOTIFICATIONS_PROXY_TYPE   = "notificationsProxyType";
-  
-  static function getConstants(): array {
+  public const NOTIFICATIONS_PROXY_ENABLE = "notificationsProxyEnable";
+  public const TELEGRAM_BOT_TOKEN         = "telegramBotToken";
+  public const NOTIFICATIONS_PROXY_SERVER = "notificationsProxyServer";
+  public const NOTIFICATIONS_PROXY_PORT   = "notificationsProxyPort";
+  public const NOTIFICATIONS_PROXY_TYPE   = "notificationsProxyType";
+
+  public static function getConstants(): array {
     $oClass = new ReflectionClass(__CLASS__);
     return $oClass->getConstants();
   }
-  
+
   /**
    * Gives the selection for the configuration values which are selections.
    * @param string $config
@@ -95,8 +95,7 @@ class DConfig {
           DProxyTypes::HTTPS => DProxyTypes::HTTPS,
           DProxyTypes::SOCKS4 => DProxyTypes::SOCKS4,
           DProxyTypes::SOCKS5 => DProxyTypes::SOCKS5
-        ]
-      ),
+        ]),
       DConfig::SERVER_LOG_LEVEL => new DataSet([
           DServerLog::TRACE => "TRACE",
           DServerLog::DEBUG => "DEBUG",
@@ -104,12 +103,11 @@ class DConfig {
           DServerLog::WARNING => "WARNING",
           DServerLog::ERROR => "ERROR",
           DServerLog::FATAL => "FATAL"
-        ]
-      ),
+        ]),
       default => new DataSet(["Not found!"]),
     };
   }
-  
+
   /**
    * Gives the format which a config input should have. Default is string if it's not a known config.
    * @param $config string
@@ -180,7 +178,7 @@ class DConfig {
       default => DConfigType::STRING_INPUT,
     };
   }
-  
+
   /**
    * @param $config string
    * @return string

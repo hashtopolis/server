@@ -26,6 +26,14 @@ docker exec -e HASHTOPOLIS_BACKEND_URL=http://localhost hashtopolis-server-dev v
 docker exec hashtopolis-server-dev vendor/bin/phpstan analyse --no-progress
 ```
 
+Run the PHP code style check inside `hashtopolis-server-dev` (house ruleset:
+`phpcs.xml.dist`):
+
+```bash
+docker exec hashtopolis-server-dev vendor/bin/phpcs    # check
+docker exec hashtopolis-server-dev vendor/bin/phpcbf   # auto-fix
+```
+
 Pass a test file to PHPUnit for focused runs. API tests must run from
 `/var/www/html/ci/apiv2` so their default configuration is discovered:
 

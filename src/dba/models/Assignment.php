@@ -9,50 +9,50 @@ class Assignment extends AbstractModel {
   private ?int $taskId;
   private ?int $agentId;
   private ?string $benchmark;
-  
-  function __construct(?int $assignmentId, ?int $taskId, ?int $agentId, ?string $benchmark) {
+
+  public function __construct(?int $assignmentId, ?int $taskId, ?int $agentId, ?string $benchmark) {
     $this->assignmentId = $assignmentId;
     $this->taskId = $taskId;
     $this->agentId = $agentId;
     $this->benchmark = $benchmark;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['assignmentId'] = $this->assignmentId;
     $dict['taskId'] = $this->taskId;
     $dict['agentId'] = $this->agentId;
     $dict['benchmark'] = $this->benchmark;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['assignmentId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "assignmentId", "public" => False, "dba_mapping" => False];
-    $dict['taskId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "taskId", "public" => False, "dba_mapping" => False];
-    $dict['agentId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "agentId", "public" => False, "dba_mapping" => False];
-    $dict['benchmark'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "benchmark", "public" => False, "dba_mapping" => False];
+    $dict['assignmentId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "assignmentId", "public" => false, "dba_mapping" => false];
+    $dict['taskId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "taskId", "public" => false, "dba_mapping" => false];
+    $dict['agentId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "agentId", "public" => false, "dba_mapping" => false];
+    $dict['benchmark'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "benchmark", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "assignmentId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->assignmentId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->assignmentId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->assignmentId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -60,38 +60,38 @@ class Assignment extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getTaskId(): ?int {
+
+  public function getTaskId(): ?int {
     return $this->taskId;
   }
-  
-  function setTaskId(?int $taskId): void {
+
+  public function setTaskId(?int $taskId): void {
     $this->taskId = $taskId;
   }
-  
-  function getAgentId(): ?int {
+
+  public function getAgentId(): ?int {
     return $this->agentId;
   }
-  
-  function setAgentId(?int $agentId): void {
+
+  public function setAgentId(?int $agentId): void {
     $this->agentId = $agentId;
   }
-  
-  function getBenchmark(): ?string {
+
+  public function getBenchmark(): ?string {
     return $this->benchmark;
   }
-  
-  function setBenchmark(?string $benchmark): void {
+
+  public function setBenchmark(?string $benchmark): void {
     $this->benchmark = $benchmark;
   }
-  
-  const ASSIGNMENT_ID = "assignmentId";
-  const TASK_ID = "taskId";
-  const AGENT_ID = "agentId";
-  const BENCHMARK = "benchmark";
 
-  const PERM_CREATE = "permAgentAssignmentCreate";
-  const PERM_READ = "permAgentAssignmentRead";
-  const PERM_UPDATE = "permAgentAssignmentUpdate";
-  const PERM_DELETE = "permAgentAssignmentDelete";
+  public const ASSIGNMENT_ID = "assignmentId";
+  public const TASK_ID = "taskId";
+  public const AGENT_ID = "agentId";
+  public const BENCHMARK = "benchmark";
+
+  public const PERM_CREATE = "permAgentAssignmentCreate";
+  public const PERM_READ = "permAgentAssignmentRead";
+  public const PERM_UPDATE = "permAgentAssignmentUpdate";
+  public const PERM_DELETE = "permAgentAssignmentDelete";
 }

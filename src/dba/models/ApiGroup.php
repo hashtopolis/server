@@ -8,47 +8,47 @@ class ApiGroup extends AbstractModel {
   private ?int $apiGroupId;
   private ?string $permissions;
   private ?string $name;
-  
-  function __construct(?int $apiGroupId, ?string $permissions, ?string $name) {
+
+  public function __construct(?int $apiGroupId, ?string $permissions, ?string $name) {
     $this->apiGroupId = $apiGroupId;
     $this->permissions = $permissions;
     $this->name = $name;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['apiGroupId'] = $this->apiGroupId;
     $dict['permissions'] = $this->permissions;
     $dict['name'] = $this->name;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['apiGroupId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "apiGroupId", "public" => False, "dba_mapping" => False];
-    $dict['permissions'] = ['read_only' => False, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "permissions", "public" => False, "dba_mapping" => False];
-    $dict['name'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "name", "public" => False, "dba_mapping" => False];
+    $dict['apiGroupId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "apiGroupId", "public" => false, "dba_mapping" => false];
+    $dict['permissions'] = ['read_only' => false, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "permissions", "public" => false, "dba_mapping" => false];
+    $dict['name'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "name", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "apiGroupId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->apiGroupId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->apiGroupId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->apiGroupId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -56,29 +56,29 @@ class ApiGroup extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getPermissions(): ?string {
+
+  public function getPermissions(): ?string {
     return $this->permissions;
   }
-  
-  function setPermissions(?string $permissions): void {
+
+  public function setPermissions(?string $permissions): void {
     $this->permissions = $permissions;
   }
-  
-  function getName(): ?string {
+
+  public function getName(): ?string {
     return $this->name;
   }
-  
-  function setName(?string $name): void {
+
+  public function setName(?string $name): void {
     $this->name = $name;
   }
-  
-  const API_GROUP_ID = "apiGroupId";
-  const PERMISSIONS = "permissions";
-  const NAME = "name";
 
-  const PERM_CREATE = "permApiGroupCreate";
-  const PERM_READ = "permApiGroupRead";
-  const PERM_UPDATE = "permApiGroupUpdate";
-  const PERM_DELETE = "permApiGroupDelete";
+  public const API_GROUP_ID = "apiGroupId";
+  public const PERMISSIONS = "permissions";
+  public const NAME = "name";
+
+  public const PERM_CREATE = "permApiGroupCreate";
+  public const PERM_READ = "permApiGroupRead";
+  public const PERM_UPDATE = "permApiGroupUpdate";
+  public const PERM_DELETE = "permApiGroupDelete";
 }

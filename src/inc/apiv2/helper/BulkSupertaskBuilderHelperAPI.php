@@ -13,15 +13,15 @@ class BulkSupertaskBuilderHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/bulkSupertaskBuilder";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['POST'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [Pretask::PERM_CREATE, Supertask::PERM_CREATE];
   }
-  
+
   public function getFormFields(): array {
     return [
       "name" => ['type' => 'str'],
@@ -35,11 +35,11 @@ class BulkSupertaskBuilderHelperAPI extends AbstractHelperAPI {
       "iterfiles" => ["type" => "array", "subtype" => "int"],
     ];
   }
-  
+
   public static function getResponse(): string {
     return "Supertask";
   }
-  
+
   /**
    * Endpoint to import cracked hashes into a hashlist.
    *

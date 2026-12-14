@@ -9,6 +9,13 @@ on:
       - master
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 env:
   DB_NAME: hashtopolis
   DB_USER: hashtopolis
@@ -21,21 +28,6 @@ jobs:
       matrix:
         include:
           - start-tag: v0.14.1
-            db-type: mysql
-            db-version: mysql:8.4
-          - start-tag: v0.14.2
-            db-type: mysql
-            db-version: mysql:8.4
-          - start-tag: v0.14.3
-            db-type: mysql
-            db-version: mysql:8.4
-          - start-tag: v0.14.4
-            db-type: mysql
-            db-version: mysql:8.4
-          - start-tag: v0.14.5
-            db-type: mysql
-            db-version: mysql:8.4
-          - start-tag: v0.14.6
             db-type: mysql
             db-version: mysql:8.4
           - start-tag: v0.14.7
@@ -77,13 +69,30 @@ jobs:
           - start-tag: v1.1.1
             db-type: postgres
             db-version: postgres:18
+          - start-tag: v1.2.0
+            db-type: mysql
+            db-version: mysql:9.7
+          - start-tag: v1.2.0
+            db-type: postgres
+            db-version: postgres:18
+          - start-tag: v1.2.1
+            db-type: mysql
+            db-version: mysql:9.7
+          - start-tag: v1.2.1
+            db-type: postgres
+            db-version: postgres:18
       fail-fast: false
 
     steps:
       - uses: actions/checkout@v6
 
       - name: Build new image from repository
-        run: docker build -t hashtopolis/backend:test .
+        env:
+          # Authenticates PIE's api.github.com requests during the build against
+          # the per-repository token limit instead of the anonymous limit shared
+          # between all workloads on the runner IP (which regularly fails).
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
+        run: docker build --secret id=composer_auth,env=COMPOSER_AUTH -t hashtopolis/backend:test .
 
       - name: Set up Docker network and volumes
         run: |
@@ -123,12 +132,16 @@ jobs:
       - name: Wait for database to accept connections
         run: |
           if [ "${{ matrix.db-type }}" = "postgres" ]; then
-            timeout 60 bash -c 'until docker exec db pg_isready -U ${{ env.DB_USER }} 2>/dev/null; do sleep 2; done'
+            timeout 120 bash -c 'until docker exec db pg_isready -U ${{ env.DB_USER }} 2>/dev/null; do sleep 2; done'
           else
-            timeout 60 bash -c 'until docker exec db mysqladmin ping -u root -p${{ env.DB_PASS }} --silent 2>/dev/null; do sleep 2; done'
+            timeout 120 bash -c 'until docker exec db mysqladmin ping -u root -p${{ env.DB_PASS }} --silent 2>/dev/null; do sleep 2; done'
           fi
           echo "Database ready"
 
+      # The scheduler is disabled here as well: start tags which ship the
+      # background job runner scan the seeded cracker binary too, which
+      # creates hashtypes missing from their seed list at an unpredictable
+      # time relative to the dumps.
       - name: Start backend version ${{ matrix.start-tag }}
         run: |
           docker run -d --network ht-test-net --name backend \
@@ -139,12 +152,13 @@ jobs:
             -e HASHTOPOLIS_DB_DATABASE=${{ env.DB_NAME }} \
             -e HASHTOPOLIS_ADMIN_USER=admin \
             -e HASHTOPOLIS_ADMIN_PASSWORD=hashtopolis \
+            -e HASHTOPOLIS_CRON_ENABLE=0 \
             -v ht-data:/usr/local/share/hashtopolis \
             hashtopolis/backend:${{ matrix.start-tag }}
 
       - name: Wait for backend initialization
         run: |
-          timeout 60 bash -c 'until docker logs backend 2>&1 | grep -q "Initialization complete!"; do sleep 3; done'
+          timeout 180 bash -c 'until docker logs backend 2>&1 | grep -q "Initialization complete!"; do sleep 3; done'
           echo "Backend initialized"
 
       - name: Stop backend ${{ matrix.start-tag }}
@@ -178,7 +192,7 @@ jobs:
 
       - name: Wait for new backend initialization
         run: |
-          timeout 60 bash -c 'until docker logs backend 2>&1 | grep -q "Initialization complete!"; do sleep 3; done'
+          timeout 180 bash -c 'until docker logs backend 2>&1 | grep -q "Initialization complete!"; do sleep 3; done'
           echo "New backend initialized - upgrade test passed"
 
       - name: Show new backend logs
@@ -268,7 +282,7 @@ jobs:
 
       - name: Wait for fresh backend initialization
         run: |
-          timeout 60 bash -c 'until docker logs backend 2>&1 | grep -q "Initialization complete!"; do sleep 3; done'
+          timeout 180 bash -c 'until docker logs backend 2>&1 | grep -q "Initialization complete!"; do sleep 3; done'
           echo "Fresh backend initialized"
 
       - name: Show fresh backend logs

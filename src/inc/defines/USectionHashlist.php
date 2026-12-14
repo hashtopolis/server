@@ -3,22 +3,22 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionHashlist extends UApi {
-  const LIST_HASLISTS     = "listHashlists";
-  const GET_HASHLIST      = "getHashlist";
-  const CREATE_HASHLIST   = "createHashlist";
-  const SET_HASHLIST_NAME = "setHashlistName";
-  const SET_SECRET        = "setSecret";
-  const SET_ARCHIVED      = "setArchived";
-  
-  const IMPORT_CRACKED    = "importCracked";
-  const EXPORT_CRACKED    = "exportCracked";
-  const GENERATE_WORDLIST = "generateWordlist";
-  const EXPORT_LEFT       = "exportLeft";
-  
-  const DELETE_HASHLIST = "deleteHashlist";
-  const GET_HASH        = "getHash";
-  const GET_CRACKED     = "getCracked";
-  
+  public const LIST_HASLISTS     = "listHashlists";
+  public const GET_HASHLIST      = "getHashlist";
+  public const CREATE_HASHLIST   = "createHashlist";
+  public const SET_HASHLIST_NAME = "setHashlistName";
+  public const SET_SECRET        = "setSecret";
+  public const SET_ARCHIVED      = "setArchived";
+
+  public const IMPORT_CRACKED    = "importCracked";
+  public const EXPORT_CRACKED    = "exportCracked";
+  public const GENERATE_WORDLIST = "generateWordlist";
+  public const EXPORT_LEFT       = "exportLeft";
+
+  public const DELETE_HASHLIST = "deleteHashlist";
+  public const GET_HASH        = "getHash";
+  public const GET_CRACKED     = "getCracked";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionHashlist::LIST_HASLISTS => "List all hashlists",

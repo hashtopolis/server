@@ -8,6 +8,13 @@ on:
     branches:
     - master
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,8 +30,7 @@ jobs:
         uses: ./.github/actions/start-hashtopolis
         with:
           db_system: ${{ matrix.db_system }}
-      - name: Give Apache permissions on necessary directories # for the tests, only src/files and src/inc/utils/locks seem necessary
-        run: docker exec -u root hashtopolis-server-dev bash -c "chown -R www-data:www-data /var/www/html/src && chmod -R g+w /var/www/html/src"
+          fix_src_permissions: true
       - name: PHPUnittest Run
         run: docker exec -w /var/www/html/ hashtopolis-server-dev php -d xdebug.mode=coverage ./vendor/bin/phpunit --coverage-text --display-warnings --display-deprecations ./ci/phpunit/
       - name: Test with pytest
@@ -53,8 +59,7 @@ jobs:
         with:
           db_system: ${{ matrix.db_system }}
           test_dataset: realworld
-      - name: Give Apache permissions on necessary directories
-        run: docker exec -u root hashtopolis-server-dev bash -c "chown -R www-data:www-data /var/www/html/src && chmod -R g+w /var/www/html/src"
+          fix_src_permissions: true
       - name: Test with pytest on real-world test data
         run: docker exec -w /var/www/html/ci/apiv2 -e HASHTOPOLIS_TEST_DATASET=realworld hashtopolis-server-dev pytest
       - name: Show docker log files

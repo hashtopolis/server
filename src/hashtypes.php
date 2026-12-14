@@ -38,7 +38,3 @@ UI::add('hashtypes', $hashtypes);
 UI::add('pageTitle', "Hashtypes");
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

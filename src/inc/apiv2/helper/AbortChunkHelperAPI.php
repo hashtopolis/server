@@ -14,15 +14,15 @@ class AbortChunkHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/abortChunk";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['POST'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [Chunk::PERM_UPDATE];
   }
-  
+
   /**
    * ChunkID is the ID of the chunk that needs to be aborted.
    */
@@ -31,11 +31,11 @@ class AbortChunkHelperAPI extends AbstractHelperAPI {
       Chunk::CHUNK_ID => ['type' => 'int']
     ];
   }
-  
+
   public static function getResponse(): array {
     return ["Abort" => "Success"];
   }
-  
+
   /**
    * Endpoint to stop a running chunk.
    * @param array $data
@@ -46,7 +46,7 @@ class AbortChunkHelperAPI extends AbstractHelperAPI {
    */
   public function actionPost(array $data): AbstractModel|array|null {
     $chunk = self::getChunk($data[Chunk::CHUNK_ID]);
-    
+
     TaskUtils::abortChunk($chunk->getId(), $this->getCurrentUser());
     return self::getResponse();
   }

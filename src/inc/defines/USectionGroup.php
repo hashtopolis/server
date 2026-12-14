@@ -3,17 +3,17 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionGroup extends UApi {
-  const LIST_GROUPS        = "listGroups";
-  const GET_GROUP          = "getGroup";
-  const CREATE_GROUP       = "createGroup";
-  const ABORT_CHUNKS_GROUP = "abortChunksGroup";
-  const DELETE_GROUP       = "deleteGroup";
-  
-  const ADD_AGENT    = "addAgent";
-  const ADD_USER     = "addUser";
-  const REMOVE_AGENT = "removeAgent";
-  const REMOVE_USER  = "removeUser";
-  
+  public const LIST_GROUPS        = "listGroups";
+  public const GET_GROUP          = "getGroup";
+  public const CREATE_GROUP       = "createGroup";
+  public const ABORT_CHUNKS_GROUP = "abortChunksGroup";
+  public const DELETE_GROUP       = "deleteGroup";
+
+  public const ADD_AGENT    = "addAgent";
+  public const ADD_USER     = "addUser";
+  public const REMOVE_AGENT = "removeAgent";
+  public const REMOVE_USER  = "removeUser";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionGroup::LIST_GROUPS => "List all groups",

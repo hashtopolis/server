@@ -48,6 +48,11 @@ jobs:
 
       - name: Build and push
         uses: docker/build-push-action@v7
+        env:
+          # Authenticates PIE's api.github.com requests during the build against
+          # the per-repository token limit instead of the anonymous limit shared
+          # between all workloads on the runner IP (which regularly fails).
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
         with:
           context: .
           target: hashtopolis-server-prod
@@ -58,3 +63,5 @@ jobs:
           provenance: false
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          secret-envs: |
+            composer_auth=COMPOSER_AUTH

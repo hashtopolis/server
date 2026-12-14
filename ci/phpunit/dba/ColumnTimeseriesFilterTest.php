@@ -25,7 +25,6 @@ require_once(dirname(__FILE__) . '/../TestBase.php');
  * the database server converts them to local-time dates.
  */
 final class ColumnTimeseriesFilterTest extends TestBase {
-
   // -----------------------------------------------------------------------
   // Helpers
   // -----------------------------------------------------------------------
@@ -328,7 +327,7 @@ final class ColumnTimeseriesFilterTest extends TestBase {
     $qF1 = new QueryFilter(Hash::IS_CRACKED, 1, "=");
     $qF3 = new ContainFilter(Hashlist::ACCESS_GROUP_ID, [$ag->getId()], Factory::getHashlistFactory());
 
-    $hashJF   = new JoinFilter(Factory::getHashlistFactory(), Hash::HASHLIST_ID,       Hashlist::HASHLIST_ID);
+    $hashJF   = new JoinFilter(Factory::getHashlistFactory(), Hash::HASHLIST_ID, Hashlist::HASHLIST_ID);
     $binaryJF = new JoinFilter(Factory::getHashlistFactory(), HashBinary::HASHLIST_ID, Hashlist::HASHLIST_ID);
 
     $counts1 = Factory::getHashFactory()->columnTimeseriesFilter(
@@ -368,7 +367,7 @@ final class ColumnTimeseriesFilterTest extends TestBase {
 
     $cutoff = strtotime('2023-01-01 00:00:00 UTC');
 
-    $qF1 = new QueryFilter(Hash::IS_CRACKED,   1,       "=");
+    $qF1 = new QueryFilter(Hash::IS_CRACKED, 1, "=");
     $qF2 = new QueryFilter(Hash::TIME_CRACKED, $cutoff, ">");
     $qF3 = new ContainFilter(Hash::HASHLIST_ID, [$hl->getId()]);
 

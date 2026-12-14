@@ -196,7 +196,8 @@ final class QueryFilterTest extends TestBase {
     $lF = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);
     $qF = new QueryFilter(HashType::IS_SALTED, 3, '>');
     $ids = Factory::getHashTypeFactory()->columnFilter(
-      [Factory::FILTER => [$lF, $qF]], HashType::HASH_TYPE_ID
+      [Factory::FILTER => [$lF, $qF]],
+      HashType::HASH_TYPE_ID
     );
 
     $this->assertCount(2, $ids);

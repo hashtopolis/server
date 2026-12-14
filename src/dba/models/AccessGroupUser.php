@@ -8,47 +8,47 @@ class AccessGroupUser extends AbstractModel {
   private ?int $accessGroupUserId;
   private ?int $accessGroupId;
   private ?int $userId;
-  
-  function __construct(?int $accessGroupUserId, ?int $accessGroupId, ?int $userId) {
+
+  public function __construct(?int $accessGroupUserId, ?int $accessGroupId, ?int $userId) {
     $this->accessGroupUserId = $accessGroupUserId;
     $this->accessGroupId = $accessGroupId;
     $this->userId = $userId;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['accessGroupUserId'] = $this->accessGroupUserId;
     $dict['accessGroupId'] = $this->accessGroupId;
     $dict['userId'] = $this->userId;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['accessGroupUserId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "accessGroupUserId", "public" => False, "dba_mapping" => False];
-    $dict['accessGroupId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "accessGroupId", "public" => False, "dba_mapping" => False];
-    $dict['userId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "userId", "public" => False, "dba_mapping" => False];
+    $dict['accessGroupUserId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "accessGroupUserId", "public" => false, "dba_mapping" => false];
+    $dict['accessGroupId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "accessGroupId", "public" => false, "dba_mapping" => false];
+    $dict['userId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "userId", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "accessGroupUserId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->accessGroupUserId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->accessGroupUserId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->accessGroupUserId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -56,29 +56,29 @@ class AccessGroupUser extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getAccessGroupId(): ?int {
+
+  public function getAccessGroupId(): ?int {
     return $this->accessGroupId;
   }
-  
-  function setAccessGroupId(?int $accessGroupId): void {
+
+  public function setAccessGroupId(?int $accessGroupId): void {
     $this->accessGroupId = $accessGroupId;
   }
-  
-  function getUserId(): ?int {
+
+  public function getUserId(): ?int {
     return $this->userId;
   }
-  
-  function setUserId(?int $userId): void {
+
+  public function setUserId(?int $userId): void {
     $this->userId = $userId;
   }
-  
-  const ACCESS_GROUP_USER_ID = "accessGroupUserId";
-  const ACCESS_GROUP_ID = "accessGroupId";
-  const USER_ID = "userId";
 
-  const PERM_CREATE = "permAccessGroupUserCreate";
-  const PERM_READ = "permAccessGroupUserRead";
-  const PERM_UPDATE = "permAccessGroupUserUpdate";
-  const PERM_DELETE = "permAccessGroupUserDelete";
+  public const ACCESS_GROUP_USER_ID = "accessGroupUserId";
+  public const ACCESS_GROUP_ID = "accessGroupId";
+  public const USER_ID = "userId";
+
+  public const PERM_CREATE = "permAccessGroupUserCreate";
+  public const PERM_READ = "permAccessGroupUserRead";
+  public const PERM_UPDATE = "permAccessGroupUserUpdate";
+  public const PERM_DELETE = "permAccessGroupUserDelete";
 }

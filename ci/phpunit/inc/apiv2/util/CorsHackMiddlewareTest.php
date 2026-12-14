@@ -3,12 +3,9 @@
 namespace Hashtopolis\inc\apiv2\util;
 
 use PHPUnit\Framework\TestCase;
-
 use Hashtopolis\inc\apiv2\error\HttpForbidden;
-
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
-
 use Slim\Factory\AppFactory;
 
 class DummyRequest {
@@ -18,7 +15,7 @@ class DummyRequest {
   public function setHeaderLine($headerLine): void {
     $this->http_origin = $headerLine;
   }
-  
+
   public function getHeaderLine($headerLine): string {
     return $this->http_origin;
   }
@@ -29,8 +26,9 @@ class DummyRequest {
 
   /** Enough of a PSR-7 URI for the cross-site guard, which only asks for the host. */
   public function getUri(): object {
-    return new class($this->host) {
-      public function __construct(private string $host) {}
+    return new class ($this->host) {
+      public function __construct(private string $host) {
+      }
 
       public function getHost(): string {
         return $this->host;
@@ -75,28 +73,28 @@ final class CorsHackMiddlewareTest extends TestCase {
     putenv("HASHTOPOLIS_FRONTEND_PORT=4200");
 
     $app = AppFactory::create();
-    
+
     $request = new DummyRequest();
 
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("http://127.0.0.1:4200");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
 
     $request->setHeaderLine("http://localhost:4200");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
 
     $request->setHeaderLine("http://[::1]:4200");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
 
     $request->setHeaderLine("http://127.0.0.1:8080");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
 
     $request->setHeaderLine("http://localhost:8080");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
 
     $request->setHeaderLine("http://[::1]:8080");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
   }
 
   /**
@@ -120,16 +118,16 @@ final class CorsHackMiddlewareTest extends TestCase {
     foreach (["127.0.0.1", "localhost", "[::1]"] as $host) {
       foreach ([4200, 8080] as $port) {
         $request->setHeaderLine("https://$host:$port");
-        CorsHackMiddleware::CheckCORS($request, $response);
+        CorsHackMiddleware::checkCors($request, $response);
       }
     }
   }
 
   /**
    * Tests an invalid origin port for localhost.
-   * 
+   *
    * @throws HttpForbidden
-  */ 
+  */
   public function testInvalidLocalhostPort(): void {
     $this->expectException(HttpForbidden::class);
 
@@ -137,21 +135,21 @@ final class CorsHackMiddlewareTest extends TestCase {
     putenv("HASHTOPOLIS_FRONTEND_PORT=4200");
 
     $app = AppFactory::create();
-    
+
     $request = new DummyRequest();
 
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("http://127.0.0.1:4201");
-    
-    CorsHackMiddleware::CheckCORS($request, $response);
+
+    CorsHackMiddleware::checkCors($request, $response);
   }
 
   /**
    * Tests an evil origin making requests to localhost.
-   * 
+   *
    * @throws HttpForbidden
-  */ 
+  */
   public function testEvilDomainForLocalhost(): void {
     $this->expectException(HttpForbidden::class);
 
@@ -159,21 +157,21 @@ final class CorsHackMiddlewareTest extends TestCase {
     putenv("HASHTOPOLIS_FRONTEND_PORT=4200");
 
     $app = AppFactory::create();
-    
+
     $request = new DummyRequest();
 
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("http://evil.com:4200");
-    
-    CorsHackMiddleware::CheckCORS($request, $response);
+
+    CorsHackMiddleware::checkCors($request, $response);
   }
 
   /**
    * Tests an evil ip address making requests to localhost.
-   * 
+   *
    * @throws HttpForbidden
-  */ 
+  */
   public function testEvilIPForLocalhost(): void {
     $this->expectException(HttpForbidden::class);
 
@@ -181,21 +179,21 @@ final class CorsHackMiddlewareTest extends TestCase {
     putenv("HASHTOPOLIS_FRONTEND_PORT=4200");
 
     $app = AppFactory::create();
-    
+
     $request = new DummyRequest();
 
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("http://137.137.137.1:4200");
-    
-    CorsHackMiddleware::CheckCORS($request, $response);
+
+    CorsHackMiddleware::checkCors($request, $response);
   }
 
   /**
    * Tests an invalid origin port on a correct hashtopolis domain.
-   * 
+   *
    * @throws HttpForbidden
-  */ 
+  */
   public function testInvalidDomainPort(): void {
     $this->expectException(HttpForbidden::class);
 
@@ -203,16 +201,16 @@ final class CorsHackMiddlewareTest extends TestCase {
     putenv("HASHTOPOLIS_FRONTEND_PORT=4200");
 
     $app = AppFactory::create();
-    
+
     $request = new DummyRequest();
 
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("http://hashtopolis-cluster.com:4201");
-    
-    CorsHackMiddleware::CheckCORS($request, $response);
+
+    CorsHackMiddleware::checkCors($request, $response);
   }
-  
+
   /**
    * Tests a valid domain without port as origin.
    *
@@ -225,19 +223,19 @@ final class CorsHackMiddlewareTest extends TestCase {
     putenv("HASHTOPOLIS_FRONTEND_PORT=4200");
 
     $app = AppFactory::create();
-    
+
     $request = new DummyRequest();
 
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("http://hashtopolis-cluster.com");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
   }
 
   /**
    * Tests a valid https-domain without port as origin.
-   * 
-  */ 
+   *
+  */
   public function testValidHttpsDomainWithoutPort(): void {
     $this->expectNotToPerformAssertions();
 
@@ -245,15 +243,15 @@ final class CorsHackMiddlewareTest extends TestCase {
     putenv("HASHTOPOLIS_FRONTEND_PORT=4200");
 
     $app = AppFactory::create();
-    
+
     $request = new DummyRequest();
 
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("https://hashtopolis-cluster.com");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
   }
-  
+
   /**
    * Tests an https origin against an http backend URL.
    *
@@ -270,15 +268,15 @@ final class CorsHackMiddlewareTest extends TestCase {
     putenv("HASHTOPOLIS_FRONTEND_PORT=4200");
 
     $app = AppFactory::create();
-    
+
     $request = new DummyRequest();
 
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("https://hashtopolis-cluster.com:8080");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
   }
-  
+
   /**
    * Tests a valid domain with a differnt frontend port as origin.
    *
@@ -291,13 +289,13 @@ final class CorsHackMiddlewareTest extends TestCase {
     putenv("HASHTOPOLIS_FRONTEND_PORT=5000");
 
     $app = AppFactory::create();
-    
+
     $request = new DummyRequest();
 
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("http://hashtopolis-cluster.com:5000");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
   }
 
   /**
@@ -307,11 +305,13 @@ final class CorsHackMiddlewareTest extends TestCase {
    * @return string the echoed origin, "*" for the wildcard, or "REJECTED"
    */
   private function decide(?string $backendUrl, ?string $frontendUrls, ?string $frontendPort, string $origin): string {
-    foreach ([
-      "HASHTOPOLIS_BACKEND_URL" => $backendUrl,
-      "HASHTOPOLIS_FRONTEND_URLS" => $frontendUrls,
-      "HASHTOPOLIS_FRONTEND_PORT" => $frontendPort
-    ] as $name => $value) {
+    foreach (
+        [
+        "HASHTOPOLIS_BACKEND_URL" => $backendUrl,
+        "HASHTOPOLIS_FRONTEND_URLS" => $frontendUrls,
+        "HASHTOPOLIS_FRONTEND_PORT" => $frontendPort
+        ] as $name => $value
+    ) {
       putenv($value === null ? $name : "$name=$value");
     }
 
@@ -319,8 +319,9 @@ final class CorsHackMiddlewareTest extends TestCase {
     $request->setHeaderLine($origin);
 
     try {
-      $response = CorsHackMiddleware::CheckCORS($request, AppFactory::create()->getResponseFactory()->createResponse());
-    } catch (HttpForbidden) {
+      $response = CorsHackMiddleware::checkCors($request, AppFactory::create()->getResponseFactory()->createResponse());
+    }
+    catch (HttpForbidden) {
       return "REJECTED";
     }
 
@@ -396,7 +397,7 @@ final class CorsHackMiddlewareTest extends TestCase {
     $request = new DummyRequest();
     $request->setHeaderLine("https://app.example.com");
 
-    $response = CorsHackMiddleware::CheckCORS($request, AppFactory::create()->getResponseFactory()->createResponse());
+    $response = CorsHackMiddleware::checkCors($request, AppFactory::create()->getResponseFactory()->createResponse());
 
     $this->assertSame("https://app.example.com", $response->getHeaderLine("Access-Control-Allow-Origin"));
     $this->assertSame("true", $response->getHeaderLine("Access-Control-Allow-Credentials"));
@@ -433,9 +434,10 @@ final class CorsHackMiddlewareTest extends TestCase {
     $request->setHeaderLine("https://app.example.com");
 
     try {
-      CorsHackMiddleware::CheckCORS($request, AppFactory::create()->getResponseFactory()->createResponse());
+      CorsHackMiddleware::checkCors($request, AppFactory::create()->getResponseFactory()->createResponse());
       $this->fail("A malformed HASHTOPOLIS_FRONTEND_URLS entry should be reported, not ignored");
-    } catch (HttpForbidden $e) {
+    }
+    catch (HttpForbidden $e) {
       $this->assertStringContainsString($entry, $e->getMessage(), "the message should name the offending entry");
     }
   }
@@ -465,7 +467,7 @@ final class CorsHackMiddlewareTest extends TestCase {
     $request = new DummyRequest();
     $request->setHeaderLine("https://app.example.com");
 
-    CorsHackMiddleware::CheckCORS($request, AppFactory::create()->getResponseFactory()->createResponse());
+    CorsHackMiddleware::checkCors($request, AppFactory::create()->getResponseFactory()->createResponse());
   }
 
   /**
@@ -482,8 +484,9 @@ final class CorsHackMiddlewareTest extends TestCase {
     $response = AppFactory::create()->getResponseFactory()->createResponse();
 
     try {
-      $response = CorsHackMiddleware::CheckCORS($request, $response);
-    } catch (HttpForbidden) {
+      $response = CorsHackMiddleware::checkCors($request, $response);
+    }
+    catch (HttpForbidden) {
       $this->addToAssertionCount(1);
     }
 
@@ -587,7 +590,7 @@ final class CorsHackMiddlewareTest extends TestCase {
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("https://evil.com");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
   }
 
   /**
@@ -608,7 +611,7 @@ final class CorsHackMiddlewareTest extends TestCase {
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("https://evil.hashtopolis-cluster.com");
-    CorsHackMiddleware::CheckCORS($request, $response);
+    CorsHackMiddleware::checkCors($request, $response);
   }
 
   /**
@@ -627,7 +630,7 @@ final class CorsHackMiddlewareTest extends TestCase {
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("https://hashtopolis-cluster.com:443");
-    $response = CorsHackMiddleware::CheckCORS($request, $response);
+    $response = CorsHackMiddleware::checkCors($request, $response);
 
     $this->assertSame("https://hashtopolis-cluster.com:443", $response->getHeaderLine("Access-Control-Allow-Origin"));
   }
@@ -649,7 +652,7 @@ final class CorsHackMiddlewareTest extends TestCase {
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("http://localhost:4200");
-    $response = CorsHackMiddleware::CheckCORS($request, $response);
+    $response = CorsHackMiddleware::checkCors($request, $response);
 
     $this->assertSame("http://localhost:4200", $response->getHeaderLine("Access-Control-Allow-Origin"));
     $this->assertSame("true", $response->getHeaderLine("Access-Control-Allow-Credentials"));
@@ -673,7 +676,7 @@ final class CorsHackMiddlewareTest extends TestCase {
     $response = $app->getResponseFactory()->createResponse();
 
     $request->setHeaderLine("https://evil.com");
-    $response = CorsHackMiddleware::CheckCORS($request, $response);
+    $response = CorsHackMiddleware::checkCors($request, $response);
 
     $this->assertSame("*", $response->getHeaderLine("Access-Control-Allow-Origin"));
     $this->assertSame("", $response->getHeaderLine("Access-Control-Allow-Credentials"));

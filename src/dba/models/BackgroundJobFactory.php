@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<BackgroundJob>
  */
 class BackgroundJobFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "BackgroundJob";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "BackgroundJob";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "BackgroundJob";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return BackgroundJob
    */
-  function getNullObject(): BackgroundJob {
+  public function getNullObject(): BackgroundJob {
     return new BackgroundJob(-1, null, null, null, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return BackgroundJob
    */
-  function createObjectFromDict(array $dict): BackgroundJob {
+  public function createObjectFromDict(array $dict): BackgroundJob {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

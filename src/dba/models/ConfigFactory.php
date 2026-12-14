@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<Config>
  */
 class ConfigFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "Config";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "Config";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "Config";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return Config
    */
-  function getNullObject(): Config {
+  public function getNullObject(): Config {
     return new Config(-1, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return Config
    */
-  function createObjectFromDict(array $dict): Config {
+  public function createObjectFromDict(array $dict): Config {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

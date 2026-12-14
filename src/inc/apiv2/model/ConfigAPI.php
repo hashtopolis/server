@@ -12,7 +12,6 @@ use Hashtopolis\inc\defines\DConfig;
 use Hashtopolis\inc\defines\DConfigType;
 use Hashtopolis\inc\HTException;
 
-
 /**
  * @extends AbstractModelAPI<Config>
  */
@@ -20,33 +19,33 @@ class ConfigAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/configs";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET', 'PATCH'];
   }
-  
+
   public static function getDBAclass(): string {
     return Config::class;
   }
-  
+
   public static function getToOneRelationships(): array {
     return [
       'configSection' => [
         'key' => Config::CONFIG_SECTION_ID,
-        
+
         'relationType' => ConfigSection::class,
         'relationKey' => ConfigSection::CONFIG_SECTION_ID,
       ],
     ];
   }
-  
+
   /**
    * @throws HttpError
    */
   protected function createObject(array $data): int {
     throw new HttpError("Configs cannot be created via API");
   }
-  
+
   /**
    * @param Config $object
    * @throws HttpError
@@ -54,14 +53,14 @@ class ConfigAPI extends AbstractModelAPI {
   protected function deleteObject(AbstractModel $object): void {
     throw new HttpError("Configs cannot be deleted via API");
   }
-  
+
   /**
    * @throws HTException
    */
   protected function updateObject(int $objectId, array $data): void {
     ConfigUtils::updateSingleConfig($objectId, $data);
   }
-  
+
   /**
    * @throws HTException
    */

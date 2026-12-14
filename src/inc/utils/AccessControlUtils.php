@@ -23,7 +23,7 @@ class AccessControlUtils {
     $qF = new QueryFilter(User::RIGHT_GROUP_ID, $groupId, "=");
     return Factory::getUserFactory()->filter([Factory::FILTER => $qF]);
   }
-  
+
   /**
    * @return RightGroup[]
    * @throws Exception
@@ -31,7 +31,7 @@ class AccessControlUtils {
   public static function getGroups(): array {
     return Factory::getRightGroupFactory()->filter([]);
   }
-  
+
   /**
    * @throws HTException
    * @throws Exception
@@ -43,11 +43,11 @@ class AccessControlUtils {
       throw new HTException("Administrator group cannot be changed!");
     }
     $current_permissions_decoded = json_decode($current_permissions, true);
-    
+
     $merged_permissions = array_merge($current_permissions_decoded, $perm);
     Factory::getRightGroupFactory()->set($group, RightGroup::PERMISSIONS, json_encode($merged_permissions));
   }
-  
+
   /**
    * @param int $groupId
    * @param array $perm - Array of strings, permission-1|0
@@ -60,7 +60,7 @@ class AccessControlUtils {
     if ($group->getPermissions() == 'ALL') {
       throw new HTException("Administrator group cannot be changed!");
     }
-    
+
     $newArr = [];
     foreach ($perm as $p) {
       $split = explode("-", $p);
@@ -78,7 +78,7 @@ class AccessControlUtils {
       }
     }
     $group = Factory::getRightGroupFactory()->set($group, RightGroup::PERMISSIONS, json_encode($newArr));
-    
+
     $acl = AccessControl::getInstance(null, $group->getId());
     $arr = $newArr;
     $changes = false;
@@ -92,10 +92,10 @@ class AccessControlUtils {
       }
     }
     Factory::getRightGroupFactory()->set($group, RightGroup::PERMISSIONS, json_encode($arr));
-    
+
     return $changes;
   }
-  
+
   /**
    * @param string $groupName
    * @return RightGroup
@@ -107,7 +107,7 @@ class AccessControlUtils {
     if (strlen($groupName) == 0 || strlen($groupName) > DLimits::ACCESS_GROUP_MAX_LENGTH) {
       throw new HttpError("Permission group name is too short or too long!");
     }
-    
+
     $qF = new QueryFilter(RightGroup::GROUP_NAME, $groupName, "=");
     $check = Factory::getRightGroupFactory()->filter([Factory::FILTER => $qF], true);
     if ($check !== null) {
@@ -116,7 +116,7 @@ class AccessControlUtils {
     $group = new RightGroup(null, $groupName, "[]");
     return Factory::getRightGroupFactory()->save($group);
   }
-  
+
   /**
    * @param int $groupId
    * @throws HttpError
@@ -130,11 +130,11 @@ class AccessControlUtils {
     if ($count > 0) {
       throw new HttpError("You cannot delete a group which has still users belonging to it!");
     }
-    
+
     // delete permission group
     Factory::getRightGroupFactory()->delete($group);
   }
-  
+
   /**
    * @param int $groupId
    * @return RightGroup

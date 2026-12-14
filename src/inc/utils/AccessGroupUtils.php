@@ -33,7 +33,7 @@ class AccessGroupUtils {
     $qF = new QueryFilter(AccessGroupUser::ACCESS_GROUP_ID, $groupId, "=");
     return Factory::getAccessGroupUserFactory()->filter([Factory::FILTER => $qF]);
   }
-  
+
   /**
    * @param int $groupId
    * @return AccessGroupAgent[]
@@ -43,7 +43,7 @@ class AccessGroupUtils {
     $qF = new QueryFilter(AccessGroupAgent::ACCESS_GROUP_ID, $groupId, "=");
     return Factory::getAccessGroupAgentFactory()->filter([Factory::FILTER => $qF]);
   }
-  
+
   /**
    * @return AccessGroup[]
    * @throws Exception
@@ -51,7 +51,7 @@ class AccessGroupUtils {
   public static function getGroups(): array {
     return Factory::getAccessGroupFactory()->filter([]);
   }
-  
+
   /**
    * @param string $groupName
    * @return AccessGroup
@@ -63,7 +63,7 @@ class AccessGroupUtils {
     if (strlen($groupName) == 0 || strlen($groupName) > DLimits::ACCESS_GROUP_MAX_LENGTH) {
       throw new HttpError("Access group name is too short or too long!");
     }
-    
+
     $qF = new QueryFilter(AccessGroup::GROUP_NAME, $groupName, "=");
     $check = Factory::getAccessGroupFactory()->filter([Factory::FILTER => $qF], true);
     if ($check !== null) {
@@ -72,7 +72,7 @@ class AccessGroupUtils {
     $group = new AccessGroup(null, $groupName);
     return Factory::getAccessGroupFactory()->save($group);
   }
-  
+
   /**
    * @throws HTException
    * @throws Exception
@@ -85,7 +85,7 @@ class AccessGroupUtils {
     }
     Factory::getAccessGroupFactory()->set($accessGroup, AccessGroup::GROUP_NAME, $name);
   }
-  
+
   /**
    * @param int $groupId
    * @param User $user
@@ -97,7 +97,7 @@ class AccessGroupUtils {
     if (!in_array($groupId, $accessGroups)) {
       throw new HTException("User is not a member of this access group!");
     }
-    
+
     $groupAgents = AccessGroupUtils::getAgents($groupId);
     foreach ($groupAgents as $groupAgent) {
       $agentId = $groupAgent->getAgentId();
@@ -109,7 +109,7 @@ class AccessGroupUtils {
       }
     }
   }
-  
+
   /**
    * @param int $agentId
    * @param int $groupId
@@ -119,18 +119,18 @@ class AccessGroupUtils {
   public static function addAgent(int $agentId, int $groupId): void {
     $group = AccessGroupUtils::getGroup($groupId);
     $agent = AgentUtils::getAgent($agentId);
-    
+
     $qF1 = new QueryFilter(AccessGroupAgent::AGENT_ID, $agent->getId(), "=");
     $qF2 = new QueryFilter(AccessGroupAgent::ACCESS_GROUP_ID, $group->getId(), "=");
     $check = Factory::getAccessGroupAgentFactory()->filter([Factory::FILTER => [$qF1, $qF2]]);
     if (sizeof($check) > 0) {
       throw new HTException("Agent is already member of this group!");
     }
-    
+
     $accessGroupAgent = new AccessGroupAgent(null, $group->getId(), $agent->getId());
     Factory::getAccessGroupAgentFactory()->save($accessGroupAgent);
   }
-  
+
   /**
    * @param int $userId
    * @param int $groupId
@@ -140,18 +140,18 @@ class AccessGroupUtils {
   public static function addUser(int $userId, int $groupId): void {
     $group = AccessGroupUtils::getGroup($groupId);
     $user = UserUtils::getUser($userId);
-    
+
     $qF1 = new QueryFilter(AccessGroupUser::USER_ID, $user->getId(), "=");
     $qF2 = new QueryFilter(AccessGroupUser::ACCESS_GROUP_ID, $group->getId(), "=");
     $check = Factory::getAccessGroupUserFactory()->filter([Factory::FILTER => [$qF1, $qF2]]);
     if (sizeof($check) > 0) {
       throw new HTException("User is already member of this group!");
     }
-    
+
     $accessGroupUser = new AccessGroupUser(null, $group->getId(), $user->getId());
     Factory::getAccessGroupUserFactory()->save($accessGroupUser);
   }
-  
+
   /**
    * @param int $agentId
    * @param int $groupId
@@ -161,7 +161,7 @@ class AccessGroupUtils {
   public static function removeAgent(int $agentId, int $groupId): void {
     $group = AccessGroupUtils::getGroup($groupId);
     $agent = AgentUtils::getAgent($agentId);
-    
+
     $qF1 = new QueryFilter(AccessGroupAgent::AGENT_ID, $agent->getId(), "=");
     $qF2 = new QueryFilter(AccessGroupAgent::ACCESS_GROUP_ID, $group->getId(), "=");
     $accessGroupAgent = Factory::getAccessGroupAgentFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
@@ -170,7 +170,7 @@ class AccessGroupUtils {
     }
     Factory::getAccessGroupAgentFactory()->delete($accessGroupAgent);
   }
-  
+
   /**
    * @param int $userId
    * @param int $groupId
@@ -180,7 +180,7 @@ class AccessGroupUtils {
   public static function removeUser(int $userId, int $groupId): void {
     $group = AccessGroupUtils::getGroup($groupId);
     $user = UserUtils::getUser($userId);
-    
+
     $qF1 = new QueryFilter(AccessGroupUser::USER_ID, $user->getId(), "=");
     $qF2 = new QueryFilter(AccessGroupUser::ACCESS_GROUP_ID, $group->getId(), "=");
     $accessGroupUser = Factory::getAccessGroupUserFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
@@ -189,7 +189,7 @@ class AccessGroupUtils {
     }
     Factory::getAccessGroupUserFactory()->delete($accessGroupUser);
   }
-  
+
   /**
    * @param int $groupId
    * @throws HTException
@@ -201,17 +201,17 @@ class AccessGroupUtils {
     if ($default->getId() == $group->getId()) {
       throw new HTException("You cannot delete the default group!");
     }
-    
+
     // update association of tasks with this group
     $qF = new QueryFilter(TaskWrapper::ACCESS_GROUP_ID, $group->getId(), "=");
     $uS = new UpdateSet(TaskWrapper::ACCESS_GROUP_ID, $default->getId());
     Factory::getTaskWrapperFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
-    
+
     // update associations of hashlists with this group
     $qF = new QueryFilter(Hashlist::ACCESS_GROUP_ID, $group->getId(), "=");
     $uS = new UpdateSet(Hashlist::ACCESS_GROUP_ID, $default->getId());
     Factory::getHashlistFactory()->massUpdate([Factory::FILTER => $qF, Factory::UPDATE => $uS]);
-    
+
     // update associations of files with this group
     $qF = new QueryFilter(File::ACCESS_GROUP_ID, $group->getId(), "=");
     $uS = new UpdateSet(File::ACCESS_GROUP_ID, $default->getId());
@@ -225,15 +225,15 @@ class AccessGroupUtils {
     // delete all associations to users
     $qF = new QueryFilter(AccessGroupUser::ACCESS_GROUP_ID, $group->getId(), "=");
     Factory::getAccessGroupUserFactory()->massDeletion([Factory::FILTER => $qF]);
-    
+
     // delete all associations to agents
     $qF = new QueryFilter(AccessGroupAgent::ACCESS_GROUP_ID, $group->getId(), "=");
     Factory::getAccessGroupAgentFactory()->massDeletion([Factory::FILTER => $qF]);
-    
+
     // delete access group
     Factory::getAccessGroupFactory()->delete($group);
   }
-  
+
   /**
    * @param int $groupId
    * @return AccessGroup

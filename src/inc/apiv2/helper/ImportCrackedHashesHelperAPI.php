@@ -16,15 +16,15 @@ class ImportCrackedHashesHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/importCrackedHashes";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['POST'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [Hashlist::PERM_UPDATE, Hash::PERM_UPDATE];
   }
-  
+
   /**
    * HashlistId is the Id of the hashlist where you want to import the cracked hashes into.
    * SourceData is the cracked hashes you want to import.
@@ -39,7 +39,7 @@ class ImportCrackedHashesHelperAPI extends AbstractHelperAPI {
       "overwrite" => ['type' => 'int'],
     ];
   }
-  
+
   public static function getResponse(): array {
     return [
       "totalLines" => 100,
@@ -51,7 +51,7 @@ class ImportCrackedHashesHelperAPI extends AbstractHelperAPI {
       "tooLongPlaintexts" => 4,
     ];
   }
-  
+
   /**
    * Endpoint to import cracked hashes into a hashlist.
    * @param $data
@@ -63,7 +63,7 @@ class ImportCrackedHashesHelperAPI extends AbstractHelperAPI {
    */
   public function actionPost($data): AbstractModel|array|null {
     $hashlist = self::getHashlist($data[Hashlist::HASHLIST_ID]);
-    
+
     // Cast to processZap compatible upload format
     $dummyPost = [];
     switch ($data["sourceType"]) {
@@ -89,9 +89,9 @@ class ImportCrackedHashesHelperAPI extends AbstractHelperAPI {
         throw new HttpError("sourceData not valid base64 encoding");
       }
     }
-    
+
     $result = HashlistUtils::processZap($hashlist->getId(), $data["separator"], $data["sourceType"], $dummyPost, [], $this->getCurrentUser(), isset($data["overwrite"]) && intval($data["overwrite"]) == 1);
-    
+
     return [
       "totalLines" => $result[0],
       "newCracked" => $result[1],

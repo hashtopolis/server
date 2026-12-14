@@ -1,25 +1,26 @@
 <?php
 
 namespace Hashtopolis\inc\templating;
+
 use Hashtopolis\inc\UI;
 
 class Template {
   private $content;
   private $statements;
-  
+
   private static $instance = null;
-  
+
   public static function loadInstance($template) {
     self::$instance = new Template($template);
   }
-  
+
   public static function getInstance() {
     if (self::$instance == null) {
       self::$instance = new Template("errors/error");
     }
     return self::$instance;
   }
-  
+
   public function __construct($template, $direct = false) {
     if ($direct) {
       $this->content = $template;
@@ -37,17 +38,17 @@ class Template {
       }
       $this->content = file_get_contents($path);
     }
-    
+
     $this->statements = array();
     $this->resolveDependencies();
     $parsed = $this->parse($this->content);
     $this->statements = $parsed[0];
   }
-  
+
   public function getContent() {
     return $this->content;
   }
-  
+
   public function render($objects) {
     $output = "";
     foreach ($this->statements as $statement) {
@@ -56,11 +57,11 @@ class Template {
     }
     return $output;
   }
-  
+
   public function getStatements() {
     return $this->statements;
   }
-  
+
   private function parse($content) {
     $pos = 0;
     $statements = array();
@@ -76,14 +77,14 @@ class Template {
           }
           return array($statements, $loopPos);
         }
-        
+
         //create statement from the content before the loop starts
         $subContent = substr($content, $pos, $loopPos - $pos);
         if (strlen($subContent) > 0) {
           $contentStatement = new Statement("CONTENT", $subContent, array());
           $statements[] = $contentStatement;
         }
-        
+
         $loopType = substr($content, $loopPos + 2, strpos($content, " ", $loopPos + 2) - $loopPos - 2);
         switch ($loopType) {
           case 'IF':
@@ -104,7 +105,7 @@ class Template {
               $endContent = $closePos;
               $subContent = substr($content, $startContent, $endContent - $startContent);
               $contentStatement = new Statement("CONTENT", $subContent, array());
-              
+
               //create if statement
               $ifStatement = new Statement("IF", array($contentStatement), $setting);
               $statements[] = $ifStatement;
@@ -123,7 +124,7 @@ class Template {
                   $contentStatement = new Statement("CONTENT", $subContent, array());
                   $ifContent[] = $contentStatement;
                   $elsePosition = sizeof($ifContent);
-                  
+
                   //check after the else
                   $nextPos = strpos($content, "{{", $elsePos + 2);
                   if ($nextPos == $closePos) {
@@ -176,7 +177,7 @@ class Template {
                       $ifContent[] = $stat;
                     }
                     $elsePosition = sizeof($ifContent);
-                    
+
                     $nextPos = strpos($content, "{{", $elsePos + 2);
                     if ($nextPos == $closePos) {
                       //there is no other statement between else and endif
@@ -238,7 +239,7 @@ class Template {
               $endContent = $closePos;
               $subContent = substr($content, $startContent, $endContent - $startContent);
               $contentStatement = new Statement("CONTENT", $subContent, array());
-              
+
               //create for statement
               $forStatement = new Statement("FOR", array($contentStatement), $setting);
               $statements[] = $forStatement;
@@ -275,7 +276,7 @@ class Template {
               $endContent = $closePos;
               $subContent = substr($content, $startContent, $endContent - $startContent);
               $contentStatement = new Statement("CONTENT", $subContent, array());
-              
+
               //create foreach statement
               $foreachStatement = new Statement("FOREACH", array($contentStatement), $setting);
               $statements[] = $foreachStatement;
@@ -308,15 +309,15 @@ class Template {
     }
     return array($statements, strlen($content));
   }
-  
+
   private function resolveDependencies(): bool {
     //include all templates
     preg_match_all('/\{%(.*?)%}/mis', $this->content, $matches, PREG_PATTERN_ORDER);
-    
+
     for ($x = 0; $x < sizeof($matches[0]); $x++) {
       $command = explode("->", $matches[1][$x]); //just the command
       $replace = $matches[0][$x]; //whole part which will be replaced
-      
+
       if (sizeof($command) != 2) {
         return false;
       }

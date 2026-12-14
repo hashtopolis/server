@@ -12,7 +12,7 @@ class PreprocessorHandler implements Handler {
   public function __construct($hashcatId = null) {
     //nothing
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {

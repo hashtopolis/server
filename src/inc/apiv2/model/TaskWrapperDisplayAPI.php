@@ -5,7 +5,6 @@ namespace Hashtopolis\inc\apiv2\model;
 use Exception;
 use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\Aggregation;
-use Hashtopolis\inc\utils\AccessUtils;
 use Hashtopolis\dba\ContainFilter;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\JoinFilter;
@@ -15,7 +14,6 @@ use Hashtopolis\dba\models\Hashlist;
 use Hashtopolis\dba\models\Task;
 use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\dba\models\TaskWrapperDisplay;
-use Hashtopolis\dba\models\User;
 use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Hashtopolis\inc\apiv2\error\HttpError;
@@ -33,40 +31,40 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/taskwrapperdisplays";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [Task::PERM_READ, TaskWrapper::PERM_READ];
   }
-  
+
   public static function getDBAclass(): string {
     return TaskWrapperDisplay::class;
   }
-  
+
   /**
    * @param TaskWrapperDisplay $object
    * @throws Exception
    */
-  protected function getSingleACL(User $user, AbstractModel $object): bool {
-    $accessGroupsUser = Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($user));
-    
+  protected function getSingleACL(AbstractModel $object): bool {
+    $accessGroupsUser = $this->getCurrentUserAccessGroupIds();
+
     $qF1 = new ContainFilter(Hashlist::ACCESS_GROUP_ID, $accessGroupsUser, Factory::getHashlistFactory());
     $qF2 = new QueryFilter(TaskWrapper::TASK_WRAPPER_ID, $object->getId(), "=");
     $jF = new JoinFilter(Factory::getHashlistFactory(), TaskWrapper::HASHLIST_ID, Hashlist::HASHLIST_ID);
     $wrappers = Factory::getTaskWrapperFactory()->filter([Factory::FILTER => [$qF1, $qF2], Factory::JOIN => $jF])[Factory::getTaskWrapperFactory()->getModelName()];
     return count($wrappers) > 0;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function getFilterACL(): array {
-    
-    $accessGroups = Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($this->getCurrentUser()));
-    
+
+    $accessGroups = $this->getCurrentUserAccessGroupIds();
+
     return [
       Factory::JOIN => [
         new JoinFilter(Factory::getHashlistFactory(), TaskWrapperDisplay::HASHLIST_ID, Hashlist::HASHLIST_ID),
@@ -76,7 +74,7 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
       ]
     ];
   }
-  
+
   public function getAggregateFieldsets(): array {
     return [
       'taskwrapperdisplay' => [
@@ -116,10 +114,10 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
   protected function getAggregateTotalAssignedAgents(AbstractModel $object): int {
     $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $object->getId(), "=", Factory::getTaskFactory());
     $jF = new JoinFilter(Factory::getTaskFactory(), Assignment::TASK_ID, Task::TASK_ID);
-    
+
     return Factory::getAssignmentFactory()->countFilter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
   }
-  
+
   /**
    * @param TaskWrapperDisplay $object
    * @return ?string
@@ -128,12 +126,12 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
     if ($object->getTaskType() !== DTaskTypes::NORMAL) {
       return null;
     }
-    
+
     $keyspace = $object->getKeyspace();
     $keyspaceProgress = $object->getKeyspaceProgress();
     return Util::showperc($keyspaceProgress, $keyspace);
   }
-  
+
   /**
    * @param TaskWrapperDisplay $object
    * @throws HttpError
@@ -143,12 +141,12 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
     if ($object->getTaskType() !== DTaskTypes::NORMAL) {
       return null;
     }
-    
+
     $keyspace = $object->getKeyspace();
     $task = TaskUtils::getTasksOfWrapper($object->getId())[0];
     return Util::showperc(TaskUtils::getTaskProgress($task->getId()), $keyspace);
   }
-  
+
   /**
    * @param TaskWrapperDisplay $object
    * @throws Exception
@@ -186,9 +184,10 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
     if ($status !== DTaskStatus::COMPLETED) {
       $hashlist = Factory::getHashlistFactory()->get($object->getHashlistId());
       if ($hashlist->getCracked() === $hashlist->getHashCount()) {
-        if($object->getCracked() > 0) {
+        if ($object->getCracked() > 0) {
           return DTaskStatus::COMPLETED;
-        } else {
+        }
+        else {
           // If all hashes are cracked and this task has not found a crack, turn it to skipped state
           return DTaskStatus::SKIPPED;
         }
@@ -196,7 +195,7 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
     }
     return $status;
   }
-  
+
   /**
    * @param TaskWrapperDisplay $object
    * @throws HttpError
@@ -206,9 +205,9 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
     if ($object->getTaskType() !== DTaskTypes::NORMAL) {
       return null;
     }
-    
+
     $task = TaskUtils::getTasksOfWrapper($object->getId())[0];
-    
+
     $qF1 = new QueryFilter(Chunk::TASK_ID, $task->getId(), "=");
     $qF2 = new QueryFilter(Chunk::SOLVE_TIME, time() - SConfig::getInstance()->getVal(DConfig::CHUNK_TIMEOUT), ">");
     $qF3 = new QueryFilter(Chunk::PROGRESS, 10000, "<");
@@ -219,7 +218,7 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
     }
     return $speed;
   }
-  
+
   /**
    * @param TaskWrapperDisplay $object
    * @throws HttpError
@@ -229,13 +228,13 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
     if ($object->getTaskType() !== DTaskTypes::NORMAL) {
       return null;
     }
-    
+
     $keyspace = $object->getKeyspace();
     $cProgress = $this->getAggregateCProgress($object);
     $timeSpent = $this->getAggregateTimeSpent($object);
     return ($keyspace > 0 && $cProgress > 0) ? round($timeSpent / ($cProgress / $keyspace) - $timeSpent) : 0;
   }
-  
+
   /**
    * @param TaskWrapperDisplay $object
    * @throws HttpError
@@ -245,11 +244,11 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
     if ($object->getTaskType() !== DTaskTypes::NORMAL) {
       return null;
     }
-    
+
     $task = TaskUtils::getTasksOfWrapper($object->getId())[0];
     return TaskUtils::getTaskProgress($task->getId());
   }
-  
+
   /**
    * @param TaskWrapperDisplay $object
    * @throws HttpError
@@ -259,25 +258,25 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
     if ($object->getTaskType() !== DTaskTypes::NORMAL) {
       return null;
     }
-    
+
     $task = TaskUtils::getTasksOfWrapper($object->getId())[0];
     return TaskUtils::getTimeSpentOnTask($task);
   }
-  
+
   /**
    * @throws HttpError
    */
   protected function createObject(array $data): int {
     throw new HttpError("TaskWrapperDisplays cannot be created via API");
   }
-  
+
   /**
    * @throws HttpError
    */
   public function updateObject(int $objectId, array $data): void {
     throw new HttpError("TaskWrapperDisplays cannot be updated via API");
   }
-  
+
   /**
    * @param TaskWrapperDisplay $object
    * @throws HttpError
@@ -285,15 +284,15 @@ class TaskWrapperDisplayAPI extends AbstractModelAPI {
   protected function deleteObject(AbstractModel $object): void {
     throw new HttpError("TaskWrapperDisplays cannot be deleted via API");
   }
-  
+
   public static function getToManyRelationships(): array {
     return [
       'tasks' => [
         'key' => TaskWrapperDisplay::TASK_WRAPPER_ID,
-        
+
         'relationType' => Task::class,
         'relationKey' => Task::TASK_WRAPPER_ID,
-        'readonly' => true // Not allowed to change tasks of a taskwrapper 
+        'readonly' => true // Not allowed to change tasks of a taskwrapper
       ],
     ];
   }

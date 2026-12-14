@@ -15,8 +15,8 @@ class BackgroundJob extends AbstractModel {
   private ?int $finishedAt;
   private ?int $exitCode;
   private ?string $resultMessage;
-  
-  function __construct(?int $backgroundJobId, ?string $jobType, ?string $payload, ?int $status, ?int $userId, ?int $createdAt, ?int $startedAt, ?int $finishedAt, ?int $exitCode, ?string $resultMessage) {
+
+  public function __construct(?int $backgroundJobId, ?string $jobType, ?string $payload, ?int $status, ?int $userId, ?int $createdAt, ?int $startedAt, ?int $finishedAt, ?int $exitCode, ?string $resultMessage) {
     $this->backgroundJobId = $backgroundJobId;
     $this->jobType = $jobType;
     $this->payload = $payload;
@@ -28,8 +28,8 @@ class BackgroundJob extends AbstractModel {
     $this->exitCode = $exitCode;
     $this->resultMessage = $resultMessage;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['backgroundJobId'] = $this->backgroundJobId;
     $dict['jobType'] = $this->jobType;
@@ -41,42 +41,42 @@ class BackgroundJob extends AbstractModel {
     $dict['finishedAt'] = $this->finishedAt;
     $dict['exitCode'] = $this->exitCode;
     $dict['resultMessage'] = $this->resultMessage;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['backgroundJobId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "backgroundJobId", "public" => False, "dba_mapping" => False];
-    $dict['jobType'] = ['read_only' => True, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "jobType", "public" => False, "dba_mapping" => False];
-    $dict['payload'] = ['read_only' => True, "type" => "json", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "payload", "public" => False, "dba_mapping" => False];
-    $dict['status'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => [-1 => "Failed", 0 => "Pending", 1 => "Running", 2 => "Done", ], "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "status", "public" => False, "dba_mapping" => False];
-    $dict['userId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "userId", "public" => False, "dba_mapping" => False];
-    $dict['createdAt'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "createdAt", "public" => False, "dba_mapping" => False];
-    $dict['startedAt'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "startedAt", "public" => False, "dba_mapping" => False];
-    $dict['finishedAt'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "finishedAt", "public" => False, "dba_mapping" => False];
-    $dict['exitCode'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "exitCode", "public" => False, "dba_mapping" => False];
-    $dict['resultMessage'] = ['read_only' => True, "type" => "str(1024)", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "resultMessage", "public" => False, "dba_mapping" => False];
+    $dict['backgroundJobId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "backgroundJobId", "public" => false, "dba_mapping" => false];
+    $dict['jobType'] = ['read_only' => true, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "jobType", "public" => false, "dba_mapping" => false];
+    $dict['payload'] = ['read_only' => true, "type" => "json", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "payload", "public" => false, "dba_mapping" => false];
+    $dict['status'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => [-1 => "Failed", 0 => "Pending", 1 => "Running", 2 => "Done", ], "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "status", "public" => false, "dba_mapping" => false];
+    $dict['userId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "userId", "public" => false, "dba_mapping" => false];
+    $dict['createdAt'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "createdAt", "public" => false, "dba_mapping" => false];
+    $dict['startedAt'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "startedAt", "public" => false, "dba_mapping" => false];
+    $dict['finishedAt'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "finishedAt", "public" => false, "dba_mapping" => false];
+    $dict['exitCode'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "exitCode", "public" => false, "dba_mapping" => false];
+    $dict['resultMessage'] = ['read_only' => true, "type" => "str(1024)", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "resultMessage", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "backgroundJobId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->backgroundJobId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->backgroundJobId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->backgroundJobId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -84,92 +84,92 @@ class BackgroundJob extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getJobType(): ?string {
+
+  public function getJobType(): ?string {
     return $this->jobType;
   }
-  
-  function setJobType(?string $jobType): void {
+
+  public function setJobType(?string $jobType): void {
     $this->jobType = $jobType;
   }
-  
-  function getPayload(): ?string {
+
+  public function getPayload(): ?string {
     return $this->payload;
   }
-  
-  function setPayload(?string $payload): void {
+
+  public function setPayload(?string $payload): void {
     $this->payload = $payload;
   }
-  
-  function getStatus(): ?int {
+
+  public function getStatus(): ?int {
     return $this->status;
   }
-  
-  function setStatus(?int $status): void {
+
+  public function setStatus(?int $status): void {
     $this->status = $status;
   }
-  
-  function getUserId(): ?int {
+
+  public function getUserId(): ?int {
     return $this->userId;
   }
-  
-  function setUserId(?int $userId): void {
+
+  public function setUserId(?int $userId): void {
     $this->userId = $userId;
   }
-  
-  function getCreatedAt(): ?int {
+
+  public function getCreatedAt(): ?int {
     return $this->createdAt;
   }
-  
-  function setCreatedAt(?int $createdAt): void {
+
+  public function setCreatedAt(?int $createdAt): void {
     $this->createdAt = $createdAt;
   }
-  
-  function getStartedAt(): ?int {
+
+  public function getStartedAt(): ?int {
     return $this->startedAt;
   }
-  
-  function setStartedAt(?int $startedAt): void {
+
+  public function setStartedAt(?int $startedAt): void {
     $this->startedAt = $startedAt;
   }
-  
-  function getFinishedAt(): ?int {
+
+  public function getFinishedAt(): ?int {
     return $this->finishedAt;
   }
-  
-  function setFinishedAt(?int $finishedAt): void {
+
+  public function setFinishedAt(?int $finishedAt): void {
     $this->finishedAt = $finishedAt;
   }
-  
-  function getExitCode(): ?int {
+
+  public function getExitCode(): ?int {
     return $this->exitCode;
   }
-  
-  function setExitCode(?int $exitCode): void {
+
+  public function setExitCode(?int $exitCode): void {
     $this->exitCode = $exitCode;
   }
-  
-  function getResultMessage(): ?string {
+
+  public function getResultMessage(): ?string {
     return $this->resultMessage;
   }
-  
-  function setResultMessage(?string $resultMessage): void {
+
+  public function setResultMessage(?string $resultMessage): void {
     $this->resultMessage = $resultMessage;
   }
-  
-  const BACKGROUND_JOB_ID = "backgroundJobId";
-  const JOB_TYPE = "jobType";
-  const PAYLOAD = "payload";
-  const STATUS = "status";
-  const USER_ID = "userId";
-  const CREATED_AT = "createdAt";
-  const STARTED_AT = "startedAt";
-  const FINISHED_AT = "finishedAt";
-  const EXIT_CODE = "exitCode";
-  const RESULT_MESSAGE = "resultMessage";
 
-  const PERM_CREATE = "permBackgroundJobCreate";
-  const PERM_READ = "permBackgroundJobRead";
-  const PERM_UPDATE = "permBackgroundJobUpdate";
-  const PERM_DELETE = "permBackgroundJobDelete";
+  public const BACKGROUND_JOB_ID = "backgroundJobId";
+  public const JOB_TYPE = "jobType";
+  public const PAYLOAD = "payload";
+  public const STATUS = "status";
+  public const USER_ID = "userId";
+  public const CREATED_AT = "createdAt";
+  public const STARTED_AT = "startedAt";
+  public const FINISHED_AT = "finishedAt";
+  public const EXIT_CODE = "exitCode";
+  public const RESULT_MESSAGE = "resultMessage";
+
+  public const PERM_CREATE = "permBackgroundJobCreate";
+  public const PERM_READ = "permBackgroundJobRead";
+  public const PERM_UPDATE = "permBackgroundJobUpdate";
+  public const PERM_DELETE = "permBackgroundJobDelete";
 }

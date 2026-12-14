@@ -1,13 +1,13 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Serves the generated OpenAPI 3.1 specification for the agent API.
  *
  * The spec is generated at request time by {@see OpenApiSchema} from
  * {@see ActionRegistry} and {@see SchemaRegistry} — no static file to maintain.
  */
+
+declare(strict_types=1);
 
 use Hashtopolis\inc\agentapi\schema\OpenApiSchema;
 

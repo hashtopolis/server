@@ -43,7 +43,7 @@ final class AccessControlTest extends TestBase {
 
     $this->assertInstanceOf(AccessControl::class, $second);
     $this->assertNull($second->getUser());
-    
+
     $this->assertNotSame($first, $second);
   }
 
@@ -56,7 +56,7 @@ final class AccessControlTest extends TestBase {
 
     $this->assertInstanceOf(AccessControl::class, $second);
     $this->assertEquals($this->adminUser, $second->getUser());
-    
+
     $this->assertNotSame($first, $second);
   }
 
@@ -125,7 +125,7 @@ final class AccessControlTest extends TestBase {
 
   public function testUninitializedAccessControlDenies() {
     $accessControl = AccessControl::getInstance();
-    foreach(DAccessControl::getConstants() as $constant) {
+    foreach (DAccessControl::getConstants() as $constant) {
       $permission = is_array($constant) ? $constant[0] : $constant;
       if ($permission != DAccessControl::PUBLIC_ACCESS) {
         $this->assertFalse($accessControl->hasPermission($permission));
@@ -165,7 +165,7 @@ final class AccessControlTest extends TestBase {
 
   public function testALLUserPermissionPermitsAllPermissions(): void {
     $accessControl = AccessControl::getInstance($this->adminUser);
-    foreach(DAccessControl::getConstants() as $constant) {
+    foreach (DAccessControl::getConstants() as $constant) {
       $permission = is_array($constant) ? $constant[0] : $constant;
       $this->assertTrue($accessControl->hasPermission($permission));
     }
@@ -197,6 +197,83 @@ final class AccessControlTest extends TestBase {
     $this->assertTrue($accessControl->givenByDependency(DAccessControl::MANAGE_TASK_ACCESS));
   }
 
+  public function testHasPermissionForAllGroupPermits(): void {
+    $group = $this->createDatabaseObject(
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), 'ALL')
+    );
+
+    $this->assertTrue(AccessControl::hasPermissionFor($group, DAccessControl::SERVER_CONFIG_ACCESS));
+    $this->assertTrue(AccessControl::hasPermissionFor($group, DAccessControl::VIEW_AGENT_ACCESS));
+  }
+
+  public function testHasPermissionForRegularGroupPermits(): void {
+    $group = $this->createDatabaseObject(
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::MANAGE_TASK_ACCESS => true]))
+    );
+
+    $this->assertTrue(AccessControl::hasPermissionFor($group, DAccessControl::MANAGE_TASK_ACCESS));
+  }
+
+  public function testHasPermissionForRegularGroupDenies(): void {
+    $group = $this->createDatabaseObject(
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::VIEW_HASHES_ACCESS => true]))
+    );
+
+    $this->assertFalse(AccessControl::hasPermissionFor($group, DAccessControl::MANAGE_TASK_ACCESS));
+    $this->assertFalse(AccessControl::hasPermissionFor($group, DAccessControl::MANAGE_AGENT_ACCESS));
+  }
+
+  public function testHasPermissionForPublicAccessPermits(): void {
+    $group = $this->createDatabaseObject(
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), '{}')
+    );
+
+    $this->assertTrue(AccessControl::hasPermissionFor($group, DAccessControl::PUBLIC_ACCESS));
+  }
+
+  public function testHasPermissionForLoginAccessPermits(): void {
+    // a stored user the check is made against is by definition logged in
+    $group = $this->createDatabaseObject(
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), '{}')
+    );
+
+    $this->assertTrue(AccessControl::hasPermissionFor($group, DAccessControl::LOGIN_ACCESS));
+  }
+
+  public function testHasPermissionForArrayPermissionPermits(): void {
+    // VIEW_AGENT_ACCESS is an array of permissions which all imply it,
+    // having manage agents access is enough
+    $group = $this->createDatabaseObject(
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::MANAGE_AGENT_ACCESS => true]))
+    );
+
+    $this->assertTrue(AccessControl::hasPermissionFor($group, DAccessControl::VIEW_AGENT_ACCESS));
+  }
+
+  public function testHasPermissionForMatchesInstanceCheck(): void {
+    $group = $this->createDatabaseObject(
+      Factory::getRightGroupFactory(),
+      new RightGroup(null, 'phpunit-' . uniqid('', true), json_encode([DAccessControl::MANAGE_TASK_ACCESS => true]))
+    );
+
+    $accessControl = AccessControl::getInstance(null, $group->getId());
+
+    $this->assertEquals(
+      $accessControl->hasPermission(DAccessControl::MANAGE_TASK_ACCESS),
+      AccessControl::hasPermissionFor($group, DAccessControl::MANAGE_TASK_ACCESS)
+    );
+    $this->assertEquals(
+      $accessControl->hasPermission(DAccessControl::MANAGE_AGENT_ACCESS),
+      AccessControl::hasPermissionFor($group, DAccessControl::MANAGE_AGENT_ACCESS)
+    );
+  }
+
   /*
     Local test helpers
   */
@@ -205,7 +282,7 @@ final class AccessControlTest extends TestBase {
     $instanceProperty = $reflection->getProperty('instance');
     $instanceProperty->setValue(null, null);
   }
-  
+
   private function setLoginState(bool $valid, ?User $user = null): void {
     $reflection = new ReflectionClass(\Hashtopolis\inc\Login::class);
     $instanceProperty = $reflection->getProperty('instance');

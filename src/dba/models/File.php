@@ -13,8 +13,8 @@ class File extends AbstractModel {
   private ?int $accessGroupId;
   private ?int $lineCount;
   private ?string $checksum;
-  
-  function __construct(?int $fileId, ?string $filename, ?int $size, ?int $isSecret, ?int $fileType, ?int $accessGroupId, ?int $lineCount, ?string $checksum) {
+
+  public function __construct(?int $fileId, ?string $filename, ?int $size, ?int $isSecret, ?int $fileType, ?int $accessGroupId, ?int $lineCount, ?string $checksum) {
     $this->fileId = $fileId;
     $this->filename = $filename;
     $this->size = $size;
@@ -24,8 +24,8 @@ class File extends AbstractModel {
     $this->lineCount = $lineCount;
     $this->checksum = $checksum;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['fileId'] = $this->fileId;
     $dict['filename'] = $this->filename;
@@ -35,40 +35,40 @@ class File extends AbstractModel {
     $dict['accessGroupId'] = $this->accessGroupId;
     $dict['lineCount'] = $this->lineCount;
     $dict['checksum'] = $this->checksum;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['fileId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "fileId", "public" => False, "dba_mapping" => False];
-    $dict['filename'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "filename", "public" => False, "dba_mapping" => False];
-    $dict['size'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "size", "public" => False, "dba_mapping" => False];
-    $dict['isSecret'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isSecret", "public" => False, "dba_mapping" => False];
-    $dict['fileType'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => [0 => "Wordlist", 1 => "Rule", 2 => "Other", 100 => "Temporary", ], "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "fileType", "public" => False, "dba_mapping" => False];
-    $dict['accessGroupId'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "accessGroupId", "public" => False, "dba_mapping" => False];
-    $dict['lineCount'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "lineCount", "public" => False, "dba_mapping" => False];
-    $dict['checksum'] = ['read_only' => True, "type" => "str(64)", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "checksum", "public" => False, "dba_mapping" => False];
+    $dict['fileId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "fileId", "public" => false, "dba_mapping" => false];
+    $dict['filename'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "filename", "public" => false, "dba_mapping" => false];
+    $dict['size'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "size", "public" => false, "dba_mapping" => false];
+    $dict['isSecret'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isSecret", "public" => false, "dba_mapping" => false];
+    $dict['fileType'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => [0 => "Wordlist", 1 => "Rule", 2 => "Other", 100 => "Temporary", ], "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "fileType", "public" => false, "dba_mapping" => false];
+    $dict['accessGroupId'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "accessGroupId", "public" => false, "dba_mapping" => false];
+    $dict['lineCount'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "lineCount", "public" => false, "dba_mapping" => false];
+    $dict['checksum'] = ['read_only' => true, "type" => "str(64)", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "checksum", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "fileId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->fileId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->fileId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->fileId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -76,74 +76,74 @@ class File extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getFilename(): ?string {
+
+  public function getFilename(): ?string {
     return $this->filename;
   }
-  
-  function setFilename(?string $filename): void {
+
+  public function setFilename(?string $filename): void {
     $this->filename = $filename;
   }
-  
-  function getSize(): ?int {
+
+  public function getSize(): ?int {
     return $this->size;
   }
-  
-  function setSize(?int $size): void {
+
+  public function setSize(?int $size): void {
     $this->size = $size;
   }
-  
-  function getIsSecret(): ?int {
+
+  public function getIsSecret(): ?int {
     return $this->isSecret;
   }
-  
-  function setIsSecret(?int $isSecret): void {
+
+  public function setIsSecret(?int $isSecret): void {
     $this->isSecret = $isSecret;
   }
-  
-  function getFileType(): ?int {
+
+  public function getFileType(): ?int {
     return $this->fileType;
   }
-  
-  function setFileType(?int $fileType): void {
+
+  public function setFileType(?int $fileType): void {
     $this->fileType = $fileType;
   }
-  
-  function getAccessGroupId(): ?int {
+
+  public function getAccessGroupId(): ?int {
     return $this->accessGroupId;
   }
-  
-  function setAccessGroupId(?int $accessGroupId): void {
+
+  public function setAccessGroupId(?int $accessGroupId): void {
     $this->accessGroupId = $accessGroupId;
   }
-  
-  function getLineCount(): ?int {
+
+  public function getLineCount(): ?int {
     return $this->lineCount;
   }
-  
-  function setLineCount(?int $lineCount): void {
+
+  public function setLineCount(?int $lineCount): void {
     $this->lineCount = $lineCount;
   }
-  
-  function getChecksum(): ?string {
+
+  public function getChecksum(): ?string {
     return $this->checksum;
   }
-  
-  function setChecksum(?string $checksum): void {
+
+  public function setChecksum(?string $checksum): void {
     $this->checksum = $checksum;
   }
-  
-  const FILE_ID = "fileId";
-  const FILENAME = "filename";
-  const SIZE = "size";
-  const IS_SECRET = "isSecret";
-  const FILE_TYPE = "fileType";
-  const ACCESS_GROUP_ID = "accessGroupId";
-  const LINE_COUNT = "lineCount";
-  const CHECKSUM = "checksum";
 
-  const PERM_CREATE = "permFileCreate";
-  const PERM_READ = "permFileRead";
-  const PERM_UPDATE = "permFileUpdate";
-  const PERM_DELETE = "permFileDelete";
+  public const FILE_ID = "fileId";
+  public const FILENAME = "filename";
+  public const SIZE = "size";
+  public const IS_SECRET = "isSecret";
+  public const FILE_TYPE = "fileType";
+  public const ACCESS_GROUP_ID = "accessGroupId";
+  public const LINE_COUNT = "lineCount";
+  public const CHECKSUM = "checksum";
+
+  public const PERM_CREATE = "permFileCreate";
+  public const PERM_READ = "permFileRead";
+  public const PERM_UPDATE = "permFileUpdate";
+  public const PERM_DELETE = "permFileDelete";
 }

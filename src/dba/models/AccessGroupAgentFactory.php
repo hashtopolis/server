@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<AccessGroupAgent>
  */
 class AccessGroupAgentFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "AccessGroupAgent";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "AccessGroupAgent";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "AccessGroupAgent";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return AccessGroupAgent
    */
-  function getNullObject(): AccessGroupAgent {
+  public function getNullObject(): AccessGroupAgent {
     return new AccessGroupAgent(-1, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return AccessGroupAgent
    */
-  function createObjectFromDict(array $dict): AccessGroupAgent {
+  public function createObjectFromDict(array $dict): AccessGroupAgent {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

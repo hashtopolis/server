@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<ApiGroup>
  */
 class ApiGroupFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "ApiGroup";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "ApiGroup";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "ApiGroup";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return ApiGroup
    */
-  function getNullObject(): ApiGroup {
+  public function getNullObject(): ApiGroup {
     return new ApiGroup(-1, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return ApiGroup
    */
-  function createObjectFromDict(array $dict): ApiGroup {
+  public function createObjectFromDict(array $dict): ApiGroup {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

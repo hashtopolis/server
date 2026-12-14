@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Entry point for the agent API.
  *
@@ -11,6 +9,8 @@ declare(strict_types=1);
  * handlers are delegated to (they use ``echo`` + ``die()``); in Phase 2 these
  * will be replaced by clean PSR-7 controllers.
  */
+
+declare(strict_types=1);
 
 use Hashtopolis\inc\agentapi\AgentApiApp;
 

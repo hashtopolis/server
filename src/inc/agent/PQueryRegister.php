@@ -9,8 +9,8 @@ class PQueryRegister extends PQuery {
     }
     return true;
   }
-  
-  const VOUCHER    = "voucher";
-  const AGENT_NAME = "name";
-  const CPU_ONLY   = "cpu-only";
+
+  public const VOUCHER    = "voucher";
+  public const AGENT_NAME = "name";
+  public const CPU_ONLY   = "cpu-only";
 }

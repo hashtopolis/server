@@ -13,9 +13,9 @@ use Hashtopolis\inc\UI;
 class AccessControl {
   private ?User $user;
   private ?RightGroup $rightGroup = null;
-  
+
   private static ?self $instance = null;
-  
+
   /**
    * @param ?User $user
    * @param int $groupId
@@ -31,14 +31,14 @@ class AccessControl {
     }
     return self::$instance;
   }
-  
+
   /**
    * @return ?User
    */
   public function getUser(): ?User {
     return $this->user;
   }
-  
+
   /**
    * AccessControl constructor.
    * @param $user ?User
@@ -54,7 +54,7 @@ class AccessControl {
       $this->rightGroup = Factory::getRightGroupFactory()->get($groupId);
     }
   }
-  
+
   /**
    * Force a reload of the permissions from the database
    * @throws Exception
@@ -64,7 +64,7 @@ class AccessControl {
       $this->rightGroup = Factory::getRightGroupFactory()->get($this->user->getRightGroupId());
     }
   }
-  
+
   /**
    * If access is not granted, permission denied page will be shown
    * @param $perm string|string[]
@@ -74,7 +74,7 @@ class AccessControl {
       UI::permissionError();
     }
   }
-  
+
   /**
    * @param $singlePerm string
    * @return bool
@@ -91,7 +91,7 @@ class AccessControl {
     }
     return false;
   }
-  
+
   /**
    * @param $perm string|string[]
    * @return bool true if access is granted
@@ -106,13 +106,32 @@ class AccessControl {
     else if ($this->rightGroup == null) {
       return false;
     }
-    else if ($this->rightGroup->getPermissions() == 'ALL') {
+    return self::hasPermissionFor($this->rightGroup, $perm);
+  }
+
+  /**
+   * Check if the given right group grants the permission, independent of who
+   * is currently logged in. Used to validate against users other than the
+   * acting one, e.g. the owner of an object an administrator acts on.
+   *
+   * @param RightGroup $rightGroup
+   * @param $perm string|string[]
+   * @return bool true if access is granted
+   */
+  public static function hasPermissionFor(RightGroup $rightGroup, string|array $perm): bool {
+    if ($perm == DAccessControl::PUBLIC_ACCESS) {
+      return true;
+    }
+    else if ($perm == DAccessControl::LOGIN_ACCESS) {
+      return true; // a stored user is by definition logged in when acting on the server
+    }
+    else if ($rightGroup->getPermissions() == 'ALL') {
       return true; // ALL denotes admin permissions which are independent of which access variables exactly exist
     }
     if (!is_array($perm)) {
       $perm = array($perm);
     }
-    $json = json_decode($this->rightGroup->getPermissions(), true);
+    $json = json_decode($rightGroup->getPermissions(), true);
     foreach ($perm as $p) {
       if (isset($json[$p]) && $json[$p]) {
         return true;

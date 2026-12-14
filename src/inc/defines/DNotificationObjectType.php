@@ -3,10 +3,10 @@
 namespace Hashtopolis\inc\defines;
 
 class DNotificationObjectType {
-  const HASHLIST = "Hashlist";
-  const AGENT    = "Agent";
-  const USER     = "User";
-  const TASK     = "Task";
-  
-  const NONE = "NONE";
+  public const HASHLIST = "Hashlist";
+  public const AGENT    = "Agent";
+  public const USER     = "User";
+  public const TASK     = "Task";
+
+  public const NONE = "NONE";
 }

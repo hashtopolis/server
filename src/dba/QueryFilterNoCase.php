@@ -3,20 +3,20 @@
 namespace Hashtopolis\dba;
 
 class QueryFilterNoCase extends Filter {
-  private string      $key;
+  private string $key;
   private string|null $value;
-  private string      $operator;
-  
+  private string $operator;
+
   private ?AbstractModelFactory $overrideFactory;
-  
-  function __construct(string $key, string|null $value, string $operator, ?AbstractModelFactory $overrideFactory = null) {
+
+  public function __construct(string $key, string|null $value, string $operator, ?AbstractModelFactory $overrideFactory = null) {
     $this->key = $key;
     $this->value = $value;
     $this->operator = $operator;
     $this->overrideFactory = $overrideFactory;
   }
-  
-  function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
+
+  public function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
     if ($this->overrideFactory != null) {
       $factory = $this->overrideFactory;
     }
@@ -24,7 +24,7 @@ class QueryFilterNoCase extends Filter {
     if ($includeTable) {
       $table = $factory->getMappedModelTable() . ".";
     }
-    
+
     if ($this->value === null) {
       if ($this->operator == '<>') {
         return $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->key) . " IS NOT NULL ";
@@ -33,15 +33,15 @@ class QueryFilterNoCase extends Filter {
     }
     return "(LOWER(" . $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->key) . ") " . $this->operator . "? OR " . $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->key) . $this->operator . "?)";
   }
-  
-  function getValue(): ?array {
+
+  public function getValue(): ?array {
     if ($this->value === null) {
       return null;
     }
     return array($this->value, $this->value);
   }
-  
-  function getHasValue(): bool {
+
+  public function getHasValue(): bool {
     if ($this->value === null) {
       return false;
     }

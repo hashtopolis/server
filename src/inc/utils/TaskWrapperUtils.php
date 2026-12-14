@@ -14,7 +14,6 @@ use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\inc\HTException;
 
 class TaskWrapperUtils {
-  
   /**
    * @param int $taskWrapperId
    * @return Taskwrapper
@@ -28,7 +27,7 @@ class TaskWrapperUtils {
     }
     return $taskWrapper;
   }
-  
+
   /**
    * @param int $taskWrapperId
    * @param int $priority
@@ -40,8 +39,8 @@ class TaskWrapperUtils {
    */
   public static function updatePriority(int $taskWrapperId, int $priority, User $user): void {
     $taskWrapper = TaskWrapperUtils::getTaskWrapper($taskWrapperId);
-    
-    // Priority is a bit special, when called on a 'NORMAL' running task 
+
+    // Priority is a bit special, when called on a 'NORMAL' running task
     // the underlying Task object priority also gets updated
     switch ($taskWrapper->getTaskType()) {
       case DTaskTypes::NORMAL:
@@ -52,7 +51,7 @@ class TaskWrapperUtils {
         if ($task === null) {
           throw new HttpError("Invalid task, Taskwrapper does not have a task");
         }
-        
+
         TaskUtils::updatePriority($task->getId(), $priority, $user);
         break;
       case DTaskTypes::SUPERTASK:

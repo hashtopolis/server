@@ -27,7 +27,6 @@ require_once(dirname(__FILE__) . '/../TestBase.php');
  *     so that tasks without any chunks still appear in the result.
  */
 final class JoinAggregationFilterTest extends TestBase {
-
   // -----------------------------------------------------------------------
   // Helpers
   // -----------------------------------------------------------------------
@@ -99,13 +98,27 @@ final class JoinAggregationFilterTest extends TestBase {
         null,
         'task_ks_' . uniqid(),
         '--attack-mode 0',
-        60, 30,
+        60,
+        30,
         $keyspace,   // keyspace
-        0, 1, 1, '#ffffff', 0, 0, 0, 0,
+        0,
+        1,
+        1,
+        '#ffffff',
+        0,
+        0,
+        0,
+        0,
         $crackerBinary->getId(),
         $crackerBinaryType->getId(),
         $taskWrapper->getId(),
-        0, '', 0, 0, 0, 0, ''
+        0,
+        '',
+        0,
+        0,
+        0,
+        0,
+        ''
       )
     );
     $this->assertInstanceOf(Task::class, $task);
@@ -128,13 +141,13 @@ final class JoinAggregationFilterTest extends TestBase {
     $wrapper = $this->createTaskWrapper($accessGroup, $hashlist);
     $task = $this->createTaskWithKeyspace($wrapper, 0);
 
-    $this->createChunkWithProgress($task, 0,  50);
+    $this->createChunkWithProgress($task, 0, 50);
     $this->createChunkWithProgress($task, 10, 70);
 
     $qF  = new ContainFilter(Task::TASK_ID, [$task->getId()]);
     $jF  = new JoinFilter(Factory::getChunkFactory(), Task::TASK_ID, Chunk::TASK_ID);
     $agg1 = new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM, Factory::getChunkFactory());
-    $agg2 = new Aggregation(Chunk::SKIP,       Aggregation::SUM, Factory::getChunkFactory());
+    $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskFactory()->joinAggregationFilter(
       [Factory::FILTER => $qF],
@@ -146,7 +159,7 @@ final class JoinAggregationFilterTest extends TestBase {
     $this->assertCount(1, $tasks);
     $this->assertEquals($task->getId(), $tasks[0]->getId());
     $this->assertEquals(120, $results[$agg1->getName()][0]); // 50 + 70
-    $this->assertEquals(10,  $results[$agg2->getName()][0]); // 0 + 10
+    $this->assertEquals(10, $results[$agg2->getName()][0]); // 0 + 10
   }
 
   /**
@@ -177,7 +190,7 @@ final class JoinAggregationFilterTest extends TestBase {
     $qF  = new ContainFilter(Task::TASK_ID, [$task1->getId(), $task2->getId()]);
     $jF  = new JoinFilter(Factory::getChunkFactory(), Task::TASK_ID, Chunk::TASK_ID);
     $agg1 = new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM, Factory::getChunkFactory());
-    $agg2 = new Aggregation(Chunk::SKIP,       Aggregation::SUM, Factory::getChunkFactory());
+    $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskFactory()->joinAggregationFilter(
       [Factory::FILTER => $qF],
@@ -201,9 +214,9 @@ final class JoinAggregationFilterTest extends TestBase {
     $idx2 = $idToIdx[$task2->getId()];
 
     $this->assertEquals(100, $results[$agg1->getName()][$idx1]); // 40 + 60
-    $this->assertEquals(10,  $results[$agg2->getName()][$idx1]); // 5 + 5
+    $this->assertEquals(10, $results[$agg2->getName()][$idx1]); // 5 + 5
     $this->assertEquals(200, $results[$agg1->getName()][$idx2]);
-    $this->assertEquals(0,   $results[$agg2->getName()][$idx2]);
+    $this->assertEquals(0, $results[$agg2->getName()][$idx2]);
   }
 
   /**
@@ -252,8 +265,8 @@ final class JoinAggregationFilterTest extends TestBase {
     $this->assertArrayHasKey($taskWithChunks->getId(), $idToIdx);
     $this->assertArrayHasKey($taskNoChunks->getId(), $idToIdx);
 
-    $this->assertEquals(90,   $results[$agg->getName()][$idToIdx[$taskWithChunks->getId()]]);
-    $this->assertNull(         $results[$agg->getName()][$idToIdx[$taskNoChunks->getId()]]);
+    $this->assertEquals(90, $results[$agg->getName()][$idToIdx[$taskWithChunks->getId()]]);
+    $this->assertNull($results[$agg->getName()][$idToIdx[$taskNoChunks->getId()]]);
   }
 
   /**
@@ -275,8 +288,8 @@ final class JoinAggregationFilterTest extends TestBase {
     $wrapper1 = $this->createTaskWrapper($ag1, $hl1, DTaskTypes::NORMAL);
     $task1    = $this->createTaskWithKeyspace($wrapper1, 1000);
 
-    $this->createChunkWithProgress($task1, 0,  400);
-    $this->createChunkWithProgress($task1, 0,  600);
+    $this->createChunkWithProgress($task1, 0, 400);
+    $this->createChunkWithProgress($task1, 0, 600);
 
     // --- Task in access group 2 (should be excluded) ---
     $ag2      = $this->createAccessGroup('acl_ag2');
@@ -295,7 +308,7 @@ final class JoinAggregationFilterTest extends TestBase {
     $aclJF = new JoinFilter(Factory::getHashlistFactory(), TaskWrapperDisplay::HASHLIST_ID, Hashlist::HASHLIST_ID);
 
     $agg1 = new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM, Factory::getChunkFactory());
-    $agg2 = new Aggregation(Chunk::SKIP,       Aggregation::SUM, Factory::getChunkFactory());
+    $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskWrapperDisplayFactory()->joinAggregationFilter(
       [Factory::FILTER => [$qF1, $qF2, $qF3], Factory::JOIN => [$aclJF]],
@@ -318,7 +331,7 @@ final class JoinAggregationFilterTest extends TestBase {
 
     $this->assertEquals($task1->getId(), $displayRows[$ourIdx]->getTaskId());
     $this->assertEquals(1000, $results[$agg1->getName()][$ourIdx]); // 400 + 600
-    $this->assertEquals(0,    $results[$agg2->getName()][$ourIdx]);
+    $this->assertEquals(0, $results[$agg2->getName()][$ourIdx]);
   }
 
   /**
@@ -364,7 +377,7 @@ final class JoinAggregationFilterTest extends TestBase {
     $aclJF = new JoinFilter(Factory::getHashlistFactory(), TaskWrapperDisplay::HASHLIST_ID, Hashlist::HASHLIST_ID);
 
     $agg1 = new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM, Factory::getChunkFactory());
-    $agg2 = new Aggregation(Chunk::SKIP,       Aggregation::SUM, Factory::getChunkFactory());
+    $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskWrapperDisplayFactory()->joinAggregationFilter(
       [Factory::FILTER => [$qF1, $qF2, $qF3], Factory::JOIN => [$aclJF]],
@@ -425,7 +438,7 @@ final class JoinAggregationFilterTest extends TestBase {
       joinType: JoinFilter::LEFT
     );
     $agg1 = new Aggregation(Chunk::CHECKPOINT, Aggregation::SUM, Factory::getChunkFactory());
-    $agg2 = new Aggregation(Chunk::SKIP,       Aggregation::SUM, Factory::getChunkFactory());
+    $agg2 = new Aggregation(Chunk::SKIP, Aggregation::SUM, Factory::getChunkFactory());
 
     $results = Factory::getTaskFactory()->joinAggregationFilter(
       [Factory::FILTER => $qF],

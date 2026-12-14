@@ -59,7 +59,8 @@ class ModelApiPathBuilder {
       $relationApiClassName = $container->get('classMapper')->get($relationConfig['relationType']);
       $relationNameParts = explode('\\', $relationApiClassName);
       $relationTypeName = lcfirst(substr(end($relationNameParts), 0, -3));
-    } else {
+    }
+    else {
       $isToMany = $isToOne = false;
       $relation = null;
       $isReadonly = false;
@@ -96,7 +97,8 @@ class ModelApiPathBuilder {
           );
         }
         $attributesSchema = $this->addAggregateProperties($attributesOverride, $aggregateAttributeProperties);
-      } else {
+      }
+      else {
         $attributesSchema = $this->overrides->apply($name, [
           "type" => "object",
           "required" => array_values(array_map(
@@ -198,8 +200,8 @@ class ModelApiPathBuilder {
         ["data" => [
           "type" => "array",
           "items" => $resourceObject
-        ]
-        ],
+          ]
+          ],
         $included
       );
 
@@ -322,7 +324,7 @@ class ModelApiPathBuilder {
             "#/components/schemas/" . $name . "Relation" . ucfirst($relation) . "GetResponse"
           );
         }
-        elseif (str_contains($pattern, "relation:")) {
+        else if (str_contains($pattern, "relation:")) {
           /* The related-resource route answers with the documents of the
              related API class itself, a single resource or a paginated list
              (getToOneRelatedResource, getToManyRelatedResource) */
@@ -349,9 +351,8 @@ class ModelApiPathBuilder {
         //       ],
         //     ],
         // ]];
-
       }
-      elseif ($method == 'patch') {
+      else if ($method == 'patch') {
         /* A rename can collide with an existing object */
         $paths[$path][$method]["responses"]["409"] = $this->jsonApiFragments->problemResponse("Resource already exists");
 
@@ -371,7 +372,7 @@ class ModelApiPathBuilder {
           );
         }
       }
-      elseif ($method == 'delete') {
+      else if ($method == 'delete') {
         $paths[$path][$method]["responses"]["204"] = [
           "description" => "successfully deleted",
         ];
@@ -383,7 +384,7 @@ class ModelApiPathBuilder {
         }
         /* deleteOne identifies the object by its path id and reads no body */
       }
-      elseif ($method == 'post') {
+      else if ($method == 'post') {
         $paths[$path][$method]["responses"]["204"] = [
           "description" => "successfully created",
         ];
@@ -405,13 +406,13 @@ class ModelApiPathBuilder {
         /* The /count route reports the number of matches under meta, it returns no objects */
         $paths[$path][$method]["responses"]["200"] = $isCount
           ? $this->jsonApiFragments->jsonApiResponse(
-              "successful operation",
-              "#/components/schemas/" . $name . "CountResponse"
-            )
+            "successful operation",
+            "#/components/schemas/" . $name . "CountResponse"
+          )
           : $this->jsonApiFragments->jsonApiResponse(
-              "successful operation",
-              "#/components/schemas/" . $name . "ListResponse"
-            );
+            "successful operation",
+            "#/components/schemas/" . $name . "ListResponse"
+          );
 
         /* Supported by client, not by browser, disabled for APIdocs */
         // $paths[$path][$method]["requestBody"] = [
@@ -422,10 +423,8 @@ class ModelApiPathBuilder {
         //       ],
         //     ]
         // ]];
-
-
       }
-      elseif ($method == 'post') {
+      else if ($method == 'post') {
         $paths[$path][$method]["responses"]["201"] = $this->jsonApiFragments->jsonApiResponse(
           "successful operation",
           "#/components/schemas/" . $name . "PostPatchResponse"
@@ -443,9 +442,8 @@ class ModelApiPathBuilder {
             "#/components/schemas/" . $name . "Create"
           );
         }
-
       }
-      elseif ($method == 'patch') {
+      else if ($method == 'patch') {
         /**
          * patchMultiple: the resource records to update are sent as data, the
          * updated objects are not returned (see AbstractModelAPI::patchMultiple).
@@ -459,7 +457,7 @@ class ModelApiPathBuilder {
           "#/components/schemas/" . $name . "PatchMultiple"
         );
       }
-      elseif ($method == 'delete') {
+      else if ($method == 'delete') {
         /**
          * deleteMultiple: the resource identifiers to delete are sent as data
          * (see AbstractModelAPI::deleteMultiple).
@@ -497,7 +495,9 @@ class ModelApiPathBuilder {
     }
     else {
       if ($method == 'get') {
-        $primaryKey = array_find(call_user_func($class->getDBAclass() . '::getFeatures'), function (array $feature) { return $feature["pk"] === true; });
+        $primaryKey = array_find(call_user_func($class->getDBAclass() . '::getFeatures'), function (array $feature) {
+          return $feature["pk"] === true;
+        });
         $exampleCursor = "{\"primary\":{\"" . ($primaryKey['alias'] ?? "id") . "\": 123}}";
         /**
          * The /count route counts the objects matching the filters, so it takes

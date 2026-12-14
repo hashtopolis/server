@@ -11,8 +11,8 @@ class AgentError extends AbstractModel {
   private ?int $chunkId;
   private ?int $time;
   private ?string $error;
-  
-  function __construct(?int $agentErrorId, ?int $agentId, ?int $taskId, ?int $chunkId, ?int $time, ?string $error) {
+
+  public function __construct(?int $agentErrorId, ?int $agentId, ?int $taskId, ?int $chunkId, ?int $time, ?string $error) {
     $this->agentErrorId = $agentErrorId;
     $this->agentId = $agentId;
     $this->taskId = $taskId;
@@ -20,8 +20,8 @@ class AgentError extends AbstractModel {
     $this->time = $time;
     $this->error = $error;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['agentErrorId'] = $this->agentErrorId;
     $dict['agentId'] = $this->agentId;
@@ -29,38 +29,38 @@ class AgentError extends AbstractModel {
     $dict['chunkId'] = $this->chunkId;
     $dict['time'] = $this->time;
     $dict['error'] = $this->error;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['agentErrorId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "agentErrorId", "public" => False, "dba_mapping" => False];
-    $dict['agentId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "agentId", "public" => False, "dba_mapping" => False];
-    $dict['taskId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "taskId", "public" => False, "dba_mapping" => False];
-    $dict['chunkId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "chunkId", "public" => False, "dba_mapping" => False];
-    $dict['time'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "time", "public" => False, "dba_mapping" => False];
-    $dict['error'] = ['read_only' => True, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "error", "public" => False, "dba_mapping" => False];
+    $dict['agentErrorId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "agentErrorId", "public" => false, "dba_mapping" => false];
+    $dict['agentId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "agentId", "public" => false, "dba_mapping" => false];
+    $dict['taskId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "taskId", "public" => false, "dba_mapping" => false];
+    $dict['chunkId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "chunkId", "public" => false, "dba_mapping" => false];
+    $dict['time'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "time", "public" => false, "dba_mapping" => false];
+    $dict['error'] = ['read_only' => true, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "error", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "agentErrorId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->agentErrorId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->agentErrorId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->agentErrorId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -68,56 +68,56 @@ class AgentError extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getAgentId(): ?int {
+
+  public function getAgentId(): ?int {
     return $this->agentId;
   }
-  
-  function setAgentId(?int $agentId): void {
+
+  public function setAgentId(?int $agentId): void {
     $this->agentId = $agentId;
   }
-  
-  function getTaskId(): ?int {
+
+  public function getTaskId(): ?int {
     return $this->taskId;
   }
-  
-  function setTaskId(?int $taskId): void {
+
+  public function setTaskId(?int $taskId): void {
     $this->taskId = $taskId;
   }
-  
-  function getChunkId(): ?int {
+
+  public function getChunkId(): ?int {
     return $this->chunkId;
   }
-  
-  function setChunkId(?int $chunkId): void {
+
+  public function setChunkId(?int $chunkId): void {
     $this->chunkId = $chunkId;
   }
-  
-  function getTime(): ?int {
+
+  public function getTime(): ?int {
     return $this->time;
   }
-  
-  function setTime(?int $time): void {
+
+  public function setTime(?int $time): void {
     $this->time = $time;
   }
-  
-  function getError(): ?string {
+
+  public function getError(): ?string {
     return $this->error;
   }
-  
-  function setError(?string $error): void {
+
+  public function setError(?string $error): void {
     $this->error = $error;
   }
-  
-  const AGENT_ERROR_ID = "agentErrorId";
-  const AGENT_ID = "agentId";
-  const TASK_ID = "taskId";
-  const CHUNK_ID = "chunkId";
-  const TIME = "time";
-  const ERROR = "error";
 
-  const PERM_CREATE = "permAgentErrorCreate";
-  const PERM_READ = "permAgentErrorRead";
-  const PERM_UPDATE = "permAgentErrorUpdate";
-  const PERM_DELETE = "permAgentErrorDelete";
+  public const AGENT_ERROR_ID = "agentErrorId";
+  public const AGENT_ID = "agentId";
+  public const TASK_ID = "taskId";
+  public const CHUNK_ID = "chunkId";
+  public const TIME = "time";
+  public const ERROR = "error";
+
+  public const PERM_CREATE = "permAgentErrorCreate";
+  public const PERM_READ = "permAgentErrorRead";
+  public const PERM_UPDATE = "permAgentErrorUpdate";
+  public const PERM_DELETE = "permAgentErrorDelete";
 }

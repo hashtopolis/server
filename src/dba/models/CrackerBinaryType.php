@@ -8,47 +8,47 @@ class CrackerBinaryType extends AbstractModel {
   private ?int $crackerBinaryTypeId;
   private ?string $typeName;
   private ?int $isChunkingAvailable;
-  
-  function __construct(?int $crackerBinaryTypeId, ?string $typeName, ?int $isChunkingAvailable) {
+
+  public function __construct(?int $crackerBinaryTypeId, ?string $typeName, ?int $isChunkingAvailable) {
     $this->crackerBinaryTypeId = $crackerBinaryTypeId;
     $this->typeName = $typeName;
     $this->isChunkingAvailable = $isChunkingAvailable;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['crackerBinaryTypeId'] = $this->crackerBinaryTypeId;
     $dict['typeName'] = $this->typeName;
     $dict['isChunkingAvailable'] = $this->isChunkingAvailable;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['crackerBinaryTypeId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "crackerBinaryTypeId", "public" => False, "dba_mapping" => False];
-    $dict['typeName'] = ['read_only' => False, "type" => "str(30)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "typeName", "public" => False, "dba_mapping" => False];
-    $dict['isChunkingAvailable'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "isChunkingAvailable", "public" => False, "dba_mapping" => False];
+    $dict['crackerBinaryTypeId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "crackerBinaryTypeId", "public" => false, "dba_mapping" => false];
+    $dict['typeName'] = ['read_only' => false, "type" => "str(30)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "typeName", "public" => false, "dba_mapping" => false];
+    $dict['isChunkingAvailable'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "isChunkingAvailable", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "crackerBinaryTypeId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->crackerBinaryTypeId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->crackerBinaryTypeId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->crackerBinaryTypeId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -56,29 +56,29 @@ class CrackerBinaryType extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getTypeName(): ?string {
+
+  public function getTypeName(): ?string {
     return $this->typeName;
   }
-  
-  function setTypeName(?string $typeName): void {
+
+  public function setTypeName(?string $typeName): void {
     $this->typeName = $typeName;
   }
-  
-  function getIsChunkingAvailable(): ?int {
+
+  public function getIsChunkingAvailable(): ?int {
     return $this->isChunkingAvailable;
   }
-  
-  function setIsChunkingAvailable(?int $isChunkingAvailable): void {
+
+  public function setIsChunkingAvailable(?int $isChunkingAvailable): void {
     $this->isChunkingAvailable = $isChunkingAvailable;
   }
-  
-  const CRACKER_BINARY_TYPE_ID = "crackerBinaryTypeId";
-  const TYPE_NAME = "typeName";
-  const IS_CHUNKING_AVAILABLE = "isChunkingAvailable";
 
-  const PERM_CREATE = "permCrackerBinaryTypeCreate";
-  const PERM_READ = "permCrackerBinaryTypeRead";
-  const PERM_UPDATE = "permCrackerBinaryTypeUpdate";
-  const PERM_DELETE = "permCrackerBinaryTypeDelete";
+  public const CRACKER_BINARY_TYPE_ID = "crackerBinaryTypeId";
+  public const TYPE_NAME = "typeName";
+  public const IS_CHUNKING_AVAILABLE = "isChunkingAvailable";
+
+  public const PERM_CREATE = "permCrackerBinaryTypeCreate";
+  public const PERM_READ = "permCrackerBinaryTypeRead";
+  public const PERM_UPDATE = "permCrackerBinaryTypeUpdate";
+  public const PERM_DELETE = "permCrackerBinaryTypeDelete";
 }

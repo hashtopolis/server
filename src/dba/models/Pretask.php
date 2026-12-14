@@ -18,8 +18,8 @@ class Pretask extends AbstractModel {
   private ?int $maxAgents;
   private ?int $isMaskImport;
   private ?int $crackerBinaryTypeId;
-  
-  function __construct(?int $pretaskId, ?string $taskName, ?string $attackCmd, ?int $chunkTime, ?int $statusTimer, ?string $color, ?int $isSmall, ?int $isCpuTask, ?int $useNewBench, ?int $priority, ?int $maxAgents, ?int $isMaskImport, ?int $crackerBinaryTypeId) {
+
+  public function __construct(?int $pretaskId, ?string $taskName, ?string $attackCmd, ?int $chunkTime, ?int $statusTimer, ?string $color, ?int $isSmall, ?int $isCpuTask, ?int $useNewBench, ?int $priority, ?int $maxAgents, ?int $isMaskImport, ?int $crackerBinaryTypeId) {
     $this->pretaskId = $pretaskId;
     $this->taskName = $taskName;
     $this->attackCmd = $attackCmd;
@@ -34,8 +34,8 @@ class Pretask extends AbstractModel {
     $this->isMaskImport = $isMaskImport;
     $this->crackerBinaryTypeId = $crackerBinaryTypeId;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['pretaskId'] = $this->pretaskId;
     $dict['taskName'] = $this->taskName;
@@ -50,45 +50,45 @@ class Pretask extends AbstractModel {
     $dict['maxAgents'] = $this->maxAgents;
     $dict['isMaskImport'] = $this->isMaskImport;
     $dict['crackerBinaryTypeId'] = $this->crackerBinaryTypeId;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['pretaskId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "pretaskId", "public" => False, "dba_mapping" => False];
-    $dict['taskName'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "taskName", "public" => False, "dba_mapping" => False];
-    $dict['attackCmd'] = ['read_only' => False, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "attackCmd", "public" => False, "dba_mapping" => False];
-    $dict['chunkTime'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "chunkTime", "public" => False, "dba_mapping" => False];
-    $dict['statusTimer'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "statusTimer", "public" => False, "dba_mapping" => False];
-    $dict['color'] = ['read_only' => False, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "color", "public" => False, "dba_mapping" => False];
-    $dict['isSmall'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isSmall", "public" => False, "dba_mapping" => False];
-    $dict['isCpuTask'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isCpuTask", "public" => False, "dba_mapping" => False];
-    $dict['useNewBench'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "useNewBench", "public" => False, "dba_mapping" => False];
-    $dict['priority'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "priority", "public" => False, "dba_mapping" => False];
-    $dict['maxAgents'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "maxAgents", "public" => False, "dba_mapping" => False];
-    $dict['isMaskImport'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isMaskImport", "public" => False, "dba_mapping" => False];
-    $dict['crackerBinaryTypeId'] = ['read_only' => False, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "crackerBinaryTypeId", "public" => False, "dba_mapping" => False];
+    $dict['pretaskId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "pretaskId", "public" => false, "dba_mapping" => false];
+    $dict['taskName'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "taskName", "public" => false, "dba_mapping" => false];
+    $dict['attackCmd'] = ['read_only' => false, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "attackCmd", "public" => false, "dba_mapping" => false];
+    $dict['chunkTime'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "chunkTime", "public" => false, "dba_mapping" => false];
+    $dict['statusTimer'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "statusTimer", "public" => false, "dba_mapping" => false];
+    $dict['color'] = ['read_only' => false, "type" => "str(20)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "color", "public" => false, "dba_mapping" => false];
+    $dict['isSmall'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isSmall", "public" => false, "dba_mapping" => false];
+    $dict['isCpuTask'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isCpuTask", "public" => false, "dba_mapping" => false];
+    $dict['useNewBench'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "useNewBench", "public" => false, "dba_mapping" => false];
+    $dict['priority'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "priority", "public" => false, "dba_mapping" => false];
+    $dict['maxAgents'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "maxAgents", "public" => false, "dba_mapping" => false];
+    $dict['isMaskImport'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isMaskImport", "public" => false, "dba_mapping" => false];
+    $dict['crackerBinaryTypeId'] = ['read_only' => false, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "crackerBinaryTypeId", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "pretaskId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->pretaskId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->pretaskId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->pretaskId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -96,119 +96,119 @@ class Pretask extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getTaskName(): ?string {
+
+  public function getTaskName(): ?string {
     return $this->taskName;
   }
-  
-  function setTaskName(?string $taskName): void {
+
+  public function setTaskName(?string $taskName): void {
     $this->taskName = $taskName;
   }
-  
-  function getAttackCmd(): ?string {
+
+  public function getAttackCmd(): ?string {
     return $this->attackCmd;
   }
-  
-  function setAttackCmd(?string $attackCmd): void {
+
+  public function setAttackCmd(?string $attackCmd): void {
     $this->attackCmd = $attackCmd;
   }
-  
-  function getChunkTime(): ?int {
+
+  public function getChunkTime(): ?int {
     return $this->chunkTime;
   }
-  
-  function setChunkTime(?int $chunkTime): void {
+
+  public function setChunkTime(?int $chunkTime): void {
     $this->chunkTime = $chunkTime;
   }
-  
-  function getStatusTimer(): ?int {
+
+  public function getStatusTimer(): ?int {
     return $this->statusTimer;
   }
-  
-  function setStatusTimer(?int $statusTimer): void {
+
+  public function setStatusTimer(?int $statusTimer): void {
     $this->statusTimer = $statusTimer;
   }
-  
-  function getColor(): ?string {
+
+  public function getColor(): ?string {
     return $this->color;
   }
-  
-  function setColor(?string $color): void {
+
+  public function setColor(?string $color): void {
     $this->color = $color;
   }
-  
-  function getIsSmall(): ?int {
+
+  public function getIsSmall(): ?int {
     return $this->isSmall;
   }
-  
-  function setIsSmall(?int $isSmall): void {
+
+  public function setIsSmall(?int $isSmall): void {
     $this->isSmall = $isSmall;
   }
-  
-  function getIsCpuTask(): ?int {
+
+  public function getIsCpuTask(): ?int {
     return $this->isCpuTask;
   }
-  
-  function setIsCpuTask(?int $isCpuTask): void {
+
+  public function setIsCpuTask(?int $isCpuTask): void {
     $this->isCpuTask = $isCpuTask;
   }
-  
-  function getUseNewBench(): ?int {
+
+  public function getUseNewBench(): ?int {
     return $this->useNewBench;
   }
-  
-  function setUseNewBench(?int $useNewBench): void {
+
+  public function setUseNewBench(?int $useNewBench): void {
     $this->useNewBench = $useNewBench;
   }
-  
-  function getPriority(): ?int {
+
+  public function getPriority(): ?int {
     return $this->priority;
   }
-  
-  function setPriority(?int $priority): void {
+
+  public function setPriority(?int $priority): void {
     $this->priority = $priority;
   }
-  
-  function getMaxAgents(): ?int {
+
+  public function getMaxAgents(): ?int {
     return $this->maxAgents;
   }
-  
-  function setMaxAgents(?int $maxAgents): void {
+
+  public function setMaxAgents(?int $maxAgents): void {
     $this->maxAgents = $maxAgents;
   }
-  
-  function getIsMaskImport(): ?int {
+
+  public function getIsMaskImport(): ?int {
     return $this->isMaskImport;
   }
-  
-  function setIsMaskImport(?int $isMaskImport): void {
+
+  public function setIsMaskImport(?int $isMaskImport): void {
     $this->isMaskImport = $isMaskImport;
   }
-  
-  function getCrackerBinaryTypeId(): ?int {
+
+  public function getCrackerBinaryTypeId(): ?int {
     return $this->crackerBinaryTypeId;
   }
-  
-  function setCrackerBinaryTypeId(?int $crackerBinaryTypeId): void {
+
+  public function setCrackerBinaryTypeId(?int $crackerBinaryTypeId): void {
     $this->crackerBinaryTypeId = $crackerBinaryTypeId;
   }
-  
-  const PRETASK_ID = "pretaskId";
-  const TASK_NAME = "taskName";
-  const ATTACK_CMD = "attackCmd";
-  const CHUNK_TIME = "chunkTime";
-  const STATUS_TIMER = "statusTimer";
-  const COLOR = "color";
-  const IS_SMALL = "isSmall";
-  const IS_CPU_TASK = "isCpuTask";
-  const USE_NEW_BENCH = "useNewBench";
-  const PRIORITY = "priority";
-  const MAX_AGENTS = "maxAgents";
-  const IS_MASK_IMPORT = "isMaskImport";
-  const CRACKER_BINARY_TYPE_ID = "crackerBinaryTypeId";
 
-  const PERM_CREATE = "permPretaskCreate";
-  const PERM_READ = "permPretaskRead";
-  const PERM_UPDATE = "permPretaskUpdate";
-  const PERM_DELETE = "permPretaskDelete";
+  public const PRETASK_ID = "pretaskId";
+  public const TASK_NAME = "taskName";
+  public const ATTACK_CMD = "attackCmd";
+  public const CHUNK_TIME = "chunkTime";
+  public const STATUS_TIMER = "statusTimer";
+  public const COLOR = "color";
+  public const IS_SMALL = "isSmall";
+  public const IS_CPU_TASK = "isCpuTask";
+  public const USE_NEW_BENCH = "useNewBench";
+  public const PRIORITY = "priority";
+  public const MAX_AGENTS = "maxAgents";
+  public const IS_MASK_IMPORT = "isMaskImport";
+  public const CRACKER_BINARY_TYPE_ID = "crackerBinaryTypeId";
+
+  public const PERM_CREATE = "permPretaskCreate";
+  public const PERM_READ = "permPretaskRead";
+  public const PERM_UPDATE = "permPretaskUpdate";
+  public const PERM_DELETE = "permPretaskDelete";
 }
