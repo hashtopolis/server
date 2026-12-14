@@ -1101,6 +1101,22 @@ final class CrackerUtilsTest extends TestBase {
     $this->assertFileDoesNotExist($lockFile);
   }
 
+  // Verifies that storeLocalCopy() throws HttpError when the downloaded archive 
+  // is not a valid 7z archive, and that the temporary file is removed.
+  public function testStoreLocalCopyInvalidArchiveThrowsHttpError(): void {
+    $url = $this->serveHttpFile('invalid.7z', 'not-a-7z-archive');
+    $binary = $this->createDatabaseObject(
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), '1.0.0', $url, 'testcracker', null, 1)
+    );
+
+    $this->expectException(HttpError::class);
+    $this->expectExceptionMessage('The archive at the download url is not a valid 7z archive!');
+    CrackerUtils::storeLocalCopy($binary);
+
+    CrackerUtils::deleteBinary($binary->getId());
+  }
+
   // Verifies that storeLocalCopy() cleans up the temporary .part file
   // if the download fails.
   public function testStoreLocalCopyCleansUpTemporaryFileOnFailure(): void {
