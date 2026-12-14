@@ -10,7 +10,8 @@ APIV2 = get_hashtopolis_uri() + '/api/v2'
 
 
 class CreateDefaultsTest(BaseTest):
-    """Attributes with a create default (getCreateDefaults()) may be left out of a create."""
+    """Attributes with a create default (getCreateDefaults()) may be left out of a create. Protected attributes, which
+    only the server sets, have to be left out: a create or update that sends one is refused."""
     model_class = Task
 
     def _delete_after_test(self, url):
@@ -58,26 +59,35 @@ class CreateDefaultsTest(BaseTest):
         self.assertEqual(r.status_code, 201, r.text)
         self.assertTrue(r.json()['data']['attributes']['isArchived'])
 
-    def test_hashlist_without_hash_count(self):
-        r = self._create('hashlists', 'hashlist', 'hashlist/create_hashlist_001.json', lambda attributes: attributes.pop('hashCount'))
-
-        self.assertEqual(r.status_code, 201, r.text)
-        self.assertEqual(r.json()['data']['attributes']['hashCount'], 1)
-
     def test_hashlist_hash_count_is_counted_by_the_server(self):
-        r = self._create('hashlists', 'hashlist', 'hashlist/create_hashlist_001.json', lambda attributes: attributes.update(hashCount=500))
+        r = self._create('hashlists', 'hashlist', 'hashlist/create_hashlist_001.json', lambda attributes: None)
 
         self.assertEqual(r.status_code, 201, r.text)
         self.assertEqual(r.json()['data']['attributes']['hashCount'], 1)
 
-    def test_pretask_without_is_mask_import(self):
-        r = self._create('pretasks', 'preTask', 'pretask/create_pretask_001.json', lambda attributes: attributes.pop('isMaskImport'))
+    def test_hashlist_create_with_hash_count_is_refused(self):
+        r = self._create('hashlists', 'hashlist', 'hashlist/create_hashlist_001.json', lambda attributes: attributes.update(hashCount=0))
 
-        self.assertEqual(r.status_code, 201, r.text)
-        self.assertFalse(r.json()['data']['attributes']['isMaskImport'])
+        self.assertEqual(r.status_code, 403, r.text)
+        self.assertIn('hashCount', r.text)
 
     def test_pretask_is_mask_import_is_set_by_the_server(self):
-        r = self._create('pretasks', 'preTask', 'pretask/create_pretask_001.json', lambda attributes: attributes.update(isMaskImport=True))
+        r = self._create('pretasks', 'preTask', 'pretask/create_pretask_001.json', lambda attributes: None)
 
         self.assertEqual(r.status_code, 201, r.text)
         self.assertFalse(r.json()['data']['attributes']['isMaskImport'])
+
+    def test_pretask_create_with_is_mask_import_is_refused(self):
+        r = self._create('pretasks', 'preTask', 'pretask/create_pretask_001.json', lambda attributes: attributes.update(isMaskImport=False))
+
+        self.assertEqual(r.status_code, 403, r.text)
+        self.assertIn('isMaskImport', r.text)
+
+    def test_pretask_update_of_is_mask_import_is_refused(self):
+        pretask = self.create_pretask()
+        body = {'data': {'type': 'preTask', 'id': int(pretask.id), 'attributes': {'isMaskImport': True}}}
+
+        r = requests.patch(f'{APIV2}/ui/pretasks/{pretask.id}', headers=self._headers(), data=json.dumps(body))
+
+        self.assertEqual(r.status_code, 403, r.text)
+        self.assertIn('isMaskImport', r.text)

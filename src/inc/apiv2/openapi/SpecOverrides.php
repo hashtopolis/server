@@ -119,12 +119,12 @@ class SpecOverrides {
       ],
       'Hashlist' => [
         self::ATTRIBUTE_DESCRIPTIONS => [
-          'hashCount' => 'Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored.',
+          'hashCount' => 'Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused.',
         ],
       ],
       'PreTask' => [
         self::ATTRIBUTE_DESCRIPTIONS => [
-          'isMaskImport' => 'Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored.',
+          'isMaskImport' => 'True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused.',
         ],
       ],
       'Task' => [

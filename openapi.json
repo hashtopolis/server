@@ -68263,7 +68263,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -68809,7 +68809,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -69086,11 +69086,6 @@
                                     },
                                     "hashTypeId": {
                                         "type": "integer"
-                                    },
-                                    "hashCount": {
-                                        "type": "integer",
-                                        "default": 0,
-                                        "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
                                     },
                                     "separator": {
                                         "type": [
@@ -69376,7 +69371,7 @@
                                     },
                                     "hashCount": {
                                         "type": "integer",
-                                        "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                        "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "separator": {
                                         "type": [
@@ -69871,7 +69866,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -70212,7 +70207,7 @@
                                     },
                                     "hashCount": {
                                         "type": "integer",
-                                        "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                        "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "separator": {
                                         "type": [
@@ -70707,7 +70702,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -71048,7 +71043,7 @@
                                     },
                                     "hashCount": {
                                         "type": "integer",
-                                        "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                        "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "separator": {
                                         "type": [
@@ -71543,7 +71538,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -71935,7 +71930,7 @@
                                         },
                                         "hashCount": {
                                             "type": "integer",
-                                            "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                            "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "separator": {
                                             "type": [
@@ -72431,7 +72426,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -79421,11 +79416,6 @@
                                     "maxAgents": {
                                         "type": "integer"
                                     },
-                                    "isMaskImport": {
-                                        "type": "boolean",
-                                        "default": false,
-                                        "description": "Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored."
-                                    },
                                     "crackerBinaryTypeId": {
                                         "type": "integer"
                                     }
@@ -79487,9 +79477,6 @@
                                         "type": "integer"
                                     },
                                     "isCpuTask": {
-                                        "type": "boolean"
-                                    },
-                                    "isMaskImport": {
                                         "type": "boolean"
                                     },
                                     "isSmall": {
@@ -79556,9 +79543,6 @@
                                             "type": "integer"
                                         },
                                         "isCpuTask": {
-                                            "type": "boolean"
-                                        },
-                                        "isMaskImport": {
                                             "type": "boolean"
                                         },
                                         "isSmall": {
@@ -79722,7 +79706,7 @@
                                     },
                                     "isMaskImport": {
                                         "type": "boolean",
-                                        "description": "Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored."
+                                        "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "crackerBinaryTypeId": {
                                         "type": "integer"
@@ -79991,7 +79975,7 @@
                                     },
                                     "isMaskImport": {
                                         "type": "boolean",
-                                        "description": "Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored."
+                                        "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "crackerBinaryTypeId": {
                                         "type": "integer"
@@ -80311,7 +80295,7 @@
                                         },
                                         "isMaskImport": {
                                             "type": "boolean",
-                                            "description": "Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored."
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -82208,7 +82192,7 @@
                                         },
                                         "isMaskImport": {
                                             "type": "boolean",
-                                            "description": "Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored."
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -82434,7 +82418,7 @@
                                         },
                                         "isMaskImport": {
                                             "type": "boolean",
-                                            "description": "Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored."
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -82660,7 +82644,7 @@
                                         },
                                         "isMaskImport": {
                                             "type": "boolean",
-                                            "description": "Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored."
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -82938,7 +82922,7 @@
                                         },
                                         "isMaskImport": {
                                             "type": "boolean",
-                                            "description": "Set by the server: true for pretasks the mask supertask builder created, false for every other create. A value sent on creation is ignored."
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -85011,7 +84995,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -86004,7 +85988,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -87049,7 +87033,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -88335,7 +88319,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -89079,7 +89063,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -89823,7 +89807,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -90619,7 +90603,7 @@
                                                 },
                                                 "hashCount": {
                                                     "type": "integer",
-                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. A value sent on creation is ignored."
+                                                    "description": "Number of hashes in the hashlist, counted by the server from the imported hashes. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
