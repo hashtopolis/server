@@ -1229,4 +1229,20 @@ final class CrackerUtilsTest extends TestBase {
     
     CrackerUtils::deleteBinary($binary->getId());
   }
+
+  // Verifies that refreshLocalCopy() downloads the archive and enqueues a scan for hashcat binaries.
+  public function testRefreshLocalCopyHashcatEnqueuesScan(): void {
+    $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'refresh-content');
+    $binary = $this->createDatabaseObject(
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->hashcatType()->getId(), '1.0.0', $url, 'testcracker', null, 1)
+    );
+    $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $binary);
+
+    CrackerUtils::refreshLocalCopy($binary->getId(), [], null);
+
+    $this->assertSame(1, $this->pendingScanJobCount($binary->getId()));
+    $this->cleanupScanJobs($binary->getId());
+    unlink(CrackerUtils::getCrackersPath().$binary->getId().'_'.$this->hashcatType()->getTypeName().'-'.$binary->getVersion().'.7z');
+  }
 }
