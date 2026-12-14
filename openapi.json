@@ -37566,7 +37566,7 @@
                 },
                 "requestBody": {
                     "description": "Import file has no POST parameters",
-                    "required": true,
+                    "required": false,
                     "content": {
                         "application/json": {
                             "schema": {
@@ -38206,7 +38206,7 @@
                 },
                 "requestBody": {
                     "description": "",
-                    "required": true,
+                    "required": false,
                     "content": {
                         "application/json": {
                             "schema": {
@@ -38518,7 +38518,7 @@
                 },
                 "requestBody": {
                     "description": "",
-                    "required": true,
+                    "required": false,
                     "content": {
                         "application/json": {
                             "schema": {

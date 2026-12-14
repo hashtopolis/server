@@ -69,20 +69,21 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
     $this->preCommon($request);
 
     /* A missing body is an empty object: helpers without form fields still need no body, and the
-       others report their required fields as missing instead of failing on them in actionPost() */
+       others report their required fields as missing instead of failing on them in actionPost().
+       JsonBodyParserMiddleware already refused a JSON body that isn't an object. */
     $data = $request->getParsedBody() ?? [];
 
-    if (!is_array($data) || ($data !== [] && array_is_list($data))) {
+    if (!is_array($data)) {
       throw new HttpError("The request body has to be a JSON object of the helper's parameters");
     }
 
     $allFeatures = $this->getAliasedFeatures();
 
-      // Validate if correct parameters are sent
-      $this->validateParameters($data, $allFeatures);
+    // Validate if correct parameters are sent
+    $this->validateParameters($data, $allFeatures);
 
-      /* Validate type of parameters */
-      $this->validateData($data, $allFeatures);
+    /* Validate type of parameters */
+    $this->validateData($data, $allFeatures);
 
     /* All creation of object */
     $newObject = $this->actionPost($data);

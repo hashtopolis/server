@@ -38,14 +38,15 @@ class HelperApiPathBuilder {
      * the required keys, and no keys besides the helper's form fields.
      */
     $components[$name] = [
-        "type" => "object",
-        "properties" => $properties,
+      "type" => "object",
+      "properties" => $properties,
       "additionalProperties" => false,
-      ];
+    ];
 
     if (count($requiredKeys) > 0) {
       $components[$name]["required"] = array_values($requiredKeys);
     }
+
     /**
      * Helpers run behind the same authentication and permission checks as the
      * model routes and resolve the objects they act on, so they answer the same
@@ -59,11 +60,12 @@ class HelperApiPathBuilder {
       $bodyDescription = $this->parsePhpDoc($reflectionMethodFormFields->getDocComment());
       /**
        * A helper takes a flat map of its form fields, not a JSON:API document,
-       * so its request body is plain application/json.
+       * so its request body is plain application/json. A missing body counts as
+       * an empty object, so the body is only required when a field is.
        */
       $paths[$path][$method]["requestBody"] = [
         "description" => $bodyDescription,
-        "required" => true,
+        "required" => count($requiredKeys) > 0,
         "content" => [
           "application/json" => [
             "schema" => [

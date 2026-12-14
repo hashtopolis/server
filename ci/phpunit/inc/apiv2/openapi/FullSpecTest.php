@@ -179,8 +179,8 @@ final class FullSpecTest extends TestCase {
    */
   public function testHelperBodiesStateWhatValidationEnforces(): void {
     $schemas = self::$sanitized['components']['schemas'];
-    $helpers = [];
 
+    $helpers = [];
     foreach (ApiRegistry::allApiClasses() as $class) {
       if (is_subclass_of($class, AbstractHelperAPI::class)) {
         $helpers[(new ReflectionClass($class))->getShortName()] = $class;
@@ -188,7 +188,6 @@ final class FullSpecTest extends TestCase {
     }
 
     $checked = 0;
-
     foreach (self::$sanitized['paths'] as $path => $operations) {
       $ref = $operations['post']['requestBody']['content']['application/json']['schema']['$ref'] ?? null;
 
@@ -200,9 +199,11 @@ final class FullSpecTest extends TestCase {
       $features = (new ReflectionClass($helpers[$name]))->newInstanceWithoutConstructor()->getAliasedFeatures();
       $body = $schemas[$name];
 
+      $requiredKeys = AbstractBaseAPI::requiredParameterKeys($features);
       $this->assertFalse($body['additionalProperties'], "$name body allows unknown keys");
       $this->assertEqualsCanonicalizing(AbstractBaseAPI::validParameterKeys($features), array_keys($body['properties']), "$name body properties");
-      $this->assertEqualsCanonicalizing(AbstractBaseAPI::requiredParameterKeys($features), $body['required'] ?? [], "$name body required keys");
+      $this->assertEqualsCanonicalizing($requiredKeys, $body['required'] ?? [], "$name body required keys");
+      $this->assertSame(count($requiredKeys) > 0, $operations['post']['requestBody']['required'], "$name body is required exactly when one of its fields is");
 
       $checked++;
     }
