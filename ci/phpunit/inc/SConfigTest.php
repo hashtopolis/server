@@ -120,16 +120,17 @@ final class SConfigTest extends TestBase {
   }
 
   /**
-   * getVal returns false for a key that does not exist in the loaded config.
+   * getVal returns null for a key that does not exist in the loaded config.
    */
-  public function testGetValReturnsFalseForUnknownKey(): void {
+  public function testGetValReturnsNullForUnknownKey(): void {
     try {
       $result = SConfig::getInstance()->getVal('nonexistent_key_' . uniqid());
-      $this->assertFalse($result);
     }
     catch (Exception $e) {
       $this->markTestSkipped('DB not available: ' . $e->getMessage());
     }
+    // Assertions must be outside the catch: a failed assertion is not a DB outage.
+    $this->assertNull($result);
   }
 
   /**
