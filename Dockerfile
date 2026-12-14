@@ -36,7 +36,7 @@ ENV HASHTOPOLIS_TEMP_UPLOADS_PATH=${HASHTOPOLIS_TUS_PATH}/uploads
 ENV HASHTOPOLIS_TEMP_META_PATH=${HASHTOPOLIS_TUS_PATH}/meta
 
 # Add support for TLS inspection corporate setups, see .env.sample for details
-ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt 
+ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
 
 # Check for and run optional user-supplied command to enable (advanced) customizations of the container
 RUN if [ -n "${CONTAINER_USER_CMD_PRE}" ]; then echo "${CONTAINER_USER_CMD_PRE}" | sh ; fi
@@ -172,8 +172,8 @@ RUN pie install --skip-enable-extension xdebug/xdebug:3.5.3 \
 	&& echo "max_execution_time = 60" >> /usr/local/etc/php/conf.d/custom.ini \
 	&& echo "log_errors = On" >> /usr/local/etc/php/conf.d/custom.ini \
 	&& echo "error_log = /dev/stderr" >> /usr/local/etc/php/conf.d/custom.ini \
-    # xz.max_memory caps the memory (in bytes) allocated for the decompression dictionary when reading .xz files, 
-    # preventing memory exhaustion from crafted or excessively compressed archives. 
+    # xz.max_memory caps the memory (in bytes) allocated for the decompression dictionary when reading .xz files,
+    # preventing memory exhaustion from crafted or excessively compressed archives.
     # Max. memory is set here to value 128 MiB.
     && echo "xz.max_memory = 134217728" >> /usr/local/etc/php/conf.d/custom.ini
 
@@ -220,8 +220,8 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && echo "upload_max_filesize = 256m" >> /usr/local/etc/php/conf.d/custom.ini \
     && echo "max_execution_time = 60" >> /usr/local/etc/php/conf.d/custom.ini \
     && echo "display_errors = 0" >> /usr/local/etc/php/conf.d/custom.ini \
-    # xz.max_memory caps the memory (in bytes) allocated for the decompression dictionary when reading .xz files, 
-    # preventing memory exhaustion from crafted or excessively compressed archives. 
+    # xz.max_memory caps the memory (in bytes) allocated for the decompression dictionary when reading .xz files,
+    # preventing memory exhaustion from crafted or excessively compressed archives.
     # Max. memory is set here to value 128 MiB.
     && echo "xz.max_memory = 134217728" >> /usr/local/etc/php/conf.d/custom.ini
 

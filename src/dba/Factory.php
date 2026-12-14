@@ -657,6 +657,7 @@ class Factory {
 
   public const FILTER = "filter";
   public const JOIN = "join";
+  public const GROUP = "group";
   public const ORDER = "order";
   public const UPDATE = "update";
   public const LIMIT = "limit";

@@ -184,6 +184,15 @@ abstract class AbstractBaseAPI {
   }
 
   /**
+   * Prepare any requested aggregates that can be loaded together before serializing the response.
+   *
+   * @param AbstractModel[] $objects
+   */
+  protected function prepareAggregates(array $objects, Request $request): bool {
+    return false;
+  }
+
+  /**
    * Overridable function to aggregate data in the object. Used for Tasks and Agents.
    *
    * @param AbstractModel $object $object The object to aggregate data from.
@@ -808,7 +817,7 @@ abstract class AbstractBaseAPI {
    * @throws ContainerExceptionInterface
    * @throws HttpError
    */
-  protected function obj2Resource(AbstractModel $obj, array &$expandResult = [], ?array $sparseFieldsets = null, ?array $aggregateFieldsets = null): array {
+  protected function obj2Resource(AbstractModel $obj, array &$expandResult = [], ?array $sparseFieldsets = null, ?array $aggregateFieldsets = null, array $includedApis = []): array {
     // Convert values to JSON supported types
     $features = $obj->getFeatures();
     $kv = $obj->getKeyValueDict();
@@ -850,7 +859,7 @@ abstract class AbstractBaseAPI {
     }
 
     if ($this instanceof AbstractModelAPI && get_class($obj) !== $this->getDBAClass()) {
-      $apiClassObject = new $apiClass($this->container);
+      $apiClassObject = $includedApis[$obj::class] ?? new $apiClass($this->container);
     }
     else {
       // use instance of this when the object is of the dba class of this api endpoint.
@@ -1549,7 +1558,8 @@ abstract class AbstractBaseAPI {
     array $expandResult,
     array $includedResources,
     ?array $sparseFieldsets = null,
-    ?array $aggregateFieldsets = null
+    ?array $aggregateFieldsets = null,
+    array $includedApis = [],
   ): array {
 
     // Add missing expands to expands in case they have been added in aggregateData()
@@ -1567,7 +1577,7 @@ abstract class AbstractBaseAPI {
       if (is_array($expandResultObject)) {
         foreach ($expandResultObject as $expandObject) {
           $noFurtherExpands = [];
-          $includedResources = self::addToRelatedResources($includedResources, $apiClass->obj2Resource($expandObject, $noFurtherExpands, $sparseFieldsets, $aggregateFieldsets));
+          $includedResources = self::addToRelatedResources($includedResources, $apiClass->obj2Resource($expandObject, $noFurtherExpands, $sparseFieldsets, $aggregateFieldsets, $includedApis));
         }
       }
       else {
@@ -1576,7 +1586,7 @@ abstract class AbstractBaseAPI {
           continue;
         }
         $noFurtherExpands = [];
-        $includedResources = self::addToRelatedResources($includedResources, $apiClass->obj2Resource($expandResultObject, $noFurtherExpands, $sparseFieldsets, $aggregateFieldsets));
+        $includedResources = self::addToRelatedResources($includedResources, $apiClass->obj2Resource($expandResultObject, $noFurtherExpands, $sparseFieldsets, $aggregateFieldsets, $includedApis));
       }
     }
 
@@ -1772,12 +1782,24 @@ abstract class AbstractBaseAPI {
 
   /**
    * Check that the request has the given permissions, otherwise throw HttpForbidden.
-   * The caller says which permissions the operation needs, so the check no longer
-   * happens as a side effect of serializing a response.
    */
   protected function authorize(Request $request, array $requiredPerms): void {
     if ($this->validatePermissions($request->getAttribute("scope"), $requiredPerms, $request->getMethod(), $request->getAttribute("aud")) === false) {
       throw new HttpForbidden(join('||', $this->permissionErrors));
+    }
+  }
+
+  /**
+   * Require every permission without applying public attribute fallbacks or changing response diagnostics.
+   */
+  protected function authorizeStrict(Request $request, array $requiredPerms): void {
+    // Unlike validatePermissions(), this must not rewrite permissionErrors,
+    // missing_permissions, or public-attribute filters on an expanded resource.
+    // Reuse upstream's token scope decoder to avoid diverging JWT semantics.
+    $available = self::availablePermissions($request->getAttribute("scope"), $request->getAttribute("aud"));
+    $missing = array_diff($requiredPerms, $available);
+    if ($missing !== []) {
+      throw new HttpForbidden("No '" . implode(",", $missing) . "' permission(s).");
     }
   }
 
@@ -1910,6 +1932,7 @@ abstract class AbstractBaseAPI {
       // mapping from $objectId -> result objects in
       $expandResult[$expand] = $apiClass->fetchVisibleExpandObjects($objects, $expand);
     }
+    $includedApis = $apiClass->prepareResponseAggregates($objects, $expandResult, $request);
 
     /* Convert objects to JSON:API */
     $dataResources = [];
@@ -1919,7 +1942,7 @@ abstract class AbstractBaseAPI {
     foreach ($objects as $object) {
       // Create object
       $newObject = $apiClass->obj2Resource($object, $expandResult, $request->getQueryParams()['fields'] ?? null, $request->getQueryParams()['aggregate'] ?? null);
-      $includedResources = $apiClass->processExpands($apiClass, $expands, $object, $expandResult, $includedResources, $request->getQueryParams()['fields'] ?? null, $request->getQueryParams()['aggregate'] ?? null);
+      $includedResources = $apiClass->processExpands($apiClass, $expands, $object, $expandResult, $includedResources, $request->getQueryParams()['fields'] ?? null, $request->getQueryParams()['aggregate'] ?? null, $includedApis);
 
       // Add to result output
       $dataResources[] = $newObject;
