@@ -44,11 +44,40 @@ class TaskColorTest(BaseTest):
 
         self.assertEqual(self._color_of(task.id), 'A1b2C3')
 
-    def test_create_with_something_else_means_no_color(self):
+    def _create_with_color(self, color):
         hashlist = self.create_hashlist()
-        task = self.create_task(hashlist, extra_payload={'color': 'blue, my favourite'})
 
-        self.assertIsNone(self._color_of(task.id))
+        attributes = json.loads(Path(__file__).parent.joinpath('testfiles/task/create_task_001.json').read_text('UTF-8'))
+        attributes['hashlistId'] = int(hashlist.id)
+        attributes['color'] = color
+
+        body = {'data': {'type': 'task', 'attributes': attributes}}
+
+        r = requests.post(f'{APIV2}/ui/tasks', headers=self._headers(), data=json.dumps(body))
+
+        if r.status_code == 201:
+            self.addCleanup(requests.delete, f"{APIV2}/ui/tasks/{r.json()['data']['id']}", headers={'Authorization': f'Bearer {get_bearer_token()}'})
+
+        return r
+
+    def test_create_with_an_invalid_color_is_refused(self):
+        """Not six hex digits, too long for the column, or not a string."""
+        for color in ('blue, my favourite', 'fff', 'x' * 21, 123):
+            with self.subTest(color=color):
+                r = self._create_with_color(color)
+
+                self.assertEqual(r.status_code, 400, r.text)
+
+    def test_patch_with_an_invalid_color_keeps_the_color(self):
+        hashlist = self.create_hashlist()
+        task = self.create_task(hashlist, extra_payload={'color': '00ff00'})
+
+        for color in ('red', 'fff', 'x' * 21, 123):
+            with self.subTest(color=color):
+                r = self._patch_color(task, color)
+
+                self.assertEqual(r.status_code, 400, r.text)
+                self.assertEqual(self._color_of(task.id), '00ff00')
 
     def test_patch_uses_the_same_rule(self):
         hashlist = self.create_hashlist()

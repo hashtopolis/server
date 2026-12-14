@@ -15,6 +15,7 @@ use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\TestBase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 require_once(dirname(__FILE__) . '/../../TestBase.php');
 
@@ -686,13 +687,26 @@ final class TaskUtilsTest extends TestBase {
     $this->assertSame('a1b2c3', TaskUtils::normalizeColor(' #a1b2c3 '));
   }
 
-  public function testNormalizeColorTreatsEverythingElseAsNoColor(): void {
+  public function testNormalizeColorTakesNullOrAnEmptyStringAsNoColor(): void {
     $this->assertNull(TaskUtils::normalizeColor(null));
     $this->assertNull(TaskUtils::normalizeColor(''));
-    $this->assertNull(TaskUtils::normalizeColor('abc'));
-    $this->assertNull(TaskUtils::normalizeColor('ghijkl'));
-    // the old check only looked for six letters or digits anywhere in the value
-    $this->assertNull(TaskUtils::normalizeColor('blue, my favourite'));
-    $this->assertNull(TaskUtils::normalizeColor('#a1b2c3d4'));
+    $this->assertNull(TaskUtils::normalizeColor('  '));
+  }
+
+  #[DataProvider('invalidColorProvider')]
+  public function testNormalizeColorRefusesAnythingElse(string $color): void {
+    $this->expectException(HttpError::class);
+
+    TaskUtils::normalizeColor($color);
+  }
+
+  public static function invalidColorProvider(): array {
+    return [
+      'too short' => ['abc'],
+      'not hex' => ['ghijkl'],
+      // the old check only looked for six letters or digits anywhere in the value
+      'six letters inside other text' => ['blue, my favourite'],
+      'too long' => ['#a1b2c3d4'],
+    ];
   }
 }

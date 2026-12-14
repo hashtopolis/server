@@ -753,17 +753,25 @@ class TaskUtils {
   }
 
   /**
-   * A task color as it is stored: six hex digits without '#'. Anything else, an empty string or
-   * null included, means no color and is stored as null.
+   * A task color as it is stored: six hex digits without '#', or null for no color. A create or
+   * update may send the digits with a leading '#', and an empty string or null for no color.
    *
-   * @param string|null $color six hex digits, with or without a leading '#'
+   * @param string|null $color six hex digits, with or without a leading '#', an empty string or null
    * @return string|null
+   * @throws HttpError for any other value, so a typo doesn't silently remove the color
    */
   public static function normalizeColor(?string $color): ?string {
-    if ($color !== null && preg_match('/^#?([0-9A-Fa-f]{6})$/', trim($color), $matches) === 1) {
-      return $matches[1];
+    $color = trim($color ?? '');
+
+    if ($color === '') {
+      return null;
     }
-    return null;
+
+    if (preg_match('/^#?([0-9A-Fa-f]{6})$/', $color, $matches) !== 1) {
+      throw new HttpError("Invalid color '$color': send six hex digits, with or without a leading #, or an empty string or null for no color");
+    }
+
+    return $matches[1];
   }
 
   /**
@@ -771,6 +779,7 @@ class TaskUtils {
    * @param string|null $color see normalizeColor()
    * @param User $user
    * @throws HTException
+   * @throws HttpError when the color is invalid
    * @throws Exception
    */
   public static function updateColor(int $taskId, ?string $color, User $user): void {

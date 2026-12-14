@@ -119,7 +119,7 @@ class SpecOverrides {
       ],
       'Task' => [
         self::ATTRIBUTE_DESCRIPTIONS => [
-          'color' => 'Six hex digits without a leading #, or null for no color. A create or update also accepts the digits with a leading #; any other value, an empty string included, means no color.',
+          'color' => 'Six hex digits without a leading #, or null for no color. A create or update also accepts the digits with a leading #, and an empty string for no color; any other value is refused with 400.',
         ],
       ],
       'CrackerBinaryType' => [
