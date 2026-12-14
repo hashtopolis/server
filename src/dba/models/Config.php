@@ -9,50 +9,50 @@ class Config extends AbstractModel {
   private ?int $configSectionId;
   private ?string $item;
   private ?string $value;
-  
-  function __construct(?int $configId, ?int $configSectionId, ?string $item, ?string $value) {
+
+  public function __construct(?int $configId, ?int $configSectionId, ?string $item, ?string $value) {
     $this->configId = $configId;
     $this->configSectionId = $configSectionId;
     $this->item = $item;
     $this->value = $value;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['configId'] = $this->configId;
     $dict['configSectionId'] = $this->configSectionId;
     $dict['item'] = $this->item;
     $dict['value'] = $this->value;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['configId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "configId", "public" => False, "dba_mapping" => False];
-    $dict['configSectionId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "configSectionId", "public" => False, "dba_mapping" => False];
-    $dict['item'] = ['read_only' => False, "type" => "str(128)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "item", "public" => False, "dba_mapping" => False];
-    $dict['value'] = ['read_only' => False, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "value", "public" => False, "dba_mapping" => False];
+    $dict['configId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "configId", "public" => false, "dba_mapping" => false];
+    $dict['configSectionId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "configSectionId", "public" => false, "dba_mapping" => false];
+    $dict['item'] = ['read_only' => false, "type" => "str(128)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "item", "public" => false, "dba_mapping" => false];
+    $dict['value'] = ['read_only' => false, "type" => "str(65535)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "value", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "configId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->configId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->configId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->configId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -60,38 +60,38 @@ class Config extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getConfigSectionId(): ?int {
+
+  public function getConfigSectionId(): ?int {
     return $this->configSectionId;
   }
-  
-  function setConfigSectionId(?int $configSectionId): void {
+
+  public function setConfigSectionId(?int $configSectionId): void {
     $this->configSectionId = $configSectionId;
   }
-  
-  function getItem(): ?string {
+
+  public function getItem(): ?string {
     return $this->item;
   }
-  
-  function setItem(?string $item): void {
+
+  public function setItem(?string $item): void {
     $this->item = $item;
   }
-  
-  function getValue(): ?string {
+
+  public function getValue(): ?string {
     return $this->value;
   }
-  
-  function setValue(?string $value): void {
+
+  public function setValue(?string $value): void {
     $this->value = $value;
   }
-  
-  const CONFIG_ID = "configId";
-  const CONFIG_SECTION_ID = "configSectionId";
-  const ITEM = "item";
-  const VALUE = "value";
 
-  const PERM_CREATE = "permConfigCreate";
-  const PERM_READ = "permConfigRead";
-  const PERM_UPDATE = "permConfigUpdate";
-  const PERM_DELETE = "permConfigDelete";
+  public const CONFIG_ID = "configId";
+  public const CONFIG_SECTION_ID = "configSectionId";
+  public const ITEM = "item";
+  public const VALUE = "value";
+
+  public const PERM_CREATE = "permConfigCreate";
+  public const PERM_READ = "permConfigRead";
+  public const PERM_UPDATE = "permConfigUpdate";
+  public const PERM_DELETE = "permConfigDelete";
 }

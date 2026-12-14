@@ -3,7 +3,7 @@
 namespace Hashtopolis\inc\defines;
 
 class DAgentIgnoreErrors {
-  const NO            = 0;
-  const IGNORE_SAVE   = 1;
-  const IGNORE_NOSAVE = 2;
+  public const NO            = 0;
+  public const IGNORE_SAVE   = 1;
+  public const IGNORE_NOSAVE = 2;
 }

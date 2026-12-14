@@ -18,23 +18,23 @@ class GetAgentBinaryHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/getAgentBinary";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [];
   }
-  
+
   /**
    * getAgentBinary is different because it returns actual binary data.
    */
   public static function getResponse(): null {
     return null;
   }
-  
-  
+
+
   /**
    * @param array $data
    * @return AbstractModel|array|null
@@ -43,7 +43,7 @@ class GetAgentBinaryHelperAPI extends AbstractHelperAPI {
   public function actionPost(array $data): AbstractModel|array|null {
     throw new HttpErrorException("getAgentBinary has no POST");
   }
-  
+
   /**
    * @throws HTException
    * @throws Exception
@@ -60,10 +60,10 @@ class GetAgentBinaryHelperAPI extends AbstractHelperAPI {
     if (!is_readable($filename)) {
       throw new HttpForbiddenException($request, "Not allowed to read file");
     }
-    
+
     return $filename;
   }
-  
+
   /**
    * Description of get params for swagger.
    */
@@ -82,7 +82,7 @@ class GetAgentBinaryHelperAPI extends AbstractHelperAPI {
       ]
     ];
   }
-  
+
   /**
    * Endpoint to download files
    * @param Request $request
@@ -100,13 +100,13 @@ class GetAgentBinaryHelperAPI extends AbstractHelperAPI {
     }
     $agentBinaryId = intval($agentParam);
     $filename = $this->validateAgent($request, $agentBinaryId);
-    
+
     return $this->startDownload($request, $response, $filename);
   }
-  
-  static public function register($app): void {
+
+  public static function register($app): void {
     $baseUri = GetAgentBinaryHelperAPI::getBaseUri();
-    
+
     /* Allow CORS preflight requests */
     $app->options($baseUri, function (Request $request, Response $response): Response {
       return $response;

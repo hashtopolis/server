@@ -44,121 +44,121 @@ use Slim\Psr7\Response;
 final class GetTaskAction implements AgentAction {
     use AgentResponseTrait;
 
-    public function __invoke(Request $request, Response $response): ResponseInterface {
-        $body = $request->getParsedBody();
-        if (!is_array($body)) {
-            $body = [];
-        }
-
-        if (!isset($body[PQuery::TOKEN])) {
-            return $this->error($response, PActions::GET_TASK, 'Invalid task query!');
-        }
-
-        /** @var Agent $agent */
-        $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
-        $agent = $this->updateAgent($agent, PActions::GET_TASK);
-
-        DServerLog::log(DServerLog::TRACE, 'Requesting a task...', [$agent]);
-
-        if (HealthUtils::checkNeeded($agent)) {
-            DServerLog::log(DServerLog::INFO, 'Notified about pending health check', [$agent]);
-            return $this->success($response, PActions::GET_TASK, [
-                PResponseGetTask::TASK_ID => PValuesTask::HEALTH_CHECK,
-            ]);
-        }
-
-        if ($agent->getIsActive() == 0) {
-            DServerLog::log(DServerLog::TRACE, 'Agent is inactive and cannot get a task', [$agent]);
-            return $this->success($response, PActions::GET_TASK, [
-                PResponseGetTask::TASK_ID => PValues::NONE,
-                PResponseGetTask::REASON  => 'Agent is inactive!',
-            ]);
-        }
-
-        DServerLog::log(DServerLog::TRACE, 'Searching for assignment and best task', [$agent]);
-        $qF = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), '=');
-        $assignment = Factory::getAssignmentFactory()->filter([Factory::FILTER => $qF], true);
-        $task = TaskUtils::getBestTask($agent);
-        DServerLog::log(DServerLog::TRACE, 'Search results', [$agent, $assignment, $task]);
-
-        if ($task === null) {
-            if ($assignment === null) {
-                return $this->noTask($response);
-            }
-            $currentTask = Factory::getTaskFactory()->get($assignment->getTaskId());
-            $currentTask = TaskUtils::checkTask($currentTask);
-            if ($currentTask === null) {
-                DServerLog::log(DServerLog::TRACE, 'No best task available and current assigned task is fullfilled', [$agent]);
-                Factory::getAssignmentFactory()->delete($assignment);
-                return $this->noTask($response);
-            }
-            if (TaskUtils::isSaturatedByOtherAgents($currentTask, $agent)) {
-                Factory::getAssignmentFactory()->delete($assignment);
-                return $this->noTask($response);
-            }
-            DServerLog::log(DServerLog::TRACE, 'Current task is running, continue with this', [$agent, $currentTask]);
-            return $this->sendTask($response, $agent, $currentTask, $assignment);
-        }
-
-        if ($assignment !== null) {
-            $currentTask = Factory::getTaskFactory()->get($assignment->getTaskId());
-            if ($currentTask === null) {
-                DServerLog::log(DServerLog::TRACE, 'Current task does not exist anymore, send new one', [$agent, $task]);
-                return $this->sendTask($response, $agent, $task, $assignment);
-            }
-            $currentTask = TaskUtils::checkTask($currentTask);
-            if ($currentTask === null) {
-                DServerLog::log(DServerLog::TRACE, 'Current task is done or permissions changed, send new one', [$agent, $task]);
-                return $this->sendTask($response, $agent, $task, $assignment);
-            }
-            if (TaskUtils::isSaturatedByOtherAgents($currentTask, $agent)) {
-                return $this->sendTask($response, $agent, $task, $assignment);
-            }
-            DServerLog::log(DServerLog::TRACE, 'Current task is fine, send the more important one', [$agent, $currentTask, $task]);
-            return $this->sendTask($response, $agent, TaskUtils::getImportantTask($task, $currentTask), $assignment);
-        }
-
-        DServerLog::log(DServerLog::TRACE, 'Task available, but nothing assigned, send new one', [$agent, $task]);
-        return $this->sendTask($response, $agent, $task, $assignment);
+  public function __invoke(Request $request, Response $response): ResponseInterface {
+      $body = $request->getParsedBody();
+    if (!is_array($body)) {
+        $body = [];
     }
 
-    private function noTask(Response $response): ResponseInterface {
+    if (!isset($body[PQuery::TOKEN])) {
+        return $this->error($response, PActions::GET_TASK, 'Invalid task query!');
+    }
+
+      /** @var Agent $agent */
+      $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
+      $agent = $this->updateAgent($agent, PActions::GET_TASK);
+
+      DServerLog::log(DServerLog::TRACE, 'Requesting a task...', [$agent]);
+
+    if (HealthUtils::checkNeeded($agent)) {
+        DServerLog::log(DServerLog::INFO, 'Notified about pending health check', [$agent]);
         return $this->success($response, PActions::GET_TASK, [
-            PResponseGetTask::TASK_ID => PValues::NONE,
-            PResponseGetTask::REASON  => 'No suitable task available!',
+            PResponseGetTask::TASK_ID => PValuesTask::HEALTH_CHECK,
         ]);
     }
-  
+
+    if ($agent->getIsActive() == 0) {
+        DServerLog::log(DServerLog::TRACE, 'Agent is inactive and cannot get a task', [$agent]);
+        return $this->success($response, PActions::GET_TASK, [
+            PResponseGetTask::TASK_ID => PValues::NONE,
+            PResponseGetTask::REASON  => 'Agent is inactive!',
+        ]);
+    }
+
+      DServerLog::log(DServerLog::TRACE, 'Searching for assignment and best task', [$agent]);
+      $qF = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), '=');
+      $assignment = Factory::getAssignmentFactory()->filter([Factory::FILTER => $qF], true);
+      $task = TaskUtils::getBestTask($agent);
+      DServerLog::log(DServerLog::TRACE, 'Search results', [$agent, $assignment, $task]);
+
+    if ($task === null) {
+      if ($assignment === null) {
+          return $this->noTask($response);
+      }
+        $currentTask = Factory::getTaskFactory()->get($assignment->getTaskId());
+        $currentTask = TaskUtils::checkTask($currentTask);
+      if ($currentTask === null) {
+          DServerLog::log(DServerLog::TRACE, 'No best task available and current assigned task is fullfilled', [$agent]);
+          Factory::getAssignmentFactory()->delete($assignment);
+          return $this->noTask($response);
+      }
+      if (TaskUtils::isSaturatedByOtherAgents($currentTask, $agent)) {
+          Factory::getAssignmentFactory()->delete($assignment);
+          return $this->noTask($response);
+      }
+        DServerLog::log(DServerLog::TRACE, 'Current task is running, continue with this', [$agent, $currentTask]);
+        return $this->sendTask($response, $agent, $currentTask, $assignment);
+    }
+
+    if ($assignment !== null) {
+        $currentTask = Factory::getTaskFactory()->get($assignment->getTaskId());
+      if ($currentTask === null) {
+          DServerLog::log(DServerLog::TRACE, 'Current task does not exist anymore, send new one', [$agent, $task]);
+          return $this->sendTask($response, $agent, $task, $assignment);
+      }
+        $currentTask = TaskUtils::checkTask($currentTask);
+      if ($currentTask === null) {
+          DServerLog::log(DServerLog::TRACE, 'Current task is done or permissions changed, send new one', [$agent, $task]);
+          return $this->sendTask($response, $agent, $task, $assignment);
+      }
+      if (TaskUtils::isSaturatedByOtherAgents($currentTask, $agent)) {
+          return $this->sendTask($response, $agent, $task, $assignment);
+      }
+        DServerLog::log(DServerLog::TRACE, 'Current task is fine, send the more important one', [$agent, $currentTask, $task]);
+        return $this->sendTask($response, $agent, TaskUtils::getImportantTask($task, $currentTask), $assignment);
+    }
+
+      DServerLog::log(DServerLog::TRACE, 'Task available, but nothing assigned, send new one', [$agent, $task]);
+      return $this->sendTask($response, $agent, $task, $assignment);
+  }
+
+  private function noTask(Response $response): ResponseInterface {
+      return $this->success($response, PActions::GET_TASK, [
+          PResponseGetTask::TASK_ID => PValues::NONE,
+          PResponseGetTask::REASON  => 'No suitable task available!',
+      ]);
+  }
+
   /**
    * @throws Exception
    */
   private function sendTask(Response $response, Agent $agent, Task $task, ?Assignment $assignment): ResponseInterface {
-        if ($assignment === null) {
+    if ($assignment === null) {
+        $assignment = new Assignment(null, $task->getId(), $agent->getId(), '0');
+        $assignment = Factory::getAssignmentFactory()->save($assignment);
+        DServerLog::log(DServerLog::TRACE, 'No assignment present, created', [$agent, $assignment]);
+    }
+    else {
+      if ($assignment->getTaskId() != $task->getId()) {
+            $qF = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), '=');
+            Factory::getAssignmentFactory()->massDeletion([Factory::FILTER => $qF]);
+            DServerLog::log(DServerLog::TRACE, 'Current task does not match assignment, delete it', [$agent, $assignment]);
             $assignment = new Assignment(null, $task->getId(), $agent->getId(), '0');
             $assignment = Factory::getAssignmentFactory()->save($assignment);
-            DServerLog::log(DServerLog::TRACE, 'No assignment present, created', [$agent, $assignment]);
-        }
-        else {
-            if ($assignment->getTaskId() != $task->getId()) {
-                $qF = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), '=');
-                Factory::getAssignmentFactory()->massDeletion([Factory::FILTER => $qF]);
-                DServerLog::log(DServerLog::TRACE, 'Current task does not match assignment, delete it', [$agent, $assignment]);
-                $assignment = new Assignment(null, $task->getId(), $agent->getId(), '0');
-                $assignment = Factory::getAssignmentFactory()->save($assignment);
-                DServerLog::log(DServerLog::TRACE, 'Created new assignment', [$agent, $assignment]);
-            }
-        }
+            DServerLog::log(DServerLog::TRACE, 'Created new assignment', [$agent, $assignment]);
+      }
+    }
 
         $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
-        if ($taskWrapper === null) {
-            DServerLog::log(DServerLog::FATAL, 'Inconsistency between taskWrapper and task', [$agent, $task]);
-            return $this->error($response, PActions::GET_TASK, 'Inconsistent TaskWrapper information!');
-        }
+    if ($taskWrapper === null) {
+        DServerLog::log(DServerLog::FATAL, 'Inconsistency between taskWrapper and task', [$agent, $task]);
+        return $this->error($response, PActions::GET_TASK, 'Inconsistent TaskWrapper information!');
+    }
         $hashlist = Factory::getHashlistFactory()->get($taskWrapper->getHashlistId());
-        if ($hashlist === null) {
-            DServerLog::log(DServerLog::TRACE, 'Inconsistency between taskWrapper and hashlist', [$agent, $taskWrapper]);
-            return $this->error($response, PActions::GET_TASK, 'Inconsistent TaskWrapper-Hashlist information');
-        }
+    if ($hashlist === null) {
+        DServerLog::log(DServerLog::TRACE, 'Inconsistency between taskWrapper and hashlist', [$agent, $taskWrapper]);
+        return $this->error($response, PActions::GET_TASK, 'Inconsistent TaskWrapper-Hashlist information');
+    }
 
         $taskFiles = [];
         $qF = new QueryFilter(FileTask::TASK_ID, $task->getId(), '=', Factory::getFileTaskFactory());
@@ -166,9 +166,9 @@ final class GetTaskAction implements AgentAction {
         $joined = Factory::getFileFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
         /** @var File[] $files */
         $files = $joined[Factory::getFileFactory()->getModelName()];
-        foreach ($files as $file) {
-            $taskFiles[] = $file->getFilename();
-        }
+    foreach ($files as $file) {
+        $taskFiles[] = $file->getFilename();
+    }
 
         $hashtype = Factory::getHashTypeFactory()->get($hashlist->getHashTypeId());
 
@@ -204,5 +204,5 @@ final class GetTaskAction implements AgentAction {
         }
 
         return $this->success($response, PActions::GET_TASK, $fields);
-    }
+  }
 }

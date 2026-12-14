@@ -7,7 +7,7 @@ use Exception;
 class LockUtils {
   /** @var Lock[] $locks */
   private static array $locks = [];
-  
+
   /**
    * @param string $lockFile
    * @throws Exception
@@ -20,7 +20,7 @@ class LockUtils {
       $lock = new Lock($lockFile);
       self::$locks[$lockFile] = $lock;
     }
-    
+
     // get lock and block
     try {
       $lock->getLock();
@@ -29,7 +29,7 @@ class LockUtils {
       die("Locking: " . $e->getMessage());
     }
   }
-  
+
   /**
    * Tries to acquire the given lock without blocking.
    *
@@ -51,7 +51,7 @@ class LockUtils {
     }
     return $lock->tryGetLock();
   }
-  
+
   /**
    * @param string $lockFile
    */
@@ -66,7 +66,7 @@ class LockUtils {
       }
     }
   }
-  
+
   /**
    * Deletes a lock file associated with a specific task ID if it exists.
    *
@@ -80,7 +80,7 @@ class LockUtils {
       unlink($lockFile);
     }
   }
-  
+
   /**
    * Deletes the lock file of the cracker binary with the given id if it exists.
    *

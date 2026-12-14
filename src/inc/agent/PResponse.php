@@ -3,6 +3,6 @@
 namespace Hashtopolis\inc\agent;
 
 abstract class PResponse {
-  const ACTION   = "action";
-  const RESPONSE = "response";
+  public const ACTION   = "action";
+  public const RESPONSE = "response";
 }

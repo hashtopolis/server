@@ -34,7 +34,7 @@ use Hashtopolis\inc\agentapi\model\UpdateInformationAction;
  */
 final class ActionRegistry {
     /** @var array<string,class-string> */
-    private static array $map = [
+  private static array $map = [
         PActions::TEST_CONNECTION           => TestConnectionAction::class,
         PActions::REGISTER                  => RegisterAgentAction::class,
         PActions::UPDATE_CLIENT_INFORMATION => UpdateInformationAction::class,
@@ -60,15 +60,15 @@ final class ActionRegistry {
      * @return class-string|null  The handler class name, or null if the action
      *                            is unknown / missing.
      */
-    public static function getHandler(?string $action): ?string {
-        if ($action === null) {
-            return null;
-        }
-        return self::$map[$action] ?? null;
+  public static function getHandler(?string $action): ?string {
+    if ($action === null) {
+        return null;
     }
+      return self::$map[$action] ?? null;
+  }
 
     /** @return list<string>  All registered action strings. */
-    public static function getActions(): array {
-        return array_keys(self::$map);
-    }
+  public static function getActions(): array {
+      return array_keys(self::$map);
+  }
 }

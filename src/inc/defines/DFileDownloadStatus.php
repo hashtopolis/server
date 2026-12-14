@@ -3,8 +3,8 @@
 namespace Hashtopolis\inc\defines;
 
 class DFileDownloadStatus {
-  const PENDING = 0;
-  const DONE    = 1;
-  const FAILED  = -1;
-  const DELETED = -100;
+  public const PENDING = 0;
+  public const DONE    = 1;
+  public const FAILED  = -1;
+  public const DELETED = -100;
 }

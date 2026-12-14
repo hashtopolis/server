@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<RightGroup>
  */
 class RightGroupFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "RightGroup";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "RightGroup";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "RightGroup";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return RightGroup
    */
-  function getNullObject(): RightGroup {
+  public function getNullObject(): RightGroup {
     return new RightGroup(-1, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return RightGroup
    */
-  function createObjectFromDict(array $dict): RightGroup {
+  public function createObjectFromDict(array $dict): RightGroup {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

@@ -31,3 +31,4 @@ __pycache__
 
 site/
 .phpunit.result.cache
+.phpcs-cache

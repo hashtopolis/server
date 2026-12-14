@@ -7,44 +7,44 @@ use Hashtopolis\dba\AbstractModel;
 class AccessGroup extends AbstractModel {
   private ?int $accessGroupId;
   private ?string $groupName;
-  
-  function __construct(?int $accessGroupId, ?string $groupName) {
+
+  public function __construct(?int $accessGroupId, ?string $groupName) {
     $this->accessGroupId = $accessGroupId;
     $this->groupName = $groupName;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['accessGroupId'] = $this->accessGroupId;
     $dict['groupName'] = $this->groupName;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['accessGroupId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "accessGroupId", "public" => False, "dba_mapping" => False];
-    $dict['groupName'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "groupName", "public" => False, "dba_mapping" => False];
+    $dict['accessGroupId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "accessGroupId", "public" => false, "dba_mapping" => false];
+    $dict['groupName'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "groupName", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "accessGroupId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->accessGroupId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->accessGroupId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->accessGroupId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -52,20 +52,20 @@ class AccessGroup extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getGroupName(): ?string {
+
+  public function getGroupName(): ?string {
     return $this->groupName;
   }
-  
-  function setGroupName(?string $groupName): void {
+
+  public function setGroupName(?string $groupName): void {
     $this->groupName = $groupName;
   }
-  
-  const ACCESS_GROUP_ID = "accessGroupId";
-  const GROUP_NAME = "groupName";
 
-  const PERM_CREATE = "permAccessGroupCreate";
-  const PERM_READ = "permAccessGroupRead";
-  const PERM_UPDATE = "permAccessGroupUpdate";
-  const PERM_DELETE = "permAccessGroupDelete";
+  public const ACCESS_GROUP_ID = "accessGroupId";
+  public const GROUP_NAME = "groupName";
+
+  public const PERM_CREATE = "permAccessGroupCreate";
+  public const PERM_READ = "permAccessGroupRead";
+  public const PERM_UPDATE = "permAccessGroupUpdate";
+  public const PERM_DELETE = "permAccessGroupDelete";
 }

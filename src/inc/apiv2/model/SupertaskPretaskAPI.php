@@ -7,7 +7,6 @@ use Hashtopolis\dba\models\SupertaskPretask;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Hashtopolis\inc\apiv2\error\HttpError;
 
-
 /**
  * The association of a pretask with a supertask, carrying the priority the
  * pretask has within that supertask. Associations are created and removed
@@ -21,22 +20,22 @@ class SupertaskPretaskAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/supertaskpretasks";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET', 'PATCH'];
   }
-  
+
   public static function getDBAclass(): string {
     return SupertaskPretask::class;
   }
-  
+
   /**
    * @throws HttpError
    */
   protected function createObject(array $data): int {
     throw new HttpError("Supertask pretask associations cannot be created via this endpoint, add the pretask to the pretasks relationship of the supertask instead");
   }
-  
+
   /**
    * @param SupertaskPretask $object
    * @throws HttpError

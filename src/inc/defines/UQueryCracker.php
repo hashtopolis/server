@@ -3,11 +3,11 @@
 namespace Hashtopolis\inc\defines;
 
 class UQueryCracker extends UQuery {
-  const CRACKER_ID         = "crackerTypeId";
-  const CRACKER_VERSION_ID = "crackerVersionId";
-  
-  const CRACKER_NAME   = "crackerName";
-  const BINARY_VERSION = "crackerBinaryVersion";
-  const BINARY_NAME    = "crackerBinaryBasename";
-  const BINARY_URL     = "crackerBinaryUrl";
+  public const CRACKER_ID         = "crackerTypeId";
+  public const CRACKER_VERSION_ID = "crackerVersionId";
+
+  public const CRACKER_NAME   = "crackerName";
+  public const BINARY_VERSION = "crackerBinaryVersion";
+  public const BINARY_NAME    = "crackerBinaryBasename";
+  public const BINARY_URL     = "crackerBinaryUrl";
 }

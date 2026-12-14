@@ -3,26 +3,26 @@
 namespace Hashtopolis\inc\agent;
 
 class PResponseGetTask extends PResponse {
-  const TASK_ID              = "taskId";
-  const CRACKER_ID           = "crackerId";
-  const ATTACK_COMMAND       = "attackcmd";
-  const CMD_PARAMETERS       = "cmdpars";
-  const HASHLIST_ID          = "hashlistId";
-  const BENCHMARK            = "bench";
-  const STATUS_TIMER         = "statustimer";
-  const FILES                = "files";
-  const BENCHTYPE            = "benchType";
-  const HASHLIST_ALIAS       = "hashlistAlias";
-  const KEYSPACE             = "keyspace";
-  const REASON               = "reason";
-  const USE_PREPROCESSOR     = "usePreprocessor";
-  const PREPROCESSOR         = "preprocessor";
-  const PREPROCESSOR_COMMAND = "preprocessorCommand";
-  const ENFORCE_PIPE         = "enforcePipe";
-  const SLOW_HASH            = "slowHash";
-  const USE_BRAIN            = "useBrain";
-  const BRAIN_HOST           = "brainHost";
-  const BRAIN_PORT           = "brainPort";
-  const BRAIN_PASS           = "brainPass";
-  const BRAIN_FEATURES       = "brainFeatures";
+  public const TASK_ID              = "taskId";
+  public const CRACKER_ID           = "crackerId";
+  public const ATTACK_COMMAND       = "attackcmd";
+  public const CMD_PARAMETERS       = "cmdpars";
+  public const HASHLIST_ID          = "hashlistId";
+  public const BENCHMARK            = "bench";
+  public const STATUS_TIMER         = "statustimer";
+  public const FILES                = "files";
+  public const BENCHTYPE            = "benchType";
+  public const HASHLIST_ALIAS       = "hashlistAlias";
+  public const KEYSPACE             = "keyspace";
+  public const REASON               = "reason";
+  public const USE_PREPROCESSOR     = "usePreprocessor";
+  public const PREPROCESSOR         = "preprocessor";
+  public const PREPROCESSOR_COMMAND = "preprocessorCommand";
+  public const ENFORCE_PIPE         = "enforcePipe";
+  public const SLOW_HASH            = "slowHash";
+  public const USE_BRAIN            = "useBrain";
+  public const BRAIN_HOST           = "brainHost";
+  public const BRAIN_PORT           = "brainPort";
+  public const BRAIN_PASS           = "brainPass";
+  public const BRAIN_FEATURES       = "brainFeatures";
 }

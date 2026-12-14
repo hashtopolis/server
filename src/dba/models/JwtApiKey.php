@@ -11,8 +11,8 @@ class JwtApiKey extends AbstractModel {
   private ?int $userId;
   private ?string $tokenName;
   private ?int $isRevoked;
-  
-  function __construct(?int $jwtApiKeyId, ?int $startValid, ?int $endValid, ?int $userId, ?string $tokenName, ?int $isRevoked) {
+
+  public function __construct(?int $jwtApiKeyId, ?int $startValid, ?int $endValid, ?int $userId, ?string $tokenName, ?int $isRevoked) {
     $this->jwtApiKeyId = $jwtApiKeyId;
     $this->startValid = $startValid;
     $this->endValid = $endValid;
@@ -20,8 +20,8 @@ class JwtApiKey extends AbstractModel {
     $this->tokenName = $tokenName;
     $this->isRevoked = $isRevoked;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['jwtApiKeyId'] = $this->jwtApiKeyId;
     $dict['startValid'] = $this->startValid;
@@ -29,38 +29,38 @@ class JwtApiKey extends AbstractModel {
     $dict['userId'] = $this->userId;
     $dict['tokenName'] = $this->tokenName;
     $dict['isRevoked'] = $this->isRevoked;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['jwtApiKeyId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "jwtApiKeyId", "public" => False, "dba_mapping" => False];
-    $dict['startValid'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "startValid", "public" => False, "dba_mapping" => False];
-    $dict['endValid'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "endValid", "public" => False, "dba_mapping" => False];
-    $dict['userId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "userId", "public" => False, "dba_mapping" => False];
-    $dict['tokenName'] = ['read_only' => False, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "tokenName", "public" => False, "dba_mapping" => False];
-    $dict['isRevoked'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isRevoked", "public" => False, "dba_mapping" => False];
+    $dict['jwtApiKeyId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "jwtApiKeyId", "public" => false, "dba_mapping" => false];
+    $dict['startValid'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "startValid", "public" => false, "dba_mapping" => false];
+    $dict['endValid'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "endValid", "public" => false, "dba_mapping" => false];
+    $dict['userId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "userId", "public" => false, "dba_mapping" => false];
+    $dict['tokenName'] = ['read_only' => false, "type" => "str(100)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "tokenName", "public" => false, "dba_mapping" => false];
+    $dict['isRevoked'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isRevoked", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "jwtApiKeyId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->jwtApiKeyId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->jwtApiKeyId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->jwtApiKeyId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -68,56 +68,56 @@ class JwtApiKey extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getStartValid(): ?int {
+
+  public function getStartValid(): ?int {
     return $this->startValid;
   }
-  
-  function setStartValid(?int $startValid): void {
+
+  public function setStartValid(?int $startValid): void {
     $this->startValid = $startValid;
   }
-  
-  function getEndValid(): ?int {
+
+  public function getEndValid(): ?int {
     return $this->endValid;
   }
-  
-  function setEndValid(?int $endValid): void {
+
+  public function setEndValid(?int $endValid): void {
     $this->endValid = $endValid;
   }
-  
-  function getUserId(): ?int {
+
+  public function getUserId(): ?int {
     return $this->userId;
   }
-  
-  function setUserId(?int $userId): void {
+
+  public function setUserId(?int $userId): void {
     $this->userId = $userId;
   }
-  
-  function getTokenName(): ?string {
+
+  public function getTokenName(): ?string {
     return $this->tokenName;
   }
-  
-  function setTokenName(?string $tokenName): void {
+
+  public function setTokenName(?string $tokenName): void {
     $this->tokenName = $tokenName;
   }
-  
-  function getIsRevoked(): ?int {
+
+  public function getIsRevoked(): ?int {
     return $this->isRevoked;
   }
-  
-  function setIsRevoked(?int $isRevoked): void {
+
+  public function setIsRevoked(?int $isRevoked): void {
     $this->isRevoked = $isRevoked;
   }
-  
-  const JWT_API_KEY_ID = "jwtApiKeyId";
-  const START_VALID = "startValid";
-  const END_VALID = "endValid";
-  const USER_ID = "userId";
-  const TOKEN_NAME = "tokenName";
-  const IS_REVOKED = "isRevoked";
 
-  const PERM_CREATE = "permJwtApiKeyCreate";
-  const PERM_READ = "permJwtApiKeyRead";
-  const PERM_UPDATE = "permJwtApiKeyUpdate";
-  const PERM_DELETE = "permJwtApiKeyDelete";
+  public const JWT_API_KEY_ID = "jwtApiKeyId";
+  public const START_VALID = "startValid";
+  public const END_VALID = "endValid";
+  public const USER_ID = "userId";
+  public const TOKEN_NAME = "tokenName";
+  public const IS_REVOKED = "isRevoked";
+
+  public const PERM_CREATE = "permJwtApiKeyCreate";
+  public const PERM_READ = "permJwtApiKeyRead";
+  public const PERM_UPDATE = "permJwtApiKeyUpdate";
+  public const PERM_DELETE = "permJwtApiKeyDelete";
 }

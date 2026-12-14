@@ -65,7 +65,7 @@ class UserAPIHashlist extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param $QUERY
    * @throws HTException
@@ -83,7 +83,7 @@ class UserAPIHashlist extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -108,7 +108,7 @@ class UserAPIHashlist extends UserAPIBasic {
       $this->sendResponse($resonse);
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -120,7 +120,7 @@ class UserAPIHashlist extends UserAPIBasic {
     HashlistUtils::delete($QUERY[UQueryHashlist::HASHLIST_ID], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -139,7 +139,7 @@ class UserAPIHashlist extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -160,7 +160,7 @@ class UserAPIHashlist extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -179,7 +179,7 @@ class UserAPIHashlist extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -211,7 +211,7 @@ class UserAPIHashlist extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -223,7 +223,7 @@ class UserAPIHashlist extends UserAPIBasic {
     HashlistUtils::setSecret($QUERY[UQueryHashlist::HASHLIST_ID], $QUERY[UQueryHashlist::HASHLIST_IS_SECRET], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -235,7 +235,7 @@ class UserAPIHashlist extends UserAPIBasic {
     HashlistUtils::setArchived($QUERY[UQueryHashlist::HASHLIST_ID], $QUERY[UQueryHashlist::HASHLIST_IS_ARCHIVED], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -247,7 +247,7 @@ class UserAPIHashlist extends UserAPIBasic {
     HashlistUtils::rename($QUERY[UQueryHashlist::HASHLIST_ID], $QUERY[UQueryHashlist::HASHLIST_NAME], $this->user);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -292,10 +292,9 @@ class UserAPIHashlist extends UserAPIBasic {
         UResponseHashlist::REQUEST => $QUERY[UQuery::REQUEST],
         UResponseHashlist::RESPONSE => UValues::OK,
         UResponseHashlist::HASHLIST_ID => (int)$hashlist->getId()
-      )
-    );
+      ));
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -329,7 +328,7 @@ class UserAPIHashlist extends UserAPIBasic {
     ];
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

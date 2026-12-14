@@ -3,11 +3,11 @@
 namespace Hashtopolis\inc\templating {
   class Template {
     private string $name;
-    
+
     public function __construct(string $name) {
       $this->name = $name;
     }
-    
+
     public function render($data): string {
       return $this->name . ':' . json_encode($data);
     }

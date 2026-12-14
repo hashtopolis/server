@@ -25,20 +25,20 @@ use Slim\Psr7\Response;
 final class GetFileStatusAction implements AgentAction {
     use AgentResponseTrait;
 
-    public function __invoke(Request $request, Response $response): ResponseInterface {
-        /** @var Agent $agent */
-        $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
+  public function __invoke(Request $request, Response $response): ResponseInterface {
+      /** @var Agent $agent */
+      $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
 
-        $deleteRequests = Factory::getFileDeleteFactory()->filter([]);
-        $files = [];
-        foreach ($deleteRequests as $deleteRequest) {
-            $files[] = $deleteRequest->getFilename();
-        }
-
-        $this->updateAgent($agent, PActions::GET_FILE_STATUS);
-
-        return $this->success($response, PActions::GET_FILE_STATUS, [
-            PResponseGetFileStatus::FILENAMES => $files,
-        ]);
+      $deleteRequests = Factory::getFileDeleteFactory()->filter([]);
+      $files = [];
+    foreach ($deleteRequests as $deleteRequest) {
+        $files[] = $deleteRequest->getFilename();
     }
+
+      $this->updateAgent($agent, PActions::GET_FILE_STATUS);
+
+      return $this->success($response, PActions::GET_FILE_STATUS, [
+          PResponseGetFileStatus::FILENAMES => $files,
+      ]);
+  }
 }

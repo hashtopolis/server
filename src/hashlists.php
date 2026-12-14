@@ -74,7 +74,8 @@ else if (isset($_GET['id'])) {
   $hashlists = $joined[Factory::getHashlistFactory()->getModelName()];
   if (sizeof($hashlists) == 0) {
     UI::printError("ERROR", "Hashlist not found!");
-  } else if (!AccessUtils::userCanAccessHashlists($hashlists, Login::getInstance()->getUser())) {
+  }
+  else if (!AccessUtils::userCanAccessHashlists($hashlists, Login::getInstance()->getUser())) {
     UI::printError("ERROR", "No access to this hashlist!");
   }
   $list = new DataSet(array('hashlist' => $hashlists[0], 'hashtype' => $joined[Factory::getHashTypeFactory()->getModelName()][0]));

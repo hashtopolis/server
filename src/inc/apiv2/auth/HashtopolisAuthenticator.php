@@ -1,6 +1,5 @@
 <?php
 
-
 /* Authentication middleware for token retrival */
 
 namespace Hashtopolis\inc\apiv2\auth;
@@ -24,14 +23,14 @@ class HashtopolisAuthenticator implements AuthenticatorInterface {
   public function __invoke(array $arguments): bool {
     $username = $arguments["user"];
     $password = $arguments["password"];
-    
+
     $filter = new QueryFilter(User::USERNAME, $username, "=");
-    
+
     $user = Factory::getUserFactory()->filter([Factory::FILTER => $filter], true);
     if ($user === null) {
       return false;
     }
-    
+
     if ($user->getIsValid() != 1) {
       throw new HttpForbidden("Cannot log in. Please contact your administrator for further information");
     }

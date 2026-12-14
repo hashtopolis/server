@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<Pretask>
  */
 class PretaskFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "Pretask";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "Pretask";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "Pretask";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return Pretask
    */
-  function getNullObject(): Pretask {
+  public function getNullObject(): Pretask {
     return new Pretask(-1, null, null, null, null, null, null, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return Pretask
    */
-  function createObjectFromDict(array $dict): Pretask {
+  public function createObjectFromDict(array $dict): Pretask {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

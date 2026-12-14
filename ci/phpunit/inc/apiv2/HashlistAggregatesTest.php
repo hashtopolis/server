@@ -6,6 +6,7 @@ use DI\Container;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\models\HashlistHashlist;
 use Hashtopolis\dba\models\Task;
+use Hashtopolis\inc\apiv2\auth\RequestIdentity;
 use Hashtopolis\inc\apiv2\model\HashlistAPI;
 use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\TestBase;
@@ -43,7 +44,15 @@ final class HashlistAggregatesTest extends TestBase {
       ->withAttribute('aud', 'api_hashtopolis')
       ->withAttribute('scope', json_encode([Task::PERM_READ => true]));
     $api = new HashlistAPI(new Container());
-    $api->setCurrentUser($fixture['user']);
+    $user = $fixture['user'];
+    $api->setIdentity(new RequestIdentity(
+      $user->getId(),
+      (string)$user->getUsername(),
+      (int)$user->getRightGroupId(),
+      json_encode([Task::PERM_READ => true]),
+      'api_hashtopolis',
+      $user,
+    ));
     (new ReflectionMethod($api, 'prepareAggregates'))->invoke($api, [$member, $visibleParent, $hiddenParent, $empty], $request);
 
     $included = [];

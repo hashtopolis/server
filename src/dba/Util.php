@@ -27,7 +27,7 @@ class Util {
       return null;
     }
   }
-  
+
   /**
    * Used to create the full select string of a table query
    * @param string $table

@@ -27,9 +27,9 @@ use Hashtopolis\inc\UI;
 use Hashtopolis\inc\Util;
 
 class ConfigUtils {
-  const DEFAULT_NUMBER_MIN = 0;
-  const DEFAULT_NUMBER_MAX = 999999999;
-  const DEFAULT_STRING_MAX_LENGTH = 65535;
+  public const DEFAULT_NUMBER_MIN = 0;
+  public const DEFAULT_NUMBER_MAX = 999999999;
+  public const DEFAULT_STRING_MAX_LENGTH = 65535;
 
   /**
    * @return array<string, mixed>
@@ -151,7 +151,7 @@ class ConfigUtils {
       // multicast was ticked to disable -> stop runner
       RunnerUtils::stopService();
     }
-    
+
     if ($new) {
       Factory::getConfigFactory()->save($config);
     }
@@ -159,7 +159,7 @@ class ConfigUtils {
       Factory::getConfigFactory()->update($config);
     }
   }
-  
+
   /**
    * @param string $item
    * @return Config
@@ -174,7 +174,7 @@ class ConfigUtils {
     }
     return $config;
   }
-  
+
   /**
    * @return ConfigSection[]
    * @throws Exception
@@ -182,7 +182,7 @@ class ConfigUtils {
   public static function getSections(): array {
     return Factory::getConfigSectionFactory()->filter([]);
   }
-  
+
   /**
    * @return Config[]
    * @throws Exception
@@ -190,9 +190,9 @@ class ConfigUtils {
   public static function getAll(): array {
     return Factory::getConfigFactory()->filter([]);
   }
-  
-  const DEFAULT_CONFIG_SECTION = 5;
-  
+
+  public const DEFAULT_CONFIG_SECTION = 5;
+
   /**
    * @throws HTException
    * @throws Exception
@@ -208,7 +208,7 @@ class ConfigUtils {
     if ((string)$currentConfig->getValue() === $newValue) {
       return; //The value was not changed so we don't need to update it.
     }
-    
+
     $lengthLimits = [
       DConfig::HASH_MAX_LENGTH => 'setMaxHashLength',
       DConfig::PLAINTEXT_MAX_LENGTH => 'setPlaintextMaxLength'
@@ -219,12 +219,12 @@ class ConfigUtils {
         throw new HTException("Failed to update $name!");
       }
     }
-    
+
     SConfig::getInstance()->addValue($name, $newValue);
     $currentConfig->setValue($newValue);
     ConfigUtils::set($currentConfig, false);
   }
-  
+
   /**
    * @param array $arr id => [attributes]
    * @throws HTException
@@ -237,10 +237,10 @@ class ConfigUtils {
     foreach ($arr as $id => $attributes) {
       self::updateSingleConfig($id, $attributes);
     }
-    
+
     SConfig::reload();
   }
-  
+
   /**
    * @param array $arr
    * @throws HTException
@@ -254,7 +254,7 @@ class ConfigUtils {
         if ((string)SConfig::getInstance()->getVal($name) === $newValue) {
           continue; // the value was not changed, so we don't need to update it
         }
-        
+
         $qF = new QueryFilter(Config::ITEM, $name, "=");
         $config = Factory::getConfigFactory()->filter([Factory::FILTER => $qF], true);
         if ($config == null) {
@@ -283,7 +283,7 @@ class ConfigUtils {
     SConfig::reload();
     UI::add('config', SConfig::getInstance());
   }
-  
+
   /**
    * @return int[]
    * @throws Exception
@@ -291,19 +291,19 @@ class ConfigUtils {
   public static function rebuildCache(): array {
     $correctedChunks = 0;
     $correctedHashlists = 0;
-    
+
     //check chunks
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $taskWrappers = Factory::getTaskWrapperFactory()->filter([]);
     foreach ($taskWrappers as $taskWrapper) {
       $hashlists = Util::checkSuperHashlist(Factory::getHashlistFactory()->get($taskWrapper->getHashlistId()));
-      
+
       $jF = new JoinFilter(Factory::getTaskFactory(), Task::TASK_ID, Chunk::TASK_ID, Factory::getChunkFactory());
       $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=", Factory::getTaskFactory());
       $joined = Factory::getChunkFactory()->filter([Factory::JOIN => $jF, Factory::FILTER => $qF]);
       /** @var Chunk[] $chunks */
       $chunks = $joined[Factory::getChunkFactory()->getModelName()];
-      
+
       $total_cracked = 0;
       foreach ($chunks as $chunk) {
         $hashFactory = ($hashlists[0]->getFormat() == DHashlistFormat::PLAIN) ? Factory::getHashFactory() : Factory::getHashBinaryFactory();
@@ -321,7 +321,7 @@ class ConfigUtils {
       }
     }
     Factory::getAgentFactory()->getDB()->commit();
-    
+
     //check hashlists
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $qF = new QueryFilter(Hashlist::FORMAT, DHashlistFormat::SUPERHASHLIST, "<>");
@@ -349,7 +349,7 @@ class ConfigUtils {
       }
     }
     Factory::getAgentFactory()->getDB()->commit();
-    
+
     //check superhashlists
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $qF = new QueryFilter(Hashlist::FORMAT, DHashlistFormat::SUPERHASHLIST, "=");
@@ -366,10 +366,10 @@ class ConfigUtils {
       }
     }
     Factory::getAgentFactory()->getDB()->commit();
-    
+
     return [$correctedChunks, $correctedHashlists];
   }
-  
+
   /**
    * @throws HTMessages
    * @throws Exception
@@ -413,7 +413,7 @@ class ConfigUtils {
       throw new HTMessages($messages);
     }
   }
-  
+
   /**
    * @param User $user
    * @throws Exception

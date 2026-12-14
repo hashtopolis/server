@@ -12,8 +12,8 @@ class NotificationSetting extends AbstractModel {
   private ?int $userId;
   private ?string $receiver;
   private ?int $isActive;
-  
-  function __construct(?int $notificationSettingId, ?string $action, ?int $objectId, ?string $notification, ?int $userId, ?string $receiver, ?int $isActive) {
+
+  public function __construct(?int $notificationSettingId, ?string $action, ?int $objectId, ?string $notification, ?int $userId, ?string $receiver, ?int $isActive) {
     $this->notificationSettingId = $notificationSettingId;
     $this->action = $action;
     $this->objectId = $objectId;
@@ -22,8 +22,8 @@ class NotificationSetting extends AbstractModel {
     $this->receiver = $receiver;
     $this->isActive = $isActive;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['notificationSettingId'] = $this->notificationSettingId;
     $dict['action'] = $this->action;
@@ -32,39 +32,39 @@ class NotificationSetting extends AbstractModel {
     $dict['userId'] = $this->userId;
     $dict['receiver'] = $this->receiver;
     $dict['isActive'] = $this->isActive;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['notificationSettingId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "notificationSettingId", "public" => False, "dba_mapping" => False];
-    $dict['action'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => ["taskComplete" => "Task completed", "agentError" => "Agent error", "ownAgentError" => "Own agent error", "logError" => "Log error", "newTask" => "New task", "newHashlist" => "New hashlist", "hashlistAllCracked" => "Hashlist all cracked", "hashlistCrackedHash" => "Hashlist cracked hash", "userCreated" => "User created", "userDeleted" => "User deleted", "userLoginFailed" => "User login failed", "logWarn" => "Log warning", "logFatal" => "Log fatal", "newAgent" => "New agent", "deleteTask" => "Delete task", "deleteHashlist" => "Delete hashlist", "deleteAgent" => "Delete agent", ], "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "action", "public" => False, "dba_mapping" => False];
-    $dict['objectId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "objectId", "public" => False, "dba_mapping" => False];
-    $dict['notification'] = ['read_only' => False, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "notification", "public" => False, "dba_mapping" => False];
-    $dict['userId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "userId", "public" => False, "dba_mapping" => False];
-    $dict['receiver'] = ['read_only' => False, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "receiver", "public" => False, "dba_mapping" => False];
-    $dict['isActive'] = ['read_only' => False, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isActive", "public" => False, "dba_mapping" => False];
+    $dict['notificationSettingId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "notificationSettingId", "public" => false, "dba_mapping" => false];
+    $dict['action'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => ["taskComplete" => "Task completed", "agentError" => "Agent error", "ownAgentError" => "Own agent error", "logError" => "Log error", "newTask" => "New task", "newHashlist" => "New hashlist", "hashlistAllCracked" => "Hashlist all cracked", "hashlistCrackedHash" => "Hashlist cracked hash", "userCreated" => "User created", "userDeleted" => "User deleted", "userLoginFailed" => "User login failed", "logWarn" => "Log warning", "logFatal" => "Log fatal", "newAgent" => "New agent", "deleteTask" => "Delete task", "deleteHashlist" => "Delete hashlist", "deleteAgent" => "Delete agent", ], "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "action", "public" => false, "dba_mapping" => false];
+    $dict['objectId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "objectId", "public" => false, "dba_mapping" => false];
+    $dict['notification'] = ['read_only' => false, "type" => "str(50)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "notification", "public" => false, "dba_mapping" => false];
+    $dict['userId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "userId", "public" => false, "dba_mapping" => false];
+    $dict['receiver'] = ['read_only' => false, "type" => "str(256)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "receiver", "public" => false, "dba_mapping" => false];
+    $dict['isActive'] = ['read_only' => false, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isActive", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "notificationSettingId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->notificationSettingId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->notificationSettingId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->notificationSettingId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -72,65 +72,65 @@ class NotificationSetting extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getAction(): ?string {
+
+  public function getAction(): ?string {
     return $this->action;
   }
-  
-  function setAction(?string $action): void {
+
+  public function setAction(?string $action): void {
     $this->action = $action;
   }
-  
-  function getObjectId(): ?int {
+
+  public function getObjectId(): ?int {
     return $this->objectId;
   }
-  
-  function setObjectId(?int $objectId): void {
+
+  public function setObjectId(?int $objectId): void {
     $this->objectId = $objectId;
   }
-  
-  function getNotification(): ?string {
+
+  public function getNotification(): ?string {
     return $this->notification;
   }
-  
-  function setNotification(?string $notification): void {
+
+  public function setNotification(?string $notification): void {
     $this->notification = $notification;
   }
-  
-  function getUserId(): ?int {
+
+  public function getUserId(): ?int {
     return $this->userId;
   }
-  
-  function setUserId(?int $userId): void {
+
+  public function setUserId(?int $userId): void {
     $this->userId = $userId;
   }
-  
-  function getReceiver(): ?string {
+
+  public function getReceiver(): ?string {
     return $this->receiver;
   }
-  
-  function setReceiver(?string $receiver): void {
+
+  public function setReceiver(?string $receiver): void {
     $this->receiver = $receiver;
   }
-  
-  function getIsActive(): ?int {
+
+  public function getIsActive(): ?int {
     return $this->isActive;
   }
-  
-  function setIsActive(?int $isActive): void {
+
+  public function setIsActive(?int $isActive): void {
     $this->isActive = $isActive;
   }
-  
-  const NOTIFICATION_SETTING_ID = "notificationSettingId";
-  const ACTION = "action";
-  const OBJECT_ID = "objectId";
-  const NOTIFICATION = "notification";
-  const USER_ID = "userId";
-  const RECEIVER = "receiver";
-  const IS_ACTIVE = "isActive";
 
-  const PERM_CREATE = "permNotificationSettingCreate";
-  const PERM_READ = "permNotificationSettingRead";
-  const PERM_UPDATE = "permNotificationSettingUpdate";
-  const PERM_DELETE = "permNotificationSettingDelete";
+  public const NOTIFICATION_SETTING_ID = "notificationSettingId";
+  public const ACTION = "action";
+  public const OBJECT_ID = "objectId";
+  public const NOTIFICATION = "notification";
+  public const USER_ID = "userId";
+  public const RECEIVER = "receiver";
+  public const IS_ACTIVE = "isActive";
+
+  public const PERM_CREATE = "permNotificationSettingCreate";
+  public const PERM_READ = "permNotificationSettingRead";
+  public const PERM_UPDATE = "permNotificationSettingUpdate";
+  public const PERM_DELETE = "permNotificationSettingDelete";
 }

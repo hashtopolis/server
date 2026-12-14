@@ -21,7 +21,6 @@ require_once(dirname(__FILE__) . '/../../TestBase.php');
  * integration upgrade workflow (`.github/workflows/upgrade-test.yml`).
  */
 final class MigrationUtilsTest extends TestBase {
-
   public function testGetAllGenerationsMysqlHasExpectedGenerations(): void {
     $result = MigrationUtils::getAllGenerations('mysql');
     $this->assertArrayHasKey(0, $result);

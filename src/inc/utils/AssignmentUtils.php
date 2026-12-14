@@ -9,7 +9,6 @@ use Hashtopolis\dba\models\User;
 use Hashtopolis\inc\HTException;
 
 class AssignmentUtils {
-  
   /**
    * @param int $assignmentId
    * @param string $benchmark

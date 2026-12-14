@@ -11,8 +11,9 @@ final class JobPayloadField {
 
   public function __construct(
     public readonly string $type,
-    public readonly bool   $required = true,
-  ) {}
+    public readonly bool $required = true,
+  ) {
+  }
 
   public function checkType(mixed $value): bool {
     return match ($this->type) {

@@ -400,8 +400,8 @@
     {
       "crackerBinaryId" : 1,
       "crackerBinaryTypeId" : 1,
-      "version" : "8.0.0",
-      "downloadUrl" : "https://hashcat.net/files/hashcat-8.0.0.7z",
+      "version" : "8.1.0",
+      "downloadUrl" : "https://hashcat.net/files/hashcat-8.1.0.7z",
       "binaryName" : "hashcat",
       "filename" : null,
       "accessGroupId" : 1

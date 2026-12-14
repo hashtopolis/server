@@ -3,22 +3,22 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionAgent extends UApi {
-  const CREATE_VOUCHER = "createVoucher";
-  const GET_BINARIES   = "getBinaries";
-  const LIST_VOUCHERS  = "listVouchers";
-  const DELETE_VOUCHER = "deleteVoucher";
-  
-  const LIST_AGENTS      = "listAgents";
-  const GET              = "get";
-  const SET_ACTIVE       = "setActive";
-  const CHANGE_OWNER     = "changeOwner";
-  const SET_NAME         = "setName";
-  const SET_CPU_ONLY     = "setCpuOnly";
-  const SET_EXTRA_PARAMS = "setExtraParams";
-  const SET_ERROR_FLAG   = "setErrorFlag";
-  const SET_TRUSTED      = "setTrusted";
-  const DELETE_AGENT     = "deleteAgent";
-  
+  public const CREATE_VOUCHER = "createVoucher";
+  public const GET_BINARIES   = "getBinaries";
+  public const LIST_VOUCHERS  = "listVouchers";
+  public const DELETE_VOUCHER = "deleteVoucher";
+
+  public const LIST_AGENTS      = "listAgents";
+  public const GET              = "get";
+  public const SET_ACTIVE       = "setActive";
+  public const CHANGE_OWNER     = "changeOwner";
+  public const SET_NAME         = "setName";
+  public const SET_CPU_ONLY     = "setCpuOnly";
+  public const SET_EXTRA_PARAMS = "setExtraParams";
+  public const SET_ERROR_FLAG   = "setErrorFlag";
+  public const SET_TRUSTED      = "setTrusted";
+  public const DELETE_AGENT     = "deleteAgent";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionAgent::CREATE_VOUCHER => "Creating new vouchers",

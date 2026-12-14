@@ -26,7 +26,7 @@ class FileDownloadUtils {
     $fileDownload = new FileDownload(null, time(), $fileId, DFileDownloadStatus::PENDING);
     Factory::getFileDownloadFactory()->save($fileDownload);
   }
-  
+
   /**
    * Removes a file from the download list
    * @param int $fileId

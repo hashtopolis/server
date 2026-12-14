@@ -6,17 +6,17 @@ class QueryFilter extends Filter {
   private string $key;
   private mixed $value;
   private string $operator;
-  
+
   private ?AbstractModelFactory $overrideFactory;
-  
-  function __construct(string $key, mixed $value, string $operator, ?AbstractModelFactory $overrideFactory = null) {
+
+  public function __construct(string $key, mixed $value, string $operator, ?AbstractModelFactory $overrideFactory = null) {
     $this->key = $key;
     $this->value = $value;
     $this->operator = $operator;
     $this->overrideFactory = $overrideFactory;
   }
-  
-  function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
+
+  public function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
     if ($this->overrideFactory != null) {
       $factory = $this->overrideFactory;
     }
@@ -24,7 +24,7 @@ class QueryFilter extends Filter {
     if ($includeTable) {
       $table = $factory->getMappedModelTable() . ".";
     }
-    
+
     if ($this->value === null) {
       if ($this->operator == '<>') {
         return $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->key) . " IS NOT NULL ";
@@ -33,23 +33,23 @@ class QueryFilter extends Filter {
     }
     return $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->key) . $this->operator . "?";
   }
-  
-  function getKey(): string {
+
+  public function getKey(): string {
     return $this->key;
   }
-  
-  function getOperator(): string {
+
+  public function getOperator(): string {
     return $this->operator;
   }
-  
-  function getValue(): mixed {
+
+  public function getValue(): mixed {
     if ($this->value === null) {
       return null;
     }
     return $this->value;
   }
-  
-  function getHasValue(): bool {
+
+  public function getHasValue(): bool {
     if ($this->value === null) {
       return false;
     }

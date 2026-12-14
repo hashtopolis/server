@@ -3,5 +3,5 @@
 namespace Hashtopolis\inc\defines;
 
 class DLimits {
-  const ACCESS_GROUP_MAX_LENGTH = 50;
+  public const ACCESS_GROUP_MAX_LENGTH = 50;
 }

@@ -3,6 +3,6 @@
 namespace Hashtopolis\inc\agent;
 
 class PResponseClientUpdate extends PResponse {
-  const VERSION = "version";
-  const URL     = "url";
+  public const VERSION = "version";
+  public const URL     = "url";
 }

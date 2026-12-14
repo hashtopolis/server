@@ -444,6 +444,18 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 2200,
+    "description" : "EncFS (AES)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 2300,
+    "description" : "OpenSSL enc (AES-CBC, EVP_BytesToKey)",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
     "hashTypeId" : 2400,
     "description" : "Cisco-PIX MD5",
     "isSalted" : 0,
@@ -1590,6 +1602,12 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 14300,
+    "description" : "3DES (2 key, PT = $salt, key = $pass)",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
     "hashTypeId" : 14400,
     "description" : "sha1(CX)",
     "isSalted" : 1,
@@ -1678,6 +1696,12 @@
     "description" : "Ethereum Wallet, SCRYPT",
     "isSalted" : 0,
     "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 15800,
+    "description" : "xchain-crypto Keystore (THORChain, THORSwap)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
   },
   {
     "hashTypeId" : 15900,
@@ -1794,6 +1818,24 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 17060,
+    "description" : "GPG (AES-256 (SHA-1($pass)), Symmetric, MDC)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 17070,
+    "description" : "GPG (AES-256 (SHA-256($pass)), Symmetric, MDC)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 17080,
+    "description" : "GPG (AES-256 (SHA-512($pass)), Symmetric, MDC)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
     "hashTypeId" : 17200,
     "description" : "PKZIP (Compressed)",
     "isSalted" : 0,
@@ -1822,6 +1864,12 @@
     "description" : "PKZIP (Mixed Multi-File Checksum-Only)",
     "isSalted" : 0,
     "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 17240,
+    "description" : "PKZIP (Streaming)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
   },
   {
     "hashTypeId" : 17300,
@@ -2976,6 +3024,12 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 29514,
+    "description" : "LUKS v1 SHA-1 + Blowfish",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
     "hashTypeId" : 29521,
     "description" : "LUKS v1 SHA-256 + AES",
     "isSalted" : 0,
@@ -2990,6 +3044,12 @@
   {
     "hashTypeId" : 29523,
     "description" : "LUKS v1 SHA-256 + Twofish",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 29524,
+    "description" : "LUKS v1 SHA-256 + Blowfish",
     "isSalted" : 0,
     "isSlowHash" : 1
   },
@@ -3012,6 +3072,12 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 29534,
+    "description" : "LUKS v1 SHA-512 + Blowfish",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
     "hashTypeId" : 29541,
     "description" : "LUKS v1 RIPEMD-160 + AES",
     "isSalted" : 0,
@@ -3026,6 +3092,12 @@
   {
     "hashTypeId" : 29543,
     "description" : "LUKS v1 RIPEMD-160 + Twofish",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 29544,
+    "description" : "LUKS v1 RIPEMD-160 + Blowfish",
     "isSalted" : 0,
     "isSlowHash" : 1
   },
@@ -3112,6 +3184,12 @@
     "description" : "Anope IRC Services (enc_sha256)",
     "isSalted" : 0,
     "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 30800,
+    "description" : "TronLink Wallet (PBKDF2-HMAC-SHA512, AES-256-CTR)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
   },
   {
     "hashTypeId" : 30901,
@@ -3306,6 +3384,12 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 32501,
+    "description" : "Dogechain.info Wallet (AES-GCM)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
     "hashTypeId" : 32600,
     "description" : "CubeCart (whirlpool($salt.$pass.$salt))",
     "isSalted" : 1,
@@ -3492,6 +3576,12 @@
     "isSlowHash" : 0
   },
   {
+    "hashTypeId" : 34900,
+    "description" : "Dashlane (legacy, local master password)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
     "hashTypeId" : 35000,
     "description" : "SAP CODVN H (PWDSALTEDHASH) isSHA512",
     "isSalted" : 1,
@@ -3540,8 +3630,20 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 35900,
+    "description" : "Hashids (salt search)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
     "hashTypeId" : 36000,
     "description" : "BIP39 Passphrase Recovery (ASCII, P2SH/P2PKH/P2WPKH)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 36001,
+    "description" : "BIP39 Seed Recovery (ASCII, P2SH/P2PKH/P2WPKH)",
     "isSalted" : 0,
     "isSlowHash" : 1
   },
@@ -3588,6 +3690,12 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 36700,
+    "description" : "Cardano Daedalus Wallet (Byron era, spending password)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
     "hashTypeId" : 36800,
     "description" : "OpenSSH Private Keys (bcrypt-pbkdf)",
     "isSalted" : 0,
@@ -3610,6 +3718,36 @@
     "description" : "MIFARE Ultralight C 3DES Key Recovery",
     "isSalted" : 0,
     "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 37200,
+    "description" : "gocryptfs",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 37230,
+    "description" : "Copay Wallet Backup (sjcl, AES-CCM)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 37231,
+    "description" : "BitGo Wallet Key (sjcl, AES-CCM)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 37232,
+    "description" : "Block.io Wallet Key (Secret PIN)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 37240,
+    "description" : "MetaMask Wallet (short hash, 32 byte vault)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
   },
   {
     "hashTypeId" : 37400,
@@ -3642,10 +3780,52 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 37800,
+    "description" : "PuTTY Private Key (PPK) v2, AES-256-CBC",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 37801,
+    "description" : "PuTTY Private Key (PPK) v3, Argon2 + AES-256-CBC",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 37900,
+    "description" : "BestCrypt Container (.jbc), SHA-256 + AES-CBC",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 37901,
+    "description" : "BestCrypt Container (.jbc), SHA-256 + AES-XTS",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 37902,
+    "description" : "BestCrypt Container (.jbc), SHA-512",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 37903,
+    "description" : "BestCrypt Container (.jbc), Whirlpool-512",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
     "hashTypeId" : 38000,
     "description" : "Mikrotik RouterOS EC-SRP5 (Curve25519)",
     "isSalted" : 0,
     "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 38100,
+    "description" : "IKE-PSK SHA256",
+    "isSalted" : 0,
+    "isSlowHash" : 0
   },
   {
     "hashTypeId" : 38200,
@@ -3656,6 +3836,18 @@
   {
     "hashTypeId" : 38300,
     "description" : "Apple DMG (encrcdsa v2, PBKDF2-HMAC-SHA1 + AES-192 key)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 38301,
+    "description" : "Apple DMG (encrcdsa v2, PBKDF2-HMAC-SHA1 + 3DES key)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 38302,
+    "description" : "Apple DMG (cdsaencr v1, PBKDF2-HMAC-SHA1 + 3DES key wrap)",
     "isSalted" : 0,
     "isSlowHash" : 1
   },
@@ -3702,6 +3894,48 @@
     "isSlowHash" : 1
   },
   {
+    "hashTypeId" : 39000,
+    "description" : "Kerberos 5, etype 3, AS-REQ Pre-Auth",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 39100,
+    "description" : "Kerberos 5, etype 1, TGS-REP",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 39200,
+    "description" : "Kerberos 5, etype 1, AS-REP",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 39300,
+    "description" : "Kerberos 5, etype 1, AS-REQ Pre-Auth",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 39400,
+    "description" : "Kerberos 5, etype 23, AS-REQ Pre-Auth (NT)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 39500,
+    "description" : "xxHash64",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 39600,
+    "description" : "xxHash32",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
     "hashTypeId" : 40000,
     "description" : "XCA database password",
     "isSalted" : 0,
@@ -3740,6 +3974,12 @@
   {
     "hashTypeId" : 40007,
     "description" : "MODX Evolution (uncrypt)",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 40008,
+    "description" : "Oracle o5logon (AUTH_SESSKEY padding check)",
     "isSalted" : 0,
     "isSlowHash" : 0
   },
@@ -4736,6 +4976,120 @@
   {
     "hashTypeId" : 40175,
     "description" : "Whirlpool-T",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 40176,
+    "description" : "Tiger-192,4",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 44000,
+    "description" : "Android FDE >= 4.4 (scrypt)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 44100,
+    "description" : "Android FDE >= 5.0 (scrypt, keymaster RSA)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 44200,
+    "description" : "Sollet Wallet (PBKDF2-SHA256, XSalsa20)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 44300,
+    "description" : "Bitcoin BIP38 Private Key (no EC multiply)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 44400,
+    "description" : "Jenkins lookup8",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 44500,
+    "description" : "Tezos Presale Wallet (PBKDF2-SHA512, ed25519)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 44800,
+    "description" : "bcrypt file encryption (.bfe)",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 45500,
+    "description" : "Monero Wallet",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 45600,
+    "description" : "SubWallet / polkadot-js keyring (scrypt + XSalsa20-Poly1305)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 45700,
+    "description" : "Jaxx Liberty Wallet (PBKDF2-SHA256 5000, AES-256-GCM)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 45800,
+    "description" : "Brave Wallet (PBKDF2-HMAC-SHA256, AES-256-GCM-SIV)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 45900,
+    "description" : "Sparrow Wallet (SPRW1, Argon2id 256MiB + XTS-AES-128)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 46000,
+    "description" : "Phantom Wallet (scrypt + XSalsa20-Poly1305)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 46001,
+    "description" : "Phantom Wallet (PBKDF2-HMAC-SHA256 + XSalsa20-Poly1305)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 46002,
+    "description" : "Lace Wallet (SBV1, Argon2id + ChaCha20-Poly1305)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 46003,
+    "description" : "Cardano EMIP-003 Wallet (PBKDF2-HMAC-SHA512, ChaCha20-Poly1305)",
+    "isSalted" : 0,
+    "isSlowHash" : 1
+  },
+  {
+    "hashTypeId" : 47000,
+    "description" : "OSDP Secure Channel (SCBK)",
+    "isSalted" : 0,
+    "isSlowHash" : 0
+  },
+  {
+    "hashTypeId" : 47001,
+    "description" : "OSDP Secure Channel (MK)",
     "isSalted" : 0,
     "isSlowHash" : 0
   },

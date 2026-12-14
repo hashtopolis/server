@@ -96,7 +96,7 @@ else {
   $progress = $task->getKeyspaceProgress();
   $keyspace = max($task->getKeyspace(), 1);
   $taskId = $task->getId();
-  
+
   //load chunks
   $qF = new QueryFilter(Task::TASK_ID, $task->getId(), "=");
   $chunks = Factory::getChunkFactory()->filter([Factory::FILTER => $qF]);
@@ -108,11 +108,11 @@ else {
     $end = floor(($size[0] - 1) * ($chunk->getSkip() + $chunk->getLength()) / $keyspace) - 1;
     //division by 10000 is required because rprogress is saved in percents with two decimals
     $current = floor(($size[0] - 1) * ($chunk->getSkip() + $chunk->getLength() * $chunk->getProgress() / 10000) / $keyspace) - 1;
-    
+
     if ($current > $end) {
       $current = $end;
     }
-    
+
     if ($end - $start < 3) {
       if (in_array($chunk->getState(), DHashcatStatus::ABORTED_STATES, true)) {
         imagefilledrectangle($image, $start, 0, $end, $size[1] - 1, $red);
@@ -145,7 +145,3 @@ else {
 header("Content-type: image/png");
 header("Cache-Control: no-cache");
 imagepng($image);
-
-
-
-

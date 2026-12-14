@@ -13,7 +13,7 @@ use Slim\Psr7\Response;
 /**
  * CORS handling for the download endpoint, so the web-ui can download with its
  * apiv2 JWT when it is served from another origin than the backend. The origin
- * check is the same as for the apiv2 ({@see CorsHackMiddleware::CheckCORS()}).
+ * check is the same as for the apiv2 ({@see CorsHackMiddleware::checkCors()}).
  *
  * Preflight requests are answered here without authentication (browsers send
  * them without the Authorization header), all other responses including errors
@@ -33,7 +33,7 @@ final class DownloadCorsMiddleware implements MiddlewareInterface {
     }
 
     try {
-      $response = CorsHackMiddleware::CheckCORS($request, $response);
+      $response = CorsHackMiddleware::checkCors($request, $response);
     }
     catch (HttpForbidden $e) {
       $response = new Response(403);

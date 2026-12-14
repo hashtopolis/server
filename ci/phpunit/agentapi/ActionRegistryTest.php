@@ -33,7 +33,6 @@ require_once(dirname(__FILE__) . '/../TestBase.php');
  * missing actions return null.
  */
 final class ActionRegistryTest extends TestCase {
-
   /**
    * Every action string in PActions must be registered in the ActionRegistry.
    */

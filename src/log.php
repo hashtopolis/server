@@ -42,7 +42,3 @@ $entries = Factory::getLogEntryFactory()->filter($filter);
 UI::add('entries', $entries);
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

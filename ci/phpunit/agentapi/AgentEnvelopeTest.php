@@ -16,7 +16,6 @@ require_once(dirname(__FILE__) . '/../TestBase.php');
  * success and error envelopes produced by the agent API.
  */
 final class AgentEnvelopeTest extends TestCase {
-
   /**
    * A success envelope contains the action string and response='SUCCESS'.
    */

@@ -3,6 +3,6 @@
 namespace Hashtopolis\inc\defines;
 
 class DLogEntryIssuer {
-  const API  = "API";
-  const USER = "User";
+  public const API  = "API";
+  public const USER = "User";
 }

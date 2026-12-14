@@ -94,7 +94,7 @@ final class RouteIntrospectorTest extends TestCase {
         '/api/v2/ui/things/{id}/tasks',
         '/api/v2/ui/things/{id}/hashtypes',
         '/api/v2/ui/things/{id}/relationships/hashtypes',
-      ],
+        ],
       array_keys($targets)
     );
   }

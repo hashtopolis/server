@@ -3,24 +3,24 @@
 namespace Hashtopolis\inc\defines;
 
 class DNotificationType {
-  const TASK_COMPLETE         = "taskComplete";
-  const AGENT_ERROR           = "agentError";
-  const OWN_AGENT_ERROR       = "ownAgentError"; //difference to AGENT_ERROR is that this can be configured by owners
-  const LOG_ERROR             = "logError";
-  const NEW_TASK              = "newTask";
-  const NEW_HASHLIST          = "newHashlist";
-  const HASHLIST_ALL_CRACKED  = "hashlistAllCracked";
-  const HASHLIST_CRACKED_HASH = "hashlistCrackedHash";
-  const USER_CREATED          = "userCreated";
-  const USER_DELETED          = "userDeleted";
-  const USER_LOGIN_FAILED     = "userLoginFailed";
-  const LOG_WARN              = "logWarn";
-  const LOG_FATAL             = "logFatal";
-  const NEW_AGENT             = "newAgent";
-  const DELETE_TASK           = "deleteTask";
-  const DELETE_HASHLIST       = "deleteHashlist";
-  const DELETE_AGENT          = "deleteAgent";
-  
+  public const TASK_COMPLETE         = "taskComplete";
+  public const AGENT_ERROR           = "agentError";
+  public const OWN_AGENT_ERROR       = "ownAgentError"; //difference to AGENT_ERROR is that this can be configured by owners
+  public const LOG_ERROR             = "logError";
+  public const NEW_TASK              = "newTask";
+  public const NEW_HASHLIST          = "newHashlist";
+  public const HASHLIST_ALL_CRACKED  = "hashlistAllCracked";
+  public const HASHLIST_CRACKED_HASH = "hashlistCrackedHash";
+  public const USER_CREATED          = "userCreated";
+  public const USER_DELETED          = "userDeleted";
+  public const USER_LOGIN_FAILED     = "userLoginFailed";
+  public const LOG_WARN              = "logWarn";
+  public const LOG_FATAL             = "logFatal";
+  public const NEW_AGENT             = "newAgent";
+  public const DELETE_TASK           = "deleteTask";
+  public const DELETE_HASHLIST       = "deleteHashlist";
+  public const DELETE_AGENT          = "deleteAgent";
+
   public static function getAll(): array {
     return array(
       DNotificationType::TASK_COMPLETE,
@@ -42,7 +42,7 @@ class DNotificationType {
       DNotificationType::DELETE_AGENT
     );
   }
-  
+
   /**
    * @param $notificationType string
    * @return string|array permission required
@@ -57,7 +57,7 @@ class DNotificationType {
       default => DAccessControl::SERVER_CONFIG_ACCESS,
     };
   }
-  
+
   public static function getObjectType(string $notificationType): string {
     return match ($notificationType) {
       DNotificationType::TASK_COMPLETE, DNotificationType::DELETE_TASK => DNotificationObjectType::TASK,

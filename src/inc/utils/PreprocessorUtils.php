@@ -13,7 +13,6 @@ use Hashtopolis\inc\HTException;
 use Hashtopolis\inc\Util;
 
 class PreprocessorUtils {
-  
   /**
    * @param string $name
    * @param string $binaryName
@@ -53,7 +52,7 @@ class PreprocessorUtils {
     else if (strlen($url) == 0) {
       throw new HttpError("URL cannot be empty!");
     }
-    
+
     if (strlen($keyspaceCommand) == 0) {
       $keyspaceCommand = null;
     }
@@ -63,11 +62,11 @@ class PreprocessorUtils {
     if (strlen($limitCommand) == 0) {
       $limitCommand = null;
     }
-    
+
     $preprocessor = new Preprocessor(null, $name, $url, $binaryName, $keyspaceCommand, $skipCommand, $limitCommand);
     return Factory::getPreprocessorFactory()->save($preprocessor);
   }
-  
+
   /**
    * @param int $preprocessorId
    * @throws HTException
@@ -83,7 +82,7 @@ class PreprocessorUtils {
     }
     Factory::getPreprocessorFactory()->delete($preprocessor);
   }
-  
+
   /**
    * @param int $preprocessorId
    * @return Preprocessor
@@ -97,7 +96,7 @@ class PreprocessorUtils {
     }
     return $preprocessor;
   }
-  
+
   /**
    * @param int $preprocessorId
    * @param string $name
@@ -112,11 +111,11 @@ class PreprocessorUtils {
     if ($check !== null) {
       throw new HTException("This preprocessor name already exists!");
     }
-    
+
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
     Factory::getPreprocessorFactory()->set($preprocessor, Preprocessor::NAME, $name);
   }
-  
+
   /**
    * @param int $preprocessorId
    * @param string $binaryName
@@ -125,7 +124,7 @@ class PreprocessorUtils {
    * @throws Exception
    */
   public static function editBinaryName(int $preprocessorId, string $binaryName): void {
-    
+
     if (strlen($binaryName) == 0) {
       throw new HTException("Binary basename cannot be empty!");
     }
@@ -135,7 +134,7 @@ class PreprocessorUtils {
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
     Factory::getPreprocessorFactory()->set($preprocessor, Preprocessor::BINARY_NAME, $binaryName);
   }
-  
+
   /**
    * @param int $preprocessorId
    * @param string $keyspaceCommand
@@ -144,7 +143,7 @@ class PreprocessorUtils {
    * @throws Exception
    */
   public static function editKeyspaceCommand(int $preprocessorId, string $keyspaceCommand): void {
-    
+
     if (strlen($keyspaceCommand) == 0) {
       $keyspaceCommand = null;
     }
@@ -154,7 +153,7 @@ class PreprocessorUtils {
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
     Factory::getPreprocessorFactory()->set($preprocessor, Preprocessor::KEYSPACE_COMMAND, $keyspaceCommand);
   }
-  
+
   /**
    * @param int $preprocessorId
    * @param string $skipCommand
@@ -163,7 +162,7 @@ class PreprocessorUtils {
    * @throws Exception
    */
   public static function editSkipCommand(int $preprocessorId, string $skipCommand): void {
-    
+
     if (strlen($skipCommand) == 0) {
       $skipCommand = null;
     }
@@ -173,7 +172,7 @@ class PreprocessorUtils {
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
     Factory::getPreprocessorFactory()->set($preprocessor, Preprocessor::SKIP_COMMAND, $skipCommand);
   }
-  
+
   /**
    * @param int $preprocessorId
    * @param string $limitCommand
@@ -182,7 +181,7 @@ class PreprocessorUtils {
    * @throws Exception
    */
   public static function editLimitCommand(int $preprocessorId, string $limitCommand): void {
-    
+
     if (strlen($limitCommand) == 0) {
       $limitCommand = null;
     }
@@ -192,7 +191,7 @@ class PreprocessorUtils {
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
     Factory::getPreprocessorFactory()->set($preprocessor, Preprocessor::LIMIT_COMMAND, $limitCommand);
   }
-  
+
   /**
    * @param int $preprocessorId
    * @param string $name
@@ -206,7 +205,7 @@ class PreprocessorUtils {
    */
   public static function editPreprocessor(int $preprocessorId, string $name, string $binaryName, string $url, string $keyspaceCommand, string $skipCommand, string $limitCommand): void {
     $preprocessor = PreprocessorUtils::getPreprocessor($preprocessorId);
-    
+
     $qF1 = new QueryFilter(Preprocessor::NAME, $name, "=");
     $qF2 = new QueryFilter(Preprocessor::PREPROCESSOR_ID, $preprocessor->getId(), "<>");
     $check = Factory::getPreprocessorFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
@@ -234,7 +233,7 @@ class PreprocessorUtils {
     else if (strlen($url) == 0) {
       throw new HTException("URL cannot be empty!");
     }
-    
+
     if (strlen($keyspaceCommand) == 0) {
       $keyspaceCommand = null;
     }
@@ -244,7 +243,7 @@ class PreprocessorUtils {
     if (strlen($limitCommand) == 0) {
       $limitCommand = null;
     }
-    
+
     Factory::getPreprocessorFactory()->mset($preprocessor, [
         Preprocessor::NAME => $name,
         Preprocessor::BINARY_NAME => $binaryName,
@@ -252,7 +251,6 @@ class PreprocessorUtils {
         Preprocessor::KEYSPACE_COMMAND => $keyspaceCommand,
         Preprocessor::SKIP_COMMAND => $skipCommand,
         Preprocessor::LIMIT_COMMAND => $limitCommand
-      ]
-    );
+      ]);
   }
 }

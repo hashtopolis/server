@@ -9,13 +9,13 @@ use Hashtopolis\inc\utils\LockUtils;
 use Hashtopolis\inc\SConfig;
 
 class DServerLog {
-  const TRACE   = 0;
-  const DEBUG   = 10;
-  const INFO    = 20;
-  const WARNING = 30;
-  const ERROR   = 40;
-  const FATAL   = 50;
-  
+  public const TRACE   = 0;
+  public const DEBUG   = 10;
+  public const INFO    = 20;
+  public const WARNING = 30;
+  public const ERROR   = 40;
+  public const FATAL   = 50;
+
   /**
    * @throws Exception
    */
@@ -51,7 +51,7 @@ class DServerLog {
       LockUtils::release(Lock::LOG);
     }
   }
-  
+
   public static function getLevelName(int $level): string {
     return match ($level) {
       DServerLog::TRACE => "TRACE",

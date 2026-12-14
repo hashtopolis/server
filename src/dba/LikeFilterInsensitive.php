@@ -7,16 +7,16 @@ use Hashtopolis\inc\StartupConfig;
 class LikeFilterInsensitive extends Filter {
   private string $key;
   private string $value;
-  
+
   private ?AbstractModelFactory $overrideFactory;
-  
-  function __construct(string $key, string $value, ?AbstractModelFactory $overrideFactory = null) {
+
+  public function __construct(string $key, string $value, ?AbstractModelFactory $overrideFactory = null) {
     $this->key = $key;
     $this->value = $value;
     $this->overrideFactory = $overrideFactory;
   }
-  
-  function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
+
+  public function getQueryString(AbstractModelFactory $factory, bool $includeTable = false): string {
     if ($this->overrideFactory != null) {
       $factory = $this->overrideFactory;
     }
@@ -24,9 +24,9 @@ class LikeFilterInsensitive extends Filter {
     if ($includeTable) {
       $table = $factory->getMappedModelTable() . ".";
     }
-    
+
     $column = $table . AbstractModelFactory::getMappedModelKey($factory->getNullObject(), $this->key);
-    
+
     // test if we do this on an integer column, if yes, we do not apply LOWER() and need to cast it
     if (str_starts_with($factory->getNullObject()->getFeatures()[$this->key]['type'], 'int')) {
       if (StartupConfig::getInstance()->getDatabaseType() == 'postgres') {
@@ -34,19 +34,19 @@ class LikeFilterInsensitive extends Filter {
       }
       return "CONVERT(" . $column . ", CHAR) LIKE LOWER(?)";
     }
-    
+
     return "LOWER(" . $column . ") LIKE LOWER(?)";
   }
-  
-  function getValue(): string {
+
+  public function getValue(): string {
     return $this->value;
   }
-  
-  function getHasValue(): bool {
+
+  public function getHasValue(): bool {
     return true;
   }
-  
-  function getKey(): string {
+
+  public function getKey(): string {
     return $this->key;
   }
 }

@@ -19,19 +19,19 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/currentUser";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET', 'PATCH'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [];
   }
-  
+
   public function getFormFields(): array {
     return [];
   }
-  
+
   /**
    * @param Request $request
    * @param Response $response
@@ -47,16 +47,16 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
     $this->preCommon($request);
     $user = $this->getCurrentUser();
     $userResource = self::obj2Resource($user);
-    
+
     $ret = self::createJsonResponse(data: $userResource);
-    
+
     $body = $response->getBody();
     $body->write($this->ret2json($ret));
-    
+
     return $response->withStatus(200)
       ->withHeader("Content-Type", 'application/vnd.api+json;');
   }
-  
+
   /**
    * @param $data
    * @return AbstractModel|array|null
@@ -65,9 +65,9 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
   public function actionPost($data): AbstractModel|array|null {
     throw new HttpError("GetCurrentUser has no actionPOST");
   }
-  
+
   // PATCH endpoint in order to patch attributes of own user, even when user doesnt have permissions to alter users
-  
+
   /**
    * Updates the email and/or session lifetime (in seconds) of the current user. Attributes left out
    * of the request stay unchanged.
@@ -112,10 +112,10 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
 
     return $response->withStatus(204);
   }
-  
-  static public function register($app): void {
+
+  public static function register($app): void {
     $baseUri = CurrentUserHelperAPI::getBaseUri();
-    
+
     /* Allow CORS preflight requests */
     $app->options($baseUri, function (Request $request, Response $response): Response {
       return $response;
@@ -123,7 +123,7 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
     $app->get($baseUri, [self::class, 'handleGet']);
     $app->patch($baseUri, [self::class, 'actionPatch']);
   }
-  
+
   public static function getResponse(): array|string|null {
     return "User";
   }

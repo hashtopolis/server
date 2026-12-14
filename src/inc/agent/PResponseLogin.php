@@ -3,7 +3,7 @@
 namespace Hashtopolis\inc\agent;
 
 class PResponseLogin extends PResponse {
-  const TIMEOUT   = "timeout";
-  const MULTICAST = "multicastEnabled";
-  const VERSION   = "server-version";
+  public const TIMEOUT   = "timeout";
+  public const MULTICAST = "multicastEnabled";
+  public const VERSION   = "server-version";
 }

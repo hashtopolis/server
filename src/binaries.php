@@ -52,7 +52,3 @@ else if (isset($_GET['edit'])) {
 UI::add('binaries', Factory::getAgentBinaryFactory()->filter([]));
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

@@ -3,14 +3,14 @@
 namespace Hashtopolis\inc\defines;
 
 class USectionSupertask extends UApi {
-  const LIST_SUPERTASKS    = "listSupertasks";
-  const GET_SUPERTASK      = "getSupertask";
-  const CREATE_SUPERTASK   = "createSupertask";
-  const IMPORT_SUPERTASK   = "importSupertask";
-  const SET_SUPERTASK_NAME = "setSupertaskName";
-  const DELETE_SUPERTASK   = "deleteSupertask";
-  const BULK_SUPERTASK     = "bulkSupertask";
-  
+  public const LIST_SUPERTASKS    = "listSupertasks";
+  public const GET_SUPERTASK      = "getSupertask";
+  public const CREATE_SUPERTASK   = "createSupertask";
+  public const IMPORT_SUPERTASK   = "importSupertask";
+  public const SET_SUPERTASK_NAME = "setSupertaskName";
+  public const DELETE_SUPERTASK   = "deleteSupertask";
+  public const BULK_SUPERTASK     = "bulkSupertask";
+
   public function describe($constant): string {
     return match ($constant) {
       USectionSupertask::LIST_SUPERTASKS => "List all supertasks",

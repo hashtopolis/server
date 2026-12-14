@@ -23,7 +23,7 @@ class SearchHandler implements Handler {
   public function __construct($id = null) {
     // nothing
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {
@@ -40,7 +40,7 @@ class SearchHandler implements Handler {
       UI::addMessage(UI::ERROR, $e->getMessage());
     }
   }
-  
+
   /**
    * @throws HTException
    */
@@ -59,7 +59,7 @@ class SearchHandler implements Handler {
       if (strlen($queryEntry) == 0) {
         continue;
       }
-      
+
       // test if hash contains salt
       if (strpos($queryEntry, ":") !== false) {
         $split = explode(":", $queryEntry);
@@ -71,9 +71,9 @@ class SearchHandler implements Handler {
         $hash = $queryEntry;
         $salt = "";
       }
-      
+
       // TODO: add option to select if exact match or like match
-      
+
       $filters = array();
       $filters[] = new LikeFilterInsensitive(Hash::HASH, "%" . $hash . "%");
       $filters[] = new ContainFilter(Hash::HASHLIST_ID, Util::arrayOfIds($userHashlists), Factory::getHashFactory());
@@ -82,7 +82,7 @@ class SearchHandler implements Handler {
       }
       $jF = new JoinFilter(Factory::getHashlistFactory(), Hash::HASHLIST_ID, Hashlist::HASHLIST_ID);
       $joined = Factory::getHashFactory()->filter([Factory::FILTER => $filters, Factory::JOIN => $jF]);
-      
+
       $qF1 = new LikeFilterInsensitive(Hash::PLAINTEXT, "%" . $queryEntry . "%");
       $qF2 = new ContainFilter(Hash::HASHLIST_ID, Util::arrayOfIds($userHashlists), Factory::getHashFactory());
       $joined2 = Factory::getHashFactory()->filter([Factory::FILTER => [$qF1, $qF2], Factory::JOIN => $jF]);
@@ -92,7 +92,7 @@ class SearchHandler implements Handler {
         $joined[Factory::getHashFactory()->getModelName()][] = $joined2[Factory::getHashFactory()->getModelName()][$i];
         $joined[Factory::getHashlistFactory()->getModelName()][] = $joined2[Factory::getHashlistFactory()->getModelName()][$i];
       }
-      
+
       $resultEntry = new DataSet();
       /** @var Hash[] $hashes */
       $hashes = $joined[Factory::getHashFactory()->getModelName()];

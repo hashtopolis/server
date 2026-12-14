@@ -1,6 +1,7 @@
 <?php
 
 namespace Hashtopolis\inc\apiv2\error;
+
 use Exception;
 
 class InternalError extends Exception {

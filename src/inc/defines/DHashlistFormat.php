@@ -3,8 +3,8 @@
 namespace Hashtopolis\inc\defines;
 
 class DHashlistFormat {
-  const PLAIN         = 0;
-  const WPA           = 1;
-  const BINARY        = 2;
-  const SUPERHASHLIST = 3;
+  public const PLAIN         = 0;
+  public const WPA           = 1;
+  public const BINARY        = 2;
+  public const SUPERHASHLIST = 3;
 }

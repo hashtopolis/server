@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<AgentError>
  */
 class AgentErrorFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "AgentError";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "AgentError";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "AgentError";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return AgentError
    */
-  function getNullObject(): AgentError {
+  public function getNullObject(): AgentError {
     return new AgentError(-1, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return AgentError
    */
-  function createObjectFromDict(array $dict): AgentError {
+  public function createObjectFromDict(array $dict): AgentError {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

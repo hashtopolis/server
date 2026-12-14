@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Entry point for the download API.
  *
@@ -9,6 +7,8 @@ declare(strict_types=1);
  * GET route serves downloads of resources like locally stored cracker binary
  * archives, authentication is done with either an agent token or an apiv2 JWT.
  */
+
+declare(strict_types=1);
 
 use Hashtopolis\inc\downloadapi\DownloadApp;
 

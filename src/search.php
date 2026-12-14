@@ -35,7 +35,3 @@ if (isset($_POST['action']) && CSRF::check($_POST['csrf'])) {
 }
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

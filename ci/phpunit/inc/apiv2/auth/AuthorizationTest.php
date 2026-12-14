@@ -16,7 +16,7 @@ final class AuthorizationTest extends TestCase {
     $request = (new ServerRequestFactory())->createServerRequest('GET', '/api/v2/ui/hashlists')
       ->withAttribute('aud', 'api_hashtopolis')
       ->withAttribute('scope', json_encode([Task::PERM_READ => true]));
-    $api = new class(new Container()) extends HashlistAPI {
+    $api = new class (new Container()) extends HashlistAPI {
       public function check(ServerRequestInterface $request, string $permission, bool $record = true): void {
         if ($record) {
           $this->authorize($request, [$permission]);

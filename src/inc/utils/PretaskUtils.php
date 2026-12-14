@@ -40,7 +40,7 @@ class PretaskUtils {
     }
     Factory::getPretaskFactory()->set($pretask, Pretask::ATTACK_CMD, $attackCmd);
   }
-  
+
   /**
    * @param Task $copy
    * @return Pretask
@@ -62,7 +62,7 @@ class PretaskUtils {
       $copy->getCrackerBinaryTypeId()
     );
   }
-  
+
   /**
    * @return Pretask
    * @throws Exception
@@ -84,7 +84,7 @@ class PretaskUtils {
       0
     );
   }
-  
+
   /**
    * @param int $pretaskId
    * @param int $isCpuOnly
@@ -98,7 +98,7 @@ class PretaskUtils {
     }
     Factory::getPretaskFactory()->set($pretask, Pretask::IS_CPU_TASK, $isCpuOnly);
   }
-  
+
   /**
    * @param int $pretaskId
    * @param int $isSmall
@@ -112,7 +112,7 @@ class PretaskUtils {
     }
     Factory::getPretaskFactory()->set($pretask, Pretask::IS_SMALL, $isSmall);
   }
-  
+
   /**
    * @param int $pretaskId
    * @param int $priority
@@ -123,7 +123,7 @@ class PretaskUtils {
     $pretask = PretaskUtils::getPretask($pretaskId);
     Factory::getPretaskFactory()->set($pretask, Pretask::PRIORITY, $priority);
   }
-  
+
   /**
    * @param int $pretaskId
    * @param int $maxAgents
@@ -137,7 +137,7 @@ class PretaskUtils {
     }
     Factory::getPretaskFactory()->set($pretask, Pretask::MAX_AGENTS, $maxAgents);
   }
-  
+
   /**
    * @param int $pretaskId
    * @param string $color
@@ -151,7 +151,7 @@ class PretaskUtils {
     }
     Factory::getPretaskFactory()->set($pretask, Pretask::COLOR, $color);
   }
-  
+
   /**
    * @param int $pretaskId
    * @param int $chunkTime
@@ -165,7 +165,7 @@ class PretaskUtils {
     }
     Factory::getPretaskFactory()->set($pretask, Pretask::CHUNK_TIME, $chunkTime);
   }
-  
+
   /**
    * @param int $pretaskId
    * @param string $newName
@@ -179,7 +179,7 @@ class PretaskUtils {
     }
     Factory::getPretaskFactory()->set($pretask, Pretask::TASK_NAME, htmlentities($newName, ENT_QUOTES, "UTF-8"));
   }
-  
+
   /**
    * @param int $pretaskId
    * @throws HTException
@@ -187,18 +187,18 @@ class PretaskUtils {
    */
   public static function deletePretask(int $pretaskId): void {
     $pretask = PretaskUtils::getPretask($pretaskId);
-    
+
     // delete connections to supertasks
     $qF = new QueryFilter(SupertaskPretask::PRETASK_ID, $pretask->getId(), "=");
     Factory::getSupertaskPretaskFactory()->massDeletion([Factory::FILTER => $qF]);
-    
+
     // delete connections to files
     $qF = new QueryFilter(FilePretask::PRETASK_ID, $pretask->getId(), "=");
     Factory::getFilePretaskFactory()->massDeletion([Factory::FILTER => $qF]);
-    
+
     Factory::getPretaskFactory()->delete($pretask);
   }
-  
+
   /**
    * @param boolean $includeMaskImports
    * @return Pretask[]
@@ -215,7 +215,7 @@ class PretaskUtils {
     }
     return $pretasks;
   }
-  
+
   /**
    * @param int $pretaskId
    * @return Pretask
@@ -229,7 +229,7 @@ class PretaskUtils {
     }
     return $pretask;
   }
-  
+
   /**
    * @param int $pretaskId
    * @param int $hashlistId
@@ -265,11 +265,11 @@ class PretaskUtils {
       $hashtypeId = $hashlist->getHashTypeId();
       throw new HttpError("The selected cracker binary (" . $cracker->getId() . ") does not support the hash type ($hashtypeId) of the given hashlist!");
     }
-    
+
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $taskWrapper = new TaskWrapper(null, $pretask->getPriority(), $pretask->getMaxAgents(), DTaskTypes::NORMAL, $hashlist->getId(), $hashlist->getAccessGroupId(), "", 0, 0);
     $taskWrapper = Factory::getTaskWrapperFactory()->save($taskWrapper);
-    
+
     $task = new Task(
       null,
       $name,
@@ -299,11 +299,11 @@ class PretaskUtils {
     $task = Factory::getTaskFactory()->save($task);
     TaskUtils::copyPretaskFiles($pretask, $task);
     Factory::getAgentFactory()->getDB()->commit();
-    
+
     $payload = new DataSet(array(DPayloadKeys::TASK => $task));
     NotificationHandler::checkNotifications(DNotificationType::NEW_TASK, $payload);
   }
-  
+
   /**
    * @param string $name
    * @param string $cmdLine
@@ -323,7 +323,7 @@ class PretaskUtils {
    */
   public static function createPretask(string $name, string $cmdLine, int $chunkTime, int $statusTimer, string $color, int $cpuOnly, int $isSmall, int $benchmarkType, array|null $files, int $crackerBinaryTypeId, int|null $maxAgents, int $priority = 0): Pretask {
     $crackerBinaryType = Factory::getCrackerBinaryTypeFactory()->get($crackerBinaryTypeId);
-    
+
     if (strlen($name) == 0) {
       throw new HttpError("Name cannot be empty!");
     }
@@ -358,7 +358,8 @@ class PretaskUtils {
     else if ($statusTimer <= 0) {
       $statusTimer = SConfig::getInstance()->getVal(DConfig::STATUS_TIMER);
     }
-    $pretask = new Pretask(null,
+    $pretask = new Pretask(
+      null,
       htmlentities($name, ENT_QUOTES, "UTF-8"),
       $cmdLine,
       $chunkTime,
@@ -373,7 +374,7 @@ class PretaskUtils {
       $crackerBinaryType->getId()
     );
     $pretask = Factory::getPretaskFactory()->save($pretask);
-    
+
     // handle files
     $files = $files ?? [];
     foreach ($files as $fileId) {
@@ -386,4 +387,3 @@ class PretaskUtils {
     return $pretask;
   }
 }
-

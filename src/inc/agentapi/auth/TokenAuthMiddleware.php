@@ -40,11 +40,11 @@ final class TokenAuthMiddleware implements MiddlewareInterface {
     /**
      * Actions that do not require token authentication.
      */
-    private const NO_AUTH_ACTIONS = [
+  private const NO_AUTH_ACTIONS = [
         PActions::TEST_CONNECTION,
         PActions::REGISTER,
     ];
-  
+
   /**
    * @throws Exception
    */
@@ -52,26 +52,26 @@ final class TokenAuthMiddleware implements MiddlewareInterface {
         $body = $request->getParsedBody();
         $action = is_array($body) ? ($body[PQuery::ACTION] ?? null) : null;
 
-        if (in_array($action, self::NO_AUTH_ACTIONS, true)) {
-            return $handler->handle($request);
-        }
+    if (in_array($action, self::NO_AUTH_ACTIONS, true)) {
+        return $handler->handle($request);
+    }
 
-        if ($action === null || ActionRegistry::getHandler($action) === null) {
-            return $handler->handle($request);
-        }
+    if ($action === null || ActionRegistry::getHandler($action) === null) {
+        return $handler->handle($request);
+    }
 
         $token = is_array($body) ? ($body[PQuery::TOKEN] ?? null) : null;
-        if ($token === null) {
-            return AgentErrorHandler::errorResponse($action, 'Invalid token!');
-        }
+    if ($token === null) {
+        return AgentErrorHandler::errorResponse($action, 'Invalid token!');
+    }
 
         $qF = new QueryFilter(Agent::TOKEN, $token, '=');
         $agent = Factory::getAgentFactory()->filter([Factory::FILTER => [$qF]], true);
-        if ($agent === null) {
-            DServerLog::log(DServerLog::WARNING, 'Agent from ' . Util::getIP() . ' sent invalid token!');
-            return AgentErrorHandler::errorResponse($action, 'Invalid token!');
-        }
+    if ($agent === null) {
+        DServerLog::log(DServerLog::WARNING, 'Agent from ' . Util::getIP() . ' sent invalid token!');
+        return AgentErrorHandler::errorResponse($action, 'Invalid token!');
+    }
 
         return $handler->handle($request->withAttribute(AgentAction::AGENT_ATTRIBUTE, $agent));
-    }
+  }
 }

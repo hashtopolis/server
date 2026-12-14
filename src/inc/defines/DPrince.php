@@ -3,5 +3,5 @@
 namespace Hashtopolis\inc\defines;
 
 class DPrince {
-  const PRINCE_KEYSPACE = -1605;
+  public const PRINCE_KEYSPACE = -1605;
 }

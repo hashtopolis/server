@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<Hashlist>
  */
 class HashlistFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "Hashlist";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "Hashlist";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "Hashlist";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return Hashlist
    */
-  function getNullObject(): Hashlist {
+  public function getNullObject(): Hashlist {
     return new Hashlist(-1, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return Hashlist
    */
-  function createObjectFromDict(array $dict): Hashlist {
+  public function createObjectFromDict(array $dict): Hashlist {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

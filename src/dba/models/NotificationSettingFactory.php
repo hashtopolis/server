@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<NotificationSetting>
  */
 class NotificationSettingFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "NotificationSetting";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "NotificationSetting";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "NotificationSetting";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return NotificationSetting
    */
-  function getNullObject(): NotificationSetting {
+  public function getNullObject(): NotificationSetting {
     return new NotificationSetting(-1, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return NotificationSetting
    */
-  function createObjectFromDict(array $dict): NotificationSetting {
+  public function createObjectFromDict(array $dict): NotificationSetting {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

@@ -57,7 +57,7 @@ class UserAPIPretask extends UserAPIBasic {
       $this->sendErrorResponse($QUERY[UQueryTask::SECTION], $QUERY[UQueryTask::REQUEST], $e->getMessage());
     }
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -69,7 +69,7 @@ class UserAPIPretask extends UserAPIBasic {
     PretaskUtils::deletePretask($QUERY[UQueryTask::PRETASK_ID]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -81,7 +81,7 @@ class UserAPIPretask extends UserAPIBasic {
     PretaskUtils::setSmallTask($QUERY[UQueryTask::PRETASK_ID], $QUERY[UQueryTask::PRETASK_SMALL]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -93,7 +93,7 @@ class UserAPIPretask extends UserAPIBasic {
     PretaskUtils::setCpuOnlyTask($QUERY[UQueryTask::PRETASK_ID], $QUERY[UQueryTask::PRETASK_CPU_ONLY]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -105,7 +105,7 @@ class UserAPIPretask extends UserAPIBasic {
     PretaskUtils::setChunkTime($QUERY[UQueryTask::PRETASK_ID], $QUERY[UQueryTask::PRETASK_CHUNKSIZE]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -117,7 +117,7 @@ class UserAPIPretask extends UserAPIBasic {
     PretaskUtils::setColor($QUERY[UQueryTask::PRETASK_ID], $QUERY[UQueryTask::PRETASK_COLOR]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -129,7 +129,7 @@ class UserAPIPretask extends UserAPIBasic {
     PretaskUtils::renamePretask($QUERY[UQueryTask::PRETASK_ID], $QUERY[UQueryTask::PRETASK_NAME]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -141,7 +141,7 @@ class UserAPIPretask extends UserAPIBasic {
     PretaskUtils::setPriority($QUERY[UQueryTask::PRETASK_ID], $QUERY[UQueryTask::PRETASK_PRIORITY]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -153,7 +153,7 @@ class UserAPIPretask extends UserAPIBasic {
     PretaskUtils::setMaxAgents($QUERY[UQueryTask::PRETASK_ID], $QUERY[UQueryTask::PRETASK_MAX_AGENTS]);
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -202,7 +202,7 @@ class UserAPIPretask extends UserAPIBasic {
     );
     $this->sendSuccessResponse($QUERY);
   }
-  
+
   /**
    * @param array $QUERY
    * @throws HTException
@@ -212,7 +212,7 @@ class UserAPIPretask extends UserAPIBasic {
       throw new HTException("Invalid query!");
     }
     $pretask = PretaskUtils::getPretask($QUERY[UQueryTask::PRETASK_ID]);
-    
+
     $response = [
       UResponseTask::SECTION => $QUERY[UQueryTask::SECTION],
       UResponseTask::REQUEST => $QUERY[UQueryTask::REQUEST],
@@ -229,7 +229,7 @@ class UserAPIPretask extends UserAPIBasic {
       UResponseTask::PRETASK_CPU_ONLY => ($pretask->getIsCpuTask() == 1) ? true : false,
       UResponseTask::PRETASK_SMALL => ($pretask->getIsSmall() == 1) ? true : false
     ];
-    
+
     $files = TaskUtils::getFilesOfPretask($pretask);
     $arr = [];
     foreach ($files as $file) {
@@ -242,7 +242,7 @@ class UserAPIPretask extends UserAPIBasic {
     $response[UResponseTask::PRETASK_FILES] = $arr;
     $this->sendResponse($response);
   }
-  
+
   /**
    * @param array $QUERY
    */

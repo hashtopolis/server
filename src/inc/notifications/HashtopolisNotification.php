@@ -15,43 +15,43 @@ use Hashtopolis\inc\Util;
 
 abstract class HashtopolisNotification {
   public static string $name;
-  protected     string $receiver;
-  
+  protected string $receiver;
+
   protected NotificationSetting $notification;
-  
+
   private static array $instances = [];
-  
+
   private static function loadInstances(): void {
     // TODO: find a better way to load these automatically, failed to do it with the classloader and scanning
     $inst = new HashtopolisNotificationChatBot();
     self::$instances[$inst::$name] = $inst;
-    
+
     $inst = new HashtopolisNotificationDiscordWebhook();
     self::$instances[$inst::$name] = $inst;
-    
+
     $inst = new HashtopolisNotificationEmail();
     self::$instances[$inst::$name] = $inst;
-    
+
     $inst = new HashtopolisNotificationExample();
     self::$instances[$inst::$name] = $inst;
-    
+
     $inst = new HashtopolisNotificationSlack();
     self::$instances[$inst::$name] = $inst;
-    
+
     $inst = new HashtopolisNotificationTelegram();
     self::$instances[$inst::$name] = $inst;
   }
-  
+
   /**
    * @return HashtopolisNotification[]
    */
   public static function getInstances(): array {
-    if (sizeof(self::$instances) == 0){
+    if (sizeof(self::$instances) == 0) {
       self::loadInstances();
     }
     return self::$instances;
   }
-  
+
   /**
    * @param $notificationType string
    * @param $payload DataSet
@@ -196,10 +196,10 @@ abstract class HashtopolisNotification {
     }
     $this->sendMessage($template->render($obj), $subject);
   }
-  
-  abstract function getTemplateName();
-  
-  abstract function getObjects();
-  
-  abstract function sendMessage($message, $subject);
+
+  abstract public function getTemplateName();
+
+  abstract public function getObjects();
+
+  abstract public function sendMessage($message, $subject);
 }

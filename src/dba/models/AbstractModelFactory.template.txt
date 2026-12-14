@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<__MODEL_NAME__>
  */
 class __MODEL_NAME__Factory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "__MODEL_NAME__";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "__MODEL_NAME__";
   }
 
-  function isMapping(): bool {
+  public function getModelTable(): string {
+    return "__MODEL_NAME__";
+  }
+
+  public function isMapping(): bool {
     return __MODEL_DBA_MAPPING__;
   }
-  
-  function isCachable(): bool {
+
+  public function isCachable(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return __MODEL_NAME__
    */
-  function getNullObject(): __MODEL_NAME__ {
+  public function getNullObject(): __MODEL_NAME__ {
     return new __MODEL_NAME__(__MODEL_DICT__);
   }
-  
+
   /**
    * @param array $dict
    * @return __MODEL_NAME__
    */
-  function createObjectFromDict(array $dict): __MODEL_NAME__ {
+  public function createObjectFromDict(array $dict): __MODEL_NAME__ {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

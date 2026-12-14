@@ -44,7 +44,7 @@ class BackgroundJobRunner {
       LockUtils::release(Lock::BACKGROUND_JOBS);
     }
   }
-  
+
   /**
    * Atomically transitions a pending job into the running state. Returns false if the
    * job was claimed by another runner instance in the meantime.
@@ -64,7 +64,7 @@ class BackgroundJobRunner {
     ]);
     return $stmt->rowCount() > 0;
   }
-  
+
   /**
    * Marks running jobs as failed which were left behind by a crashed or killed runner,
    * which exceeded their maximum runtime, or which no longer have a registered handler.
@@ -89,7 +89,7 @@ class BackgroundJobRunner {
       }
     }
   }
-  
+
   /**
    * Executes a single claimed job and records its result, exit code and message. Any
    * uncaught throwable is caught and recorded as a failed execution.

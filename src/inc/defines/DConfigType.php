@@ -3,9 +3,9 @@
 namespace Hashtopolis\inc\defines;
 
 class DConfigType {
-  const STRING_INPUT = "string";
-  const NUMBER_INPUT = "number";
-  const TICKBOX      = "checkbox";
-  const EMAIL        = "email";
-  const SELECT       = "select";
+  public const STRING_INPUT = "string";
+  public const NUMBER_INPUT = "number";
+  public const TICKBOX      = "checkbox";
+  public const EMAIL        = "email";
+  public const SELECT       = "select";
 }

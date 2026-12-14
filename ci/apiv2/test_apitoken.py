@@ -1,9 +1,13 @@
 import base64
 import json
+import time
 
-from hashtopolis import Model
+import requests
 
-from utils import ApiToken, BaseTest, create_apitoken_raw, create_restricted_user
+from hashtopolis import Model, User
+
+from utils import (ApiToken, BaseTest, create_apitoken_raw, create_restricted_user,
+                   do_create_globalpermissiongroup)
 
 
 def _decode_jwt_scope(token):
@@ -60,3 +64,43 @@ class ApiTokenTest(BaseTest):
         scope = _decode_jwt_scope(model_obj.token)
         self.assertTrue(scope['permHashlistRead'])
         self.assertFalse(scope['permFileRead'])
+
+    def test_token_scope_follows_current_right_group_not_login_token(self):
+        """Scopes are capped by the user's right group at issuance, not the one their login token remembers.
+
+        The login token carries the user's right group, and an API token keeps its scopes for its whole
+        lifetime. A user moved to a weaker group after logging in must not be able to mint an API token
+        holding the permissions of the old group.
+        """
+        username, password = create_restricted_user(self, {
+            'permHashlistRead': True,
+            'permJwtApiKeyCreate': True,
+        })
+        connector = ApiToken.objects.get_conn()
+        r = requests.post(connector._api_endpoint + '/auth/token', auth=(username, password))
+        self.assertEqual(201, r.status_code, r.text)
+        login_token = r.json()['token']
+
+        weaker_group = do_create_globalpermissiongroup(permissions={'permJwtApiKeyCreate': True})
+        user = User.objects.get(name=username)
+        user.globalPermissionGroupId = weaker_group.id
+        user.save()
+        # the user is deleted first at cleanup, so the group is no longer in use when it is deleted
+        self.obj_heap.insert(0, weaker_group)
+
+        now = int(time.time())
+        payload = {'data': {'type': 'ApiToken', 'attributes': {
+            'scopes': ['permHashlistRead'],
+            'startValid': now,
+            'endValid': now + 3600,
+            'tokenName': 'pytest-token',
+            'isRevoked': False,
+        }}}
+        r = requests.post(connector._api_endpoint + '/ui/apiTokens',
+                          headers={'Authorization': f'Bearer {login_token}', 'Content-Type': 'application/json'},
+                          data=json.dumps(payload))
+        self.assertEqual(201, r.status_code, r.text)
+        token = ApiToken(**r.json()['data'])
+        self.delete_after_test(token)
+
+        self.assertFalse(_decode_jwt_scope(token.token)['permHashlistRead'])

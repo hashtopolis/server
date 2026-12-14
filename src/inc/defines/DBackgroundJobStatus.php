@@ -3,8 +3,8 @@
 namespace Hashtopolis\inc\defines;
 
 class DBackgroundJobStatus {
-  const PENDING = 0;
-  const RUNNING = 1;
-  const DONE    = 2;
-  const FAILED  = -1;
+  public const PENDING = 0;
+  public const RUNNING = 1;
+  public const DONE    = 2;
+  public const FAILED  = -1;
 }

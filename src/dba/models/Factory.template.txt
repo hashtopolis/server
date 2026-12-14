@@ -6,12 +6,12 @@ __MODEL_INCLUDE__
 
 class Factory {
   __MODEL_STATIC__
-  
+
   __MODEL_FUNCTIONS__
-  
-  const FILTER = "filter";
-  const JOIN = "join";
-  const ORDER = "order";
-  const UPDATE = "update";
-  const LIMIT = "limit";
+
+  public const FILTER = "filter";
+  public const JOIN = "join";
+  public const ORDER = "order";
+  public const UPDATE = "update";
+  public const LIMIT = "limit";
 }

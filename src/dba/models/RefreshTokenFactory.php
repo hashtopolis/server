@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<RefreshToken>
  */
 class RefreshTokenFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "RefreshToken";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "RefreshToken";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "RefreshToken";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return RefreshToken
    */
-  function getNullObject(): RefreshToken {
+  public function getNullObject(): RefreshToken {
     return new RefreshToken(-1, null, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return RefreshToken
    */
-  function createObjectFromDict(array $dict): RefreshToken {
+  public function createObjectFromDict(array $dict): RefreshToken {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

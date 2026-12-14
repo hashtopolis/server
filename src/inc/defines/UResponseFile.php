@@ -3,15 +3,15 @@
 namespace Hashtopolis\inc\defines;
 
 class UResponseFile extends UResponse {
-  const FILES          = "files";
-  const FILES_FILE_ID  = "fileId";
-  const FILES_FILETYPE = "fileType";
-  const FILES_FILENAME = "filename";
-  
-  const FILE_ID       = "fileId";
-  const FILE_TYPE     = "fileType";
-  const FILE_FILENAME = "filename";
-  const FILE_SECRET   = "isSecret";
-  const FILE_SIZE     = "size";
-  const FILE_URL      = "url";
+  public const FILES          = "files";
+  public const FILES_FILE_ID  = "fileId";
+  public const FILES_FILETYPE = "fileType";
+  public const FILES_FILENAME = "filename";
+
+  public const FILE_ID       = "fileId";
+  public const FILE_TYPE     = "fileType";
+  public const FILE_FILENAME = "filename";
+  public const FILE_SECRET   = "isSecret";
+  public const FILE_SIZE     = "size";
+  public const FILE_URL      = "url";
 }

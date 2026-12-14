@@ -57,7 +57,3 @@ foreach ($types as $type) {
 UI::add('hashtypes', $hashtypes);
 
 echo Template::getInstance()->render(UI::getObjects());
-
-
-
-

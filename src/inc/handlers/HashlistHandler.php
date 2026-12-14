@@ -17,19 +17,19 @@ use Hashtopolis\inc\Util;
 
 class HashlistHandler implements Handler {
   private ?Hashlist $hashlist;
-  
+
   public function __construct($hashlistId = null) {
     if ($hashlistId == null) {
       $this->hashlist = null;
       return;
     }
-    
+
     $this->hashlist = Factory::getHashlistFactory()->get($hashlistId);
     if ($this->hashlist == null) {
       UI::printError("FATAL", "Hashlist with ID $hashlistId not found!");
     }
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {
@@ -131,14 +131,14 @@ class HashlistHandler implements Handler {
       UI::addMessage(UI::ERROR, $e->getMessage());
     }
   }
-  
+
   /**
    * @throws HTException
    */
   private function zap() {
     $this->hashlist = HashlistUtils::getHashlist($_POST['hashlist']);
     $type = Factory::getHashTypeFactory()->get($this->hashlist->getHashTypeId());
-    
+
     UI::add('list', new DataSet(['hashlist' => $this->hashlist, 'hashtype' => $type]));
     UI::add('zap', true);
     UI::add('impfiles', Util::scanImportDirectory());

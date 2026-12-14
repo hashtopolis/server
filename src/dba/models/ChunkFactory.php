@@ -8,38 +8,38 @@ use Hashtopolis\dba\AbstractModelFactory;
  * @extends AbstractModelFactory<Chunk>
  */
 class ChunkFactory extends AbstractModelFactory {
-  function getModelName(): string {
-    return "Chunk";
-  }
-  
-  function getModelTable(): string {
+  public function getModelName(): string {
     return "Chunk";
   }
 
-  function isMapping(): bool {
-    return False;
+  public function getModelTable(): string {
+    return "Chunk";
   }
-  
-  function isCachable(): bool {
+
+  public function isMapping(): bool {
     return false;
   }
-  
-  function getCacheValidTime(): int {
+
+  public function isCachable(): bool {
+    return false;
+  }
+
+  public function getCacheValidTime(): int {
     return -1;
   }
-  
+
   /**
    * @return Chunk
    */
-  function getNullObject(): Chunk {
+  public function getNullObject(): Chunk {
     return new Chunk(-1, null, null, null, null, null, null, null, null, null, null, null);
   }
-  
+
   /**
    * @param array $dict
    * @return Chunk
    */
-  function createObjectFromDict(array $dict): Chunk {
+  public function createObjectFromDict(array $dict): Chunk {
     $conv = [];
     foreach ($dict as $key => $val) {
       $conv[strtolower($key)] = $val;

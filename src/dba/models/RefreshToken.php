@@ -13,8 +13,8 @@ class RefreshToken extends AbstractModel {
   private ?int $endValid;
   private ?int $usedAt;
   private ?int $isRevoked;
-  
-  function __construct(?int $refreshTokenId, ?int $userId, ?string $tokenHash, ?string $familyId, ?int $issuedAt, ?int $endValid, ?int $usedAt, ?int $isRevoked) {
+
+  public function __construct(?int $refreshTokenId, ?int $userId, ?string $tokenHash, ?string $familyId, ?int $issuedAt, ?int $endValid, ?int $usedAt, ?int $isRevoked) {
     $this->refreshTokenId = $refreshTokenId;
     $this->userId = $userId;
     $this->tokenHash = $tokenHash;
@@ -24,8 +24,8 @@ class RefreshToken extends AbstractModel {
     $this->usedAt = $usedAt;
     $this->isRevoked = $isRevoked;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['refreshTokenId'] = $this->refreshTokenId;
     $dict['userId'] = $this->userId;
@@ -35,40 +35,40 @@ class RefreshToken extends AbstractModel {
     $dict['endValid'] = $this->endValid;
     $dict['usedAt'] = $this->usedAt;
     $dict['isRevoked'] = $this->isRevoked;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['refreshTokenId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "refreshTokenId", "public" => False, "dba_mapping" => False];
-    $dict['userId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "userId", "public" => False, "dba_mapping" => False];
-    $dict['tokenHash'] = ['read_only' => True, "type" => "str(64)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => True, "alias" => "tokenHash", "public" => False, "dba_mapping" => False];
-    $dict['familyId'] = ['read_only' => True, "type" => "str(32)", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => True, "alias" => "familyId", "public" => False, "dba_mapping" => False];
-    $dict['issuedAt'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "issuedAt", "public" => False, "dba_mapping" => False];
-    $dict['endValid'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "endValid", "public" => False, "dba_mapping" => False];
-    $dict['usedAt'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => False, "private" => False, "alias" => "usedAt", "public" => False, "dba_mapping" => False];
-    $dict['isRevoked'] = ['read_only' => True, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => False, "private" => False, "alias" => "isRevoked", "public" => False, "dba_mapping" => False];
+    $dict['refreshTokenId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "refreshTokenId", "public" => false, "dba_mapping" => false];
+    $dict['userId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "userId", "public" => false, "dba_mapping" => false];
+    $dict['tokenHash'] = ['read_only' => true, "type" => "str(64)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => true, "alias" => "tokenHash", "public" => false, "dba_mapping" => false];
+    $dict['familyId'] = ['read_only' => true, "type" => "str(32)", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => true, "alias" => "familyId", "public" => false, "dba_mapping" => false];
+    $dict['issuedAt'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "issuedAt", "public" => false, "dba_mapping" => false];
+    $dict['endValid'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "endValid", "public" => false, "dba_mapping" => false];
+    $dict['usedAt'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => false, "private" => false, "alias" => "usedAt", "public" => false, "dba_mapping" => false];
+    $dict['isRevoked'] = ['read_only' => true, "type" => "bool", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => false, "private" => false, "alias" => "isRevoked", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "refreshTokenId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->refreshTokenId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->refreshTokenId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->refreshTokenId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -76,74 +76,74 @@ class RefreshToken extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getUserId(): ?int {
+
+  public function getUserId(): ?int {
     return $this->userId;
   }
-  
-  function setUserId(?int $userId): void {
+
+  public function setUserId(?int $userId): void {
     $this->userId = $userId;
   }
-  
-  function getTokenHash(): ?string {
+
+  public function getTokenHash(): ?string {
     return $this->tokenHash;
   }
-  
-  function setTokenHash(?string $tokenHash): void {
+
+  public function setTokenHash(?string $tokenHash): void {
     $this->tokenHash = $tokenHash;
   }
-  
-  function getFamilyId(): ?string {
+
+  public function getFamilyId(): ?string {
     return $this->familyId;
   }
-  
-  function setFamilyId(?string $familyId): void {
+
+  public function setFamilyId(?string $familyId): void {
     $this->familyId = $familyId;
   }
-  
-  function getIssuedAt(): ?int {
+
+  public function getIssuedAt(): ?int {
     return $this->issuedAt;
   }
-  
-  function setIssuedAt(?int $issuedAt): void {
+
+  public function setIssuedAt(?int $issuedAt): void {
     $this->issuedAt = $issuedAt;
   }
-  
-  function getEndValid(): ?int {
+
+  public function getEndValid(): ?int {
     return $this->endValid;
   }
-  
-  function setEndValid(?int $endValid): void {
+
+  public function setEndValid(?int $endValid): void {
     $this->endValid = $endValid;
   }
-  
-  function getUsedAt(): ?int {
+
+  public function getUsedAt(): ?int {
     return $this->usedAt;
   }
-  
-  function setUsedAt(?int $usedAt): void {
+
+  public function setUsedAt(?int $usedAt): void {
     $this->usedAt = $usedAt;
   }
-  
-  function getIsRevoked(): ?int {
+
+  public function getIsRevoked(): ?int {
     return $this->isRevoked;
   }
-  
-  function setIsRevoked(?int $isRevoked): void {
+
+  public function setIsRevoked(?int $isRevoked): void {
     $this->isRevoked = $isRevoked;
   }
-  
-  const REFRESH_TOKEN_ID = "refreshTokenId";
-  const USER_ID = "userId";
-  const TOKEN_HASH = "tokenHash";
-  const FAMILY_ID = "familyId";
-  const ISSUED_AT = "issuedAt";
-  const END_VALID = "endValid";
-  const USED_AT = "usedAt";
-  const IS_REVOKED = "isRevoked";
 
-  const PERM_CREATE = "permRefreshTokenCreate";
-  const PERM_READ = "permRefreshTokenRead";
-  const PERM_UPDATE = "permRefreshTokenUpdate";
-  const PERM_DELETE = "permRefreshTokenDelete";
+  public const REFRESH_TOKEN_ID = "refreshTokenId";
+  public const USER_ID = "userId";
+  public const TOKEN_HASH = "tokenHash";
+  public const FAMILY_ID = "familyId";
+  public const ISSUED_AT = "issuedAt";
+  public const END_VALID = "endValid";
+  public const USED_AT = "usedAt";
+  public const IS_REVOKED = "isRevoked";
+
+  public const PERM_CREATE = "permRefreshTokenCreate";
+  public const PERM_READ = "permRefreshTokenRead";
+  public const PERM_UPDATE = "permRefreshTokenUpdate";
+  public const PERM_DELETE = "permRefreshTokenDelete";
 }

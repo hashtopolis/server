@@ -19,19 +19,19 @@ class GetAccessGroupsHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/getAccessGroups";
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET'];
   }
-  
+
   public function getRequiredPermissions(string $method): array {
     return [];
   }
-  
+
   public function getFormFields(): array {
     return [];
   }
-  
+
   /**
    * @param Request $request
    * @param Response $response
@@ -47,22 +47,22 @@ class GetAccessGroupsHelperAPI extends AbstractHelperAPI {
   public function handleGet(Request $request, Response $response): Response {
     $this->preCommon($request);
     $user = $this->getCurrentUser();
-    
+
     $accessGroups = AccessUtils::getAccessGroupsOfUser($user);
     $converted = [];
-    
+
     foreach ($accessGroups as $accessGroup) {
       $converted[] = self::obj2Resource($accessGroup);
     }
     $ret = self::createJsonResponse(data: $converted);
-    
+
     $body = $response->getBody();
     $body->write($this->ret2json($ret));
-    
+
     return $response->withStatus(200)
       ->withHeader("Content-Type", 'application/vnd.api+json;');
   }
-  
+
   /**
    * @param $data
    * @return AbstractModel|array|null
@@ -71,17 +71,17 @@ class GetAccessGroupsHelperAPI extends AbstractHelperAPI {
   public function actionPost($data): AbstractModel|array|null {
     throw new HttpError("GetAccessGroups has no POST");
   }
-  
-  static public function register($app): void {
+
+  public static function register($app): void {
     $baseUri = GetAccessGroupsHelperAPI::getBaseUri();
-    
+
     /* Allow CORS preflight requests */
     $app->options($baseUri, function (Request $request, Response $response): Response {
       return $response;
     });
     $app->get($baseUri, [self::class, 'handleGet']);
   }
-  
+
   /**
    * getAccessGroups is different because it returns via another function
    */

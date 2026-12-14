@@ -5,13 +5,11 @@ namespace Hashtopolis\inc\apiv2\common;
 use Hashtopolis\inc\apiv2\openapi\SpecBuilder;
 use Hashtopolis\inc\apiv2\openapi\SpecOverrides;
 use Hashtopolis\inc\apiv2\openapi\SpecSanitizer;
-
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-
 use Slim\Routing\RouteCollectorProxy;
-
 use Slim\App;
+
 /** @var App $app */
 $app->group("/api/v2/openapi.json", function (RouteCollectorProxy $group) use ($app) {
   /* Allow CORS preflight requests */

@@ -17,8 +17,8 @@ class Chunk extends AbstractModel {
   private ?int $state;
   private ?int $cracked;
   private ?int $speed;
-  
-  function __construct(?int $chunkId, ?int $taskId, ?int $skip, ?int $length, ?int $agentId, ?int $dispatchTime, ?int $solveTime, ?int $checkpoint, ?int $progress, ?int $state, ?int $cracked, ?int $speed) {
+
+  public function __construct(?int $chunkId, ?int $taskId, ?int $skip, ?int $length, ?int $agentId, ?int $dispatchTime, ?int $solveTime, ?int $checkpoint, ?int $progress, ?int $state, ?int $cracked, ?int $speed) {
     $this->chunkId = $chunkId;
     $this->taskId = $taskId;
     $this->skip = $skip;
@@ -32,8 +32,8 @@ class Chunk extends AbstractModel {
     $this->cracked = $cracked;
     $this->speed = $speed;
   }
-  
-  function getKeyValueDict(): array {
+
+  public function getKeyValueDict(): array {
     $dict = array();
     $dict['chunkId'] = $this->chunkId;
     $dict['taskId'] = $this->taskId;
@@ -47,44 +47,44 @@ class Chunk extends AbstractModel {
     $dict['state'] = $this->state;
     $dict['cracked'] = $this->cracked;
     $dict['speed'] = $this->speed;
-    
+
     return $dict;
   }
-  
-  static function getFeatures(): array {
+
+  public static function getFeatures(): array {
     $dict = array();
-    $dict['chunkId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => True, "protected" => True, "private" => False, "alias" => "chunkId", "public" => False, "dba_mapping" => False];
-    $dict['taskId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "taskId", "public" => False, "dba_mapping" => False];
-    $dict['skip'] = ['read_only' => True, "type" => "uint64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "skip", "public" => False, "dba_mapping" => False];
-    $dict['length'] = ['read_only' => True, "type" => "uint64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "length", "public" => False, "dba_mapping" => False];
-    $dict['agentId'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => True, "pk" => False, "protected" => True, "private" => False, "alias" => "agentId", "public" => False, "dba_mapping" => False];
-    $dict['dispatchTime'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "dispatchTime", "public" => False, "dba_mapping" => False];
-    $dict['solveTime'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "solveTime", "public" => False, "dba_mapping" => False];
-    $dict['checkpoint'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "checkpoint", "public" => False, "dba_mapping" => False];
-    $dict['progress'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "progress", "public" => False, "dba_mapping" => False];
-    $dict['state'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => [0 => "Init", 1 => "Autotune", 2 => "Selftest", 3 => "Running", 4 => "Paused", 5 => "Exhausted", 6 => "Cracked", 7 => "Aborted", 8 => "Quit", 9 => "Bypass", 10 => "Aborted at checkpoint", 11 => "Aborted at runtime", 13 => "Error", 14 => "Aborted at finish", 16 => "Autodetect", ], "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "state", "public" => False, "dba_mapping" => False];
-    $dict['cracked'] = ['read_only' => True, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "cracked", "public" => False, "dba_mapping" => False];
-    $dict['speed'] = ['read_only' => True, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => False, "pk" => False, "protected" => True, "private" => False, "alias" => "speed", "public" => False, "dba_mapping" => False];
+    $dict['chunkId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => true, "protected" => true, "private" => false, "alias" => "chunkId", "public" => false, "dba_mapping" => false];
+    $dict['taskId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "taskId", "public" => false, "dba_mapping" => false];
+    $dict['skip'] = ['read_only' => true, "type" => "uint64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "skip", "public" => false, "dba_mapping" => false];
+    $dict['length'] = ['read_only' => true, "type" => "uint64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "length", "public" => false, "dba_mapping" => false];
+    $dict['agentId'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => true, "pk" => false, "protected" => true, "private" => false, "alias" => "agentId", "public" => false, "dba_mapping" => false];
+    $dict['dispatchTime'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "dispatchTime", "public" => false, "dba_mapping" => false];
+    $dict['solveTime'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "solveTime", "public" => false, "dba_mapping" => false];
+    $dict['checkpoint'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "checkpoint", "public" => false, "dba_mapping" => false];
+    $dict['progress'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "progress", "public" => false, "dba_mapping" => false];
+    $dict['state'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => [0 => "Init", 1 => "Autotune", 2 => "Selftest", 3 => "Running", 4 => "Paused", 5 => "Exhausted", 6 => "Cracked", 7 => "Aborted", 8 => "Quit", 9 => "Bypass", 10 => "Aborted at checkpoint", 11 => "Aborted at runtime", 13 => "Error", 14 => "Aborted at finish", 16 => "Autodetect", ], "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "state", "public" => false, "dba_mapping" => false];
+    $dict['cracked'] = ['read_only' => true, "type" => "int", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "cracked", "public" => false, "dba_mapping" => false];
+    $dict['speed'] = ['read_only' => true, "type" => "int64", "subtype" => "unset", "choices" => "unset", "null" => false, "pk" => false, "protected" => true, "private" => false, "alias" => "speed", "public" => false, "dba_mapping" => false];
 
     return $dict;
   }
 
-  function getPrimaryKey(): string {
+  public function getPrimaryKey(): string {
     return "chunkId";
   }
-  
-  function getPrimaryKeyValue(): ?int {
+
+  public function getPrimaryKeyValue(): ?int {
     return $this->chunkId;
   }
-  
-  function getId(): ?int {
+
+  public function getId(): ?int {
     return $this->chunkId;
   }
-  
-  function setId($id): void {
+
+  public function setId($id): void {
     $this->chunkId = $id;
   }
-  
+
   /**
    * Used to serialize the data contained in the model
    * @return array
@@ -92,110 +92,110 @@ class Chunk extends AbstractModel {
   public function expose(): array {
     return get_object_vars($this);
   }
-  
-  function getTaskId(): ?int {
+
+  public function getTaskId(): ?int {
     return $this->taskId;
   }
-  
-  function setTaskId(?int $taskId): void {
+
+  public function setTaskId(?int $taskId): void {
     $this->taskId = $taskId;
   }
-  
-  function getSkip(): ?int {
+
+  public function getSkip(): ?int {
     return $this->skip;
   }
-  
-  function setSkip(?int $skip): void {
+
+  public function setSkip(?int $skip): void {
     $this->skip = $skip;
   }
-  
-  function getLength(): ?int {
+
+  public function getLength(): ?int {
     return $this->length;
   }
-  
-  function setLength(?int $length): void {
+
+  public function setLength(?int $length): void {
     $this->length = $length;
   }
-  
-  function getAgentId(): ?int {
+
+  public function getAgentId(): ?int {
     return $this->agentId;
   }
-  
-  function setAgentId(?int $agentId): void {
+
+  public function setAgentId(?int $agentId): void {
     $this->agentId = $agentId;
   }
-  
-  function getDispatchTime(): ?int {
+
+  public function getDispatchTime(): ?int {
     return $this->dispatchTime;
   }
-  
-  function setDispatchTime(?int $dispatchTime): void {
+
+  public function setDispatchTime(?int $dispatchTime): void {
     $this->dispatchTime = $dispatchTime;
   }
-  
-  function getSolveTime(): ?int {
+
+  public function getSolveTime(): ?int {
     return $this->solveTime;
   }
-  
-  function setSolveTime(?int $solveTime): void {
+
+  public function setSolveTime(?int $solveTime): void {
     $this->solveTime = $solveTime;
   }
-  
-  function getCheckpoint(): ?int {
+
+  public function getCheckpoint(): ?int {
     return $this->checkpoint;
   }
-  
-  function setCheckpoint(?int $checkpoint): void {
+
+  public function setCheckpoint(?int $checkpoint): void {
     $this->checkpoint = $checkpoint;
   }
-  
-  function getProgress(): ?int {
+
+  public function getProgress(): ?int {
     return $this->progress;
   }
-  
-  function setProgress(?int $progress): void {
+
+  public function setProgress(?int $progress): void {
     $this->progress = $progress;
   }
-  
-  function getState(): ?int {
+
+  public function getState(): ?int {
     return $this->state;
   }
-  
-  function setState(?int $state): void {
+
+  public function setState(?int $state): void {
     $this->state = $state;
   }
-  
-  function getCracked(): ?int {
+
+  public function getCracked(): ?int {
     return $this->cracked;
   }
-  
-  function setCracked(?int $cracked): void {
+
+  public function setCracked(?int $cracked): void {
     $this->cracked = $cracked;
   }
-  
-  function getSpeed(): ?int {
+
+  public function getSpeed(): ?int {
     return $this->speed;
   }
-  
-  function setSpeed(?int $speed): void {
+
+  public function setSpeed(?int $speed): void {
     $this->speed = $speed;
   }
-  
-  const CHUNK_ID = "chunkId";
-  const TASK_ID = "taskId";
-  const SKIP = "skip";
-  const LENGTH = "length";
-  const AGENT_ID = "agentId";
-  const DISPATCH_TIME = "dispatchTime";
-  const SOLVE_TIME = "solveTime";
-  const CHECKPOINT = "checkpoint";
-  const PROGRESS = "progress";
-  const STATE = "state";
-  const CRACKED = "cracked";
-  const SPEED = "speed";
 
-  const PERM_CREATE = "permChunkCreate";
-  const PERM_READ = "permChunkRead";
-  const PERM_UPDATE = "permChunkUpdate";
-  const PERM_DELETE = "permChunkDelete";
+  public const CHUNK_ID = "chunkId";
+  public const TASK_ID = "taskId";
+  public const SKIP = "skip";
+  public const LENGTH = "length";
+  public const AGENT_ID = "agentId";
+  public const DISPATCH_TIME = "dispatchTime";
+  public const SOLVE_TIME = "solveTime";
+  public const CHECKPOINT = "checkpoint";
+  public const PROGRESS = "progress";
+  public const STATE = "state";
+  public const CRACKED = "cracked";
+  public const SPEED = "speed";
+
+  public const PERM_CREATE = "permChunkCreate";
+  public const PERM_READ = "permChunkRead";
+  public const PERM_UPDATE = "permChunkUpdate";
+  public const PERM_DELETE = "permChunkDelete";
 }

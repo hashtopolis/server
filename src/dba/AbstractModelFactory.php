@@ -3,7 +3,9 @@
 namespace Hashtopolis\dba;
 
 use Exception;
-use PDO, PDOStatement, PDOException;
+use PDO;
+use PDOStatement;
+use PDOException;
 use InvalidArgumentException;
 use Hashtopolis\inc\StartupConfig;
 
@@ -16,19 +18,19 @@ use Hashtopolis\inc\StartupConfig;
  */
 abstract class AbstractModelFactory {
   private const MAPPING_PREFIX = "htp_";
-  
+
   /**
    * @var PDO|null
    */
   private static ?PDO $dbh = null;
-  
+
   /**
    * Return the Models name
    *
    * @return string The name of the model associated with this factory
    */
-  abstract function getModelName(): string;
-  
+  abstract public function getModelName(): string;
+
   /**
    * Return the Models associated table
    *
@@ -37,20 +39,20 @@ abstract class AbstractModelFactory {
    *
    * @return string The name of the table associated with this factory
    */
-  abstract function getModelTable(): string;
-  
+  abstract public function getModelTable(): string;
+
   /**
    * @return bool
    */
-  abstract function isMapping(): bool;
-  
+  abstract public function isMapping(): bool;
+
   /**
    * Returns whether the associated model is able to be cached or not
    *
    * @return boolean True, if the object might be cached, False if not
    */
-  abstract function isCachable(): bool;
-  
+  abstract public function isCachable(): bool;
+
   /**
    * Returns weather the models valid time on cache.
    *
@@ -59,8 +61,8 @@ abstract class AbstractModelFactory {
    *
    * @return int valid time in seconds, -1 if model shouldn't be cached
    */
-  abstract function getCacheValidTime(): int;
-  
+  abstract public function getCacheValidTime(): int;
+
   /**
    * Returns an empty instance of the associated object
    *
@@ -70,8 +72,8 @@ abstract class AbstractModelFactory {
    *
    * @return TModel
    */
-  abstract function getNullObject(): AbstractModel;
-  
+  abstract public function getNullObject(): AbstractModel;
+
   /**
    * This function inits, an objects values from a dict and returns it;
    *
@@ -80,8 +82,8 @@ abstract class AbstractModelFactory {
    * @param $dict array dict of values and keys
    * @return TModel An object of the factories type
    */
-  abstract function createObjectFromDict(array $dict): AbstractModel;
-  
+  abstract public function createObjectFromDict(array $dict): AbstractModel;
+
   /**
    * Return the model name in the table, which is the same normally, unless mapping is required. In a mapping case,
    * the configured prefix is added.
@@ -94,7 +96,7 @@ abstract class AbstractModelFactory {
     }
     return $this->getModelName();
   }
-  
+
   /**
    * @param AbstractModel $model
    * @param string $key unmapped column name
@@ -104,7 +106,7 @@ abstract class AbstractModelFactory {
     $features = $model->getFeatures();
     return isset($features[$key]['type']) && $features[$key]['type'] === 'binary';
   }
-  
+
   /**
    * @param AbstractModel $model
    * @param string $key unmapped column name
@@ -114,7 +116,7 @@ abstract class AbstractModelFactory {
     $features = $model->getFeatures();
     return isset($features[$key]['type']) && $features[$key]['type'] === 'json';
   }
-  
+
   /**
    * @param AbstractModel $model
    * @param string $key unmapped column name
@@ -125,13 +127,13 @@ abstract class AbstractModelFactory {
       $dbType = StartupConfig::getInstance()->getDatabaseType();
       return $dbType === 'mysql' ? "UNHEX(?)" : "decode(?, 'hex')";
     }
-    elseif (self::isJsonColumn($model, $key)) {
+    else if (self::isJsonColumn($model, $key)) {
       $dbType = StartupConfig::getInstance()->getDatabaseType();
       return $dbType === 'mysql' ? "?" : "?::json";
     }
     return "?";
   }
-  
+
   /**
    * Get all the attribute keys of a model prepared with the mapping prefix where needed. The returned keys are then named
    * exactly how they are present in the database.
@@ -153,16 +155,22 @@ abstract class AbstractModelFactory {
     }
     return $keys;
   }
-  
+
   /**
    * Get the key for a model how it's represented in the database itself. For non-mapped keys the value just remains.
    *
    * @param AbstractModel $model
    * @param string $key
    * @return string
+   * @throws Exception when the key is not a known field of the model
    */
   public static function getMappedModelKey(AbstractModel $model, string $key): string {
     $features = $model->getFeatures();
+    if (!array_key_exists($key, $features)) {
+      // The returned key is concatenated into the SQL query text, so an unknown
+      // key must never pass through unchanged.
+      throw new Exception("Key '" . $key . "' is not a known field of model '" . $model::class . "'");
+    }
     if ($features[$key]["dba_mapping"]) {
       return self::MAPPING_PREFIX . $key;
     }
@@ -203,30 +211,30 @@ abstract class AbstractModelFactory {
    */
   public function save(AbstractModel $model): ?AbstractModel {
     $dict = $model->getKeyValueDict();
-    
+
     $query = "INSERT INTO " . $this->getMappedModelTable();
     $origKeys = array_keys($dict);
     $vals = array_values($dict);
-    
+
     $keys = self::getMappedModelKeys($model);
-    
+
     if ($vals[0] === -1 || $vals[0] === null) {
       array_splice($vals, 0, 1);
       array_splice($keys, 0, 1);
       array_splice($origKeys, 0, 1);
     }
-    
+
     $query .= " (" . implode(",", $keys) . ") ";
     $placeholders = [];
     foreach ($origKeys as $k) {
       $placeholders[] = self::columnPlaceholder($model, $k);
     }
     $query = $query . " VALUES (" . implode(",", $placeholders) . ")";
-    
+
     $dbh = $this->getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     if ($model->getId() === null || $model->getId() === -1) {
       $id = intval($dbh->lastInsertId());
       if ($id != 0) {
@@ -244,7 +252,7 @@ abstract class AbstractModelFactory {
       return $model;
     }
   }
-  
+
   /**
    * @param $arr array
    * @return Filter[]
@@ -258,7 +266,7 @@ abstract class AbstractModelFactory {
     }
     return array();
   }
-  
+
   /**
    * @param $arr array
    * @return Join[]
@@ -272,7 +280,7 @@ abstract class AbstractModelFactory {
     }
     return array();
   }
-  
+
   /**
    * Updates the database entry for the model
    *
@@ -285,28 +293,28 @@ abstract class AbstractModelFactory {
    */
   public function update(AbstractModel $model): PDOStatement {
     $dict = $model->getKeyValueDict();
-    
+
     $query = "UPDATE " . $this->getMappedModelTable() . " SET ";
-    
+
     $origKeys = array_keys($dict);
     $values = array_values($dict);
     $mappedKeys = self::getMappedModelKeys($model);
-    
+
     for ($i = 0; $i < count($mappedKeys); $i++) {
       $query .= $mappedKeys[$i] . "=" . self::columnPlaceholder($model, $origKeys[$i]);
       if ($i < count($mappedKeys) - 1) {
         $query .= ", ";
       }
     }
-    
+
     $query .= " WHERE " . $model->getPrimaryKey() . "=?";
     $values[] = $model->getPrimaryKeyValue();
-    
+
     $stmt = $this->getDB()->prepare($query);
     $stmt->execute($values);
     return $stmt;
   }
-  
+
   /**
    * Atomically sets the given keys of this model to the given values without setting all other values (like ->update() does)
    *
@@ -325,18 +333,18 @@ abstract class AbstractModelFactory {
       $values[] = $val;
     }
     $query .= implode(", ", $elements);
-    
+
     $query = $query . " WHERE " . $model->getPrimaryKey() . "=?";
     $values[] = $model->getPrimaryKeyValue();
-    
+
     $stmt = $this->getDB()->prepare($query);
     $stmt->execute($values);
-    
+
     $model = $this->get($model->getPrimaryKeyValue());
     assert($model !== null); // assert as on this update we should not get null back (unless race-condition)
     return $model;
   }
-  
+
   /**
    * Atomically sets the given key of this model to the given value without altering other values
    *
@@ -349,20 +357,20 @@ abstract class AbstractModelFactory {
    */
   public function set(AbstractModel $model, string $key, $value): AbstractModel {
     $query = "UPDATE " . $this->getMappedModelTable() . " SET " . self::getMappedModelKey($model, $key) . "=" . self::columnPlaceholder($model, $key);
-    
+
     $values = [];
     $query = $query . " WHERE " . $model->getPrimaryKey() . "=?";
     $values[] = $value;
     $values[] = $model->getPrimaryKeyValue();
-    
+
     $stmt = $this->getDB()->prepare($query);
     $stmt->execute($values);
-    
+
     $model = $this->get($model->getPrimaryKeyValue());
     assert($model !== null); // assert as on this update we should not get null back (unless race-condition)
     return $model;
   }
-  
+
   /**
    * Updates one row, but only while it still matches the given conditions.
    *
@@ -392,33 +400,33 @@ abstract class AbstractModelFactory {
     if (count($updates) == 0) {
       throw new Exception("Cannot compare-and-set without any column to update!");
     }
-    
+
     foreach ($expected as $condition) {
       if ($condition->getOperator() !== "=") {
         throw new Exception("Compare-and-set conditions compare for equality only, but '" . $condition->getOperator() . "' was given for '" . $condition->getKey() . "'!");
       }
     }
-    
+
     $changes = array_filter($updates, fn(UpdateSet $update): bool => !self::isRequiredBy($update, $expected));
     if (count($changes) == 0) {
       throw new Exception("Cannot compare-and-set a row to the values it is required to already hold; the update would change nothing and the result would differ between database types!");
     }
-    
+
     // Addressing the row by its primary key is what keeps this a single-row operation
     $filters = array_merge(
       [new QueryFilter($model->getPrimaryKey(), $model->getPrimaryKeyValue(), "=")],
       array_values($expected)
     );
-    
+
     $vals = [];
     $query = $this->buildMassUpdateQuery([Factory::UPDATE => array_values($updates), Factory::FILTER => $filters], $vals);
-    
+
     $stmt = $this->getDB()->prepare($query);
     $stmt->execute($vals);
-    
+
     return $stmt->rowCount() === 1;
   }
-  
+
   /**
    * Whether an update writes back exactly the value a condition already requires, which would leave
    * the row unchanged.
@@ -433,10 +441,10 @@ abstract class AbstractModelFactory {
         return true;
       }
     }
-    
+
     return false;
   }
-  
+
   /**
    * Increments the given key of this model by the given value atomically
    *
@@ -451,24 +459,24 @@ abstract class AbstractModelFactory {
     if ($value <= 0) {
       throw new Exception("Cannot increment by zero or negative values!");
     }
-    
+
     $mapped_key = self::getMappedModelKey($model, $key);
     $query = "UPDATE " . $this->getMappedModelTable() . " SET " . $mapped_key . "=" . $mapped_key . "+?";
-    
+
     $values = [];
     $query = $query . " WHERE " . $model->getPrimaryKey() . "=?";
     $values[] = $value;
     $values[] = $model->getPrimaryKeyValue();
-    
+
     $stmt = $this->getDB()->prepare($query);
     $stmt->execute($values);
-    
+
     $refreshed = $this->get($model->getPrimaryKeyValue());
     assert($refreshed !== null);
     $model = $refreshed;
     return $stmt;
   }
-  
+
   /**
    * Decrements the given key of this model by the given value
    *
@@ -483,24 +491,24 @@ abstract class AbstractModelFactory {
     if ($value <= 0) {
       throw new Exception("Cannot decrement by zero or negative values!");
     }
-    
+
     $mapped_key = self::getMappedModelKey($model, $key);
     $query = "UPDATE " . $this->getMappedModelTable() . " SET " . $mapped_key . "=" . $mapped_key . "-?";
-    
+
     $values = [];
     $query = $query . " WHERE " . $model->getPrimaryKey() . "=?";
     $values[] = $value;
     $values[] = $model->getPrimaryKeyValue();
-    
+
     $stmt = $this->getDB()->prepare($query);
     $stmt->execute($values);
-    
+
     $refreshed = $this->get($model->getPrimaryKeyValue());
     assert($refreshed !== null);
     $model = $refreshed;
     return $stmt;
   }
-  
+
   /**
    * @param TModel[] $models
    * @return bool|PDOStatement
@@ -510,11 +518,11 @@ abstract class AbstractModelFactory {
     if (sizeof($models) == 0) {
       return false;
     }
-    
+
     $keys = self::getMappedModelKeys($models[0]);
     $origKeys = array_keys($models[0]->getKeyValueDict());
     $query = "INSERT INTO " . $this->getMappedModelTable();
-    
+
     $pkInclude = false;
     if ($models[0]->getId() !== -1 && $models[0]->getId() !== null) {
       $pkInclude = true;
@@ -523,14 +531,14 @@ abstract class AbstractModelFactory {
       array_splice($keys, 0, 1);
       array_splice($origKeys, 0, 1);
     }
-    
+
     $query .= " (" . implode(",", $keys) . ") ";
     $placeholders = [];
     foreach ($origKeys as $k) {
       $placeholders[] = self::columnPlaceholder($models[0], $k);
     }
     $placeHolderStr = " (" . implode(",", $placeholders) . ")";
-    
+
     $query = $query . " VALUES ";
     $vals = array();
     for ($x = 0; $x < sizeof($models); $x++) {
@@ -546,13 +554,13 @@ abstract class AbstractModelFactory {
         $vals[] = $val;
       }
     }
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
     return $stmt;
   }
-  
+
   /**
    * @param $options array filter options
    * @param $sumColumn string column to apply OP to
@@ -569,21 +577,21 @@ abstract class AbstractModelFactory {
     }
     $query = "SELECT $op(" . self::getMappedModelKey($this->getNullObject(), $sumColumn) . ") AS column_" . strtolower($op) . " ";
     $query = $query . " FROM " . $this->getMappedModelTable();
-    
+
     $vals = array();
-    
+
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $options[Factory::FILTER]);
     }
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     return $row['column_' . strtolower($op)];
   }
-  
+
   /**
    * $joinFilter is the join the aggregations are calculated over. Additional joins can be supplied
    * as Factory::JOIN in $options, for example to filter on a table which is not aggregated over.
@@ -600,25 +608,25 @@ abstract class AbstractModelFactory {
     foreach ($aggregations as $aggregation) {
       $elements[] = $aggregation->getQueryString($this, true);
     }
-    
-    $query = "SELECT " . Util::createPrefixedString($this->getMappedModelTable(), self::getMappedModelKeys($this->getNullObject())) . ", " . join(",", $elements). " FROM " . $this->getMappedModelTable();
+
+    $query = "SELECT " . Util::createPrefixedString($this->getMappedModelTable(), self::getMappedModelKeys($this->getNullObject())) . ", " . join(",", $elements) . " FROM " . $this->getMappedModelTable();
     $vals = [];
-    
+
     $match1 = self::getMappedModelKey($this->getNullObject(), $joinFilter->getMatch1());
     $match2 = self::getMappedModelKey($joinFilter->getOtherFactory()->getNullObject(), $joinFilter->getMatch2());
     $query .= " " . $joinFilter->getJoinType() . " JOIN " . $joinFilter->getOtherFactory()->getMappedModelTable() . " ON " . $this->getMappedModelTable() . "." . $match1 . "=" . $joinFilter->getOtherFactory()->getMappedModelTable() . "." . $match2 . " ";
-    
+
     if (array_key_exists(Factory::JOIN, $options)) {
       $query .= $this->applyJoins($options[Factory::JOIN]);
     }
-    
+
     // Apply all normal filter to this query
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $options[Factory::FILTER]);
     }
-    
+
     $query .= " GROUP BY " . Util::createPrefixedString($this->getMappedModelTable(), self::getMappedModelKeys($this->getNullObject()), true);
-    
+
     // Apply order filter
     if (!array_key_exists(Factory::ORDER, $options)) {
       // Add a asc order on the primary keys as a standard
@@ -627,53 +635,53 @@ abstract class AbstractModelFactory {
       $options[Factory::ORDER] = $orderOptions;
     }
     $query .= $this->applyOrder($options[Factory::ORDER]);
-    
+
     // Apply limits
     if (array_key_exists(Factory::LIMIT, $options)) {
       $query .= $this->applyLimit($options[Factory::LIMIT]);
     }
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     // the result gets mapped into N (>=2) array, one consisting of the object requested on the factory as a Model
     // and the further arrays containing the results of the aggregations
     $res = [];
     $res[$this->getModelTable()] = [];
-    foreach($aggregations as $aggregation) {
+    foreach ($aggregations as $aggregation) {
       $res[$aggregation->getName()] = [];
     }
-    
+
     $values = [];
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       $values[$this->getModelTable()] = [];
-      
+
       foreach ($row as $k => $v) {
         $k = strtolower($k);
         if (str_starts_with($k, strtolower($this->getMappedModelTable()))) {
           $column = str_replace(strtolower($this->getMappedModelTable()) . "_", "", $k);
           $values[$this->getModelTable()][strtolower($column)] = $v;
         }
-        
-        foreach($aggregations as $aggregation) {
+
+        foreach ($aggregations as $aggregation) {
           if ($k == $aggregation->getName()) {
             $values[$aggregation->getName()] = $v;
           }
         }
       }
-      
+
       $model = $this->createObjectFromDict($values[$this->getModelTable()]);
       $res[$this->getModelTable()][] = $model;
-      
-      foreach($aggregations as $aggregation) {
+
+      foreach ($aggregations as $aggregation) {
         $res[$aggregation->getName()][] = $values[$aggregation->getName()];
       }
     }
-    
+
     return $res;
   }
-  
+
   /**
    * @param $options array as usual, to filter and join. GROUP accepts one base-model column.
    * @param $aggregations array of Aggregation objects
@@ -698,13 +706,13 @@ abstract class AbstractModelFactory {
     foreach ($aggregations as $aggregation) {
       $elements[] = $aggregation->getQueryString($this, isset($options[Factory::JOIN]));
     }
-    
+
     $query = "SELECT " . join(",", $elements);
-    
+
     $query .= " FROM " . $this->getMappedModelTable();
-    
+
     $vals = array();
-    
+
     if (array_key_exists(Factory::JOIN, $options)) {
       $query .= $this->applyJoins($options[Factory::JOIN]);
     }
@@ -714,14 +722,14 @@ abstract class AbstractModelFactory {
     if ($groupColumn !== null) {
       $query .= " GROUP BY " . $groupColumn;
     }
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     return $groupColumn === null ? $stmt->fetch(PDO::FETCH_ASSOC) : $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
   }
-  
+
   /**
    * @param $options array options of query (filters and joins)
    * @param $columns array|string single column key or array of column keys which should be retrieved
@@ -737,9 +745,9 @@ abstract class AbstractModelFactory {
       $elements[] = Util::createPrefixedString($this->getMappedModelTable(), [self::getMappedModelKey($this->getNullObject(), $column)]);
     }
     $query = "SELECT " . join(",", $elements) . " FROM " . $this->getMappedModelTable();
-    
+
     $vals = array();
-    
+
     if (array_key_exists(Factory::JOIN, $options)) {
       $query .= $this->applyJoins($options[Factory::JOIN]);
     }
@@ -749,17 +757,17 @@ abstract class AbstractModelFactory {
     if (array_key_exists(Factory::ORDER, $options)) {
       $query .= $this->applyOrder($options[Factory::ORDER]);
     }
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     if (sizeof($elements) == 1) {
       return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
     return $stmt->fetchAll(PDO::FETCH_NUM);
   }
-  
+
   /**
    * @param $options array options with filters
    * @param $sumColumn string column to sum up
@@ -769,28 +777,28 @@ abstract class AbstractModelFactory {
   public function sumFilter(array $options, string $sumColumn): int {
     $query = "SELECT SUM(" . self::getMappedModelKey($this->getNullObject(), $sumColumn) . ") AS sum ";
     $query = $query . " FROM " . $this->getMappedModelTable();
-    
+
     $vals = array();
-    
+
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $options[Factory::FILTER]);
     }
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     if ($row['sum'] == null) {
       return 0;
     }
     return $row['sum'];
   }
-  
+
   /**
    * Create a timeseries with counts per day for a given table.
    *
-   * @param array $options can contain FILTER options to select which entries should match to be counted 
+   * @param array $options can contain FILTER options to select which entries should match to be counted
    * (e.g. also if the timeseries should only be over a certain amount of day)
    * and JOIN options to filter on a column of another table. As every counted row is one entry of this factory,
    * such joins must not multiply rows.
@@ -801,32 +809,32 @@ abstract class AbstractModelFactory {
   public function columnTimeseriesFilter(array $options, string $timeColumn): array {
     $dbType = StartupConfig::getInstance()->getDatabaseType();
     $to_timestamp = ($dbType == "postgres") ? "TO_TIMESTAMP" : "FROM_UNIXTIME";
-    
+
     /* Prefixed with the table, the column name can also exist on a joined table */
     $timeColumnRef = $this->getMappedModelTable() . "." . self::getMappedModelKey($this->getNullObject(), $timeColumn);
     $query = "SELECT DATE(" . $to_timestamp . "(" . $timeColumnRef . ")) AS day, COUNT(*) AS total";
-    
+
     $query .= " FROM " . $this->getMappedModelTable();
-    
+
     $vals = array();
-    
+
     if (array_key_exists(Factory::JOIN, $options)) {
       $query .= $this->applyJoins($options[Factory::JOIN]);
     }
-    
+
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $options[Factory::FILTER]);
     }
-    
+
     $query .= " GROUP BY day ORDER BY day";
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     return $stmt->fetchAll(PDO::FETCH_GROUP | PDO::FETCH_KEY_PAIR);
   }
-  
+
   /**
    * @param $options array options with filter and join
    * @return int
@@ -835,28 +843,28 @@ abstract class AbstractModelFactory {
   public function countFilter(array $options): int {
     $query = "SELECT COUNT(*) AS count ";
     $query = $query . " FROM " . $this->getMappedModelTable();
-    
+
     $vals = array();
-    
+
     if (array_key_exists(Factory::JOIN, $options)) {
       $query .= $this->applyJoins($options[Factory::JOIN]);
     }
-    
+
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $options[Factory::FILTER]);
     }
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     if ($row['count'] === null) {
       return 0;
     }
     return $row['count'];
   }
-  
+
   /**
    * Get's a model from it's primary key.
    *
@@ -872,7 +880,7 @@ abstract class AbstractModelFactory {
   public function get(string|int $pk): ?AbstractModel {
     return $this->getFromDB($pk);
   }
-  
+
   /**
    * Get's a model by it's primary key directly going to the database
    *
@@ -889,7 +897,7 @@ abstract class AbstractModelFactory {
     $query = "SELECT " . implode(", ", $keys);
     $query .= " FROM " . $this->getMappedModelTable();
     $query .= " WHERE " . $this->getNullObject()->getPrimaryKey() . "=?";
-    
+
     $stmt = $this->getDB()->prepare($query);
     $stmt->execute(array($pk));
     if ($stmt->rowCount() != 0) {
@@ -900,7 +908,7 @@ abstract class AbstractModelFactory {
       return null;
     }
   }
-  
+
   /**
    * Filters the database for a set of options
    *
@@ -929,7 +937,7 @@ abstract class AbstractModelFactory {
       $query .= ", " . Util::createPrefixedString($joinFactory->getMappedModelTable(), self::getMappedModelKeys($joinFactory->getNullObject()));
     }
     $query .= " FROM " . $this->getMappedModelTable();
-    
+
     foreach ($joins as $join) {
       $joinFactory = $join->getOtherFactory();
       $localFactory = $this;
@@ -944,12 +952,12 @@ abstract class AbstractModelFactory {
         $query .= $this->applyFilters($vals, $joinQueryFilters, true);
       }
     }
-    
+
     // Apply all normal filter to this query
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $options[Factory::FILTER]);
     }
-    
+
     // Apply order filter
     if (!array_key_exists(Factory::ORDER, $options)) {
       // Add a asc order on the primary keys as a standard
@@ -958,21 +966,21 @@ abstract class AbstractModelFactory {
       $options[Factory::ORDER] = $orderOptions;
     }
     $query .= $this->applyOrder($options[Factory::ORDER]);
-    
+
     if (array_key_exists(Factory::LIMIT, $options)) {
       $query .= $this->applyLimit($options[Factory::LIMIT]);
     }
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     $res = array();
     $values = array();
     foreach ($factories as $factory) {
       $res[$factory->getModelTable()] = array();
       $values[$factory->getModelTable()] = array();
     }
-    
+
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       foreach ($row as $k => $v) {
         $k = strtolower($k);
@@ -983,16 +991,16 @@ abstract class AbstractModelFactory {
           }
         }
       }
-      
+
       foreach ($factories as $factory) {
         $model = $factory->createObjectFromDict($values[$factory->getModelTable()]);
         $res[$factory->getModelTable()][] = $model;
       }
     }
-    
+
     return $res;
   }
-  
+
   /**
    * @param array $options
    * @param bool $single
@@ -1004,15 +1012,15 @@ abstract class AbstractModelFactory {
     if (array_key_exists(Factory::JOIN, $options)) {
       return $this->filterWithJoin($options);
     }
-    
+
     $keys = self::getMappedModelKeys($this->getNullObject());
     $query = "SELECT " . implode(", ", $keys) . " FROM " . $this->getMappedModelTable();
     $vals = array();
-    
+
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $options[Factory::FILTER]);
     }
-    
+
     if (!array_key_exists(Factory::ORDER, $options)) {
       // Add a asc order on the primary keys as a standard
       $oF = new OrderFilter($this->getNullObject()->getPrimaryKey(), "ASC");
@@ -1020,22 +1028,22 @@ abstract class AbstractModelFactory {
       $options[Factory::ORDER] = $orderOptions;
     }
     $query .= $this->applyOrder($options[Factory::ORDER]);
-    
+
     if (array_key_exists(Factory::LIMIT, $options)) {
       $query .= $this->applyLimit($options[Factory::LIMIT]);
     }
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
-    
+
     $objects = array();
-    
+
     // Loop over all entries and create an object from dict for each
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       $objects[] = $this->createObjectFromDict($row);
     }
-    
+
     if ($single) {
       if (sizeof($objects) == 0) {
         return null;
@@ -1044,10 +1052,10 @@ abstract class AbstractModelFactory {
         return $objects[0];
       }
     }
-    
+
     return $objects;
   }
-  
+
   /**
    * @param $vals
    * @param $filters Filter|Filter[]
@@ -1059,7 +1067,7 @@ abstract class AbstractModelFactory {
     if (!is_array($filters)) {
       $filters = array($filters);
     }
-    
+
     foreach ($filters as $filter) {
       $parts[] = $filter->getQueryString($this, true);
       if (!$filter->getHasValue()) {
@@ -1073,7 +1081,7 @@ abstract class AbstractModelFactory {
     }
     return " WHERE " . implode(" AND ", $parts);
   }
-  
+
   /**
    * @param $vals
    * @param $element
@@ -1083,12 +1091,12 @@ abstract class AbstractModelFactory {
       $vals[] = $element;
       return;
     }
-    
+
     foreach ($element as $v) {
       $this->getAllArrayValues($vals, $v);
     }
   }
-  
+
   /**
    * @param $orders Order|Order[]
    * @return string
@@ -1103,7 +1111,7 @@ abstract class AbstractModelFactory {
     }
     return " ORDER BY " . implode(", ", $orderQueries);
   }
-  
+
   /**
    * @param array|Join $joins
    * @return string
@@ -1113,7 +1121,7 @@ abstract class AbstractModelFactory {
     if (!is_array($joins)) {
       $joins = array($joins);
     }
-    
+
     foreach ($joins as $join) {
       $joinFactory = $join->getOtherFactory();
       $localFactory = $this;
@@ -1126,7 +1134,7 @@ abstract class AbstractModelFactory {
     }
     return $query;
   }
-  
+
   /**
    * applylimit is slightly different than the other apply functions, since you can only limit by a single value
    * the $limit argument is a single object LimitFilter object instead of an array of objects.
@@ -1137,7 +1145,7 @@ abstract class AbstractModelFactory {
   private function applyLimit($limit): string {
     return " LIMIT " . $limit->getQueryString($this);
   }
-  
+
   /**
    * Deletes the given model
    *
@@ -1153,12 +1161,11 @@ abstract class AbstractModelFactory {
       $stmt = $this->getDB()->prepare($query);
       return $stmt->execute(array(
           $model->getPrimaryKeyValue()
-        )
-      );
+        ));
     }
     return false;
   }
-  
+
   /**
    * @param $options array
    * @return PDOStatement
@@ -1166,19 +1173,19 @@ abstract class AbstractModelFactory {
    */
   public function massDeletion(array $options): PDOStatement {
     $query = "DELETE FROM " . $this->getMappedModelTable();
-    
+
     $vals = array();
-    
+
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $this->getFilters($options));
     }
-    
+
     $dbh = $this->getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
     return $stmt;
   }
-  
+
   /**
    * @param $matchingColumn
    * @param $updateColumn
@@ -1188,39 +1195,39 @@ abstract class AbstractModelFactory {
    */
   public function massSingleUpdate($matchingColumn, $updateColumn, array $updates): ?bool {
     $query = "UPDATE " . $this->getMappedModelTable();
-    
+
     if (sizeof($updates) == 0) {
       return null;
     }
     $query .= " SET " . self::getMappedModelKey($this->getNullObject(), $updateColumn) . " = ( CASE ";
-    
+
     $vals = array();
-    
+
     foreach ($updates as $update) {
       $query .= $update->getMassQuery(self::getMappedModelKey($this->getNullObject(), $matchingColumn));
       $vals[] = $update->getMatchValue();
       $vals[] = $update->getUpdateValue();
     }
-    
+
     $matchingArr = array();
     foreach ($updates as $update) {
       $vals[] = $update->getMatchValue();
       $matchingArr[] = "?";
     }
-    
+
     // this covers the specific case when integer values are updated and the db system does not know what type the case statements would have
     // mysql does not really care, but postgres does
     // the trick we use here works for both systems (as opposed to cast it to int/bigint in postgres with ::bigint where we would need to branch based on the db)
     if (is_int($updates[0]->getUpdateValue())) {
       $query .= " ELSE 2147483648 "; // 32 bit int max + 1
     }
-    
+
     $query .= "END) WHERE " . self::getMappedModelKey($this->getNullObject(), $matchingColumn) . " IN (" . implode(",", $matchingArr) . ")";
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     return $stmt->execute($vals);
   }
-  
+
   /**
    * @param $options
    * @return PDOStatement
@@ -1229,13 +1236,13 @@ abstract class AbstractModelFactory {
   public function massUpdate($options): PDOStatement {
     $vals = [];
     $query = $this->buildMassUpdateQuery($options, $vals);
-    
+
     $dbh = self::getDB();
     $stmt = $dbh->prepare($query);
     $stmt->execute($vals);
     return $stmt;
   }
-  
+
   /**
    * Assembles an UPDATE from update and filter options, collecting the values to bind in order.
    *
@@ -1246,20 +1253,20 @@ abstract class AbstractModelFactory {
    */
   private function buildMassUpdateQuery(array $options, array &$vals): string {
     $query = "UPDATE " . $this->getMappedModelTable();
-    
+
     if (array_key_exists(Factory::UPDATE, $options)) {
       $query = $query . " SET ";
-      
-      
+
+
       $updateOptions = $options[Factory::UPDATE];
       if (!is_array($updateOptions)) {
         $updateOptions = array($updateOptions);
       }
-      
+
       for ($i = 0; $i < count($updateOptions); $i++) {
         $option = $updateOptions[$i];
         $vals[] = $option->getValue();
-        
+
         if ($i != count($updateOptions) - 1) {
           $query = $query . $option->getQuery($this) . " , ";
         }
@@ -1268,14 +1275,14 @@ abstract class AbstractModelFactory {
         }
       }
     }
-    
+
     if (array_key_exists(Factory::FILTER, $options)) {
       $query .= $this->applyFilters($vals, $options[Factory::FILTER]);
     }
-    
+
     return $query;
   }
-  
+
   /**
    * Returns the DB connection if possible
    * @param bool $test
@@ -1302,7 +1309,7 @@ abstract class AbstractModelFactory {
         $dbPort = $testProperties['port'];
         $dbDB = $testProperties['db'];
       }
-      
+
       if ($dbType == 'mysql') {
         // connect as mysql
         $dsn = "mysql:dbname=$dbDB;host=$dbHost;port=$dbPort;charset=utf8mb4";
@@ -1320,7 +1327,7 @@ abstract class AbstractModelFactory {
         }
         throw new Exception("Fatal Error: Unknown database type specified!");
       }
-      
+
       self::$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
       return self::$dbh;
     }

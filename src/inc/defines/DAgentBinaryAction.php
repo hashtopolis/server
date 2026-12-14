@@ -6,18 +6,18 @@ namespace Hashtopolis\inc\defines;
 define("HTP_AGENT_ARCHIVE", 'https://archive.hashtopolis.org/agent/');
 
 class DAgentBinaryAction {
-  const NEW_BINARY      = "newBinary";
-  const NEW_BINARY_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
-  
-  const EDIT_BINARY      = "editBinary";
-  const EDIT_BINARY_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
-  
-  const DELETE_BINARY      = "deleteBinary";
-  const DELETE_BINARY_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
-  
-  const UPGRADE_BINARY      = "upgradeBinary";
-  const UPGRADE_BINARY_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
-  
-  const CHECK_UPDATE      = "checkUpdate";
-  const CHECK_UPDATE_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
+  public const NEW_BINARY      = "newBinary";
+  public const NEW_BINARY_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
+
+  public const EDIT_BINARY      = "editBinary";
+  public const EDIT_BINARY_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
+
+  public const DELETE_BINARY      = "deleteBinary";
+  public const DELETE_BINARY_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
+
+  public const UPGRADE_BINARY      = "upgradeBinary";
+  public const UPGRADE_BINARY_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
+
+  public const CHECK_UPDATE      = "checkUpdate";
+  public const CHECK_UPDATE_PERM = DAccessControl::CRACKER_BINARY_ACCESS;
 }

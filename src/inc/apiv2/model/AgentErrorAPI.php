@@ -13,12 +13,10 @@ use Hashtopolis\dba\models\Task;
 use Hashtopolis\dba\models\AgentError;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\models\TaskWrapper;
-use Hashtopolis\dba\models\User;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\Util;
 use Hashtopolis\dba\ExistsFilter;
-
 
 /**
  * @extends AbstractModelAPI<AgentError>
@@ -27,7 +25,7 @@ class AgentErrorAPI extends AbstractModelAPI {
   public static function getBaseUri(): string {
     return "/api/v2/ui/agenterrors";
   }
-  
+
   /*
   * Include the task data for the task error .
   */
@@ -40,33 +38,33 @@ class AgentErrorAPI extends AbstractModelAPI {
       ],
     ];
   }
-  
+
   public static function getAvailableMethods(): array {
     return ['GET', 'DELETE'];
   }
-  
+
   public static function getDBAclass(): string {
     return AgentError::class;
   }
-  
+
   /**
    * @param AgentError $object
    * @throws Exception
    */
-  protected function getSingleACL(User $user, AbstractModel $object): bool {
-    $accessGroupsUser = Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($user));
+  protected function getSingleACL(AbstractModel $object): bool {
+    $accessGroupsUser = $this->getCurrentUserAccessGroupIds();
     $agent = Factory::getAgentFactory()->get($object->getAgentId());
     $accessGroupsAgent = Util::arrayOfIds(AccessUtils::getAccessGroupsOfAgent($agent));
-    
+
     return count(array_intersect($accessGroupsAgent, $accessGroupsUser)) > 0;
   }
-  
+
   /**
    * @throws Exception
    */
   protected function getFilterACL(): array {
-    $accessGroups = Util::arrayOfIds(AccessUtils::getAccessGroupsOfUser($this->getCurrentUser()));
-    
+    $accessGroups = $this->getCurrentUserAccessGroupIds();
+
     return [
       Factory::JOIN => [
         new JoinFilter(Factory::getTaskFactory(), AgentError::TASK_ID, Task::TASK_ID),
@@ -79,21 +77,21 @@ class AgentErrorAPI extends AbstractModelAPI {
       ]
     ];
   }
-  
+
   /**
    * @throws HttpError
    */
   protected function createObject(array $data): int {
     throw new HttpError("AgentErrors cannot be created via API");
   }
-  
+
   /**
    * @throws HttpError
    */
   public function updateObject(int $objectId, array $data): void {
     throw new HttpError("AgentErrors cannot be updated via API");
   }
-  
+
   /**
    * @param AgentError $object
    * @throws Exception

@@ -13,7 +13,7 @@ class UsersHandler implements Handler {
   public function __construct($userId = null) {
     //nothing to do
   }
-  
+
   public function handle($action): void {
     try {
       switch ($action) {

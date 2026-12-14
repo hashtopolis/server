@@ -3,5 +3,5 @@
 namespace Hashtopolis\inc\defines;
 
 class DHealthCheckType {
-  const BRUTE_FORCE = 0;
+  public const BRUTE_FORCE = 0;
 }
