@@ -248,8 +248,7 @@ final class CrackerUtilsTest extends TestBase {
   public function testCreateBinaryFromUploadImportSource(): void {
     $name = 'test-archive-' . uniqid() . '.7z';
     $content = self::SEVEN_ZIP_MAGIC . 'test-content';
-    file_put_contents($this->getImportPath() . $name, $content
-    );
+    file_put_contents($this->getImportPath() . $name, $content);
     $b = CrackerUtils::createBinaryFromUpload('7.2.7', 'testcracker', $this->type->getId(), 'import', $name, 1);
     $this->registerDatabaseObject(Factory::getCrackerBinaryFactory(), $b);
 
