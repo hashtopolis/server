@@ -1085,6 +1085,7 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::deleteBinary($binary->getId());
   }
 
+
   // Verifies that deleting a binary removes its lock file as well.
   public function testDeleteBinaryRemovesLockFile(): void {
     $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'lock-file-content');
@@ -1095,9 +1096,18 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::storeLocalCopy($binary);
     $lockFile = dirname(__FILE__) . '/../../../../src/inc/utils/locks/' . Lock::CRACKER_BINARY . $binary->getId();
     $this->assertFileExists($lockFile);
-
     CrackerUtils::deleteBinary($binary->getId());
-
     $this->assertFileDoesNotExist($lockFile);
   }
+  
+  /**
+   * Verifies that isSevenZipArchive() returns false when the file cannot be opened.
+   * @return void
+   * @throws \ReflectionException
+   */
+  public function testIsSevenZipArchiveReturnsFalseForMissingFile(): void {
+    $method = new \ReflectionMethod(CrackerUtils::class, 'isSevenZipArchive');
+    $this->assertFalse($method->invoke(null, '/non/existent/file.7z'));
+  }
 }
+
