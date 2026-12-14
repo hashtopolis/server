@@ -1006,6 +1006,7 @@ final class CrackerUtilsTest extends TestBase {
     $this->assertEquals([], $this->associatedHashtypeIds($binary->getId()));
     $this->assertSame(1, $this->pendingScanJobCount($binary->getId()));
     $this->cleanupScanJobs($binary->getId());
+    unlink(CrackerUtils::getCrackersPath().$binary->getId().'_'.$this->hashcatType()->getTypeName().'-'.$binary->getVersion().'.7z');
   }
 
   // Verifies that checkCrackerBinary() of a non-hashcat binary does not touch
@@ -1023,6 +1024,7 @@ final class CrackerUtilsTest extends TestBase {
 
     $this->assertEquals([$hashtype->getId()], $this->associatedHashtypeIds($binary->getId()));
     $this->assertSame(0, $this->pendingScanJobCount($binary->getId()));
+    unlink(CrackerUtils::getCrackersPath().$binary->getId().'_'.$this->type->getTypeName().'-'.$binary->getVersion().'.7z');
   }
 
   // Verifies that checkCrackerBinary() of a locally stored hashcat binary
@@ -1100,14 +1102,58 @@ final class CrackerUtilsTest extends TestBase {
     $this->assertFileDoesNotExist($lockFile);
   }
   
-  /**
-   * Verifies that isSevenZipArchive() returns false when the file cannot be opened.
-   * @return void
-   * @throws \ReflectionException
-   */
+  // Verifies that isSevenZipArchive() returns false when the file cannot be opened.
   public function testIsSevenZipArchiveReturnsFalseForMissingFile(): void {
     $method = new \ReflectionMethod(CrackerUtils::class, 'isSevenZipArchive');
     $this->assertFalse($method->invoke(null, '/non/existent/file.7z'));
   }
-}
+  
+  // Verifies specifically that an existing temporary file is not an obstacle
+  // and is removed during the storeLocalCopy process.
+  public function testStoreLocalCopyRemovesExistingTemporaryFile(): void {
+    $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'content');
+    $binary = $this->createDatabaseObject(
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), '1.0.0', $url, 'testcracker', null, 1)
+    );
+    $target = CrackerUtils::getCrackersPath() . $binary->getId() . '_' .$this->type->getTypeName(). '-' . $this->binary->getVersion() . '.7z';
+    $temporary = $target . '.part';
 
+    // Create a leftover file from a "previous failed run"
+    file_put_contents($temporary, 'not-more-required-content');
+    $this->assertFileExists($temporary);
+
+    // Run the store process
+    CrackerUtils::storeLocalCopy($binary);
+
+    // The final target should exist, and the temporary file should be gone (renamed/deleted)
+    $this->assertFileExists($target);
+    $this->assertFileDoesNotExist($temporary);
+    
+    CrackerUtils::deleteBinary($binary->getId());
+  }
+
+  // Verifies that storeLocalCopy() throws HttpError when the downloaded archive 
+  // is not a valid 7z archive, and that the temporary file is removed.
+  public function testStoreLocalCopyInvalidArchiveThrowsHttpError(): void {
+    $url = $this->serveHttpFile('invalid.7z', 'not-a-7z-archive');
+    $binary = $this->createDatabaseObject(
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), '1.0.0', $url, 'testcracker', null, 1)
+    );
+    $target = CrackerUtils::getCrackersPath() . $binary->getId() . '_' . $this->type->getTypeName() . '-' . $binary->getVersion() . '.7z';
+    $temporary = $target . '.part';
+
+    try {
+      CrackerUtils::storeLocalCopy($binary);
+      $this->fail('Expected HttpError for an invalid 7z archive');
+    }
+    catch (HttpError $e) {
+      $this->assertStringContainsString('The archive at the download url is not a valid 7z archive!', $e->getMessage());
+    }
+
+    $this->assertFileDoesNotExist($temporary);
+    $this->assertFileDoesNotExist($target);
+    CrackerUtils::deleteBinary($binary->getId());
+  }
+}
