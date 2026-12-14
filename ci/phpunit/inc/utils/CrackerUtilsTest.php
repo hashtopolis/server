@@ -1141,7 +1141,7 @@ final class CrackerUtilsTest extends TestBase {
     $this->assertFileDoesNotExist($temporary);
     CrackerUtils::deleteBinary($binary->getId());
   }
-  
+
   // Verifies that isSevenZipArchive() returns false when the file cannot be opened.
   public function testIsSevenZipArchiveReturnsFalseForMissingFile(): void {
     $method = new \ReflectionMethod(CrackerUtils::class, 'isSevenZipArchive');
@@ -1183,20 +1183,50 @@ final class CrackerUtilsTest extends TestBase {
       new CrackerBinary(null, $this->type->getId(), '1.0.0', $url, 'testcracker', null, 1)
     );
     $target = CrackerUtils::getCrackersPath() . $binary->getId() . '_' . $this->type->getTypeName() . '-' . $binary->getVersion() . '.7z';
-    $temporary = $target . '.part';
 
     // Create a directory at the target path to make rename() fail
     mkdir($target);
-    $this->assertTrue(is_dir($target));
-    
-    $this->expectException(HttpError::class);
-    $this->expectExceptionMessage('Failed to store the downloaded archive!');
-    CrackerUtils::storeLocalCopy($binary);
 
-    $this->assertFileDoesNotExist($temporary);
+    try {
+      $this->expectException(HttpError::class);
+      $this->expectExceptionMessage('Failed to store the downloaded archive!');
+      CrackerUtils::storeLocalCopy($binary);
+    } finally {
+      // Cleanup
+      rmdir($target);
+      CrackerUtils::deleteBinary($binary->getId());
+    }
+  }
+  
+  // Verifies that storeLocalCopy() removes any other existing local copies of the binary
+  // (e.g. from previous versions or different download urls).
+  public function testStoreLocalCopyRemovesPreviousVersions(): void {
+    $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'content');
+    $binary = $this->createDatabaseObject(
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), '1.0.0', $url, 'testcracker', null, 1)
+    );
     
-    // Cleanup
-    rmdir($target);
+    $crackersPath = CrackerUtils::getCrackersPath();
+    $binaryId = $binary->getId();
+    
+    // Create some dummy "old" files that match the pattern binaryId_*
+    $oldFile1 = $crackersPath . $binaryId . '_old1.7z';
+    $oldFile2 = $crackersPath . $binaryId . '_old2.7z';
+    file_put_contents($oldFile1, 'old content 1');
+    file_put_contents($oldFile2, 'old content 2');
+    
+    // Run storeLocalCopy
+    CrackerUtils::storeLocalCopy($binary);
+    
+    // The current target should exist
+    $target = $crackersPath . $binaryId . '_' . $this->type->getTypeName() . '-' . $binary->getVersion() . '.7z';
+    $this->assertFileExists($target);
+    
+    // The old files should have been removed
+    $this->assertFileDoesNotExist($oldFile1, "remove local copies of previous versions or urls of this binary for '$oldFile1' didn't work!");
+    $this->assertFileDoesNotExist($oldFile2, "remove local copies of previous versions or urls of this binary for '$oldFile2' didn't work!");
+    
     CrackerUtils::deleteBinary($binary->getId());
   }
 }
