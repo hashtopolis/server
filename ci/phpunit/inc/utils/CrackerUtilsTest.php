@@ -1240,8 +1240,9 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::deleteBinaryType($this->type->getId());
   }
 
+  //create additional database objects for unit tests like Task, Task Wrapper and Hashlist
   private function createDatabaseObjectsTaskTaskWrapperAndHashlist() {
-    // Setup the dependency chain for the Task: HashType -> Hashlist -> TaskWrapper -> Task
+    // Setup dependency chain for the Task: HashType -> Hashlist -> TaskWrapper -> Task
     $hashtype = $this->createHashType();
 
     $hashlist = $this->createDatabaseObject(
