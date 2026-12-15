@@ -13,6 +13,8 @@ use Hashtopolis\dba\models\Hashlist;
 use Hashtopolis\dba\models\BackgroundJob;
 use Hashtopolis\dba\models\Task;
 use Hashtopolis\dba\models\TaskWrapper;
+use Hashtopolis\dba\models\Pretask;
+use Hashtopolis\inc\defines\DBackgroundJobStatus;
 use Hashtopolis\inc\Util;
 use Hashtopolis\inc\defines\DDirectories;
 use Hashtopolis\inc\apiv2\error\HttpConflict;
@@ -1227,6 +1229,17 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::deleteBinary($this->binary->getId());
   }
 
+  // Verifies that deleteBinaryType() throws HTException when there are pretasks using this cracker type.
+  public function testDeleteBinaryTypeThrowsExceptionWhenPretasksUseType(): void {
+    $pretask = $this->createDatabaseObject(
+      Factory::getPretaskFactory(),
+      new Pretask(null, 'test-pretask', 'test-cmd', 0, 0, 'white', 0, 0, 0, 0, 0, 0, $this->type->getId())
+    );
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage('There are pretasks which use this cracker type!');
+    CrackerUtils::deleteBinaryType($this->type->getId());
+  }
 
   // Verifies that deleteBinaryType() throws HTException when there are tasks using binaries of this type.
   public function testDeleteBinaryTypeThrowsExceptionWhenTasksUseBinariesOfType(): void {
