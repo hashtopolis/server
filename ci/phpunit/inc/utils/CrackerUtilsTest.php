@@ -1303,4 +1303,23 @@ final class CrackerUtilsTest extends TestBase {
       $this->assertStringContainsString('Invalid access group selected!', $e->getMessage());
     }
   }
+
+// Verifies that changeAccessGroup() does nothing when access group from binary and access group from user are equal
+  public function testChangeAccessGroupBinaryAndUserAccessGroupAreEqual(): void {
+    $group = $this->createAccessGroup('ag-change-group-are-equal');
+    $groupId = $group->getId();
+    $user = $this->createUser('change-group-are-equal');
+    $this->createDatabaseObject(Factory::getAccessGroupUserFactory(), new AccessGroupUser(null, $groupId, $user->getId()));
+
+    $binary = $this->createDatabaseObject(
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com/hc.7z', 'testcracker', null, $group->getId())
+    );
+
+    CrackerUtils::changeAccessGroup($binary->getId(), $groupId, $user);
+
+    $reloaded = Factory::getCrackerBinaryFactory()->get($binary->getId());
+    $this->assertEquals($groupId, $reloaded->getAccessGroupId());
+    CrackerUtils::deleteBinary($binary->getId());
+  }
 }
