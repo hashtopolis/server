@@ -1292,4 +1292,15 @@ final class CrackerUtilsTest extends TestBase {
       )
     );
   }
+
+  // Verifies that changeAccessGroup() throws HttpError when the access group does not exist.
+  public function testChangeAccessGroupInvalidGroupIdThrowsHttpError(): void {
+    $user = $this->createUser('change-group-invalid-user');
+    try {
+      CrackerUtils::changeAccessGroup($this->binary->getId(), 999999, $user);
+      $this->fail('Expected HttpError for an invalid access group ID');
+    } catch (HttpError $e) {
+      $this->assertStringContainsString('Invalid access group selected!', $e->getMessage());
+    }
+  }
 }
