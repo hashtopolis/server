@@ -459,8 +459,7 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::deleteBinary($b->getId());
 
     $this->assertFileDoesNotExist($archive);
-    $this->assertNull(Factory::getCrackerBinaryFactory()->get($b->getId())
-    );
+    $this->assertNull(Factory::getCrackerBinaryFactory()->get($b->getId()));
   }
 
   // Verifies that deleteBinary() also removes the local copy which was
@@ -516,8 +515,7 @@ final class CrackerUtilsTest extends TestBase {
 
     $reloaded = Factory::getCrackerBinaryFactory()->get($b->getId());
     $this->assertEquals($b->getDownloadUrl(), $reloaded->getDownloadUrl());
-    CrackerUtils::deleteBinary($b->getId()
-    );
+    CrackerUtils::deleteBinary($b->getId());
   }
 
   // Verifies that a locally stored binary can still be updated as long as the
@@ -645,7 +643,8 @@ final class CrackerUtilsTest extends TestBase {
         'inline',
         base64_encode(self::SEVEN_ZIP_MAGIC . 'content'),
         $group->getId(),
-        $user);
+        $user
+      );
       $this->fail('Expected HttpError when the user is not a member of the access group');
     }
     catch (HttpError $e) {
@@ -777,8 +776,7 @@ final class CrackerUtilsTest extends TestBase {
     foreach (CrackerUtils::getHashtypesOfBinary($binaryId) as $hashtype) {
       $ids[] = $hashtype->getId();
     }
-    sort($ids
-    );
+    sort($ids);
     return $ids;
   }
 
@@ -824,10 +822,8 @@ final class CrackerUtilsTest extends TestBase {
     $this->assertEquals([], $this->associatedHashtypeIds($binary->getId()));
     $this->assertSame(1, $this->pendingScanJobCount($binary->getId()));
 
-    CrackerUtils::deleteBinary($binary->getId()
-    );
-    $this->cleanupScanJobs($binary->getId()
-    );
+    CrackerUtils::deleteBinary($binary->getId());
+    $this->cleanupScanJobs($binary->getId());
   }
 
   // Verifies that an uploaded binary of a non-hashcat type is created without
@@ -1238,6 +1234,25 @@ final class CrackerUtilsTest extends TestBase {
     $this->expectException(HTException::class);
     $this->expectExceptionMessage('There are tasks which use binaries of this cracker!');
     CrackerUtils::deleteBinaryType($this->type->getId());
+  }
+
+  // Verifies that updateBinary() throws HTException when any of the required
+  // fields (version, name, url) are empty.
+  public function testUpdateBinaryEmptyFieldsThrowsHTException(): void {
+    $cases = [
+      ['version' => '', 'name' => 'test', 'url' => 'http://example.com'],
+      ['version' => '1.0', 'name' => '', 'url' => 'http://example.com'],
+      ['version' => '1.0', 'name' => 'test', 'url' => ''],
+    ];
+
+    foreach ($cases as $case) {
+      try {
+        CrackerUtils::updateBinary($case['version'], $case['name'], $case['url'], $this->binary->getId());
+        $this->fail('Expected HTException for empty field');
+      } catch (HTException $e) {
+        $this->assertEquals('Please provide all information!', $e->getMessage());
+      }
+    }
   }
 
   //create additional database objects for unit tests like Task, Task Wrapper and Hashlist
