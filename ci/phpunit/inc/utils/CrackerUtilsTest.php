@@ -1304,7 +1304,7 @@ final class CrackerUtilsTest extends TestBase {
     }
   }
 
-// Verifies that changeAccessGroup() does nothing when access group from binary and access group from user are equal
+// Verifies that changeAccessGroup() doesn't change access group when access group from binary and access group from user are equal
   public function testChangeAccessGroupBinaryAndUserAccessGroupAreEqual(): void {
     $group = $this->createAccessGroup('ag-change-group-are-equal');
     $groupId = $group->getId();
@@ -1320,6 +1320,20 @@ final class CrackerUtilsTest extends TestBase {
 
     $reloaded = Factory::getCrackerBinaryFactory()->get($binary->getId());
     $this->assertEquals($groupId, $reloaded->getAccessGroupId());
+    CrackerUtils::deleteBinary($binary->getId());
+  }
+
+  // Verifies that checkCrackerBinary() wraps HttpError from storeLocalCopy into HTException.
+  public function testCheckCrackerBinaryStoreLocalCopyFailureThrowsHTException(): void {
+    $url = 'http://127.0.0.1:1/nonexistent.7z';
+    $binary = $this->createDatabaseObject(
+      Factory::getCrackerBinaryFactory(),
+      new CrackerBinary(null, $this->type->getId(), '1.0.0', $url, 'testcracker', null, 1)
+    );
+
+    $this->expectException(HTException::class);
+    CrackerUtils::checkCrackerBinary($binary->getId());
+
     CrackerUtils::deleteBinary($binary->getId());
   }
 }
