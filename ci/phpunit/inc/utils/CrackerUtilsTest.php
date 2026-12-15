@@ -21,6 +21,7 @@ use Hashtopolis\inc\HTException;
 use Hashtopolis\TestBase;
 use Override;
 use PDOException;
+use PHPUnit\Framework\Attributes\TestWith;
 
 require_once(dirname(__FILE__) . '/../../TestBase.php');
 require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
@@ -1238,21 +1239,13 @@ final class CrackerUtilsTest extends TestBase {
 
   // Verifies that updateBinary() throws HTException when any of the required
   // fields (version, name, url) are empty.
-  public function testUpdateBinaryEmptyFieldsThrowsHTException(): void {
-    $cases = [
-      ['version' => '', 'name' => 'test', 'url' => 'http://example.com'],
-      ['version' => '1.0', 'name' => '', 'url' => 'http://example.com'],
-      ['version' => '1.0', 'name' => 'test', 'url' => ''],
-    ];
-
-    foreach ($cases as $case) {
-      try {
-        CrackerUtils::updateBinary($case['version'], $case['name'], $case['url'], $this->binary->getId());
-        $this->fail('Expected HTException for empty field');
-      } catch (HTException $e) {
-        $this->assertEquals('Please provide all information!', $e->getMessage());
-      }
-    }
+  #[TestWith(['', 'test', 'http://example.com'])]
+  #[TestWith(['1.0', '', 'http://example.com'])]
+  #[TestWith(['1.0', 'test', ''])]
+  public function testUpdateBinaryEmptyFieldsThrowsHTException(string $version, string $name, string $url): void {
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage('Please provide all information!');
+    CrackerUtils::updateBinary($version, $name, $url, $this->binary->getId());
   }
 
   //create additional database objects for unit tests like Task, Task Wrapper and Hashlist
