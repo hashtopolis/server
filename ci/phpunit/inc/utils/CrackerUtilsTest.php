@@ -2,19 +2,20 @@
 
 namespace Hashtopolis\inc\utils;
 
+use Exception;
 use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\models\CrackerBinary;
 use Hashtopolis\dba\models\CrackerBinaryType;
 use Hashtopolis\dba\models\CrackerBinaryHashtype;
+use Hashtopolis\dba\models\CrackerBinaryHashtypeFactory;
 use Hashtopolis\dba\models\AccessGroupUser;
 use Hashtopolis\dba\models\Hashlist;
 use Hashtopolis\dba\models\BackgroundJob;
 use Hashtopolis\dba\models\Task;
 use Hashtopolis\dba\models\TaskWrapper;
 use Hashtopolis\dba\models\Pretask;
-use Hashtopolis\inc\defines\DBackgroundJobStatus;
 use Hashtopolis\inc\Util;
 use Hashtopolis\inc\defines\DDirectories;
 use Hashtopolis\inc\apiv2\error\HttpConflict;
@@ -24,6 +25,7 @@ use Hashtopolis\TestBase;
 use Override;
 use PDOException;
 use PHPUnit\Framework\Attributes\TestWith;
+use ReflectionProperty;
 
 require_once(dirname(__FILE__) . '/../../TestBase.php');
 require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
@@ -1336,4 +1338,39 @@ final class CrackerUtilsTest extends TestBase {
 
     CrackerUtils::deleteBinary($binary->getId());
   }
+
+  // Verifies that addHashtypeToBinary() throws HttpConflict when a race condition occurs:
+  // the record is created by another process between the check and the save.
+  #[TestWith(['Unique constraint violation', '23000', HttpConflict::class, 'The hashtype is already associated with this cracker binary!'])]
+  #[TestWith(['String data, right truncated', '22001', PDOException::class, 'String data, right truncated'])]
+  public function testAddHashtypeToBinaryRaceConditionThrowsHttpConflict(string $pdoExceptionMsg, string $pdoExceptionCode, string $exception, string $exceptionMessage): void {
+    $hashtype = $this->createHashType();
+    $binary = $this->binary;
+
+    // Set SQLSTATE via reflection since PDOException::__construct() only accepts int for $code
+    $pdoException = new PDOException($pdoExceptionMsg);
+    $codeProperty = new ReflectionProperty(PDOException::class, 'code');
+    $codeProperty->setValue($pdoException, $pdoExceptionCode);
+
+    // Stub the factory to simulate a race condition
+    $crackerBinaryHashtypeFactory = $this->createStub(CrackerBinaryHashtypeFactory::class);
+    $crackerBinaryHashtypeFactory->method('filter')->willReturn(null); // Simulate: no existing record found
+    $crackerBinaryHashtypeFactory->method('save')->willThrowException($pdoException);
+
+    // Inject the stub factory into the factory class using reflection
+    $property = new ReflectionProperty(Factory::class, 'crackerBinaryHashtypeFactory');
+    $originalFactory = $property->getValue();
+    $property->setValue(null, $crackerBinaryHashtypeFactory);
+
+    try {
+      $this->expectException($exception);
+      $this->expectExceptionMessage($exceptionMessage);
+      CrackerUtils::addHashtypeToBinary($binary->getId(), $hashtype->getId());
+    }
+    finally {
+      // Restore the original factory
+      $property->setValue(null, $originalFactory);
+    }
+  }
 }
+
