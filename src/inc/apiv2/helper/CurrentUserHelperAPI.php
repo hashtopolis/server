@@ -155,7 +155,7 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
         "openapi_schema" => [
           "type" => "integer",
           "minimum" => RefreshTokenUtils::MIN_LIFETIME_SECONDS,
-          "description" => "The new session lifetime in seconds, at most the maxSessionLength setting (in hours)"
+          "description" => "The new session lifetime in seconds, from 7200 up to the maxSessionLength setting, which is given in hours"
         ]
       ]
     ];

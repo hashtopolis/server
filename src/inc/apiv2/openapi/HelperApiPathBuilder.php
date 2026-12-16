@@ -75,18 +75,18 @@ class HelperApiPathBuilder {
         ]
       ];
     }
-    else if ($method != "get" && ($bodyFeatures = $class->getRequestBodyFeatures(strtoupper($method))) !== null) {
-      /* A helper that handles this method itself declares the fields of its body; the document around them is the same for all */
-      $bodyName = $name . ucfirst($method);
-      $components[$bodyName] = $this->jsonApiFragments->buildHelperBody($this->typeMapper->makeProperties($bodyFeatures));
-      $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody("#/components/schemas/" . $bodyName);
-    }
     else if ($method == "get") {
       $paths[$path][$method]["parameters"] = $class->getParamsSwagger();
 
       if ($class::isDownload()) {
         array_push($paths[$path][$method]["parameters"], ...$this->downloadHeaderParameters());
       }
+    }
+    else if (($bodyFeatures = $class->getRequestBodyFeatures(strtoupper($method))) !== null) {
+      /* A helper that handles this method itself declares the fields of its body; the document around them is the same for all */
+      $bodyName = $name . ucfirst($method);
+      $components[$bodyName] = $this->jsonApiFragments->buildHelperBody($this->typeMapper->makeProperties($bodyFeatures));
+      $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody("#/components/schemas/" . $bodyName);
     }
 
     /* A method that answers 204 No Content has no response body to describe. */

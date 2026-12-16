@@ -94628,7 +94628,7 @@
                                     "sessionLifetime": {
                                         "type": "integer",
                                         "minimum": 7200,
-                                        "description": "The new session lifetime in seconds, at most the maxSessionLength setting (in hours)"
+                                        "description": "The new session lifetime in seconds, from 7200 up to the maxSessionLength setting, which is given in hours"
                                     }
                                 }
                             }
