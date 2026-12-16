@@ -19,6 +19,10 @@ class TaskColorTest(BaseTest):
         r = requests.get(f'{APIV2}/ui/tasks/{task_id}', headers={'Authorization': f'Bearer {get_bearer_token()}'})
         return r.json()['data']['attributes']['color']
 
+    def _attributes_of(self, task_id):
+        r = requests.get(f'{APIV2}/ui/tasks/{task_id}', headers={'Authorization': f'Bearer {get_bearer_token()}'})
+        return r.json()['data']['attributes']
+
     def _patch_color(self, task, color):
         body = {'data': {'type': 'task', 'id': task.id, 'attributes': {'color': color}}}
         return requests.patch(f'{APIV2}/ui/tasks/{task.id}', headers=self._headers(), data=json.dumps(body))
@@ -78,6 +82,22 @@ class TaskColorTest(BaseTest):
 
                 self.assertEqual(r.status_code, 400, r.text)
                 self.assertEqual(self._color_of(task.id), '00ff00')
+
+    def test_patch_with_an_invalid_color_changes_nothing(self):
+        """The attributes are written in the order they arrive, so the color has to be checked before any of them."""
+        hashlist = self.create_hashlist()
+        task = self.create_task(hashlist, extra_payload={'color': '00ff00'})
+        body = {'data': {'type': 'task', 'id': task.id, 'attributes': {'taskName': 'renamed', 'notes': 'changed', 'color': 'red'}}}
+        before = self._attributes_of(task.id)
+
+        r = requests.patch(f'{APIV2}/ui/tasks/{task.id}', headers=self._headers(), data=json.dumps(body))
+
+        after = self._attributes_of(task.id)
+
+        self.assertEqual(r.status_code, 400, r.text)
+        self.assertEqual(after['taskName'], before['taskName'])
+        self.assertEqual(after['notes'], before['notes'])
+        self.assertEqual(after['color'], '00ff00')
 
     def test_patch_uses_the_same_rule(self):
         hashlist = self.create_hashlist()

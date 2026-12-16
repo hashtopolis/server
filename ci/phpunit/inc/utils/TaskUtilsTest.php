@@ -700,6 +700,21 @@ final class TaskUtilsTest extends TestBase {
     TaskUtils::normalizeColor($color);
   }
 
+  /**
+   * The old UI shows exception messages without escaping them, so the message must not repeat the value.
+   */
+  public function testNormalizeColorLeavesTheValueOutOfItsMessage(): void {
+    $color = '<img src=x onerror=alert(1)>';
+
+    try {
+      TaskUtils::normalizeColor($color);
+      $this->fail('an invalid color has to be refused');
+    }
+    catch (HttpError $e) {
+      $this->assertStringNotContainsString($color, $e->getMessage());
+    }
+  }
+
   public static function invalidColorProvider(): array {
     return [
       'too short' => ['abc'],

@@ -767,8 +767,9 @@ class TaskUtils {
       return null;
     }
 
+    /* The message leaves the value out: the old UI shows exception messages without escaping them */
     if (preg_match('/^#?([0-9A-Fa-f]{6})$/', $color, $matches) !== 1) {
-      throw new HttpError("Invalid color '$color': send six hex digits, with or without a leading #, or an empty string or null for no color");
+      throw new HttpError("Invalid color: send six hex digits, with or without a leading #, or an empty string or null for no color");
     }
 
     return $matches[1];

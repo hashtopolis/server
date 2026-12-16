@@ -317,6 +317,21 @@ class TaskAPI extends AbstractModelAPI {
     TaskUtils::deleteTask($object);
   }
 
+  /**
+   * The parent writes the attributes in the order they arrive, so the color is checked here first: a
+   * PATCH with an invalid color then changes nothing, instead of the attributes sent before it.
+   *
+   * @throws HttpError for an invalid color
+   * @throws Exception
+   */
+  protected function updateObject(int $objectId, array $data): void {
+    if (array_key_exists(Task::COLOR, $data)) {
+      TaskUtils::normalizeColor($data[Task::COLOR]);
+    }
+
+    parent::updateObject($objectId, $data);
+  }
+
   protected function getUpdateHandlers($id, $current_user): array {
     return [
       Task::IS_ARCHIVED => fn($value) => TaskUtils::toggleArchiveTask($id, $value, $current_user),
