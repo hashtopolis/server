@@ -524,14 +524,16 @@ final class FullSpecTest extends TestCase {
    * patchToOneRelationshipLink() writes the relationship's key on the model,
    * with the checks of isAllowedToMutate(). The spec documents a to-one PATCH
    * only where those checks can pass, and lets it send null data only where
-   * they let the key be set to NULL.
+   * they let the key be set to NULL. Like the handler and the spec builder, it
+   * reads the relation's relationKey; if the handler ever writes the relation's
+   * key instead, all three have to change together.
    */
   public function testToOnePatchesAreDocumentedWhereTheRuntimeAcceptsThem(): void {
     $paths = self::$sanitized['paths'];
     $schemas = self::$sanitized['components']['schemas'];
+
     $checked = 0;
     $documented = 0;
-
     foreach (ApiRegistry::allApiClasses() as $class) {
       if (!is_subclass_of($class, AbstractModelAPI::class)) {
         continue;
@@ -542,11 +544,12 @@ final class FullSpecTest extends TestCase {
 
       foreach ($class::getToOneRelationships() as $relation => $config) {
         $path = $class::getBaseUri() . "/{id}/relationships/$relation";
-        $isWritable = !($config['readonly'] ?? false) && $this->runtimeAllowsMutation($api, $features, $config['relationKey'], false);
         $operation = $paths[$path]['patch'] ?? null;
-
-        $this->assertSame($isWritable, $operation !== null, "PATCH $path");
         $checked++;
+
+        $isWritable = !($config['readonly'] ?? false) && $this->runtimeAllowsMutation($api, $features, $config['relationKey'], false);
+        $this->assertArrayHasKey('get', $paths[$path] ?? [], "GET $path is documented, so the path is right");
+        $this->assertSame($isWritable, $operation !== null, "PATCH $path");
 
         if ($operation === null) {
           continue;
@@ -554,10 +557,10 @@ final class FullSpecTest extends TestCase {
 
         $ref = $operation['requestBody']['content']['application/vnd.api+json']['schema']['$ref'];
         $data = $schemas[substr($ref, strlen('#/components/schemas/'))]['properties']['data'];
-        $acceptsNull = in_array(['type' => 'null'], $data['oneOf'] ?? [], true);
-
-        $this->assertSame($this->runtimeAllowsMutation($api, $features, $config['relationKey'], true), $acceptsNull, "PATCH $path null data");
         $documented++;
+
+        $acceptsNull = in_array(['type' => 'null'], $data['oneOf'] ?? [], true);
+        $this->assertSame($this->runtimeAllowsMutation($api, $features, $config['relationKey'], true), $acceptsNull, "PATCH $path null data");
       }
     }
 
