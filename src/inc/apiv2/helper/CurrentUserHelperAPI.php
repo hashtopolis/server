@@ -159,8 +159,7 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
               "properties" => [
                 User::EMAIL => [
                   "type" => "string",
-                  "format" => "email",
-                  "description" => "The new email address"
+                  "description" => "The new email address, checked with PHP's FILTER_VALIDATE_EMAIL"
                 ],
                 User::SESSION_LIFETIME => [
                   "type" => "integer",

@@ -265,7 +265,6 @@ final class FullSpecTest extends TestCase {
    */
   public function testHelperBodiesOfOtherMethodsAreDocumented(): void {
     $checked = 0;
-
     foreach (ApiRegistry::HELPER_API_CLASSES as $class) {
       foreach ($class::getAvailableMethods() as $method) {
         $schema = strtoupper($method) === 'POST' ? null : $class::getRequestBodySchema(strtoupper($method));
@@ -275,6 +274,9 @@ final class FullSpecTest extends TestCase {
         }
 
         $operation = self::$sanitized['paths'][$class::getBaseUri()][strtolower($method)];
+
+        $this->assertArrayHasKey('requestBody', $operation, "$method {$class::getBaseUri()} documents no body");
+
         $ref = $operation['requestBody']['content']['application/vnd.api+json']['schema']['$ref'];
         $documented = self::$sanitized['components']['schemas'][substr($ref, strlen('#/components/schemas/'))];
 
@@ -284,7 +286,7 @@ final class FullSpecTest extends TestCase {
       }
     }
 
-    $this->assertGreaterThan(0, $checked);
+    $this->assertGreaterThan(0, $checked, 'no helper declares a body for a method other than POST');
   }
 
   /**
@@ -328,6 +330,7 @@ final class FullSpecTest extends TestCase {
    */
   public function testUpdatesNameTheObjectTheyChangeAndCreatesDoNot(): void {
     $schemas = self::$sanitized['components']['schemas'];
+
     /* Helper bodies (e.g. CurrentUserHelperAPIPatch) are not resource updates */
     $patches = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Patch') && !str_contains($name, 'HelperAPI'));
     $creates = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Create'));
