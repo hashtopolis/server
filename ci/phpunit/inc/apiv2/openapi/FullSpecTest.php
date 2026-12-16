@@ -305,8 +305,8 @@ final class FullSpecTest extends TestCase {
   }
 
   /**
-   * AbstractModelAPI::post() validates the attributes of a create against getAllPostParameters()
-   * with the same rule as helper bodies. Every <Model>Create schema has to say the same.
+   * AbstractModelAPI::post() fills in getCreateDefaults() and then validates the attributes of a create
+   * against getAllPostParameters(). Every <Model>Create schema has to say the same.
    */
   public function testCreateBodiesStateWhatValidationEnforces(): void {
     $schemas = self::$sanitized['components']['schemas'];

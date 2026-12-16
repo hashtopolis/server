@@ -211,9 +211,9 @@ class ModelApiPathBuilder {
       /* The same features and rule AbstractModelAPI::post() validates a create with */
       $createFeatures = $class->getAllPostParameters($class->getCreateValidFeatures());
       $validCreateKeys = AbstractBaseAPI::validParameterKeys($createFeatures);
-      $createProperties = $this->typeMapper->makeProperties(array_intersect_key($createFeatures, array_flip($validCreateKeys)));
 
-      /* post() fills in the value of an attribute a create leaves out */
+      /* The create properties, with the value post() fills in for an attribute a create leaves out */
+      $createProperties = $this->typeMapper->makeProperties(array_intersect_key($createFeatures, array_flip($validCreateKeys)));
       foreach ($class::getCreateDefaults() as $alias => $default) {
         if (array_key_exists($alias, $createProperties)) {
           $createProperties[$alias]["default"] = $default;

@@ -310,13 +310,9 @@ class TaskAPI extends AbstractModelAPI {
       $data[Task::NOTES],
       $data[Task::STATIC_CHUNKS],
       $data[Task::CHUNK_SIZE],
-      $data[Task::FORCE_PIPE]
+      $data[Task::FORCE_PIPE],
+      (bool)$data[Task::IS_ARCHIVED]
     );
-
-    /* createTask() always starts a task unarchived; archive it right away like a hashlist create does */
-    if ($data[Task::IS_ARCHIVED]) {
-      TaskUtils::toggleArchiveTask($task->getId(), true, $this->getCurrentUser());
-    }
 
     return $task->getId();
   }

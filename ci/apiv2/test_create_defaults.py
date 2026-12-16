@@ -15,11 +15,11 @@ class CreateDefaultsTest(BaseTest):
     model_class = Task
 
     def _delete_after_test(self, url):
-        """Delete what a raw request created; a DELETE carries no body, so no Content-Type either."""
+        """Delete what a raw request created once the test is done."""
         def delete():
-            r = requests.delete(url, headers={'Authorization': f'Bearer {get_bearer_token()}'})
-            # 404: already deleted with its parent, e.g. a task with the test hashlist
-            self.assertIn(r.status_code, (200, 204, 404), f'cleanup of {url} failed: {r.text}')
+            r = requests.delete(url, headers=self._headers())
+
+            self.assertIn(r.status_code, (200, 204), f'cleanup of {url} failed: {r.text}')
 
         self.addCleanup(delete)
 
@@ -29,6 +29,7 @@ class CreateDefaultsTest(BaseTest):
     def _create(self, endpoint, resource_type, testfile, change):
         attributes = json.loads(Path(__file__).parent.joinpath(f'testfiles/{testfile}').read_text('UTF-8'))
         change(attributes)
+
         body = {'data': {'type': resource_type, 'attributes': attributes}}
 
         r = requests.post(f'{APIV2}/ui/{endpoint}', headers=self._headers(), data=json.dumps(body))
@@ -66,7 +67,8 @@ class CreateDefaultsTest(BaseTest):
         self.assertEqual(r.json()['data']['attributes']['hashCount'], 1)
 
     def test_hashlist_create_with_hash_count_is_refused(self):
-        r = self._create('hashlists', 'hashlist', 'hashlist/create_hashlist_001.json', lambda attributes: attributes.update(hashCount=0))
+        r = self._create('hashlists', 'hashlist', 'hashlist/create_hashlist_001.json',
+                         lambda attributes: attributes.update(hashCount=0))
 
         self.assertEqual(r.status_code, 403, r.text)
         self.assertIn('hashCount', r.text)
@@ -78,7 +80,8 @@ class CreateDefaultsTest(BaseTest):
         self.assertFalse(r.json()['data']['attributes']['isMaskImport'])
 
     def test_pretask_create_with_is_mask_import_is_refused(self):
-        r = self._create('pretasks', 'preTask', 'pretask/create_pretask_001.json', lambda attributes: attributes.update(isMaskImport=False))
+        r = self._create('pretasks', 'preTask', 'pretask/create_pretask_001.json',
+                         lambda attributes: attributes.update(isMaskImport=False))
 
         self.assertEqual(r.status_code, 403, r.text)
         self.assertIn('isMaskImport', r.text)

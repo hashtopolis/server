@@ -515,7 +515,8 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
   }
 
   /**
-   * The values a create takes for attributes it leaves out, keyed by attribute alias. Such an attribute
+   * The values a create takes for attributes it leaves out, keyed by attribute alias (a model's column
+   * constant only works where the alias is the same name). Such an attribute
    * is optional on create without being nullable: post() fills the value in before validating, so
    * createObject() always receives it, and the <Model>Create schema states it as the default.
    *
@@ -1522,6 +1523,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     if (!isset($data['type'])) {
       throw new HttpError('No valid resource identifier object with type was given as data!', 403);
     }
+
     /* Attributes left out take their create default, see getCreateDefaults() */
     $attributes = ($data["attributes"] ?? []) + static::getCreateDefaults();
 
@@ -1536,8 +1538,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     // Validate incoming data by value
     $this->validateData($attributes, $createFeatures);
 
-    /* Remove key aliases and sanitize to db values with the same features, so a value the create
-       features allow (null for an attribute that is nullable only on create) reaches createObject() unchanged */
+    /* Remove key aliases and sanitize to db values with the same features the attributes were validated with */
     $mappedData = $this->unaliasData($attributes, $createFeatures);
     $pk = $this->createObject($mappedData);
 

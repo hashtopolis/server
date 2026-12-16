@@ -885,7 +885,7 @@ class TaskUtils {
    * @throws HttpForbidden
    * @throws Exception
    */
-  public static function createTask(int $hashlistId, string $name, string $attackCmd, int $chunkTime, int $status, string $benchtype, ?string $color, bool $isCpuOnly, bool $isSmall, int $usePreprocessor, string $preprocessorCommand, int $skip, int $priority, int $maxAgents, array $files, int $crackerVersionId, User $user, string $notes = "", int $staticChunking = DTaskStaticChunking::NORMAL, int $chunkSize = 0, int $enforcePipe = 0): Task {
+  public static function createTask(int $hashlistId, string $name, string $attackCmd, int $chunkTime, int $status, string $benchtype, ?string $color, bool $isCpuOnly, bool $isSmall, int $usePreprocessor, string $preprocessorCommand, int $skip, int $priority, int $maxAgents, array $files, int $crackerVersionId, User $user, string $notes = "", int $staticChunking = DTaskStaticChunking::NORMAL, int $chunkSize = 0, int $enforcePipe = 0, bool $isArchived = false): Task {
     $hashlist = Factory::getHashlistFactory()->get($hashlistId);
     if ($hashlist == null) {
       throw new HttpError("Invalid hashlist ID!");
@@ -972,7 +972,7 @@ class TaskUtils {
     }
 
     Factory::getAgentFactory()->getDB()->beginTransaction();
-    $taskWrapper = new TaskWrapper(null, $priority, $maxAgents, DTaskTypes::NORMAL, $hashlist->getId(), $accessGroup->getId(), "", 0, 0);
+    $taskWrapper = new TaskWrapper(null, $priority, $maxAgents, DTaskTypes::NORMAL, $hashlist->getId(), $accessGroup->getId(), "", $isArchived ? 1 : 0, 0);
     $taskWrapper = Factory::getTaskWrapperFactory()->save($taskWrapper);
 
     $task = new Task(
@@ -993,7 +993,7 @@ class TaskUtils {
       $cracker->getId(),
       $cracker->getCrackerBinaryTypeId(),
       $taskWrapper->getId(),
-      0,
+      $isArchived ? 1 : 0,
       $notes,
       $staticChunking,
       $chunkSize,
