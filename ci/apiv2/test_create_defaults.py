@@ -19,7 +19,9 @@ class CreateDefaultsTest(BaseTest):
         def delete():
             r = requests.delete(url, headers=self._headers())
 
-            self.assertIn(r.status_code, (200, 204), f'cleanup of {url} failed: {r.text}')
+            # 404: already deleted with its parent; BaseTest.tearDown() deletes the test hashlist, and with it its
+            # tasks, before cleanups run
+            self.assertIn(r.status_code, (200, 204, 404), f'cleanup of {url} failed: {r.text}')
 
         self.addCleanup(delete)
 
