@@ -56,7 +56,7 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
 
   /**
    * Whether the helper answers through startDownload(), which also serves a byte range (206, or 416
-   * for a range outside the file) and answers 304 when If-None-Match carries the file's ETag.
+   * for a range it can't serve) and answers 304 when If-None-Match carries the file's ETag.
    */
   public static function isDownload(): bool {
     return false;

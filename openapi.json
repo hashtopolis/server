@@ -43512,7 +43512,7 @@
                         "description": "The file is unchanged: If-None-Match carries its ETag"
                     },
                     "416": {
-                        "description": "The requested range is not a single range inside the file"
+                        "description": "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file"
                     }
                 },
                 "parameters": [
@@ -43534,7 +43534,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "A single byte range to download: `bytes=<start>-<end>`, `bytes=<start>-` or `bytes=-<suffix length>`",
+                        "description": "A single byte range to download: `bytes=<start>-<end>`, `bytes=<start>-` or `bytes=-<suffix length>`. A range that ends past the file is cut at its end.",
                         "example": "bytes=0-1023"
                     },
                     {
@@ -43959,7 +43959,7 @@
                         "description": "The file is unchanged: If-None-Match carries its ETag"
                     },
                     "416": {
-                        "description": "The requested range is not a single range inside the file"
+                        "description": "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file"
                     }
                 },
                 "parameters": [
@@ -43981,7 +43981,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "A single byte range to download: `bytes=<start>-<end>`, `bytes=<start>-` or `bytes=-<suffix length>`",
+                        "description": "A single byte range to download: `bytes=<start>-<end>`, `bytes=<start>-` or `bytes=-<suffix length>`. A range that ends past the file is cut at its end.",
                         "example": "bytes=0-1023"
                     },
                     {
@@ -44276,7 +44276,7 @@
                         },
                         "required": false,
                         "example": 1,
-                        "description": "The ID of the supertask to draw the progress of. Give either supertask or task; without both the request is refused."
+                        "description": "The ID of the task wrapper of a supertask (the taskWrapperId of its tasks) to draw the progress of. Give task or supertask, not both; with neither the request is refused."
                     },
                     {
                         "in": "query",
@@ -44287,7 +44287,7 @@
                         },
                         "required": false,
                         "example": 1,
-                        "description": "The ID of the task to draw the progress of. Give either task or supertask; without both the request is refused."
+                        "description": "The ID of the task to draw the progress of. Give task or supertask, not both; with neither the request is refused."
                     }
                 ],
                 "tags": [

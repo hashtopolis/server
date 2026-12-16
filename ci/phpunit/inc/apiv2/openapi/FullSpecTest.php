@@ -226,7 +226,6 @@ final class FullSpecTest extends TestCase {
     }
 
     $binary = 0;
-
     foreach (ApiRegistry::HELPER_API_CLASSES as $class) {
       $mediaTypes = $class::getBinaryMediaTypes();
 

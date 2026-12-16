@@ -69,7 +69,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
         ],
         "required" => false,
         "example" => 1,
-        "description" => "The ID of the supertask to draw the progress of. Give either supertask or task; without both the request is refused."
+        "description" => "The ID of the task wrapper of a supertask (the taskWrapperId of its tasks) to draw the progress of. Give task or supertask, not both; with neither the request is refused."
       ],
       [
         "in" => "query",
@@ -80,7 +80,7 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
         ],
         "required" => false,
         "example" => 1,
-        "description" => "The ID of the task to draw the progress of. Give either task or supertask; without both the request is refused."
+        "description" => "The ID of the task to draw the progress of. Give task or supertask, not both; with neither the request is refused."
       ]
     ];
   }

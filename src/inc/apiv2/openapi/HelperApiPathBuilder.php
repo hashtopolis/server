@@ -151,24 +151,21 @@ class HelperApiPathBuilder {
 
   /**
    * The responses of a helper that answers with a file. A download (DownloadUtils::startDownload())
-   * also answers a byte range, a range outside the file and an unchanged file.
+   * also answers a byte range, a range it can't serve and an unchanged file.
    *
    * @param string[] $mediaTypes
    * @return array<int, array> status code => response (PHP turns numeric string keys into ints)
    */
   private function binaryResponses(array $mediaTypes, bool $isDownload): array {
     $content = [];
-
     foreach ($mediaTypes as $mediaType) {
       $content[$mediaType] = ["schema" => ["type" => "string", "format" => "binary"]];
     }
 
     $responses = ["200" => ["description" => "The file", "content" => $content]];
-
     if ($isDownload) {
       $etag = ["description" => "Identifies this version of the file, for If-None-Match", "schema" => ["type" => "string"]];
       $contentRange = ["description" => "The byte range sent, e.g. `bytes 0-1023/4096`", "schema" => ["type" => "string"]];
-
       $responses["200"]["headers"] = ["ETag" => $etag];
       $responses["206"] = [
         "description" => "The requested byte range of the file",
@@ -176,7 +173,7 @@ class HelperApiPathBuilder {
         "headers" => ["Content-Range" => $contentRange, "ETag" => $etag]
       ];
       $responses["304"] = ["description" => "The file is unchanged: If-None-Match carries its ETag"];
-      $responses["416"] = ["description" => "The requested range is not a single range inside the file"];
+      $responses["416"] = ["description" => "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file"];
     }
 
     return $responses;
@@ -192,7 +189,7 @@ class HelperApiPathBuilder {
         "in" => "header",
         "required" => false,
         "schema" => ["type" => "string"],
-        "description" => "A single byte range to download: `bytes=<start>-<end>`, `bytes=<start>-` or `bytes=-<suffix length>`",
+        "description" => "A single byte range to download: `bytes=<start>-<end>`, `bytes=<start>-` or `bytes=-<suffix length>`. A range that ends past the file is cut at its end.",
         "example" => "bytes=0-1023"
       ],
       [
