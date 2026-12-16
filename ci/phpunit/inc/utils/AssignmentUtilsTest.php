@@ -21,14 +21,14 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
 
 /**
  * Unit tests for AssignmentUtils.
- * setUp creates a CrackerBinaryType and one CrackerBinary to use as fixtures.
+ * setUp creates a User to use as fixtures.
  * TestBase::tearDown() cleans them up in reverse registration order (binary before type).
  */
 final class AssignmentUtilsTest extends TestBase {
   private ?User $user;
   private string|false $savedBackendUrl = false;
 
-  // Creates a CrackerBinaryType and one CrackerBinary before each test.
+  // Creates a User before each test.
   // These records provide valid IDs for the "happy path" tests and a known
   // duplicate name for the conflict test.
   protected function setUp(): void {
