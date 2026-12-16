@@ -260,16 +260,17 @@ final class FullSpecTest extends TestCase {
   }
 
   /**
-   * A helper that handles a method other than POST itself and reads a body declares the body with
-   * getRequestBodySchema(), and the spec documents exactly that schema, e.g. PATCH /helper/currentUser.
+   * A helper that handles a method other than POST itself and reads a body declares its fields with
+   * getRequestBodyFields(), and the spec documents exactly those fields under data.attributes, with the
+   * schema keywords they add, e.g. PATCH /helper/currentUser.
    */
   public function testHelperBodiesOfOtherMethodsAreDocumented(): void {
     $checked = 0;
     foreach (ApiRegistry::HELPER_API_CLASSES as $class) {
       foreach ($class::getAvailableMethods() as $method) {
-        $schema = strtoupper($method) === 'POST' ? null : $class::getRequestBodySchema(strtoupper($method));
+        $fields = strtoupper($method) === 'POST' ? null : $class::getRequestBodyFields(strtoupper($method));
 
-        if ($schema === null) {
+        if ($fields === null) {
           continue;
         }
 
@@ -279,8 +280,15 @@ final class FullSpecTest extends TestCase {
 
         $ref = $operation['requestBody']['content']['application/vnd.api+json']['schema']['$ref'];
         $documented = self::$sanitized['components']['schemas'][substr($ref, strlen('#/components/schemas/'))];
+        $attributes = $documented['properties']['data']['properties']['attributes']['properties'];
 
-        $this->assertSame(json_decode(json_encode($schema), true), $documented, "$method {$class::getBaseUri()} body");
+        $this->assertSame(array_keys($fields), array_keys($attributes), "$method {$class::getBaseUri()} body fields");
+
+        foreach ($fields as $alias => $field) {
+          foreach ($field['openapi'] ?? [] as $keyword => $value) {
+            $this->assertSame($value, $attributes[$alias][$keyword], "$method {$class::getBaseUri()} $alias $keyword");
+          }
+        }
 
         $checked++;
       }

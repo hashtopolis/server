@@ -135,40 +135,23 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
   }
 
   /**
-   * The body actionPatch() reads: data.attributes with the email and/or the session lifetime.
-   * type and id are accepted for clients that send a full resource object, but not used.
+   * actionPatch() reads the email and/or the session lifetime from data.attributes.
    */
-  public static function getRequestBodySchema(string $method): ?array {
+  public static function getRequestBodyFields(string $method): ?array {
     if ($method !== "PATCH") {
       return null;
     }
 
     return [
-      "type" => "object",
-      "required" => ["data"],
-      "properties" => [
-        "data" => [
-          "type" => "object",
-          "required" => ["attributes"],
-          "properties" => [
-            "type" => ["type" => "string", "description" => "Not used"],
-            "id" => ["type" => "integer", "description" => "Not used"],
-            "attributes" => [
-              "type" => "object",
-              "description" => "The attributes to change; the ones left out stay unchanged.",
-              "properties" => [
-                User::EMAIL => [
-                  "type" => "string",
-                  "description" => "The new email address, checked with PHP's FILTER_VALIDATE_EMAIL"
-                ],
-                User::SESSION_LIFETIME => [
-                  "type" => "integer",
-                  "minimum" => RefreshTokenUtils::MIN_LIFETIME_SECONDS,
-                  "description" => "The new session lifetime in seconds, at most the maxSessionLength setting (in hours)"
-                ]
-              ]
-            ]
-          ]
+      User::EMAIL => [
+        "type" => "str",
+        "openapi" => ["description" => "The new email address, checked with PHP's FILTER_VALIDATE_EMAIL"]
+      ],
+      User::SESSION_LIFETIME => [
+        "type" => "int",
+        "openapi" => [
+          "minimum" => RefreshTokenUtils::MIN_LIFETIME_SECONDS,
+          "description" => "The new session lifetime in seconds, at most the maxSessionLength setting (in hours)"
         ]
       ]
     ];

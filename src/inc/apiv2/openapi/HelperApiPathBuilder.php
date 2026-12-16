@@ -75,10 +75,10 @@ class HelperApiPathBuilder {
         ]
       ];
     }
-    else if ($method != "get" && ($bodySchema = $class::getRequestBodySchema(strtoupper($method))) !== null) {
-      /* A helper that handles this method itself and reads a body states its schema */
+    else if ($method != "get" && ($bodyFeatures = $class->getRequestBodyFeatures(strtoupper($method))) !== null) {
+      /* A helper that handles this method itself declares the fields of its body; the document around them is the same for all */
       $bodyName = $name . ucfirst($method);
-      $components[$bodyName] = $bodySchema;
+      $components[$bodyName] = $this->jsonApiFragments->buildHelperBody($this->bodyProperties($bodyFeatures));
       $paths[$path][$method]["requestBody"] = $this->jsonApiFragments->jsonApiRequestBody("#/components/schemas/" . $bodyName);
     }
     else if ($method == "get") {
@@ -187,6 +187,18 @@ class HelperApiPathBuilder {
     }
 
     return $responses;
+  }
+
+  /**
+   * The properties of a helper body: the type of each field, plus the schema keywords it adds under "openapi".
+   */
+  private function bodyProperties(array $features): array {
+    $properties = $this->typeMapper->makeProperties($features);
+    foreach ($features as $alias => $feature) {
+      $properties[$alias] = array_merge($properties[$alias], $feature['openapi'] ?? []);
+    }
+
+    return $properties;
   }
 
   /**

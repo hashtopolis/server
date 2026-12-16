@@ -269,6 +269,32 @@ class JsonApiFragments {
   }
 
   /**
+   * The JSON:API document a helper reads for a method other than POST: its fields under data.attributes,
+   * all optional. A helper is no resource, so data.type and data.id are accepted but not used.
+   */
+  public function buildHelperBody(array $attributeProperties): array {
+    return [
+      "type" => "object",
+      "required" => ["data"],
+      "properties" => [
+        "data" => [
+          "type" => "object",
+          "required" => ["attributes"],
+          "properties" => [
+            "type" => ["type" => "string", "description" => "Not used"],
+            "id" => ["type" => "integer", "description" => "Not used"],
+            "attributes" => [
+              "type" => "object",
+              "description" => "The attributes to change; the ones left out stay unchanged.",
+              "properties" => $attributeProperties
+            ]
+          ]
+        ]
+      ]
+    ];
+  }
+
+  /**
    * The document a helper answers with when its action returns a map instead of
    * an object: AbstractBaseAPI::getMetaResponse puts that map under "meta" and
    * leaves data empty.

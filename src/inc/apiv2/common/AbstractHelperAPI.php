@@ -55,12 +55,28 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
   }
 
   /**
-   * The request body schema of a method other than GET and POST (e.g. "PATCH"), null when it reads no
-   * body. POST bodies are described from getFormFields(); a helper that handles another method itself
-   * and reads a JSON:API body at its base URI states its schema here, so the spec documents it.
+   * The fields a method other than GET and POST (e.g. "PATCH") reads from data.attributes of a JSON:API
+   * body at the helper's base URI, or null when it reads no body. POST bodies are described from
+   * getFormFields(); this is the same field format, so a helper declares only its fields and the spec
+   * builder adds the JSON:API document around them. Every field is optional: the ones left out stay
+   * unchanged. A field can add schema keywords the field format has no place for under "openapi",
+   * e.g. a description or a minimum.
    */
-  public static function getRequestBodySchema(string $method): ?array {
+  public static function getRequestBodyFields(string $method): ?array {
     return null;
+  }
+
+  /**
+   * The fields of getRequestBodyFields() as features keyed by alias, null when the method reads no body.
+   */
+  final public function getRequestBodyFeatures(string $method): ?array {
+    $fields = static::getRequestBodyFields($method);
+
+    if ($fields === null) {
+      return null;
+    }
+
+    return $this->mapFeatures(self::withFeatureDefaults($fields));
   }
 
   /**
