@@ -34,6 +34,7 @@ class HealthCheckAgentTest(BaseTest):
         again when it was created."""
         connector = HealthCheck.objects.get_conn()
         connector.authenticate()
+
         uri = connector._api_endpoint + '/ui/healthchecks'
         headers = {**connector._headers, 'Content-Type': 'application/json'}
 
@@ -57,10 +58,24 @@ class HealthCheckAgentTest(BaseTest):
         response = self._create_raw({'hashtypeId': 1000})
 
         self.assertEqual(400, response.status_code, response.text)
-        self.assertIn('hashtypeId', response.json().get('title'))
+        self.assertIn("Key 'hashtypeId' value is not valid", response.json().get('title'))
 
     def test_hash_mode_as_check_type_is_refused(self):
         response = self._create_raw({'checkType': 3200, 'hashtypeId': 3200})
 
         self.assertEqual(400, response.status_code, response.text)
-        self.assertIn('checkType', response.json().get('title'))
+        self.assertIn("Key 'checkType' value is not valid", response.json().get('title'))
+
+    def test_check_type_update_is_limited_to_brute_force(self):
+        model_obj = self.create_test_object()
+        connector = HealthCheck.objects.get_conn()
+        connector.authenticate()
+
+        uri = f"{connector._api_endpoint}/ui/healthchecks/{model_obj.id}"
+        headers = {**connector._headers, 'Content-Type': 'application/json'}
+        payload = {'data': {'type': 'healthCheck', 'id': int(model_obj.id), 'attributes': {'checkType': 3200}}}
+
+        response = requests.patch(uri, headers=headers, data=json.dumps(payload))
+
+        self.assertEqual(400, response.status_code, response.text)
+        self.assertIn("Key 'checkType' value is not valid", response.json().get('title'))
