@@ -174,9 +174,10 @@ final class SpecBuilderModelApiTest extends TestCase {
   /**
    * CrackerBinary has two toMany relationships (tasks, hashtypes) and two
    * toOne relationships (crackerBinaryType, accessGroup). Every relation is
-   * documented as its own concrete path with its own request and response
-   * schemas: keying them to a shared "{relation}" path would let the later
-   * relations overwrite the earlier ones in the spec.
+   * documented as its own concrete path with its own response schemas, and a
+   * request schema where the relation can be written: keying them to a shared
+   * "{relation}" path would let the later relations overwrite the earlier ones
+   * in the spec.
    */
   public function testCrackerBinarySpec(): void {
     $spec = (new SpecBuilder())->buildForApiClasses(

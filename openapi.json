@@ -2568,7 +2568,7 @@
                         "bearerAuth": []
                     }
                 ],
-                "description": "PATCH request to update a to one relationship.",
+                "description": "PATCH request to update a to one relationship. Send data: null to clear it.",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -19987,7 +19987,7 @@
                         "bearerAuth": []
                     }
                 ],
-                "description": "PATCH request to update a to one relationship.",
+                "description": "PATCH request to update a to one relationship. Send data: null to clear it.",
                 "requestBody": {
                     "required": true,
                     "content": {

@@ -50,6 +50,9 @@ class RelationshipWriteTest(BaseTest):
         """The spec leaves out to-one PATCH routes like this one, whose key the runtime never lets change."""
         hashlist = self.create_hashlist()
         hashes = self._request('GET', f'hashes?filter[hashlistId]={hashlist.id}')
+
+        self.assertEqual(200, hashes.status_code, hashes.text)
+
         hash_id = hashes.json()['data'][0]['id']
 
         r = self._request('PATCH', f'hashes/{hash_id}/relationships/hashlist', {'type': 'hashlist', 'id': hashlist.id})
