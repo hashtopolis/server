@@ -246,6 +246,9 @@ final class FullSpecTest extends TestCase {
         $this->assertSame(array_keys($content), array_keys($get['responses']['206']['content']), "$class 206");
         $this->assertArrayHasKey('304', $get['responses'], $class);
         $this->assertArrayHasKey('416', $get['responses'], $class);
+        $this->assertSame(['Content-Range', 'ETag'], array_keys($get['responses']['200']['headers']), "$class 200 headers");
+        $this->assertSame(['Content-Range', 'ETag'], array_keys($get['responses']['206']['headers']), "$class 206 headers");
+        $this->assertSame(['Content-Range'], array_keys($get['responses']['416']['headers']), "$class 416 headers");
         $this->assertContains('Range', array_column($get['parameters'], 'name'), $class);
         $this->assertContains('If-None-Match', array_column($get['parameters'], 'name'), $class);
       }

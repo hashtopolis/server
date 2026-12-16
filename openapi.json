@@ -43469,6 +43469,12 @@
                             }
                         },
                         "headers": {
+                            "Content-Range": {
+                                "description": "The byte range sent, e.g. `bytes 0-1023/4096`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
                             "ETag": {
                                 "description": "Identifies this version of the file, for If-None-Match",
                                 "schema": {
@@ -43512,7 +43518,15 @@
                         "description": "The file is unchanged: If-None-Match carries its ETag"
                     },
                     "416": {
-                        "description": "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file"
+                        "description": "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file",
+                        "headers": {
+                            "Content-Range": {
+                                "description": "The range of the whole file, `bytes 0-<last byte>/<size>`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
                     }
                 },
                 "parameters": [
@@ -43916,6 +43930,12 @@
                             }
                         },
                         "headers": {
+                            "Content-Range": {
+                                "description": "The byte range sent, e.g. `bytes 0-1023/4096`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
                             "ETag": {
                                 "description": "Identifies this version of the file, for If-None-Match",
                                 "schema": {
@@ -43959,7 +43979,15 @@
                         "description": "The file is unchanged: If-None-Match carries its ETag"
                     },
                     "416": {
-                        "description": "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file"
+                        "description": "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file",
+                        "headers": {
+                            "Content-Range": {
+                                "description": "The range of the whole file, `bytes 0-<last byte>/<size>`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
                     }
                 },
                 "parameters": [

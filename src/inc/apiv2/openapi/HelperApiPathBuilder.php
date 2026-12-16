@@ -166,14 +166,18 @@ class HelperApiPathBuilder {
     if ($isDownload) {
       $etag = ["description" => "Identifies this version of the file, for If-None-Match", "schema" => ["type" => "string"]];
       $contentRange = ["description" => "The byte range sent, e.g. `bytes 0-1023/4096`", "schema" => ["type" => "string"]];
-      $responses["200"]["headers"] = ["ETag" => $etag];
+      $fileRange = ["description" => "The range of the whole file, `bytes 0-<last byte>/<size>`", "schema" => ["type" => "string"]];
+      $responses["200"]["headers"] = ["Content-Range" => $contentRange, "ETag" => $etag];
       $responses["206"] = [
         "description" => "The requested byte range of the file",
         "content" => $content,
         "headers" => ["Content-Range" => $contentRange, "ETag" => $etag]
       ];
       $responses["304"] = ["description" => "The file is unchanged: If-None-Match carries its ETag"];
-      $responses["416"] = ["description" => "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file"];
+      $responses["416"] = [
+        "description" => "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file",
+        "headers" => ["Content-Range" => $fileRange]
+      ];
     }
 
     return $responses;
