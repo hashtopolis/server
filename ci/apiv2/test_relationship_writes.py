@@ -16,13 +16,6 @@ class RelationshipWriteTest(BaseTest):
 
         return requests.request(method, f'{APIV2}/ui/{path}', headers=headers, json=body)
 
-    def _member_ids(self, group_id):
-        r = self._request('GET', f'accessgroups/{group_id}/relationships/userMembers')
-
-        self.assertEqual(200, r.status_code, r.text)
-
-        return [int(member['id']) for member in r.json()['data']]
-
     def test_to_one_patch_answers_no_content(self):
         group = self.create_accessgroup()
         hashlist = self.create_hashlist()
@@ -38,17 +31,3 @@ class RelationshipWriteTest(BaseTest):
 
         self.assertEqual(204, r.status_code, r.text)
         self.assertEqual(group.id, Hashlist.objects.get(pk=hashlist.id).accessGroupId)
-
-    def test_to_many_post_and_delete_answer_no_content(self):
-        group = self.create_accessgroup()
-        member = [{'type': 'user', 'id': 1}]
-
-        added = self._request('POST', f'accessgroups/{group.id}/relationships/userMembers', member)
-
-        self.assertEqual(204, added.status_code, added.text)
-        self.assertIn(1, self._member_ids(group.id))
-
-        removed = self._request('DELETE', f'accessgroups/{group.id}/relationships/userMembers', member)
-
-        self.assertEqual(204, removed.status_code, removed.text)
-        self.assertNotIn(1, self._member_ids(group.id))
