@@ -25,8 +25,6 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
  * TestBase::tearDown() cleans them up in reverse registration order (binary before type).
  */
 final class AssignmentUtilsTest extends TestBase {
-//  private ?AbstractModel $type = null;
-//  private ?AbstractModel $binary = null;
   private ?User $user;
   private string|false $savedBackendUrl = false;
 
@@ -38,14 +36,6 @@ final class AssignmentUtilsTest extends TestBase {
     $this->savedBackendUrl = getenv('HASHTOPOLIS_BACKEND_URL');
     putenv('HASHTOPOLIS_BACKEND_URL=http://localhost:8080/api/v2');
     $this->user = $this->createUser('test-user');
-//    $this->type = $this->createDatabaseObject(
-//      Factory::getCrackerBinaryTypeFactory(),
-//      new CrackerBinaryType(null, 'test-crackerutils-type', 1)
-//    );
-//    $this->binary = $this->createDatabaseObject(
-//      Factory::getCrackerBinaryFactory(),
-//      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com', 'testcracker', null, 1)
-//    );
   }
 
   #[Override]
