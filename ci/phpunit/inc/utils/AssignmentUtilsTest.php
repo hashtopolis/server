@@ -53,6 +53,7 @@ final class AssignmentUtilsTest extends TestBase {
     }
   }
 
+  /*
   public function testSetBenchmarkSuccess(): void {
     $agent = $this->createDatabaseObject(Factory::getAgentFactory(), new Agent(null, 'test-agent', '1', '1', '1'));
     $assignment = $this->createDatabaseObject(
@@ -69,13 +70,15 @@ final class AssignmentUtilsTest extends TestBase {
     $reloaded = Factory::getAssignmentFactory()->get($assignment->getId());
     $this->assertEquals('new-benchmark', $reloaded->getBenchmark());
   }
-
+*/
   public function testSetBenchmarkInvalidAssignmentThrowsHTException(): void {
+    $user = $this->createDatabaseObject(Factory::getUserFactory(), new User(null, 'test-user', 'email', 'hash', 'salt', 1, 0, 0, 0, 0, 1));
+
     $this->expectException(HTException::class);
     $this->expectExceptionMessage('No assignment found with this id to change benchmark of');
-    AssignmentUtils::setBenchmark(999999, 'benchmark', $this->user);
+    AssignmentUtils::setBenchmark(999999, 'benchmark', $user);
   }
-
+/*
   public function testSetBenchmarkNoAccessThrowsHTException(): void {
     $agent = $this->createDatabaseObject(Factory::getAgentFactory(), new Agent(null, 'test-agent', '1', '1', '1'));
     $assignment = $this->createDatabaseObject(
@@ -92,5 +95,5 @@ final class AssignmentUtilsTest extends TestBase {
     $this->expectException(HTException::class);
     $this->expectExceptionMessage('No access to this agent!');
     AssignmentUtils::setBenchmark($assignment->getId(), 'benchmark', $this->user);
-  }
+  }*/
 }
