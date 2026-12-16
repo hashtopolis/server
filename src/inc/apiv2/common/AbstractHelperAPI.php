@@ -59,8 +59,8 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
    * body at the helper's base URI, or null when it reads no body. POST bodies are described from
    * getFormFields(); this is the same field format, so a helper declares only its fields and the spec
    * builder adds the JSON:API document around them. Every field is optional: the ones left out stay
-   * unchanged. A field can add schema keywords the field format has no place for under "openapi",
-   * e.g. a description or a minimum.
+   * unchanged. Like a form field, a field can state its own schema under "openapi_schema", e.g. to add
+   * a description or a minimum.
    */
   public static function getRequestBodyFields(string $method): ?array {
     return null;

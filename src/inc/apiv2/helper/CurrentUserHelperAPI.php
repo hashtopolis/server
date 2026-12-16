@@ -145,11 +145,15 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
     return [
       User::EMAIL => [
         "type" => "str",
-        "openapi" => ["description" => "The new email address, checked with PHP's FILTER_VALIDATE_EMAIL"]
+        "openapi_schema" => [
+          "type" => "string",
+          "description" => "The new email address, checked with PHP's FILTER_VALIDATE_EMAIL"
+        ]
       ],
       User::SESSION_LIFETIME => [
         "type" => "int",
-        "openapi" => [
+        "openapi_schema" => [
+          "type" => "integer",
           "minimum" => RefreshTokenUtils::MIN_LIFETIME_SECONDS,
           "description" => "The new session lifetime in seconds, at most the maxSessionLength setting (in hours)"
         ]

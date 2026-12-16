@@ -262,7 +262,7 @@ final class FullSpecTest extends TestCase {
   /**
    * A helper that handles a method other than POST itself and reads a body declares its fields with
    * getRequestBodyFields(), and the spec documents exactly those fields under data.attributes, with the
-   * schema keywords they add, e.g. PATCH /helper/currentUser.
+   * schema a field states under openapi_schema, e.g. PATCH /helper/currentUser.
    */
   public function testHelperBodiesOfOtherMethodsAreDocumented(): void {
     $checked = 0;
@@ -284,9 +284,9 @@ final class FullSpecTest extends TestCase {
 
         $this->assertSame(array_keys($fields), array_keys($attributes), "$method {$class::getBaseUri()} body fields");
 
-        foreach ($fields as $alias => $field) {
-          foreach ($field['openapi'] ?? [] as $keyword => $value) {
-            $this->assertSame($value, $attributes[$alias][$keyword], "$method {$class::getBaseUri()} $alias $keyword");
+        foreach ($fields as $key => $field) {
+          if (isset($field['openapi_schema'])) {
+            $this->assertSame($field['openapi_schema'], $attributes[$key], "$method {$class::getBaseUri()} $key schema");
           }
         }
 
