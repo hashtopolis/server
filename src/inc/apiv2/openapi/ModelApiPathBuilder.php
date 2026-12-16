@@ -6,6 +6,7 @@ use Hashtopolis\inc\apiv2\common\AbstractBaseAPI;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Middlewares\Utils\HttpErrorException;
 use Psr\Container\ContainerInterface;
+use ReflectionClass;
 
 /**
  * Builds the path and component entries for a model API route by
@@ -654,12 +655,7 @@ class ModelApiPathBuilder {
       $this->makeSortParameter(),
       $this->makeIncludeParameter($class)
     ];
-
-    $aggregate = $this->makeAggregateParameter($this->aggregateFieldsets($class, $container));
-
-    if ($aggregate !== null) {
-      $parameters[] = $aggregate;
-    }
+    array_push($parameters, ...$this->makeAggregateParameters($this->aggregateFieldsets($class, $container)));
 
     return $parameters;
   }
@@ -669,14 +665,10 @@ class ModelApiPathBuilder {
    * and aggregate when the resource or one it can include has aggregates.
    */
   private function makeSingleResourceParameters($class, ContainerInterface $container): array {
-    $parameters = [$this->makeIncludeParameter($class)];
-    $aggregate = $this->makeAggregateParameter($this->aggregateFieldsets($class, $container));
-
-    if ($aggregate !== null) {
-      $parameters[] = $aggregate;
-    }
-
-    return $parameters;
+    return [
+      $this->makeIncludeParameter($class),
+      ...$this->makeAggregateParameters($this->aggregateFieldsets($class, $container))
+    ];
   }
 
   /**
@@ -684,12 +676,13 @@ class ModelApiPathBuilder {
    * can include. obj2Resource() computes the aggregates of every resource it renders with that
    * resource's own API class, so an included resource's fieldset applies as well.
    *
-   * @return array<string, string[]> fieldset key => aggregate names
+   * @return array<string, array{type: string, names: string[]}> fieldset key => the JSON:API type it
+   *   applies to and its aggregate names
    */
   private function aggregateFieldsets($class, ContainerInterface $container): array {
     $classMapper = $container->get('classMapper');
-    $classes = [$class];
 
+    $classes = [$class];
     foreach (array_merge($class->getToOneRelationships(), $class->getToManyRelationships()) as $relation) {
       /* Every API class is registered at runtime; a spec built for a subset of them (the fixture tests) skips the others */
       if ($classMapper->has($relation['relationType'])) {
@@ -698,11 +691,13 @@ class ModelApiPathBuilder {
     }
 
     $fieldsets = [];
-
     foreach ($classes as $api) {
+      /* The JSON:API type, as the response schemas name it: the API class without "API" */
+      $type = lcfirst(substr((new ReflectionClass($api))->getShortName(), 0, -3));
+
       foreach ($api->getAggregateFieldsets() as $key => $options) {
         if (!empty($options)) {
-          $fieldsets[$key] = array_keys($options);
+          $fieldsets[$key] = ['type' => $type, 'names' => array_keys($options)];
         }
       }
     }
@@ -711,42 +706,36 @@ class ModelApiPathBuilder {
   }
 
   /**
-   * The "aggregate" query parameter for the given fieldsets, or null without any. aggregateData() splits
-   * each value on commas and refuses an unknown name with 400, which the pattern states; a fieldset key
-   * that matches no rendered resource is ignored.
+   * One "aggregate[<key>]" query parameter per fieldset key, listing the aggregate names the key
+   * allows. aggregateData() splits the value on commas, which "style: form, explode: false"
+   * serializes from a string array, and refuses an unknown name with 400; a key that matches no
+   * rendered resource is ignored. A single deepObject "aggregate" parameter can't say this:
+   * OpenAPI leaves arrays inside a deepObject undefined.
    *
-   * @param array<string, string[]> $fieldsets fieldset key => aggregate names
+   * @param array<string, array{type: string, names: string[]}> $fieldsets see aggregateFieldsets()
    */
-  private function makeAggregateParameter(array $fieldsets): ?array {
-    if (count($fieldsets) === 0) {
-      return null;
-    }
-
-    $properties = [];
-
-    foreach ($fieldsets as $key => $names) {
-      $alternatives = implode("|", array_map(fn(string $name) => preg_quote($name, "/"), $names));
-      $properties[$key] = [
-        "type" => "string",
-        "pattern" => "^($alternatives)(,($alternatives))*$",
-        "description" => "Comma separated, any of: " . implode(", ", $names),
-        "example" => implode(",", $names)
+  private function makeAggregateParameters(array $fieldsets): array {
+    $parameters = [];
+    foreach ($fieldsets as $key => $fieldset) {
+      $parameters[] = [
+        "name" => "aggregate[$key]",
+        "in" => "query",
+        "required" => false,
+        "style" => "form",
+        "explode" => false,
+        "schema" => [
+          "type" => "array",
+          "items" => [
+            "type" => "string",
+            "enum" => $fieldset['names']
+          ]
+        ],
+        "description" => "Computed fields to add to every `{$fieldset['type']}` in the response, included ones as well.",
+        "example" => $fieldset['names']
       ];
     }
 
-    return [
-              "name" => "aggregate",
-              "in" => "query",
-      "required" => false,
-              "style" => "deepObject",
-              "explode" => true,
-              "schema" => [
-                "type" => "object",
-        "properties" => $properties
-              ],
-              "description" => "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
-              "example" => array_map(fn(array $names) => implode(",", $names), $fieldsets)
-            ];
+    return $parameters;
   }
 
   /**

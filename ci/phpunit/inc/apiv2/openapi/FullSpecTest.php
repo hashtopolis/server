@@ -354,7 +354,7 @@ final class FullSpecTest extends TestCase {
       }
       else {
         $this->assertSame(['id', 'include'], array_slice($names, 0, 2), $path);
-        $this->assertSame([], array_diff(array_slice($names, 2), ['aggregate']), $path);
+        $this->assertSame([], array_filter(array_slice($names, 2), fn(string $name) => !str_starts_with($name, 'aggregate[')), $path);
         $counts['to-one']++;
       }
     }
@@ -522,31 +522,35 @@ final class FullSpecTest extends TestCase {
   /**
    * obj2Resource() adds the requested aggregates to every resource it renders, included ones too,
    * with that resource's own API class. So the list and the single GET of a resource declare the
-   * aggregate keys of the resource and of every resource it can include, and an included resource's
-   * schema carries its aggregate fields.
+   * aggregate keys of the resource and of every resource it can include, each as an "aggregate[<key>]"
+   * parameter listing that key's fields, and an included resource's schema carries its aggregate fields.
    */
   public function testAggregatesAreDeclaredWhereverTheResourceIsRendered(): void {
     $container = new Container();
     $paths = self::$sanitized['paths'];
     $schemas = self::$sanitized['components']['schemas'];
+
     $apiByModel = [];
     $keysByApi = [];
-
+    $namesByKey = [];
     foreach (ApiRegistry::MODEL_API_CLASSES as $apiClass) {
+      $fieldsets = array_filter((new $apiClass($container))->getAggregateFieldsets());
       $apiByModel[$apiClass::getDBAclass()] = $apiClass;
-      $keysByApi[$apiClass] = array_keys(array_filter((new $apiClass($container))->getAggregateFieldsets()));
+      $keysByApi[$apiClass] = array_keys($fieldsets);
+
+      foreach ($fieldsets as $key => $options) {
+        $namesByKey[$key] = array_keys($options);
+      }
     }
 
     $routesChecked = 0;
-
     foreach (ApiRegistry::MODEL_API_CLASSES as $apiClass) {
       $expected = $keysByApi[$apiClass];
-
       foreach (array_merge($apiClass::getToOneRelationships(), $apiClass::getToManyRelationships()) as $relation) {
         array_push($expected, ...($keysByApi[$apiByModel[$relation['relationType']] ?? ''] ?? []));
       }
-
       $expected = array_values(array_unique($expected));
+
       $collection = $apiClass::getBaseUri();
 
       foreach ([$collection, "$collection/{id}"] as $path) {
@@ -554,9 +558,19 @@ final class FullSpecTest extends TestCase {
           continue;
         }
 
-        $aggregate = array_column($paths[$path]['get']['parameters'], null, 'name')['aggregate'] ?? null;
+        $aggregates = [];
+        foreach ($paths[$path]['get']['parameters'] as $parameter) {
+          if (preg_match('/^aggregate\[(\w+)\]$/', $parameter['name'], $matches) === 1) {
+            $aggregates[$matches[1]] = $parameter;
+          }
+        }
 
-        $this->assertEqualsCanonicalizing($expected, array_keys($aggregate['schema']['properties'] ?? []), "$path aggregate keys");
+        $this->assertEqualsCanonicalizing($expected, array_keys($aggregates), "$path aggregate keys");
+
+        foreach ($aggregates as $key => $parameter) {
+          $this->assertSame($namesByKey[$key], $parameter['schema']['items']['enum'], "$path aggregate[$key] fields");
+          $this->assertSame(['form', false], [$parameter['style'], $parameter['explode']], "$path aggregate[$key] is sent comma separated");
+        }
 
         $routesChecked++;
       }
@@ -565,9 +579,11 @@ final class FullSpecTest extends TestCase {
     $this->assertGreaterThan(50, $routesChecked, 'the collection and single GET of every model API');
 
     $includedChecked = 0;
-
     foreach ($schemas as $name => $schema) {
-      foreach ($schema['properties']['included']['items']['oneOf'] ?? [] as $branch) {
+      $items = $schema['properties']['included']['items'] ?? null;
+
+      /* With a single includable type the builder writes its schema directly, without oneOf */
+      foreach ($items === null ? [] : ($items['oneOf'] ?? [$items]) as $branch) {
         $apiClass = 'Hashtopolis\\inc\\apiv2\\model\\' . ucfirst($branch['properties']['type']['const']) . 'API';
 
         if (!class_exists($apiClass) || count($apiClass::getAggregateFeatures()) === 0) {

@@ -163,26 +163,42 @@
                         ]
                     },
                     {
-                        "name": "aggregate",
+                        "name": "aggregate[task]",
                         "in": "query",
                         "required": false,
-                        "style": "deepObject",
-                        "explode": true,
+                        "style": "form",
+                        "explode": false,
                         "schema": {
-                            "type": "object",
-                            "properties": {
-                                "task": {
-                                    "type": "string",
-                                    "pattern": "^(totalAssignedAgents|dispatched|searched|status|totalNumberOfChunks|currentSpeed|estimatedTime|cprogress|timeSpent|cracked)(,(totalAssignedAgents|dispatched|searched|status|totalNumberOfChunks|currentSpeed|estimatedTime|cprogress|timeSpent|cracked))*$",
-                                    "description": "Comma separated, any of: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
-                                    "example": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
-                                }
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "totalAssignedAgents",
+                                    "dispatched",
+                                    "searched",
+                                    "status",
+                                    "totalNumberOfChunks",
+                                    "currentSpeed",
+                                    "estimatedTime",
+                                    "cprogress",
+                                    "timeSpent",
+                                    "cracked"
+                                ]
                             }
                         },
-                        "description": "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
-                        "example": {
-                            "task": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
-                        }
+                        "description": "Computed fields to add to every `task` in the response, included ones as well.",
+                        "example": [
+                            "totalAssignedAgents",
+                            "dispatched",
+                            "searched",
+                            "status",
+                            "totalNumberOfChunks",
+                            "currentSpeed",
+                            "estimatedTime",
+                            "cprogress",
+                            "timeSpent",
+                            "cracked"
+                        ]
                     }
                 ]
             },
@@ -669,26 +685,42 @@
                         ]
                     },
                     {
-                        "name": "aggregate",
+                        "name": "aggregate[task]",
                         "in": "query",
                         "required": false,
-                        "style": "deepObject",
-                        "explode": true,
+                        "style": "form",
+                        "explode": false,
                         "schema": {
-                            "type": "object",
-                            "properties": {
-                                "task": {
-                                    "type": "string",
-                                    "pattern": "^(totalAssignedAgents|dispatched|searched|status|totalNumberOfChunks|currentSpeed|estimatedTime|cprogress|timeSpent|cracked)(,(totalAssignedAgents|dispatched|searched|status|totalNumberOfChunks|currentSpeed|estimatedTime|cprogress|timeSpent|cracked))*$",
-                                    "description": "Comma separated, any of: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
-                                    "example": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
-                                }
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "totalAssignedAgents",
+                                    "dispatched",
+                                    "searched",
+                                    "status",
+                                    "totalNumberOfChunks",
+                                    "currentSpeed",
+                                    "estimatedTime",
+                                    "cprogress",
+                                    "timeSpent",
+                                    "cracked"
+                                ]
                             }
                         },
-                        "description": "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
-                        "example": {
-                            "task": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
-                        }
+                        "description": "Computed fields to add to every `task` in the response, included ones as well.",
+                        "example": [
+                            "totalAssignedAgents",
+                            "dispatched",
+                            "searched",
+                            "status",
+                            "totalNumberOfChunks",
+                            "currentSpeed",
+                            "estimatedTime",
+                            "cprogress",
+                            "timeSpent",
+                            "cracked"
+                        ]
                     }
                 ]
             }
@@ -1175,26 +1207,42 @@
                         ]
                     },
                     {
-                        "name": "aggregate",
+                        "name": "aggregate[task]",
                         "in": "query",
                         "required": false,
-                        "style": "deepObject",
-                        "explode": true,
+                        "style": "form",
+                        "explode": false,
                         "schema": {
-                            "type": "object",
-                            "properties": {
-                                "task": {
-                                    "type": "string",
-                                    "pattern": "^(totalAssignedAgents|dispatched|searched|status|totalNumberOfChunks|currentSpeed|estimatedTime|cprogress|timeSpent|cracked)(,(totalAssignedAgents|dispatched|searched|status|totalNumberOfChunks|currentSpeed|estimatedTime|cprogress|timeSpent|cracked))*$",
-                                    "description": "Comma separated, any of: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
-                                    "example": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
-                                }
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "totalAssignedAgents",
+                                    "dispatched",
+                                    "searched",
+                                    "status",
+                                    "totalNumberOfChunks",
+                                    "currentSpeed",
+                                    "estimatedTime",
+                                    "cprogress",
+                                    "timeSpent",
+                                    "cracked"
+                                ]
                             }
                         },
-                        "description": "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
-                        "example": {
-                            "task": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
-                        }
+                        "description": "Computed fields to add to every `task` in the response, included ones as well.",
+                        "example": [
+                            "totalAssignedAgents",
+                            "dispatched",
+                            "searched",
+                            "status",
+                            "totalNumberOfChunks",
+                            "currentSpeed",
+                            "estimatedTime",
+                            "cprogress",
+                            "timeSpent",
+                            "cracked"
+                        ]
                     }
                 ]
             }
@@ -1613,26 +1661,42 @@
                         ]
                     },
                     {
-                        "name": "aggregate",
+                        "name": "aggregate[task]",
                         "in": "query",
                         "required": false,
-                        "style": "deepObject",
-                        "explode": true,
+                        "style": "form",
+                        "explode": false,
                         "schema": {
-                            "type": "object",
-                            "properties": {
-                                "task": {
-                                    "type": "string",
-                                    "pattern": "^(totalAssignedAgents|dispatched|searched|status|totalNumberOfChunks|currentSpeed|estimatedTime|cprogress|timeSpent|cracked)(,(totalAssignedAgents|dispatched|searched|status|totalNumberOfChunks|currentSpeed|estimatedTime|cprogress|timeSpent|cracked))*$",
-                                    "description": "Comma separated, any of: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
-                                    "example": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
-                                }
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "totalAssignedAgents",
+                                    "dispatched",
+                                    "searched",
+                                    "status",
+                                    "totalNumberOfChunks",
+                                    "currentSpeed",
+                                    "estimatedTime",
+                                    "cprogress",
+                                    "timeSpent",
+                                    "cracked"
+                                ]
                             }
                         },
-                        "description": "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
-                        "example": {
-                            "task": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
-                        }
+                        "description": "Computed fields to add to every `task` in the response, included ones as well.",
+                        "example": [
+                            "totalAssignedAgents",
+                            "dispatched",
+                            "searched",
+                            "status",
+                            "totalNumberOfChunks",
+                            "currentSpeed",
+                            "estimatedTime",
+                            "cprogress",
+                            "timeSpent",
+                            "cracked"
+                        ]
                     }
                 ]
             },

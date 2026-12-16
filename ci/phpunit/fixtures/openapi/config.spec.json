@@ -161,26 +161,24 @@
                         ]
                     },
                     {
-                        "name": "aggregate",
+                        "name": "aggregate[config]",
                         "in": "query",
                         "required": false,
-                        "style": "deepObject",
-                        "explode": true,
+                        "style": "form",
+                        "explode": false,
                         "schema": {
-                            "type": "object",
-                            "properties": {
-                                "config": {
-                                    "type": "string",
-                                    "pattern": "^(valueBoundaries)(,(valueBoundaries))*$",
-                                    "description": "Comma separated, any of: valueBoundaries",
-                                    "example": "valueBoundaries"
-                                }
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "valueBoundaries"
+                                ]
                             }
                         },
-                        "description": "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
-                        "example": {
-                            "config": "valueBoundaries"
-                        }
+                        "description": "Computed fields to add to every `config` in the response, included ones as well.",
+                        "example": [
+                            "valueBoundaries"
+                        ]
                     }
                 ]
             },
@@ -706,26 +704,24 @@
                         ]
                     },
                     {
-                        "name": "aggregate",
+                        "name": "aggregate[config]",
                         "in": "query",
                         "required": false,
-                        "style": "deepObject",
-                        "explode": true,
+                        "style": "form",
+                        "explode": false,
                         "schema": {
-                            "type": "object",
-                            "properties": {
-                                "config": {
-                                    "type": "string",
-                                    "pattern": "^(valueBoundaries)(,(valueBoundaries))*$",
-                                    "description": "Comma separated, any of: valueBoundaries",
-                                    "example": "valueBoundaries"
-                                }
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "valueBoundaries"
+                                ]
                             }
                         },
-                        "description": "Computed fields to add, per resource type: `aggregate[<type>]=<field>,<field>`. They are added to every resource of that type in the response, included resources as well.",
-                        "example": {
-                            "config": "valueBoundaries"
-                        }
+                        "description": "Computed fields to add to every `config` in the response, included ones as well.",
+                        "example": [
+                            "valueBoundaries"
+                        ]
                     }
                 ]
             },
