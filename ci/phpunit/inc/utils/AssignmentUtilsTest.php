@@ -71,6 +71,10 @@ final class AssignmentUtilsTest extends TestBase {
     $this->assertEquals('new-benchmark', $reloaded->getBenchmark());
   }
 */
+  /*
+   * Verifies that setBenchmark() throws HTException when the assignment ID does not match
+   * any row — the caller must handle the "assignment not found" case.
+   */
   public function testSetBenchmarkInvalidAssignmentThrowsHTException(): void {
     $user = $this->createDatabaseObject(Factory::getUserFactory(), new User(null, 'test-user', 'email', 'hash', 'salt', 1, 0, 0, 0, 0, 1));
 
