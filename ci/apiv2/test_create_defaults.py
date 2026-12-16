@@ -3,7 +3,7 @@ from pathlib import Path
 
 import requests
 
-from hashtopolis import Task
+from hashtopolis import Task, TaskWrapper
 from utils import BaseTest, get_bearer_token, get_hashtopolis_uri
 
 APIV2 = get_hashtopolis_uri() + '/api/v2'
@@ -54,13 +54,17 @@ class CreateDefaultsTest(BaseTest):
         r = self._create_task(lambda attributes: attributes.pop('isArchived'))
 
         self.assertEqual(r.status_code, 201, r.text)
-        self.assertFalse(r.json()['data']['attributes']['isArchived'])
+        task = r.json()['data']['attributes']
+        self.assertFalse(task['isArchived'])
+        self.assertFalse(TaskWrapper.objects.get(pk=task['taskWrapperId']).isArchived)
 
     def test_task_created_archived(self):
         r = self._create_task(lambda attributes: attributes.update(isArchived=True))
 
         self.assertEqual(r.status_code, 201, r.text)
-        self.assertTrue(r.json()['data']['attributes']['isArchived'])
+        task = r.json()['data']['attributes']
+        self.assertTrue(task['isArchived'])
+        self.assertTrue(TaskWrapper.objects.get(pk=task['taskWrapperId']).isArchived)
 
     def test_hashlist_hash_count_is_counted_by_the_server(self):
         r = self._create('hashlists', 'hashlist', 'hashlist/create_hashlist_001.json', lambda attributes: None)
@@ -73,7 +77,7 @@ class CreateDefaultsTest(BaseTest):
                          lambda attributes: attributes.update(hashCount=0))
 
         self.assertEqual(r.status_code, 403, r.text)
-        self.assertIn('hashCount', r.text)
+        self.assertIn("Parameter(s) 'hashCount' not valid input", r.json().get('title'))
 
     def test_pretask_is_mask_import_is_set_by_the_server(self):
         r = self._create('pretasks', 'preTask', 'pretask/create_pretask_001.json', lambda attributes: None)
@@ -86,7 +90,7 @@ class CreateDefaultsTest(BaseTest):
                          lambda attributes: attributes.update(isMaskImport=False))
 
         self.assertEqual(r.status_code, 403, r.text)
-        self.assertIn('isMaskImport', r.text)
+        self.assertIn("Parameter(s) 'isMaskImport' not valid input", r.json().get('title'))
 
     def test_pretask_update_of_is_mask_import_is_refused(self):
         pretask = self.create_pretask()
@@ -95,4 +99,4 @@ class CreateDefaultsTest(BaseTest):
         r = requests.patch(f'{APIV2}/ui/pretasks/{pretask.id}', headers=self._headers(), data=json.dumps(body))
 
         self.assertEqual(r.status_code, 403, r.text)
-        self.assertIn('isMaskImport', r.text)
+        self.assertIn("Key 'isMaskImport' is immutable", r.json().get('title'))

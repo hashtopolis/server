@@ -879,6 +879,7 @@ class TaskUtils {
    * @param int $staticChunking
    * @param int $chunkSize
    * @param int $enforcePipe
+   * @param bool $isArchived true creates the task and its wrapper archived, so agents never get it
    * @return Task
    * @throws HTException
    * @throws HttpError

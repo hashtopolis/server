@@ -333,8 +333,12 @@ final class FullSpecTest extends TestCase {
 
       /* An attribute with a create default is optional without being nullable */
       foreach ($class::getCreateDefaults() as $alias => $default) {
-        $this->assertSame($default, $attributes['properties'][$alias]['default'] ?? null, "$name.$alias default");
-        $this->assertNotContains('null', (array)($attributes['properties'][$alias]['type'] ?? []), "$name.$alias must not be nullable");
+        $property = $attributes['properties'][$alias] ?? null;
+        $type = ['boolean' => 'boolean', 'integer' => 'integer', 'string' => 'string', 'double' => 'number'][gettype($default)] ?? gettype($default);
+
+        $this->assertNotNull($property, "$name.$alias has a create default but is no create attribute");
+        $this->assertSame($default, $property['default'] ?? null, "$name.$alias default");
+        $this->assertSame($type, $property['type'] ?? null, "$name.$alias default has the type of the attribute, which must not be nullable");
       }
 
       $checked++;
