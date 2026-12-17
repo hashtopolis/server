@@ -25,7 +25,7 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
  * TestBase::tearDown() cleans them up in reverse registration order (binary before type).
  */
 final class AssignmentUtilsTest extends TestBase {
-  private ?User $user;
+  private ?User $user = null;
   private string|false $savedBackendUrl = false;
 
   // Creates a User before each test.
@@ -61,7 +61,7 @@ final class AssignmentUtilsTest extends TestBase {
     $agent = $this->createAgent('test-agent');
     $task = $helper['task'];
 
-    $assignment = $this->createDatabaseObject(Factory::getAssignmentFactory(), new Assignment(null, $task->getId(), $agent->getId(), '1.0', 'initial-benchmark'));
+    $assignment = $this->createDatabaseObject(Factory::getAssignmentFactory(), new Assignment(null, $task->getId(), $agent->getId(), 'initial-benchmark'));
 
     $group = $this->createAccessGroup('test-group');
     $this->createDatabaseObject(Factory::getAccessGroupUserFactory(), new AccessGroupUser(null, $group->getId(), $this->user->getId()));
@@ -94,7 +94,7 @@ final class AssignmentUtilsTest extends TestBase {
     $agent = $this->createAgent('test-agent');
     $task = $helper['task'];
 
-    $assignment = $this->createDatabaseObject(Factory::getAssignmentFactory(), new Assignment(null, $task->getId(), $agent->getId(), '1.0', 'initial-benchmark'));
+    $assignment = $this->createDatabaseObject(Factory::getAssignmentFactory(), new Assignment(null, $task->getId(), $agent->getId(), 'initial-benchmark'));
     $groupUsersA = $this->createAccessGroup('group-users-a');
     $groupUsersB = $this->createAccessGroup('group-users-b');
 
