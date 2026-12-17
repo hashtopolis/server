@@ -53,12 +53,12 @@ final class AssignmentUtilsTest extends TestBase {
     }
   }
 
-  /*
   public function testSetBenchmarkSuccess(): void {
-    $agent = $this->createDatabaseObject(Factory::getAgentFactory(), new Agent(null, 'test-agent', '1', '1', '1'));
+    $agent = $this->createAgent('test-agent');
+    $task = $this->createTask('test-task');
     $assignment = $this->createDatabaseObject(
       Factory::getAssignmentFactory(),
-      new Assignment(null, $agent->getId(), '1.0', 'initial-benchmark', '1', '1')
+      new Assignment(null, $task->getId(), $agent->getId(), '1.0', 'initial-benchmark')
     );
 
     $group = $this->createAccessGroup('test-group');
@@ -70,7 +70,7 @@ final class AssignmentUtilsTest extends TestBase {
     $reloaded = Factory::getAssignmentFactory()->get($assignment->getId());
     $this->assertEquals('new-benchmark', $reloaded->getBenchmark());
   }
-*/
+
   /*
    * Verifies that setBenchmark() throws HTException when the assignment ID does not match
    * any row — the caller must handle the "assignment not found" case.
