@@ -47,7 +47,8 @@ class TaskWrapperUtils {
         $qF = new QueryFilter(TaskWrapper::TASK_WRAPPER_ID, $taskWrapper->getId(), "=", Factory::getTaskWrapperFactory());
         $jF = new JoinFilter(Factory::getTaskWrapperFactory(), Task::TASK_WRAPPER_ID, TaskWrapper::TASK_WRAPPER_ID);
         $joined = Factory::getTaskFactory()->filter([Factory::FILTER => $qF, Factory::JOIN => $jF]);
-        $task = $joined[Factory::getTaskFactory()->getModelName()][0];
+        $tasks = $joined[Factory::getTaskFactory()->getModelName()] ?? [];
+        $task = $tasks[0] ?? null;
         if ($task === null) {
           throw new HttpError("Invalid task, Taskwrapper does not have a task");
         }
