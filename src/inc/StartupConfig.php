@@ -9,6 +9,7 @@ class StartupConfig {
   private array $db_properties;
   private array $peppers;
   private array $refresh_token;
+  private bool $migrations_enabled;
 
   /**
    * The choice here is to define the possible keys for config settings only private and only allow to
@@ -86,6 +87,11 @@ class StartupConfig {
          genuinely different domain needs None, which in turn only works on a Secure cookie. */
       self::REFRESH_TOKEN_COOKIE_SAMESITE => "Strict",
     ];
+
+    /* Migrations are part of a normal startup; only a deployment which has explicitly taken them over
+       switches them off, which is a development convenience. The default is set before the config is
+       loaded, so that the legacy conf.php path, which knows nothing of the setting, keeps them on. */
+    $this->migrations_enabled = true;
 
     // this is a legacy check for old setups (through manual install) where some settings were stored in the conf.php
     if (file_exists(dirname(__FILE__) . "/conf.php")) {
@@ -165,6 +171,13 @@ class StartupConfig {
     }
     if (in_array(self::readOptionalEnv('HASHTOPOLIS_REFRESH_COOKIE_SAMESITE'), ["Strict", "Lax", "None"], true)) {
       $this->refresh_token[self::REFRESH_TOKEN_COOKIE_SAMESITE] = self::readOptionalEnv('HASHTOPOLIS_REFRESH_COOKIE_SAMESITE');
+    }
+
+    /* Switching the migrations off hands them to whoever runs the deployment, so it is deliberately
+       read through readOptionalEnv: an empty value counts as unset, not as false. */
+    $migrationsEnabled = self::readOptionalEnv('HASHTOPOLIS_MIGRATIONS_ENABLE');
+    if ($migrationsEnabled !== null) {
+      $this->migrations_enabled = filter_var($migrationsEnabled, FILTER_VALIDATE_BOOLEAN);
     }
   }
 
@@ -299,6 +312,19 @@ class StartupConfig {
 
   public function getRefreshCookieSameSite(): string {
     return $this->refresh_token[self::REFRESH_TOKEN_COOKIE_SAMESITE];
+  }
+
+  /**
+   * Whether the database migrations are run when the server starts up. False only when
+   * HASHTOPOLIS_MIGRATIONS_ENABLE says so, which is meant for development: a branch switch or
+   * hand-written SQL can leave the migration history in a state sqlx refuses to continue from, and
+   * a failing migration aborts the startup. A database which has no schema yet is migrated either
+   * way, as the initial setup has nothing to write to otherwise.
+   *
+   * @return bool
+   */
+  public function getMigrationsEnabled(): bool {
+    return $this->migrations_enabled;
   }
 
   public function getPepper(int $index): string {
