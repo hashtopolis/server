@@ -23,9 +23,9 @@ require_once(dirname(__FILE__) . '/../../TestBase.php');
 require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
 
 /**
- * Unit tests for CrackerUtils.
- * setUp creates a CrackerBinaryType and one CrackerBinary to use as fixtures.
- * TestBase::tearDown() cleans them up in reverse registration order (binary before type).
+ * Unit tests for TaskWrapperUtils.
+ * setUp creates fixtures for the tests.
+ * TestBase::tearDown() cleans them up in reverse registration order.
  */
 final class TaskWrapperUtilsTest extends TestBase {
   private ?AbstractModel $type = null;
@@ -88,5 +88,69 @@ final class TaskWrapperUtilsTest extends TestBase {
     TaskWrapperUtils::getTaskWrapper(99999);
   }
 
+  /*
+   * Verifies that updatePriority() correctly updates the priority of a normal task
+   * associated with the task wrapper.
+   */
+  public function testUpdatePriorityNormalTaskSuccess(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createAccessGroup('test-group');
+    $hashType = $this->createHashType();
+    $hashlist = $this->createHashlist($group, $hashType);
+    $taskWrapper = $this->createTaskWrapper($group, $hashlist);
 
+    $crackerBinaryType = $this->createCrackerBinaryType();
+    $crackerBinary = $this->createCrackerBinary($crackerBinaryType);
+    $task = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
+
+    $this->createDatabaseObject(Factory::getAccessGroupUserFactory(), new AccessGroupUser(null, $group->getId(), $user->getId()));
+
+    $newPriority = 10;
+    TaskWrapperUtils::updatePriority($taskWrapper->getId(), $newPriority, $user);
+
+    $reloadedTask = Factory::getTaskFactory()->get($task->getId());
+    $this->assertEquals($newPriority, $reloadedTask->getPriority());
+  }
+
+  /*
+   * Verifies that updatePriority() throws HttpError when the task wrapper is of
+   * type NORMAL but no associated task is found.
+   */
+  public function testUpdatePriorityNormalTaskNoTaskThrowsHttpError(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createAccessGroup('test-group');
+    $hashType = $this->createHashType();
+    $hashlist = $this->createHashlist($group, $hashType);
+    $taskWrapper = $this->createTaskWrapper($group, $hashlist);
+
+    $this->expectException(HttpError::class);
+    $this->expectExceptionMessage('Invalid task, Taskwrapper does not have a task');
+    TaskWrapperUtils::updatePriority($taskWrapper->getId(), 10, $user);
+  }
+
+  /*
+   * Verifies that updatePriority() correctly handles a supertask wrapper.
+   */
+  public function testUpdatePrioritySupertaskSuccess(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createAccessGroup('test-group');
+    $hashType = $this->createHashType();
+    $hashlist = $this->createHashlist($group, $hashType);
+    $taskWrapper = $this->createTaskWrapper($group, $hashlist, \Hashtopolis\inc\defines\DTaskTypes::SUPERTASK);
+
+    $this->createDatabaseObject(Factory::getAccessGroupUserFactory(), new AccessGroupUser(null, $group->getId(), $user->getId()));
+
+    TaskWrapperUtils::updatePriority($taskWrapper->getId(), 10, $user);
+    $this->assertTrue(true);
+  }
+
+  /*
+   * Verifies that updatePriority() throws HTException when the task wrapper ID
+   * is invalid.
+   */
+  public function testUpdatePriorityInvalidIdThrowsHTException(): void {
+    $user = $this->createUser('test-user');
+    $this->expectException(HTException::class);
+    TaskWrapperUtils::updatePriority(99999, 10, $user);
+  }
 }
