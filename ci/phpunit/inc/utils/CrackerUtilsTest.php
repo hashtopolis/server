@@ -152,6 +152,7 @@ final class CrackerUtilsTest extends TestBase {
   // Verifies that createBinaryType() is created normally, when type name is valid
   public function testCreateBinaryTypeValidTypeName(): void {
     $result = CrackerUtils::createBinaryType(CrackerUtils::HASHCAT_BINARY_TYPE . '_only_for_unit_test');
+    $this->registerDatabaseObject(Factory::getCrackerBinaryTypeFactory(), $result);
     $this->assertEquals($result, CrackerUtils::getBinaryType($result->getId()));
     CrackerUtils::deleteBinaryType($result->getId());
   }
