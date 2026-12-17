@@ -1429,20 +1429,24 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       throw new HttpError('No data was sent! Send the json data in the following format: {"data":[{"type": "foo", "id": 1, "attributes": {}}]}');
     }
 
+    /* Every record is checked like a single PATCH before anything is written, so one bad record refuses the whole batch */
     $objects = [];
     $aliasedfeatures = $this->getAliasedFeatures();
     foreach ($data as $resourceRecord) {
-      if (!$this->validateResourceRecord($resourceRecord)) {
-        throw new HttpError('No valid resource identifier object was given as data!', 403);
+      if (!$this->validateResourceRecord($resourceRecord) || !is_array($resourceRecord['attributes'] ?? null)) {
+        throw new HttpError('Every PATCH record has to be a resource object with type, an integer id and attributes');
       }
+
       $attributes = $resourceRecord["attributes"];
       foreach (array_keys($attributes) as $key) {
         // Ensure key can be updated
         $this->isAllowedToMutate($aliasedfeatures, $key);
       }
-      $mappedData = $this->unaliasData($attributes, $aliasedfeatures);
-      $objects[$resourceRecord["id"]] = $mappedData;
+
+      $this->validateData($attributes, $aliasedfeatures);
+      $objects[$resourceRecord["id"]] = $this->unaliasData($attributes, $aliasedfeatures);
     }
+
     $this->updateObjects($objects);
 
     // $newObject = $this->getFactory()->get($object->getId());
