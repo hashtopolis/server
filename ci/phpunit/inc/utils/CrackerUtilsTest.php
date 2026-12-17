@@ -1129,7 +1129,7 @@ final class CrackerUtilsTest extends TestBase {
 
   // Verifies specifically that an existing temporary file is not an obstacle
   // and is removed during the storeLocalCopy process.
-  public function testStoreLocalCopeyRemovesExistingTemporaryFile(): void {
+  public function testStoreLocalCopyRemovesExistingTemporaryFile(): void {
     $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'content');
     $binary = $this->createDatabaseObject(
       Factory::getCrackerBinaryFactory(),
