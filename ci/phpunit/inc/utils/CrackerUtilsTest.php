@@ -1224,7 +1224,7 @@ final class CrackerUtilsTest extends TestBase {
 
     $this->assertSame(1, $this->pendingScanJobCount($binary->getId()));
     $this->cleanupScanJobs($binary->getId());
-    unlink(CrackerUtils::getCrackersPath() . $binary->getId() . '_' . $this->hashcatType()->getTypeName() . '-' . $binary->getVersion() . '.7z');
+    CrackerUtils::deleteBinary($binary->getId());
   }
 
   // Verifies that deleteBinary() throws HTException when there are tasks using the binary.
@@ -1355,9 +1355,12 @@ final class CrackerUtilsTest extends TestBase {
     );
 
     $this->expectException(HTException::class);
-    CrackerUtils::checkCrackerBinary($binary->getId());
-
-    CrackerUtils::deleteBinary($binary->getId());
+    try {
+      CrackerUtils::checkCrackerBinary($binary->getId());
+    }
+    finally {
+      CrackerUtils::deleteBinary($binary->getId());
+    }
   }
 
   // Verifies that addHashtypeToBinary() throws HttpConflict when a race condition occurs:
