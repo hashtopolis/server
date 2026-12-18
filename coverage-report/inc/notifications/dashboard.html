@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/html/src/inc/notifications</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/billboard.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/html/src</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">inc</a></li>
+         <li class="breadcrumb-item"><a href="index.html">notifications</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classesCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="HashtopolisNotificationChatBot.php.html#10">Hashtopolis\inc\notifications\HashtopolisNotificationChatBot</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationDiscordWebhook.php.html#10">Hashtopolis\inc\notifications\HashtopolisNotificationDiscordWebhook</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationExample.php.html#5">Hashtopolis\inc\notifications\HashtopolisNotificationExample</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationSlack.php.html#10">Hashtopolis\inc\notifications\HashtopolisNotificationSlack</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationTelegram.php.html#10">Hashtopolis\inc\notifications\HashtopolisNotificationTelegram</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotification.php.html#16">Hashtopolis\inc\notifications\HashtopolisNotification</a></td><td class="text-right">11%</td></tr>
+       <tr><td><a href="HashtopolisNotificationEmail.php.html#9">Hashtopolis\inc\notifications\HashtopolisNotificationEmail</a></td><td class="text-right">42%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="HashtopolisNotification.php.html#16">Hashtopolis\inc\notifications\HashtopolisNotification</a></td><td class="text-right">11.5%</td><td class="text-right">22</td><td class="text-right">358</td></tr>
+       <tr><td><a href="HashtopolisNotificationChatBot.php.html#10">Hashtopolis\inc\notifications\HashtopolisNotificationChatBot</a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="HashtopolisNotificationDiscordWebhook.php.html#10">Hashtopolis\inc\notifications\HashtopolisNotificationDiscordWebhook</a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="HashtopolisNotificationSlack.php.html#10">Hashtopolis\inc\notifications\HashtopolisNotificationSlack</a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="HashtopolisNotificationTelegram.php.html#10">Hashtopolis\inc\notifications\HashtopolisNotificationTelegram</a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="HashtopolisNotificationEmail.php.html#9">Hashtopolis\inc\notifications\HashtopolisNotificationEmail</a></td><td class="text-right">42.9%</td><td class="text-right">5</td><td class="text-right">9</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2 style="margin-top: 3rem;">Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodsCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="HashtopolisNotification.php.html#61"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotification::execute">execute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationChatBot.php.html#14"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationChatBot::getTemplateName">getTemplateName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationChatBot.php.html#18"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationChatBot::getObjects">getObjects</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationChatBot.php.html#25"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationChatBot::sendMessage">sendMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationDiscordWebhook.php.html#14"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationDiscordWebhook::getTemplateName">getTemplateName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationDiscordWebhook.php.html#18"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationDiscordWebhook::getObjects">getObjects</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationDiscordWebhook.php.html#25"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationDiscordWebhook::sendMessage">sendMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationEmail.php.html#13"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationEmail::getTemplateName">getTemplateName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationEmail.php.html#20"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationEmail::getObjects">getObjects</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationExample.php.html#9"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationExample::getTemplateName">getTemplateName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationExample.php.html#13"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationExample::getObjects">getObjects</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationExample.php.html#17"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationExample::sendMessage">sendMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationSlack.php.html#14"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationSlack::getTemplateName">getTemplateName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationSlack.php.html#18"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationSlack::getObjects">getObjects</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationSlack.php.html#25"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationSlack::sendMessage">sendMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationTelegram.php.html#14"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationTelegram::getTemplateName">getTemplateName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationTelegram.php.html#18"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationTelegram::getObjects">getObjects</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashtopolisNotificationTelegram.php.html#25"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationTelegram::sendMessage">sendMessage</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="HashtopolisNotification.php.html#61"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotification::execute">execute</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">19</td><td class="text-right">380</td></tr>
+       <tr><td><a href="HashtopolisNotificationChatBot.php.html#25"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationChatBot::sendMessage">sendMessage</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="HashtopolisNotificationDiscordWebhook.php.html#25"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationDiscordWebhook::sendMessage">sendMessage</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="HashtopolisNotificationSlack.php.html#25"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationSlack::sendMessage">sendMessage</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="HashtopolisNotificationTelegram.php.html#25"><abbr title="Hashtopolis\inc\notifications\HashtopolisNotificationTelegram::sendMessage">sendMessage</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 12.5.7</a> using <a href="https://www.php.net/" target="_top">PHP 8.5.13</a> and <a href="https://phpunit.de/">PHPUnit 12.5.34</a> at Thu Dec 17 15:51:00 UTC 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/billboard.pkgd.min.js?v=12.5.7" type="text/javascript"></script>
+  <script type="application/json" id="complexity_class">[[0,7,"HashtopolisNotificationChatBot.php.html#10","Hashtopolis\\inc\\notifications\\HashtopolisNotificationChatBot","56"],[0,7,"HashtopolisNotificationDiscordWebhook.php.html#10","Hashtopolis\\inc\\notifications\\HashtopolisNotificationDiscordWebhook","56"],[0,3,"HashtopolisNotificationExample.php.html#5","Hashtopolis\\inc\\notifications\\HashtopolisNotificationExample","12"],[0,7,"HashtopolisNotificationSlack.php.html#10","Hashtopolis\\inc\\notifications\\HashtopolisNotificationSlack","56"],[0,7,"HashtopolisNotificationTelegram.php.html#10","Hashtopolis\\inc\\notifications\\HashtopolisNotificationTelegram","56"],[11.450381679389313,22,"HashtopolisNotification.php.html#16","Hashtopolis\\inc\\notifications\\HashtopolisNotification","358.05"],[42.857142857142854,5,"HashtopolisNotificationEmail.php.html#9","Hashtopolis\\inc\\notifications\\HashtopolisNotificationEmail","9.66"]]</script>
+  <script type="application/json" id="complexity_method">[[0,19,"HashtopolisNotification.php.html#61","Hashtopolis\\inc\\notifications\\HashtopolisNotification::execute","380"],[0,1,"HashtopolisNotificationChatBot.php.html#14","Hashtopolis\\inc\\notifications\\HashtopolisNotificationChatBot::getTemplateName","2"],[0,1,"HashtopolisNotificationChatBot.php.html#18","Hashtopolis\\inc\\notifications\\HashtopolisNotificationChatBot::getObjects","2"],[0,5,"HashtopolisNotificationChatBot.php.html#25","Hashtopolis\\inc\\notifications\\HashtopolisNotificationChatBot::sendMessage","30"],[0,1,"HashtopolisNotificationDiscordWebhook.php.html#14","Hashtopolis\\inc\\notifications\\HashtopolisNotificationDiscordWebhook::getTemplateName","2"],[0,1,"HashtopolisNotificationDiscordWebhook.php.html#18","Hashtopolis\\inc\\notifications\\HashtopolisNotificationDiscordWebhook::getObjects","2"],[0,5,"HashtopolisNotificationDiscordWebhook.php.html#25","Hashtopolis\\inc\\notifications\\HashtopolisNotificationDiscordWebhook::sendMessage","30"],[0,1,"HashtopolisNotificationEmail.php.html#13","Hashtopolis\\inc\\notifications\\HashtopolisNotificationEmail::getTemplateName","2"],[0,1,"HashtopolisNotificationEmail.php.html#20","Hashtopolis\\inc\\notifications\\HashtopolisNotificationEmail::getObjects","2"],[0,1,"HashtopolisNotificationExample.php.html#9","Hashtopolis\\inc\\notifications\\HashtopolisNotificationExample::getTemplateName","2"],[0,1,"HashtopolisNotificationExample.php.html#13","Hashtopolis\\inc\\notifications\\HashtopolisNotificationExample::getObjects","2"],[0,1,"HashtopolisNotificationExample.php.html#17","Hashtopolis\\inc\\notifications\\HashtopolisNotificationExample::sendMessage","2"],[0,1,"HashtopolisNotificationSlack.php.html#14","Hashtopolis\\inc\\notifications\\HashtopolisNotificationSlack::getTemplateName","2"],[0,1,"HashtopolisNotificationSlack.php.html#18","Hashtopolis\\inc\\notifications\\HashtopolisNotificationSlack::getObjects","2"],[0,5,"HashtopolisNotificationSlack.php.html#25","Hashtopolis\\inc\\notifications\\HashtopolisNotificationSlack::sendMessage","30"],[0,1,"HashtopolisNotificationTelegram.php.html#14","Hashtopolis\\inc\\notifications\\HashtopolisNotificationTelegram::getTemplateName","2"],[0,1,"HashtopolisNotificationTelegram.php.html#18","Hashtopolis\\inc\\notifications\\HashtopolisNotificationTelegram::getObjects","2"],[0,5,"HashtopolisNotificationTelegram.php.html#25","Hashtopolis\\inc\\notifications\\HashtopolisNotificationTelegram::sendMessage","30"],[100,1,"HashtopolisNotification.php.html#24","Hashtopolis\\inc\\notifications\\HashtopolisNotification::loadInstances","1"],[100,2,"HashtopolisNotification.php.html#48","Hashtopolis\\inc\\notifications\\HashtopolisNotification::getInstances","2"],[100,0,"HashtopolisNotification.php.html#200","Hashtopolis\\inc\\notifications\\HashtopolisNotification::getTemplateName","0"],[100,0,"HashtopolisNotification.php.html#202","Hashtopolis\\inc\\notifications\\HashtopolisNotification::getObjects","0"],[100,0,"HashtopolisNotification.php.html#204","Hashtopolis\\inc\\notifications\\HashtopolisNotification::sendMessage","0"],[100,3,"HashtopolisNotificationEmail.php.html#29","Hashtopolis\\inc\\notifications\\HashtopolisNotificationEmail::sendMessage","3"]]</script>
+  <script type="text/javascript" defer>
+  const barLabels = [
+    '0%',
+    '0-10%',
+    '10-20%',
+    '20-30%',
+    '30-40%',
+    '40-50%',
+    '50-60%',
+    '60-70%',
+    '70-80%',
+    '80-90%',
+    '90-100%',
+    '100%'
+  ];
+  const barConfig = (name, fullName, values) => ({
+    axis: {
+      x: {
+        type: "category",
+        categories: barLabels,
+      },
+      y: {
+        label: {
+          text: `#${name}`,
+          position: 'outer-top',
+        },
+      },
+    },
+    bindto: `#${name}CoverageDistribution`,
+    data: {
+      columns: [
+        [fullName].concat(values),
+      ],
+      colors: {
+        [fullName]: "rgba(69, 114, 167, 0.75)",
+      },
+      type: "bar",
+    },
+    bar: {
+      width: {
+        ratio: 0.9,
+      },
+    },
+    grid: {
+      focus: {
+        show: false,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">Coverage ${barLabels[data[0].x]}</th></tr>
+            <tr><td class="value">${data[0].value} ${name}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  bb.generate(
+    barConfig('classes', "Class Coverage", [5,0,1,0,0,1,0,0,0,0,0,0])
+  );
+  bb.generate(
+    barConfig('methods', "Method Coverage", [18,0,0,0,0,0,0,0,0,0,0,6])
+  );
+
+  const scatterConfig = (name, complexityData) => ({
+    axis: {
+      x: {
+        label: {
+          text: 'Code Coverage (in percent)',
+          position: 'outer-right',
+        },
+        tick: {
+          values: [0, 20, 40, 60, 80, 100],
+        },
+      },
+      y: {
+        label: {
+          text: 'Cyclomatic Complexity',
+          position: 'outer-top',
+        },
+        min: 0,
+        padding: {
+          bottom: 0,
+          top: 5,
+        },
+      },
+    },
+    bindto: `#${name}Complexity`,
+    data: {
+      columns: [
+        ["complexity_x"].concat(complexityData.map(d => d[0])),
+        ["complexity"].concat(complexityData.map(d => d[1])),
+      ],
+      onclick: function(data, element) {
+        window.location = complexityData[data.index][2];
+      },
+      type: "scatter",
+      xs: {
+        "complexity": "complexity_x",
+      },
+    },
+    grid: {
+      focus: {
+        show: true,
+        y: true,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        const coverage = Math.round(data[0].x);
+        const complexity = data[0].value;
+        const targetName = complexityData[data[0].index][3];
+        const crap = complexityData[data[0].index][4];
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">${targetName}</th></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Coverage</td><td class="name">${coverage}%</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Complexity</td><td class="value">${complexity}</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Crap</td><td class="value">${crap}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  const classComplexityData = JSON.parse(document.getElementById('complexity_class').textContent);
+  bb.generate(
+    scatterConfig("class", classComplexityData)
+  );
+  const methodComplexityData = JSON.parse(document.getElementById('complexity_method').textContent);
+  bb.generate(
+    scatterConfig("method", methodComplexityData),
+  );
+  </script>
+ </body>
+</html>

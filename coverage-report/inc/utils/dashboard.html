@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/html/src/inc/utils</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/billboard.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/html/src</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">inc</a></li>
+         <li class="breadcrumb-item"><a href="index.html">utils</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classesCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AgentBinaryUtils.php.html#17">Hashtopolis\inc\utils\AgentBinaryUtils</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApiUtils.php.html#14">Hashtopolis\inc\utils\ApiUtils</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AssignmentUtils.php.html#11">Hashtopolis\inc\utils\AssignmentUtils</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#46">Hashtopolis\inc\utils\HashlistUtils</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#26">Hashtopolis\inc\utils\PretaskUtils</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#10">Hashtopolis\inc\utils\RunnerUtils</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#28">Hashtopolis\inc\utils\SupertaskUtils</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#41">Hashtopolis\inc\utils\AgentUtils</a></td><td class="text-right">4%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#17">Hashtopolis\inc\utils\NotificationUtils</a></td><td class="text-right">17%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#29">Hashtopolis\inc\utils\ConfigUtils</a></td><td class="text-right">18%</td></tr>
+       <tr><td><a href="ChunkUtils.php.html#21">Hashtopolis\inc\utils\ChunkUtils</a></td><td class="text-right">31%</td></tr>
+       <tr><td><a href="FileUtils.php.html#25">Hashtopolis\inc\utils\FileUtils</a></td><td class="text-right">32%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#54">Hashtopolis\inc\utils\TaskUtils</a></td><td class="text-right">33%</td></tr>
+       <tr><td><a href="HealthUtils.php.html#23">Hashtopolis\inc\utils\HealthUtils</a></td><td class="text-right">57%</td></tr>
+       <tr><td><a href="UserUtils.php.html#32">Hashtopolis\inc\utils\UserUtils</a></td><td class="text-right">59%</td></tr>
+       <tr><td><a href="MigrationUtils.php.html#8">Hashtopolis\inc\utils\MigrationUtils</a></td><td class="text-right">70%</td></tr>
+       <tr><td><a href="BackgroundJobUtils.php.html#16">Hashtopolis\inc\utils\BackgroundJobUtils</a></td><td class="text-right">76%</td></tr>
+       <tr><td><a href="LockUtils.php.html#7">Hashtopolis\inc\utils\LockUtils</a></td><td class="text-right">76%</td></tr>
+       <tr><td><a href="Lock.php.html#7">Hashtopolis\inc\utils\Lock</a></td><td class="text-right">78%</td></tr>
+       <tr><td><a href="DownloadUtils.php.html#15">Hashtopolis\inc\utils\DownloadUtils</a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#22">Hashtopolis\inc\utils\CrackerScanUtils</a></td><td class="text-right">87%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#27">Hashtopolis\inc\utils\CrackerUtils</a></td><td class="text-right">88%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="HashlistUtils.php.html#46">Hashtopolis\inc\utils\HashlistUtils</a></td><td class="text-right">0.0%</td><td class="text-right">223</td><td class="text-right">49952</td></tr>
+       <tr><td><a href="TaskUtils.php.html#54">Hashtopolis\inc\utils\TaskUtils</a></td><td class="text-right">33.1%</td><td class="text-right">253</td><td class="text-right">19413</td></tr>
+       <tr><td><a href="AgentUtils.php.html#41">Hashtopolis\inc\utils\AgentUtils</a></td><td class="text-right">4.7%</td><td class="text-right">105</td><td class="text-right">9648</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#28">Hashtopolis\inc\utils\SupertaskUtils</a></td><td class="text-right">0.0%</td><td class="text-right">95</td><td class="text-right">9120</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#29">Hashtopolis\inc\utils\ConfigUtils</a></td><td class="text-right">18.8%</td><td class="text-right">80</td><td class="text-right">3505</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#26">Hashtopolis\inc\utils\PretaskUtils</a></td><td class="text-right">0.0%</td><td class="text-right">52</td><td class="text-right">2756</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#17">Hashtopolis\inc\utils\NotificationUtils</a></td><td class="text-right">17.3%</td><td class="text-right">46</td><td class="text-right">1242</td></tr>
+       <tr><td><a href="FileUtils.php.html#25">Hashtopolis\inc\utils\FileUtils</a></td><td class="text-right">32.0%</td><td class="text-right">59</td><td class="text-right">1151</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#17">Hashtopolis\inc\utils\AgentBinaryUtils</a></td><td class="text-right">0.0%</td><td class="text-right">30</td><td class="text-right">930</td></tr>
+       <tr><td><a href="ApiUtils.php.html#14">Hashtopolis\inc\utils\ApiUtils</a></td><td class="text-right">0.0%</td><td class="text-right">23</td><td class="text-right">552</td></tr>
+       <tr><td><a href="ChunkUtils.php.html#21">Hashtopolis\inc\utils\ChunkUtils</a></td><td class="text-right">31.5%</td><td class="text-right">34</td><td class="text-right">405</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#10">Hashtopolis\inc\utils\RunnerUtils</a></td><td class="text-right">0.0%</td><td class="text-right">14</td><td class="text-right">210</td></tr>
+       <tr><td><a href="HealthUtils.php.html#23">Hashtopolis\inc\utils\HealthUtils</a></td><td class="text-right">57.9%</td><td class="text-right">42</td><td class="text-right">173</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#27">Hashtopolis\inc\utils\CrackerUtils</a></td><td class="text-right">88.4%</td><td class="text-right">117</td><td class="text-right">138</td></tr>
+       <tr><td><a href="UserUtils.php.html#32">Hashtopolis\inc\utils\UserUtils</a></td><td class="text-right">59.6%</td><td class="text-right">33</td><td class="text-right">104</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#22">Hashtopolis\inc\utils\CrackerScanUtils</a></td><td class="text-right">87.8%</td><td class="text-right">78</td><td class="text-right">89</td></tr>
+       <tr><td><a href="DownloadUtils.php.html#15">Hashtopolis\inc\utils\DownloadUtils</a></td><td class="text-right">80.3%</td><td class="text-right">27</td><td class="text-right">32</td></tr>
+       <tr><td><a href="LockUtils.php.html#7">Hashtopolis\inc\utils\LockUtils</a></td><td class="text-right">76.0%</td><td class="text-right">13</td><td class="text-right">15</td></tr>
+       <tr><td><a href="AssignmentUtils.php.html#11">Hashtopolis\inc\utils\AssignmentUtils</a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="MigrationUtils.php.html#8">Hashtopolis\inc\utils\MigrationUtils</a></td><td class="text-right">70.0%</td><td class="text-right">10</td><td class="text-right">12</td></tr>
+       <tr><td><a href="BackgroundJobUtils.php.html#16">Hashtopolis\inc\utils\BackgroundJobUtils</a></td><td class="text-right">76.0%</td><td class="text-right">9</td><td class="text-right">10</td></tr>
+       <tr><td><a href="Lock.php.html#7">Hashtopolis\inc\utils\Lock</a></td><td class="text-right">78.6%</td><td class="text-right">7</td><td class="text-right">7</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2 style="margin-top: 3rem;">Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodsCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AccessControl.php.html#72"><abbr title="Hashtopolis\inc\utils\AccessControl::checkPermission">checkPermission</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessControlUtils.php.html#31"><abbr title="Hashtopolis\inc\utils\AccessControlUtils::getGroups">getGroups</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#29"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::newBinary">newBinary</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#59"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::editBinary">editBinary</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#93"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::editUpdateTracker">editUpdateTracker</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#111"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::editName">editName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#124"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::editType">editType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#142"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::deleteBinary">deleteBinary</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#154"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::getBinary">getBinary</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#167"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::executeUpgrade">executeUpgrade</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#207"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::checkUpdate">checkUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#222"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::getLatestVersion">getLatestVersion</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#244"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::getAgentUpdate">getAgentUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#48"><abbr title="Hashtopolis\inc\utils\AgentUtils::getDeviceUtilStatusColor">getDeviceUtilStatusColor</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#82"><abbr title="Hashtopolis\inc\utils\AgentUtils::getDeviceTempStatusColor">getDeviceTempStatusColor</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#115"><abbr title="Hashtopolis\inc\utils\AgentUtils::getCpuUtilStatusColor">getCpuUtilStatusColor</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#147"><abbr title="Hashtopolis\inc\utils\AgentUtils::getDeviceUtilStatusValue">getDeviceUtilStatusValue</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#168"><abbr title="Hashtopolis\inc\utils\AgentUtils::getDeviceTempStatusValue">getDeviceTempStatusValue</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#188"><abbr title="Hashtopolis\inc\utils\AgentUtils::getCpuUtilStatusValue">getCpuUtilStatusValue</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#211"><abbr title="Hashtopolis\inc\utils\AgentUtils::getGraphData">getGraphData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#286"><abbr title="Hashtopolis\inc\utils\AgentUtils::setAgentCpu">setAgentCpu</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#297"><abbr title="Hashtopolis\inc\utils\AgentUtils::clearErrors">clearErrors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#311"><abbr title="Hashtopolis\inc\utils\AgentUtils::rename">rename</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#326"><abbr title="Hashtopolis\inc\utils\AgentUtils::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#350"><abbr title="Hashtopolis\inc\utils\AgentUtils::deleteDependencies">deleteDependencies</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#400"><abbr title="Hashtopolis\inc\utils\AgentUtils::assign">assign</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#463"><abbr title="Hashtopolis\inc\utils\AgentUtils::changeIgnoreErrors">changeIgnoreErrors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#496"><abbr title="Hashtopolis\inc\utils\AgentUtils::setTrusted">setTrusted</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#508"><abbr title="Hashtopolis\inc\utils\AgentUtils::changeOwner">changeOwner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#538"><abbr title="Hashtopolis\inc\utils\AgentUtils::changeCmdParameters">changeCmdParameters</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#554"><abbr title="Hashtopolis\inc\utils\AgentUtils::setActive">setActive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#578"><abbr title="Hashtopolis\inc\utils\AgentUtils::createVoucher">createVoucher</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#595"><abbr title="Hashtopolis\inc\utils\AgentUtils::deleteVoucher">deleteVoucher</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#644"><abbr title="Hashtopolis\inc\utils\AgentUtils::getAggregateCracked">getAggregateCracked</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#664"><abbr title="Hashtopolis\inc\utils\AgentUtils::getActiveChunk">getActiveChunk</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApiUtils.php.html#22"><abbr title="Hashtopolis\inc\utils\ApiUtils::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApiUtils.php.html#60"><abbr title="Hashtopolis\inc\utils\ApiUtils::editKey">editKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApiUtils.php.html#91"><abbr title="Hashtopolis\inc\utils\ApiUtils::createKey">createKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApiUtils.php.html#117"><abbr title="Hashtopolis\inc\utils\ApiUtils::deleteKey">deleteKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApiUtils.php.html#129"><abbr title="Hashtopolis\inc\utils\ApiUtils::createGroup">createGroup</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApiUtils.php.html#140"><abbr title="Hashtopolis\inc\utils\ApiUtils::deleteGroup">deleteGroup</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AssignmentUtils.php.html#19"><abbr title="Hashtopolis\inc\utils\AssignmentUtils::setBenchmark">setBenchmark</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BackgroundJobUtils.php.html#48"><abbr title="Hashtopolis\inc\utils\BackgroundJobUtils::getJob">getJob</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ChunkUtils.php.html#30"><abbr title="Hashtopolis\inc\utils\ChunkUtils::handleExistingChunk">handleExistingChunk</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#145"><abbr title="Hashtopolis\inc\utils\ConfigUtils::set">set</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#182"><abbr title="Hashtopolis\inc\utils\ConfigUtils::getSections">getSections</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#190"><abbr title="Hashtopolis\inc\utils\ConfigUtils::getAll">getAll</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#236"><abbr title="Hashtopolis\inc\utils\ConfigUtils::updateConfigs">updateConfigs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#249"><abbr title="Hashtopolis\inc\utils\ConfigUtils::updateConfig">updateConfig</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#291"><abbr title="Hashtopolis\inc\utils\ConfigUtils::rebuildCache">rebuildCache</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#377"><abbr title="Hashtopolis\inc\utils\ConfigUtils::scanFiles">scanFiles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#421"><abbr title="Hashtopolis\inc\utils\ConfigUtils::clearAll">clearAll</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#164"><abbr title="Hashtopolis\inc\utils\CrackerUtils::getBinaries">getBinaries</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#173"><abbr title="Hashtopolis\inc\utils\CrackerUtils::getBinaryTypes">getBinaryTypes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FileUtils.php.html#127"><abbr title="Hashtopolis\inc\utils\FileUtils::add">add</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FileUtils.php.html#274"><abbr title="Hashtopolis\inc\utils\FileUtils::saveChanges">saveChanges</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#54"><abbr title="Hashtopolis\inc\utils\HashlistUtils::editNotes">editNotes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#69"><abbr title="Hashtopolis\inc\utils\HashlistUtils::getHash">getHash</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#91"><abbr title="Hashtopolis\inc\utils\HashlistUtils::getHashlists">getHashlists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#103"><abbr title="Hashtopolis\inc\utils\HashlistUtils::getSuperhashlists">getSuperhashlists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#117"><abbr title="Hashtopolis\inc\utils\HashlistUtils::applyPreconfTasks">applyPreconfTasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#207"><abbr title="Hashtopolis\inc\utils\HashlistUtils::createWordlists">createWordlists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#277"><abbr title="Hashtopolis\inc\utils\HashlistUtils::setSecret">setSecret</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#309"><abbr title="Hashtopolis\inc\utils\HashlistUtils::setArchived">setArchived</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#341"><abbr title="Hashtopolis\inc\utils\HashlistUtils::rename">rename</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#362"><abbr title="Hashtopolis\inc\utils\HashlistUtils::processZap">processZap</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#613"><abbr title="Hashtopolis\inc\utils\HashlistUtils::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#726"><abbr title="Hashtopolis\inc\utils\HashlistUtils::getHashlist">getHashlist</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#742"><abbr title="Hashtopolis\inc\utils\HashlistUtils::export">export</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#839"><abbr title="Hashtopolis\inc\utils\HashlistUtils::createHashlist">createHashlist</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#1075"><abbr title="Hashtopolis\inc\utils\HashlistUtils::createSuperhashlist">createSuperhashlist</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#1135"><abbr title="Hashtopolis\inc\utils\HashlistUtils::leftlist">leftlist</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#1205"><abbr title="Hashtopolis\inc\utils\HashlistUtils::getCrackedHashes">getCrackedHashes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#1241"><abbr title="Hashtopolis\inc\utils\HashlistUtils::changeAccessGroup">changeAccessGroup</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HealthUtils.php.html#130"><abbr title="Hashtopolis\inc\utils\HealthUtils::getAttackPlain">getAttackPlain</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HealthUtils.php.html#161"><abbr title="Hashtopolis\inc\utils\HealthUtils::createHealthCheck">createHealthCheck</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MigrationUtils.php.html#15"><abbr title="Hashtopolis\inc\utils\MigrationUtils::runDatabaseMigration">runDatabaseMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#27"><abbr title="Hashtopolis\inc\utils\NotificationUtils::assertOwner">assertOwner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#52"><abbr title="Hashtopolis\inc\utils\NotificationUtils::createNotification">createNotification</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#142"><abbr title="Hashtopolis\inc\utils\NotificationUtils::setActive">setActive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#165"><abbr title="Hashtopolis\inc\utils\NotificationUtils::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#181"><abbr title="Hashtopolis\inc\utils\NotificationUtils::validateUpdate">validateUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#209"><abbr title="Hashtopolis\inc\utils\NotificationUtils::validateAction">validateAction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#230"><abbr title="Hashtopolis\inc\utils\NotificationUtils::ownerMayUseAction">ownerMayUseAction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#243"><abbr title="Hashtopolis\inc\utils\NotificationUtils::validateNotificationChannel">validateNotificationChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#253"><abbr title="Hashtopolis\inc\utils\NotificationUtils::validateReceiver">validateReceiver</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#269"><abbr title="Hashtopolis\inc\utils\NotificationUtils::updateAction">updateAction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#283"><abbr title="Hashtopolis\inc\utils\NotificationUtils::updateNotification">updateNotification</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#297"><abbr title="Hashtopolis\inc\utils\NotificationUtils::updateReceiver">updateReceiver</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#310"><abbr title="Hashtopolis\inc\utils\NotificationUtils::getNotification">getNotification</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#33"><abbr title="Hashtopolis\inc\utils\PretaskUtils::changeAttack">changeAttack</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#48"><abbr title="Hashtopolis\inc\utils\PretaskUtils::getFromTask">getFromTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#70"><abbr title="Hashtopolis\inc\utils\PretaskUtils::getDefault">getDefault</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#94"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setCpuOnlyTask">setCpuOnlyTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#108"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setSmallTask">setSmallTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#122"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setPriority">setPriority</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#133"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setMaxAgents">setMaxAgents</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#147"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setColor">setColor</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#161"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setChunkTime">setChunkTime</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#175"><abbr title="Hashtopolis\inc\utils\PretaskUtils::renamePretask">renamePretask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#188"><abbr title="Hashtopolis\inc\utils\PretaskUtils::deletePretask">deletePretask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#207"><abbr title="Hashtopolis\inc\utils\PretaskUtils::getPretasks">getPretasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#225"><abbr title="Hashtopolis\inc\utils\PretaskUtils::getPretask">getPretask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#241"><abbr title="Hashtopolis\inc\utils\PretaskUtils::runPretask">runPretask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#324"><abbr title="Hashtopolis\inc\utils\PretaskUtils::createPretask">createPretask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#15"><abbr title="Hashtopolis\inc\utils\RunnerUtils::startService">startService</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#33"><abbr title="Hashtopolis\inc\utils\RunnerUtils::getStatus">getStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#53"><abbr title="Hashtopolis\inc\utils\RunnerUtils::stopService">stopService</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#66"><abbr title="Hashtopolis\inc\utils\RunnerUtils::isAvailable">isAvailable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#85"><abbr title="Hashtopolis\inc\utils\RunnerUtils::getDir">getDir</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#44"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::bulkSupertask">bulkSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#115"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::createIterationPretasks">createIterationPretasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#160"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::renameSupertask">renameSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#170"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::deleteSupertask">deleteSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#197"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::getRunningSubtasks">getRunningSubtasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#210"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::getRunningSupertask">getRunningSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#225"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::getAllSupertasks">getAllSupertasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#235"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::getPretasksOfSupertask">getPretasksOfSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#249"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::getSupertask">getSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#265"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::runSupertask">runSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#364"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::createSupertask">createSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#403"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::checkPretaskBinaryTypeConsistency">checkPretaskBinaryTypeConsistency</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#430"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::importSupertask">importSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#467"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::createImportPretasks">createImportPretasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#536"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::prepareImportMasks">prepareImportMasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#564"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::removePretaskFromSupertask">removePretaskFromSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#594"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::addPretaskToSupertask">addPretaskToSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#59"><abbr title="Hashtopolis\inc\utils\TaskUtils::getFromPretask">getFromPretask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#92"><abbr title="Hashtopolis\inc\utils\TaskUtils::getDefault">getDefault</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#184"><abbr title="Hashtopolis\inc\utils\TaskUtils::deleteArchived">deleteArchived</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#229"><abbr title="Hashtopolis\inc\utils\TaskUtils::changePreprocessorCmd">changePreprocessorCmd</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#249"><abbr title="Hashtopolis\inc\utils\TaskUtils::archiveSupertask">archiveSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#279"><abbr title="Hashtopolis\inc\utils\TaskUtils::toggleArchiveTask">toggleArchiveTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#305"><abbr title="Hashtopolis\inc\utils\TaskUtils::renameSupertask">renameSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#325"><abbr title="Hashtopolis\inc\utils\TaskUtils::getTasksOfWrapper">getTasksOfWrapper</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#335"><abbr title="Hashtopolis\inc\utils\TaskUtils::getTaskWrappersForUser">getTaskWrappersForUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#349"><abbr title="Hashtopolis\inc\utils\TaskUtils::getAssignments">getAssignments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#359"><abbr title="Hashtopolis\inc\utils\TaskUtils::getChunks">getChunks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#407"><abbr title="Hashtopolis\inc\utils\TaskUtils::copyPretaskFiles">copyPretaskFiles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#491"><abbr title="Hashtopolis\inc\utils\TaskUtils::deleteFinished">deleteFinished</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#536"><abbr title="Hashtopolis\inc\utils\TaskUtils::changeChunkTime">changeChunkTime</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#588"><abbr title="Hashtopolis\inc\utils\TaskUtils::resetChunk">resetChunk</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#616"><abbr title="Hashtopolis\inc\utils\TaskUtils::setBenchmark">setBenchmark</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#685"><abbr title="Hashtopolis\inc\utils\TaskUtils::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#719"><abbr title="Hashtopolis\inc\utils\TaskUtils::setSmallTask">setSmallTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#734"><abbr title="Hashtopolis\inc\utils\TaskUtils::setTaskMaxAgents">setTaskMaxAgents</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#750"><abbr title="Hashtopolis\inc\utils\TaskUtils::setSuperTaskMaxAgents">setSuperTaskMaxAgents</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#762"><abbr title="Hashtopolis\inc\utils\TaskUtils::updateColor">updateColor</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#778"><abbr title="Hashtopolis\inc\utils\TaskUtils::rename">rename</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#791"><abbr title="Hashtopolis\inc\utils\TaskUtils::updateStatusTimer">updateStatusTimer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#835"><abbr title="Hashtopolis\inc\utils\TaskUtils::updateMaxAgents">updateMaxAgents</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1142"><abbr title="Hashtopolis\inc\utils\TaskUtils::deleteTask">deleteTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1205"><abbr title="Hashtopolis\inc\utils\TaskUtils::getChunk">getChunk</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1285"><abbr title="Hashtopolis\inc\utils\TaskUtils::unassignAllAgents">unassignAllAgents</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1304"><abbr title="Hashtopolis\inc\utils\TaskUtils::getImportantTask">getImportantTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1327"><abbr title="Hashtopolis\inc\utils\TaskUtils::depriorizeAllTasks">depriorizeAllTasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1356"><abbr title="Hashtopolis\inc\utils\TaskUtils::getFilesOfPretask">getFilesOfPretask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1369"><abbr title="Hashtopolis\inc\utils\TaskUtils::deleteSupertask">deleteSupertask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1395"><abbr title="Hashtopolis\inc\utils\TaskUtils::getCrackedHashes">getCrackedHashes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1425"><abbr title="Hashtopolis\inc\utils\TaskUtils::isFinished">isFinished</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1435"><abbr title="Hashtopolis\inc\utils\TaskUtils::getCrackerInfo">getCrackerInfo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1552"><abbr title="Hashtopolis\inc\utils\TaskUtils::getTimeSpentOnTask">getTimeSpentOnTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1583"><abbr title="Hashtopolis\inc\utils\TaskUtils::getCurrentSpeedOfTask">getCurrentSpeedOfTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1600"><abbr title="Hashtopolis\inc\utils\TaskUtils::tuneChunkDuration">tuneChunkDuration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserUtils.php.html#37"><abbr title="Hashtopolis\inc\utils\UserUtils::getUsers">getUsers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserUtils.php.html#92"><abbr title="Hashtopolis\inc\utils\UserUtils::userForgotPassword">userForgotPassword</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserUtils.php.html#155"><abbr title="Hashtopolis\inc\utils\UserUtils::setRights">setRights</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserUtils.php.html#183"><abbr title="Hashtopolis\inc\utils\UserUtils::changePassword">changePassword</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1226"><abbr title="Hashtopolis\inc\utils\TaskUtils::checkTask">checkTask</abbr></a></td><td class="text-right">9%</td></tr>
+       <tr><td><a href="ChunkUtils.php.html#114"><abbr title="Hashtopolis\inc\utils\ChunkUtils::createNewChunk">createNewChunk</abbr></a></td><td class="text-right">29%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#443"><abbr title="Hashtopolis\inc\utils\TaskUtils::getIntegerPriorityValue">getIntegerPriorityValue</abbr></a></td><td class="text-right">30%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#83"><abbr title="Hashtopolis\inc\utils\ConfigUtils::validateAndNormalizeConfigValue">validateAndNormalizeConfigValue</abbr></a></td><td class="text-right">36%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#200"><abbr title="Hashtopolis\inc\utils\ConfigUtils::updateSingleConfig">updateSingleConfig</abbr></a></td><td class="text-right">38%</td></tr>
+       <tr><td><a href="FileUtils.php.html#96"><abbr title="Hashtopolis\inc\utils\FileUtils::delete">delete</abbr></a></td><td class="text-right">46%</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#82"><abbr title="Hashtopolis\inc\utils\NotificationUtils::createNotificationSetting">createNotificationSetting</abbr></a></td><td class="text-right">47%</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#37"><abbr title="Hashtopolis\inc\utils\ConfigUtils::getConfigValueBounds">getConfigValueBounds</abbr></a></td><td class="text-right">54%</td></tr>
+       <tr><td><a href="AccessUtils.php.html#195"><abbr title="Hashtopolis\inc\utils\AccessUtils::getOrCreateDefaultAccessGroup">getOrCreateDefaultAccessGroup</abbr></a></td><td class="text-right">60%</td></tr>
+       <tr><td><a href="LockUtils.php.html#58"><abbr title="Hashtopolis\inc\utils\LockUtils::release">release</abbr></a></td><td class="text-right">60%</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#171"><abbr title="Hashtopolis\inc\utils\CrackerScanUtils::runVersion">runVersion</abbr></a></td><td class="text-right">62%</td></tr>
+       <tr><td><a href="AgentUtils.php.html#478"><abbr title="Hashtopolis\inc\utils\AgentUtils::getAgent">getAgent</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#423"><abbr title="Hashtopolis\inc\utils\CrackerUtils::storeLocalCopy">storeLocalCopy</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#837"><abbr title="Hashtopolis\inc\utils\CrackerUtils::checkCrackerBinary">checkCrackerBinary</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="HealthUtils.php.html#99"><abbr title="Hashtopolis\inc\utils\HealthUtils::getAttackMode">getAttackMode</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="Lock.php.html#36"><abbr title="Hashtopolis\inc\utils\Lock::getLock">getLock</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="Lock.php.html#55"><abbr title="Hashtopolis\inc\utils\Lock::release">release</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#208"><abbr title="Hashtopolis\inc\utils\TaskUtils::changeAttackCmd">changeAttackCmd</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#372"><abbr title="Hashtopolis\inc\utils\TaskUtils::getTaskWrapper">getTaskWrapper</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1084"><abbr title="Hashtopolis\inc\utils\TaskUtils::getCandidateTasks">getCandidateTasks</abbr></a></td><td class="text-right">67%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#747"><abbr title="Hashtopolis\inc\utils\CrackerUtils::addHashtypeToBinary">addHashtypeToBinary</abbr></a></td><td class="text-right">69%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#471"><abbr title="Hashtopolis\inc\utils\TaskUtils::setCpuTask">setCpuTask</abbr></a></td><td class="text-right">70%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#636"><abbr title="Hashtopolis\inc\utils\TaskUtils::purgeTask">purgeTask</abbr></a></td><td class="text-right">70%</td></tr>
+       <tr><td><a href="LockUtils.php.html#15"><abbr title="Hashtopolis\inc\utils\LockUtils::get">get</abbr></a></td><td class="text-right">71%</td></tr>
+       <tr><td><a href="LockUtils.php.html#39"><abbr title="Hashtopolis\inc\utils\LockUtils::tryGet">tryGet</abbr></a></td><td class="text-right">71%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#390"><abbr title="Hashtopolis\inc\utils\TaskUtils::getTask">getTask</abbr></a></td><td class="text-right">71%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#878"><abbr title="Hashtopolis\inc\utils\TaskUtils::createTask">createTask</abbr></a></td><td class="text-right">74%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#134"><abbr title="Hashtopolis\inc\utils\CrackerUtils::deleteScanJobs">deleteScanJobs</abbr></a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="FileChecksumUtils.php.html#79"><abbr title="Hashtopolis\inc\utils\FileChecksumUtils::describeFailure">describeFailure</abbr></a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="RefreshTokenUtils.php.html#302"><abbr title="Hashtopolis\inc\utils\RefreshTokenUtils::findByPlain">findByPlain</abbr></a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#568"><abbr title="Hashtopolis\inc\utils\TaskUtils::abortChunk">abortChunk</abbr></a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="UserUtils.php.html#291"><abbr title="Hashtopolis\inc\utils\UserUtils::getUser">getUser</abbr></a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="DownloadUtils.php.html#31"><abbr title="Hashtopolis\inc\utils\DownloadUtils::handleRangeRequest">handleRangeRequest</abbr></a></td><td class="text-right">76%</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#202"><abbr title="Hashtopolis\inc\utils\CrackerScanUtils::runBinary">runBinary</abbr></a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#184"><abbr title="Hashtopolis\inc\utils\CrackerUtils::createBinaryType">createBinaryType</abbr></a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#655"><abbr title="Hashtopolis\inc\utils\CrackerUtils::changeAccessGroup">changeAccessGroup</abbr></a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="UserUtils.php.html#211"><abbr title="Hashtopolis\inc\utils\UserUtils::setPassword">setPassword</abbr></a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#75"><abbr title="Hashtopolis\inc\utils\CrackerScanUtils::unpackArchive">unpackArchive</abbr></a></td><td class="text-right">78%</td></tr>
+       <tr><td><a href="FileUtils.php.html#363"><abbr title="Hashtopolis\inc\utils\FileUtils::fileCountLines">fileCountLines</abbr></a></td><td class="text-right">78%</td></tr>
+       <tr><td><a href="AccessGroupUtils.php.html#80"><abbr title="Hashtopolis\inc\utils\AccessGroupUtils::rename">rename</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="FileChecksumUtils.php.html#51"><abbr title="Hashtopolis\inc\utils\FileChecksumUtils::computeChecksum">computeChecksum</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="HealthUtils.php.html#112"><abbr title="Hashtopolis\inc\utils\HealthUtils::getAttackInput">getAttackInput</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#425"><abbr title="Hashtopolis\inc\utils\TaskUtils::setSupertaskPriority">setSupertaskPriority</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="DownloadUtils.php.html#86"><abbr title="Hashtopolis\inc\utils\DownloadUtils::startDownload">startDownload</abbr></a></td><td class="text-right">82%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1018"><abbr title="Hashtopolis\inc\utils\TaskUtils::getBestTask">getBestTask</abbr></a></td><td class="text-right">82%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#476"><abbr title="Hashtopolis\inc\utils\CrackerUtils::refreshLocalCopy">refreshLocalCopy</abbr></a></td><td class="text-right">83%</td></tr>
+       <tr><td><a href="Lock.php.html#23"><abbr title="Hashtopolis\inc\utils\Lock::__construct">__construct</abbr></a></td><td class="text-right">83%</td></tr>
+       <tr><td><a href="PreprocessorUtils.php.html#145"><abbr title="Hashtopolis\inc\utils\PreprocessorUtils::editKeyspaceCommand">editKeyspaceCommand</abbr></a></td><td class="text-right">83%</td></tr>
+       <tr><td><a href="PreprocessorUtils.php.html#164"><abbr title="Hashtopolis\inc\utils\PreprocessorUtils::editSkipCommand">editSkipCommand</abbr></a></td><td class="text-right">83%</td></tr>
+       <tr><td><a href="PreprocessorUtils.php.html#183"><abbr title="Hashtopolis\inc\utils\PreprocessorUtils::editLimitCommand">editLimitCommand</abbr></a></td><td class="text-right">83%</td></tr>
+       <tr><td><a href="AccessUtils.php.html#211"><abbr title="Hashtopolis\inc\utils\AccessUtils::agentCanAccessTask">agentCanAccessTask</abbr></a></td><td class="text-right">84%</td></tr>
+       <tr><td><a href="BackgroundJobUtils.php.html#26"><abbr title="Hashtopolis\inc\utils\BackgroundJobUtils::enqueue">enqueue</abbr></a></td><td class="text-right">84%</td></tr>
+       <tr><td><a href="AccessControl.php.html#82"><abbr title="Hashtopolis\inc\utils\AccessControl::givenByDependency">givenByDependency</abbr></a></td><td class="text-right">85%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#350"><abbr title="Hashtopolis\inc\utils\CrackerUtils::isSevenZipArchive">isSevenZipArchive</abbr></a></td><td class="text-right">85%</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#137"><abbr title="Hashtopolis\inc\utils\CrackerScanUtils::runExampleHashes">runExampleHashes</abbr></a></td><td class="text-right">86%</td></tr>
+       <tr><td><a href="TaskUtils.php.html#140"><abbr title="Hashtopolis\inc\utils\TaskUtils::getStatus">getStatus</abbr></a></td><td class="text-right">86%</td></tr>
+       <tr><td><a href="UserUtils.php.html#135"><abbr title="Hashtopolis\inc\utils\UserUtils::disableUser">disableUser</abbr></a></td><td class="text-right">87%</td></tr>
+       <tr><td><a href="UserUtils.php.html#47"><abbr title="Hashtopolis\inc\utils\UserUtils::deleteUser">deleteUser</abbr></a></td><td class="text-right">88%</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#255"><abbr title="Hashtopolis\inc\utils\CrackerUtils::createBinaryFromUpload">createBinaryFromUpload</abbr></a></td><td class="text-right">88%</td></tr>
+       <tr><td><a href="RefreshTokenUtils.php.html#141"><abbr title="Hashtopolis\inc\utils\RefreshTokenUtils::rotate">rotate</abbr></a></td><td class="text-right">89%</td></tr>
+       <tr><td><a href="UserUtils.php.html#241"><abbr title="Hashtopolis\inc\utils\UserUtils::createUser">createUser</abbr></a></td><td class="text-right">89%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="HashlistUtils.php.html#362"><abbr title="Hashtopolis\inc\utils\HashlistUtils::processZap">processZap</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">55</td><td class="text-right">3080</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#839"><abbr title="Hashtopolis\inc\utils\HashlistUtils::createHashlist">createHashlist</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">54</td><td class="text-right">2970</td></tr>
+       <tr><td><a href="FileUtils.php.html#127"><abbr title="Hashtopolis\inc\utils\FileUtils::add">add</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">28</td><td class="text-right">812</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#613"><abbr title="Hashtopolis\inc\utils\HashlistUtils::delete">delete</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">18</td><td class="text-right">342</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#324"><abbr title="Hashtopolis\inc\utils\PretaskUtils::createPretask">createPretask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">18</td><td class="text-right">342</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#44"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::bulkSupertask">bulkSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">16</td><td class="text-right">272</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#265"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::runSupertask">runSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">16</td><td class="text-right">272</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#291"><abbr title="Hashtopolis\inc\utils\ConfigUtils::rebuildCache">rebuildCache</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">14</td><td class="text-right">210</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#207"><abbr title="Hashtopolis\inc\utils\HashlistUtils::createWordlists">createWordlists</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">14</td><td class="text-right">210</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#742"><abbr title="Hashtopolis\inc\utils\HashlistUtils::export">export</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">14</td><td class="text-right">210</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#1075"><abbr title="Hashtopolis\inc\utils\HashlistUtils::createSuperhashlist">createSuperhashlist</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#1135"><abbr title="Hashtopolis\inc\utils\HashlistUtils::leftlist">leftlist</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="AgentUtils.php.html#400"><abbr title="Hashtopolis\inc\utils\AgentUtils::assign">assign</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">12</td><td class="text-right">156</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#467"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::createImportPretasks">createImportPretasks</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">12</td><td class="text-right">156</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1226"><abbr title="Hashtopolis\inc\utils\TaskUtils::checkTask">checkTask</abbr></a></td><td class="text-right">9.4%</td><td class="text-right">13</td><td class="text-right">138</td></tr>
+       <tr><td><a href="AgentUtils.php.html#211"><abbr title="Hashtopolis\inc\utils\AgentUtils::getGraphData">getGraphData</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">11</td><td class="text-right">132</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#117"><abbr title="Hashtopolis\inc\utils\HashlistUtils::applyPreconfTasks">applyPreconfTasks</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">11</td><td class="text-right">132</td></tr>
+       <tr><td><a href="TaskUtils.php.html#491"><abbr title="Hashtopolis\inc\utils\TaskUtils::deleteFinished">deleteFinished</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">10</td><td class="text-right">110</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#83"><abbr title="Hashtopolis\inc\utils\ConfigUtils::validateAndNormalizeConfigValue">validateAndNormalizeConfigValue</abbr></a></td><td class="text-right">36.7%</td><td class="text-right">18</td><td class="text-right">100</td></tr>
+       <tr><td><a href="AgentUtils.php.html#82"><abbr title="Hashtopolis\inc\utils\AgentUtils::getDeviceTempStatusColor">getDeviceTempStatusColor</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">9</td><td class="text-right">90</td></tr>
+       <tr><td><a href="ApiUtils.php.html#22"><abbr title="Hashtopolis\inc\utils\ApiUtils::update">update</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">9</td><td class="text-right">90</td></tr>
+       <tr><td><a href="ChunkUtils.php.html#30"><abbr title="Hashtopolis\inc\utils\ChunkUtils::handleExistingChunk">handleExistingChunk</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">9</td><td class="text-right">90</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#249"><abbr title="Hashtopolis\inc\utils\ConfigUtils::updateConfig">updateConfig</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">9</td><td class="text-right">90</td></tr>
+       <tr><td><a href="FileUtils.php.html#274"><abbr title="Hashtopolis\inc\utils\FileUtils::saveChanges">saveChanges</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">9</td><td class="text-right">90</td></tr>
+       <tr><td><a href="AgentUtils.php.html#48"><abbr title="Hashtopolis\inc\utils\AgentUtils::getDeviceUtilStatusColor">getDeviceUtilStatusColor</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">8</td><td class="text-right">72</td></tr>
+       <tr><td><a href="AgentUtils.php.html#115"><abbr title="Hashtopolis\inc\utils\AgentUtils::getCpuUtilStatusColor">getCpuUtilStatusColor</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">8</td><td class="text-right">72</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#241"><abbr title="Hashtopolis\inc\utils\PretaskUtils::runPretask">runPretask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">8</td><td class="text-right">72</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#364"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::createSupertask">createSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">8</td><td class="text-right">72</td></tr>
+       <tr><td><a href="TaskUtils.php.html#878"><abbr title="Hashtopolis\inc\utils\TaskUtils::createTask">createTask</abbr></a></td><td class="text-right">74.5%</td><td class="text-right">38</td><td class="text-right">61</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#377"><abbr title="Hashtopolis\inc\utils\ConfigUtils::scanFiles">scanFiles</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="HealthUtils.php.html#130"><abbr title="Hashtopolis\inc\utils\HealthUtils::getAttackPlain">getAttackPlain</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#430"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::importSupertask">importSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#564"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::removePretaskFromSupertask">removePretaskFromSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1142"><abbr title="Hashtopolis\inc\utils\TaskUtils::deleteTask">deleteTask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#82"><abbr title="Hashtopolis\inc\utils\NotificationUtils::createNotificationSetting">createNotificationSetting</abbr></a></td><td class="text-right">47.4%</td><td class="text-right">15</td><td class="text-right">47</td></tr>
+       <tr><td><a href="AgentUtils.php.html#554"><abbr title="Hashtopolis\inc\utils\AgentUtils::setActive">setActive</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">6</td><td class="text-right">42</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#145"><abbr title="Hashtopolis\inc\utils\ConfigUtils::set">set</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">6</td><td class="text-right">42</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#1205"><abbr title="Hashtopolis\inc\utils\HashlistUtils::getCrackedHashes">getCrackedHashes</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">6</td><td class="text-right">42</td></tr>
+       <tr><td><a href="HealthUtils.php.html#161"><abbr title="Hashtopolis\inc\utils\HealthUtils::createHealthCheck">createHealthCheck</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">6</td><td class="text-right">42</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1304"><abbr title="Hashtopolis\inc\utils\TaskUtils::getImportantTask">getImportantTask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">6</td><td class="text-right">42</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1600"><abbr title="Hashtopolis\inc\utils\TaskUtils::tuneChunkDuration">tuneChunkDuration</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">6</td><td class="text-right">42</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#37"><abbr title="Hashtopolis\inc\utils\ConfigUtils::getConfigValueBounds">getConfigValueBounds</abbr></a></td><td class="text-right">54.5%</td><td class="text-right">14</td><td class="text-right">32</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#59"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::editBinary">editBinary</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="AgentUtils.php.html#168"><abbr title="Hashtopolis\inc\utils\AgentUtils::getDeviceTempStatusValue">getDeviceTempStatusValue</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="ApiUtils.php.html#60"><abbr title="Hashtopolis\inc\utils\ApiUtils::editKey">editKey</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="ChunkUtils.php.html#114"><abbr title="Hashtopolis\inc\utils\ChunkUtils::createNewChunk">createNewChunk</abbr></a></td><td class="text-right">29.4%</td><td class="text-right">8</td><td class="text-right">30</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#277"><abbr title="Hashtopolis\inc\utils\HashlistUtils::setSecret">setSecret</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#181"><abbr title="Hashtopolis\inc\utils\NotificationUtils::validateUpdate">validateUpdate</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#209"><abbr title="Hashtopolis\inc\utils\NotificationUtils::validateAction">validateAction</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#536"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::prepareImportMasks">prepareImportMasks</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#594"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::addPretaskToSupertask">addPretaskToSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="TaskUtils.php.html#279"><abbr title="Hashtopolis\inc\utils\TaskUtils::toggleArchiveTask">toggleArchiveTask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="TaskUtils.php.html#536"><abbr title="Hashtopolis\inc\utils\TaskUtils::changeChunkTime">changeChunkTime</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="TaskUtils.php.html#588"><abbr title="Hashtopolis\inc\utils\TaskUtils::resetChunk">resetChunk</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="TaskUtils.php.html#685"><abbr title="Hashtopolis\inc\utils\TaskUtils::delete">delete</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1435"><abbr title="Hashtopolis\inc\utils\TaskUtils::getCrackerInfo">getCrackerInfo</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="UserUtils.php.html#92"><abbr title="Hashtopolis\inc\utils\UserUtils::userForgotPassword">userForgotPassword</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="UserUtils.php.html#183"><abbr title="Hashtopolis\inc\utils\UserUtils::changePassword">changePassword</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#29"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::newBinary">newBinary</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#167"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::executeUpgrade">executeUpgrade</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#244"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::getAgentUpdate">getAgentUpdate</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="AgentUtils.php.html#147"><abbr title="Hashtopolis\inc\utils\AgentUtils::getDeviceUtilStatusValue">getDeviceUtilStatusValue</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="AgentUtils.php.html#188"><abbr title="Hashtopolis\inc\utils\AgentUtils::getCpuUtilStatusValue">getCpuUtilStatusValue</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="AgentUtils.php.html#463"><abbr title="Hashtopolis\inc\utils\AgentUtils::changeIgnoreErrors">changeIgnoreErrors</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="AgentUtils.php.html#508"><abbr title="Hashtopolis\inc\utils\AgentUtils::changeOwner">changeOwner</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#69"><abbr title="Hashtopolis\inc\utils\HashlistUtils::getHash">getHash</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#309"><abbr title="Hashtopolis\inc\utils\HashlistUtils::setArchived">setArchived</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#142"><abbr title="Hashtopolis\inc\utils\NotificationUtils::setActive">setActive</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#33"><abbr title="Hashtopolis\inc\utils\RunnerUtils::getStatus">getStatus</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#66"><abbr title="Hashtopolis\inc\utils\RunnerUtils::isAvailable">isAvailable</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#403"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::checkPretaskBinaryTypeConsistency">checkPretaskBinaryTypeConsistency</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="TaskUtils.php.html#791"><abbr title="Hashtopolis\inc\utils\TaskUtils::updateStatusTimer">updateStatusTimer</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="TaskUtils.php.html#835"><abbr title="Hashtopolis\inc\utils\TaskUtils::updateMaxAgents">updateMaxAgents</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1369"><abbr title="Hashtopolis\inc\utils\TaskUtils::deleteSupertask">deleteSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1552"><abbr title="Hashtopolis\inc\utils\TaskUtils::getTimeSpentOnTask">getTimeSpentOnTask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="DownloadUtils.php.html#31"><abbr title="Hashtopolis\inc\utils\DownloadUtils::handleRangeRequest">handleRangeRequest</abbr></a></td><td class="text-right">76.9%</td><td class="text-right">16</td><td class="text-right">19</td></tr>
+       <tr><td><a href="TaskUtils.php.html#443"><abbr title="Hashtopolis\inc\utils\TaskUtils::getIntegerPriorityValue">getIntegerPriorityValue</abbr></a></td><td class="text-right">30.0%</td><td class="text-right">6</td><td class="text-right">18</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1084"><abbr title="Hashtopolis\inc\utils\TaskUtils::getCandidateTasks">getCandidateTasks</abbr></a></td><td class="text-right">67.9%</td><td class="text-right">12</td><td class="text-right">16</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#255"><abbr title="Hashtopolis\inc\utils\CrackerUtils::createBinaryFromUpload">createBinaryFromUpload</abbr></a></td><td class="text-right">88.9%</td><td class="text-right">14</td><td class="text-right">14</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#423"><abbr title="Hashtopolis\inc\utils\CrackerUtils::storeLocalCopy">storeLocalCopy</abbr></a></td><td class="text-right">66.7%</td><td class="text-right">10</td><td class="text-right">13</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1018"><abbr title="Hashtopolis\inc\utils\TaskUtils::getBestTask">getBestTask</abbr></a></td><td class="text-right">82.9%</td><td class="text-right">13</td><td class="text-right">13</td></tr>
+       <tr><td><a href="AgentUtils.php.html#326"><abbr title="Hashtopolis\inc\utils\AgentUtils::delete">delete</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="AgentUtils.php.html#350"><abbr title="Hashtopolis\inc\utils\AgentUtils::deleteDependencies">deleteDependencies</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="AgentUtils.php.html#595"><abbr title="Hashtopolis\inc\utils\AgentUtils::deleteVoucher">deleteVoucher</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="ApiUtils.php.html#91"><abbr title="Hashtopolis\inc\utils\ApiUtils::createKey">createKey</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="ApiUtils.php.html#140"><abbr title="Hashtopolis\inc\utils\ApiUtils::deleteGroup">deleteGroup</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="AssignmentUtils.php.html#19"><abbr title="Hashtopolis\inc\utils\AssignmentUtils::setBenchmark">setBenchmark</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#1241"><abbr title="Hashtopolis\inc\utils\HashlistUtils::changeAccessGroup">changeAccessGroup</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="MigrationUtils.php.html#15"><abbr title="Hashtopolis\inc\utils\MigrationUtils::runDatabaseMigration">runDatabaseMigration</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#27"><abbr title="Hashtopolis\inc\utils\NotificationUtils::assertOwner">assertOwner</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#33"><abbr title="Hashtopolis\inc\utils\PretaskUtils::changeAttack">changeAttack</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#94"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setCpuOnlyTask">setCpuOnlyTask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#108"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setSmallTask">setSmallTask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#147"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setColor">setColor</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#15"><abbr title="Hashtopolis\inc\utils\RunnerUtils::startService">startService</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#115"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::createIterationPretasks">createIterationPretasks</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#170"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::deleteSupertask">deleteSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#210"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::getRunningSupertask">getRunningSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskUtils.php.html#184"><abbr title="Hashtopolis\inc\utils\TaskUtils::deleteArchived">deleteArchived</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskUtils.php.html#229"><abbr title="Hashtopolis\inc\utils\TaskUtils::changePreprocessorCmd">changePreprocessorCmd</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskUtils.php.html#616"><abbr title="Hashtopolis\inc\utils\TaskUtils::setBenchmark">setBenchmark</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskUtils.php.html#719"><abbr title="Hashtopolis\inc\utils\TaskUtils::setSmallTask">setSmallTask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1205"><abbr title="Hashtopolis\inc\utils\TaskUtils::getChunk">getChunk</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1395"><abbr title="Hashtopolis\inc\utils\TaskUtils::getCrackedHashes">getCrackedHashes</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="DownloadUtils.php.html#86"><abbr title="Hashtopolis\inc\utils\DownloadUtils::startDownload">startDownload</abbr></a></td><td class="text-right">82.2%</td><td class="text-right">11</td><td class="text-right">11</td></tr>
+       <tr><td><a href="TaskUtils.php.html#140"><abbr title="Hashtopolis\inc\utils\TaskUtils::getStatus">getStatus</abbr></a></td><td class="text-right">87.0%</td><td class="text-right">11</td><td class="text-right">11</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#200"><abbr title="Hashtopolis\inc\utils\ConfigUtils::updateSingleConfig">updateSingleConfig</abbr></a></td><td class="text-right">38.9%</td><td class="text-right">5</td><td class="text-right">10</td></tr>
+       <tr><td><a href="AccessUtils.php.html#211"><abbr title="Hashtopolis\inc\utils\AccessUtils::agentCanAccessTask">agentCanAccessTask</abbr></a></td><td class="text-right">84.2%</td><td class="text-right">9</td><td class="text-right">9</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#75"><abbr title="Hashtopolis\inc\utils\CrackerScanUtils::unpackArchive">unpackArchive</abbr></a></td><td class="text-right">78.1%</td><td class="text-right">9</td><td class="text-right">9</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#202"><abbr title="Hashtopolis\inc\utils\CrackerScanUtils::runBinary">runBinary</abbr></a></td><td class="text-right">77.8%</td><td class="text-right">9</td><td class="text-right">9</td></tr>
+       <tr><td><a href="AccessControl.php.html#82"><abbr title="Hashtopolis\inc\utils\AccessControl::givenByDependency">givenByDependency</abbr></a></td><td class="text-right">85.7%</td><td class="text-right">8</td><td class="text-right">8</td></tr>
+       <tr><td><a href="UserUtils.php.html#241"><abbr title="Hashtopolis\inc\utils\UserUtils::createUser">createUser</abbr></a></td><td class="text-right">89.7%</td><td class="text-right">8</td><td class="text-right">8</td></tr>
+       <tr><td><a href="AccessControl.php.html#72"><abbr title="Hashtopolis\inc\utils\AccessControl::checkPermission">checkPermission</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#93"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::editUpdateTracker">editUpdateTracker</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#111"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::editName">editName</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#124"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::editType">editType</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#154"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::getBinary">getBinary</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#207"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::checkUpdate">checkUpdate</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentBinaryUtils.php.html#222"><abbr title="Hashtopolis\inc\utils\AgentBinaryUtils::getLatestVersion">getLatestVersion</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentUtils.php.html#286"><abbr title="Hashtopolis\inc\utils\AgentUtils::setAgentCpu">setAgentCpu</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentUtils.php.html#311"><abbr title="Hashtopolis\inc\utils\AgentUtils::rename">rename</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentUtils.php.html#496"><abbr title="Hashtopolis\inc\utils\AgentUtils::setTrusted">setTrusted</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentUtils.php.html#538"><abbr title="Hashtopolis\inc\utils\AgentUtils::changeCmdParameters">changeCmdParameters</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentUtils.php.html#578"><abbr title="Hashtopolis\inc\utils\AgentUtils::createVoucher">createVoucher</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentUtils.php.html#644"><abbr title="Hashtopolis\inc\utils\AgentUtils::getAggregateCracked">getAggregateCracked</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="AgentUtils.php.html#664"><abbr title="Hashtopolis\inc\utils\AgentUtils::getActiveChunk">getActiveChunk</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApiUtils.php.html#117"><abbr title="Hashtopolis\inc\utils\ApiUtils::deleteKey">deleteKey</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="BackgroundJobUtils.php.html#48"><abbr title="Hashtopolis\inc\utils\BackgroundJobUtils::getJob">getJob</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="ConfigUtils.php.html#236"><abbr title="Hashtopolis\inc\utils\ConfigUtils::updateConfigs">updateConfigs</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#137"><abbr title="Hashtopolis\inc\utils\CrackerScanUtils::runExampleHashes">runExampleHashes</abbr></a></td><td class="text-right">86.7%</td><td class="text-right">6</td><td class="text-right">6</td></tr>
+       <tr><td><a href="CrackerScanUtils.php.html#171"><abbr title="Hashtopolis\inc\utils\CrackerScanUtils::runVersion">runVersion</abbr></a></td><td class="text-right">62.5%</td><td class="text-right">5</td><td class="text-right">6</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#54"><abbr title="Hashtopolis\inc\utils\HashlistUtils::editNotes">editNotes</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#91"><abbr title="Hashtopolis\inc\utils\HashlistUtils::getHashlists">getHashlists</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#341"><abbr title="Hashtopolis\inc\utils\HashlistUtils::rename">rename</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="HashlistUtils.php.html#726"><abbr title="Hashtopolis\inc\utils\HashlistUtils::getHashlist">getHashlist</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#52"><abbr title="Hashtopolis\inc\utils\NotificationUtils::createNotification">createNotification</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#230"><abbr title="Hashtopolis\inc\utils\NotificationUtils::ownerMayUseAction">ownerMayUseAction</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#243"><abbr title="Hashtopolis\inc\utils\NotificationUtils::validateNotificationChannel">validateNotificationChannel</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#253"><abbr title="Hashtopolis\inc\utils\NotificationUtils::validateReceiver">validateReceiver</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="NotificationUtils.php.html#310"><abbr title="Hashtopolis\inc\utils\NotificationUtils::getNotification">getNotification</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#133"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setMaxAgents">setMaxAgents</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#161"><abbr title="Hashtopolis\inc\utils\PretaskUtils::setChunkTime">setChunkTime</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#175"><abbr title="Hashtopolis\inc\utils\PretaskUtils::renamePretask">renamePretask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#207"><abbr title="Hashtopolis\inc\utils\PretaskUtils::getPretasks">getPretasks</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PretaskUtils.php.html#225"><abbr title="Hashtopolis\inc\utils\PretaskUtils::getPretask">getPretask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="RefreshTokenUtils.php.html#141"><abbr title="Hashtopolis\inc\utils\RefreshTokenUtils::rotate">rotate</abbr></a></td><td class="text-right">89.5%</td><td class="text-right">6</td><td class="text-right">6</td></tr>
+       <tr><td><a href="RunnerUtils.php.html#53"><abbr title="Hashtopolis\inc\utils\RunnerUtils::stopService">stopService</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="SupertaskUtils.php.html#249"><abbr title="Hashtopolis\inc\utils\SupertaskUtils::getSupertask">getSupertask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskUtils.php.html#407"><abbr title="Hashtopolis\inc\utils\TaskUtils::copyPretaskFiles">copyPretaskFiles</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskUtils.php.html#734"><abbr title="Hashtopolis\inc\utils\TaskUtils::setTaskMaxAgents">setTaskMaxAgents</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskUtils.php.html#762"><abbr title="Hashtopolis\inc\utils\TaskUtils::updateColor">updateColor</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1285"><abbr title="Hashtopolis\inc\utils\TaskUtils::unassignAllAgents">unassignAllAgents</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1327"><abbr title="Hashtopolis\inc\utils\TaskUtils::depriorizeAllTasks">depriorizeAllTasks</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1425"><abbr title="Hashtopolis\inc\utils\TaskUtils::isFinished">isFinished</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskUtils.php.html#1583"><abbr title="Hashtopolis\inc\utils\TaskUtils::getCurrentSpeedOfTask">getCurrentSpeedOfTask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserUtils.php.html#155"><abbr title="Hashtopolis\inc\utils\UserUtils::setRights">setRights</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="BackgroundJobUtils.php.html#26"><abbr title="Hashtopolis\inc\utils\BackgroundJobUtils::enqueue">enqueue</abbr></a></td><td class="text-right">84.6%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#655"><abbr title="Hashtopolis\inc\utils\CrackerUtils::changeAccessGroup">changeAccessGroup</abbr></a></td><td class="text-right">77.8%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#747"><abbr title="Hashtopolis\inc\utils\CrackerUtils::addHashtypeToBinary">addHashtypeToBinary</abbr></a></td><td class="text-right">69.2%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="FileChecksumUtils.php.html#51"><abbr title="Hashtopolis\inc\utils\FileChecksumUtils::computeChecksum">computeChecksum</abbr></a></td><td class="text-right">80.0%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="FileUtils.php.html#363"><abbr title="Hashtopolis\inc\utils\FileUtils::fileCountLines">fileCountLines</abbr></a></td><td class="text-right">78.6%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="HealthUtils.php.html#112"><abbr title="Hashtopolis\inc\utils\HealthUtils::getAttackInput">getAttackInput</abbr></a></td><td class="text-right">80.0%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="TaskUtils.php.html#208"><abbr title="Hashtopolis\inc\utils\TaskUtils::changeAttackCmd">changeAttackCmd</abbr></a></td><td class="text-right">66.7%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="TaskUtils.php.html#471"><abbr title="Hashtopolis\inc\utils\TaskUtils::setCpuTask">setCpuTask</abbr></a></td><td class="text-right">70.0%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="TaskUtils.php.html#636"><abbr title="Hashtopolis\inc\utils\TaskUtils::purgeTask">purgeTask</abbr></a></td><td class="text-right">70.8%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="AgentUtils.php.html#478"><abbr title="Hashtopolis\inc\utils\AgentUtils::getAgent">getAgent</abbr></a></td><td class="text-right">66.7%</td><td class="text-right">4</td><td class="text-right">4</td></tr>
+       <tr><td><a href="FileUtils.php.html#96"><abbr title="Hashtopolis\inc\utils\FileUtils::delete">delete</abbr></a></td><td class="text-right">46.7%</td><td class="text-right">3</td><td class="text-right">4</td></tr>
+       <tr><td><a href="UserUtils.php.html#47"><abbr title="Hashtopolis\inc\utils\UserUtils::deleteUser">deleteUser</abbr></a></td><td class="text-right">88.5%</td><td class="text-right">4</td><td class="text-right">4</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#134"><abbr title="Hashtopolis\inc\utils\CrackerUtils::deleteScanJobs">deleteScanJobs</abbr></a></td><td class="text-right">75.0%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#184"><abbr title="Hashtopolis\inc\utils\CrackerUtils::createBinaryType">createBinaryType</abbr></a></td><td class="text-right">77.8%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#837"><abbr title="Hashtopolis\inc\utils\CrackerUtils::checkCrackerBinary">checkCrackerBinary</abbr></a></td><td class="text-right">66.7%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="LockUtils.php.html#15"><abbr title="Hashtopolis\inc\utils\LockUtils::get">get</abbr></a></td><td class="text-right">71.4%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="LockUtils.php.html#39"><abbr title="Hashtopolis\inc\utils\LockUtils::tryGet">tryGet</abbr></a></td><td class="text-right">71.4%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="LockUtils.php.html#58"><abbr title="Hashtopolis\inc\utils\LockUtils::release">release</abbr></a></td><td class="text-right">60.0%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="PreprocessorUtils.php.html#145"><abbr title="Hashtopolis\inc\utils\PreprocessorUtils::editKeyspaceCommand">editKeyspaceCommand</abbr></a></td><td class="text-right">83.3%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="PreprocessorUtils.php.html#164"><abbr title="Hashtopolis\inc\utils\PreprocessorUtils::editSkipCommand">editSkipCommand</abbr></a></td><td class="text-right">83.3%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="PreprocessorUtils.php.html#183"><abbr title="Hashtopolis\inc\utils\PreprocessorUtils::editLimitCommand">editLimitCommand</abbr></a></td><td class="text-right">83.3%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="TaskUtils.php.html#372"><abbr title="Hashtopolis\inc\utils\TaskUtils::getTaskWrapper">getTaskWrapper</abbr></a></td><td class="text-right">66.7%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="TaskUtils.php.html#390"><abbr title="Hashtopolis\inc\utils\TaskUtils::getTask">getTask</abbr></a></td><td class="text-right">71.4%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="TaskUtils.php.html#568"><abbr title="Hashtopolis\inc\utils\TaskUtils::abortChunk">abortChunk</abbr></a></td><td class="text-right">75.0%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="UserUtils.php.html#211"><abbr title="Hashtopolis\inc\utils\UserUtils::setPassword">setPassword</abbr></a></td><td class="text-right">77.8%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="AccessGroupUtils.php.html#80"><abbr title="Hashtopolis\inc\utils\AccessGroupUtils::rename">rename</abbr></a></td><td class="text-right">80.0%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="AccessUtils.php.html#195"><abbr title="Hashtopolis\inc\utils\AccessUtils::getOrCreateDefaultAccessGroup">getOrCreateDefaultAccessGroup</abbr></a></td><td class="text-right">60.0%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#350"><abbr title="Hashtopolis\inc\utils\CrackerUtils::isSevenZipArchive">isSevenZipArchive</abbr></a></td><td class="text-right">85.7%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="CrackerUtils.php.html#476"><abbr title="Hashtopolis\inc\utils\CrackerUtils::refreshLocalCopy">refreshLocalCopy</abbr></a></td><td class="text-right">83.3%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="FileChecksumUtils.php.html#79"><abbr title="Hashtopolis\inc\utils\FileChecksumUtils::describeFailure">describeFailure</abbr></a></td><td class="text-right">75.0%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="HealthUtils.php.html#99"><abbr title="Hashtopolis\inc\utils\HealthUtils::getAttackMode">getAttackMode</abbr></a></td><td class="text-right">66.7%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="Lock.php.html#23"><abbr title="Hashtopolis\inc\utils\Lock::__construct">__construct</abbr></a></td><td class="text-right">83.3%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="Lock.php.html#36"><abbr title="Hashtopolis\inc\utils\Lock::getLock">getLock</abbr></a></td><td class="text-right">66.7%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="Lock.php.html#55"><abbr title="Hashtopolis\inc\utils\Lock::release">release</abbr></a></td><td class="text-right">66.7%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="RefreshTokenUtils.php.html#302"><abbr title="Hashtopolis\inc\utils\RefreshTokenUtils::findByPlain">findByPlain</abbr></a></td><td class="text-right">75.0%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="TaskUtils.php.html#425"><abbr title="Hashtopolis\inc\utils\TaskUtils::setSupertaskPriority">setSupertaskPriority</abbr></a></td><td class="text-right">80.0%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="UserUtils.php.html#135"><abbr title="Hashtopolis\inc\utils\UserUtils::disableUser">disableUser</abbr></a></td><td class="text-right">87.5%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="UserUtils.php.html#291"><abbr title="Hashtopolis\inc\utils\UserUtils::getUser">getUser</abbr></a></td><td class="text-right">75.0%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 12.5.7</a> using <a href="https://www.php.net/" target="_top">PHP 8.5.13</a> and <a href="https://phpunit.de/">PHPUnit 12.5.34</a> at Thu Dec 17 15:51:00 UTC 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/billboard.pkgd.min.js?v=12.5.7" type="text/javascript"></script>
+  <script type="application/json" id="complexity_class">[[0,30,"AgentBinaryUtils.php.html#17","Hashtopolis\\inc\\utils\\AgentBinaryUtils","930"],[0,23,"ApiUtils.php.html#14","Hashtopolis\\inc\\utils\\ApiUtils","552"],[0,3,"AssignmentUtils.php.html#11","Hashtopolis\\inc\\utils\\AssignmentUtils","12"],[0,223,"HashlistUtils.php.html#46","Hashtopolis\\inc\\utils\\HashlistUtils","49952"],[0,52,"PretaskUtils.php.html#26","Hashtopolis\\inc\\utils\\PretaskUtils","2756"],[0,14,"RunnerUtils.php.html#10","Hashtopolis\\inc\\utils\\RunnerUtils","210"],[0,95,"SupertaskUtils.php.html#28","Hashtopolis\\inc\\utils\\SupertaskUtils","9120"],[4.697986577181208,105,"AgentUtils.php.html#41","Hashtopolis\\inc\\utils\\AgentUtils","9648.00"],[17.307692307692307,46,"NotificationUtils.php.html#17","Hashtopolis\\inc\\utils\\NotificationUtils","1242.50"],[18.807339449541285,80,"ConfigUtils.php.html#29","Hashtopolis\\inc\\utils\\ConfigUtils","3505.55"],[31.53153153153153,34,"ChunkUtils.php.html#21","Hashtopolis\\inc\\utils\\ChunkUtils","405.05"],[32.04419889502763,59,"FileUtils.php.html#25","Hashtopolis\\inc\\utils\\FileUtils","1151.40"],[33.10533515731874,253,"TaskUtils.php.html#54","Hashtopolis\\inc\\utils\\TaskUtils","19413.88"],[57.89473684210527,42,"HealthUtils.php.html#23","Hashtopolis\\inc\\utils\\HealthUtils","173.68"],[59.64912280701754,33,"UserUtils.php.html#32","Hashtopolis\\inc\\utils\\UserUtils","104.55"],[70,10,"MigrationUtils.php.html#8","Hashtopolis\\inc\\utils\\MigrationUtils","12.70"],[76,9,"BackgroundJobUtils.php.html#16","Hashtopolis\\inc\\utils\\BackgroundJobUtils","10.12"],[76,13,"LockUtils.php.html#7","Hashtopolis\\inc\\utils\\LockUtils","15.34"],[78.57142857142857,7,"Lock.php.html#7","Hashtopolis\\inc\\utils\\Lock","7.48"],[80.28169014084507,27,"DownloadUtils.php.html#15","Hashtopolis\\inc\\utils\\DownloadUtils","32.59"],[87.81725888324873,78,"CrackerScanUtils.php.html#22","Hashtopolis\\inc\\utils\\CrackerScanUtils","89.00"],[88.39590443686008,117,"CrackerUtils.php.html#27","Hashtopolis\\inc\\utils\\CrackerUtils","138.39"],[92.85714285714286,33,"AccessControl.php.html#13","Hashtopolis\\inc\\utils\\AccessControl","33.40"],[93.82716049382715,35,"AccessUtils.php.html#22","Hashtopolis\\inc\\utils\\AccessUtils","35.29"],[94.44444444444444,7,"TaskWrapperUtils.php.html#16","Hashtopolis\\inc\\utils\\TaskWrapperUtils","7.01"],[95.08196721311475,29,"FileChecksumUtils.php.html#27","Hashtopolis\\inc\\utils\\FileChecksumUtils","29"],[96.3855421686747,24,"RefreshTokenUtils.php.html#39","Hashtopolis\\inc\\utils\\RefreshTokenUtils","24"],[96.55172413793103,11,"HashtypeUtils.php.html#17","Hashtopolis\\inc\\utils\\HashtypeUtils","11"],[97.02970297029702,42,"PreprocessorUtils.php.html#15","Hashtopolis\\inc\\utils\\PreprocessorUtils","42"],[98.14814814814815,23,"AccessControlUtils.php.html#16","Hashtopolis\\inc\\utils\\AccessControlUtils","23"],[98.86363636363636,25,"AccessGroupUtils.php.html#26","Hashtopolis\\inc\\utils\\AccessGroupUtils","25"],[100,11,"AccountUtils.php.html#14","Hashtopolis\\inc\\utils\\AccountUtils","11"],[100,6,"CrackerBinaryUtils.php.html#15","Hashtopolis\\inc\\utils\\CrackerBinaryUtils","6"],[100,3,"FileDownloadUtils.php.html#12","Hashtopolis\\inc\\utils\\FileDownloadUtils","3"],[100,5,"JwtTokenUtils.php.html#11","Hashtopolis\\inc\\utils\\JwtTokenUtils","5"],[100,17,"MagicBytes.php.html#5","Hashtopolis\\inc\\utils\\MagicBytes","17"],[100,0,"StreamWrapper.php.html#5","Hashtopolis\\inc\\utils\\StreamWrapper","0"]]</script>
+  <script type="application/json" id="complexity_method">[[0,2,"AccessControl.php.html#72","Hashtopolis\\inc\\utils\\AccessControl::checkPermission","6"],[0,1,"AccessControlUtils.php.html#31","Hashtopolis\\inc\\utils\\AccessControlUtils::getGroups","2"],[0,4,"AgentBinaryUtils.php.html#29","Hashtopolis\\inc\\utils\\AgentBinaryUtils::newBinary","20"],[0,5,"AgentBinaryUtils.php.html#59","Hashtopolis\\inc\\utils\\AgentBinaryUtils::editBinary","30"],[0,2,"AgentBinaryUtils.php.html#93","Hashtopolis\\inc\\utils\\AgentBinaryUtils::editUpdateTracker","6"],[0,2,"AgentBinaryUtils.php.html#111","Hashtopolis\\inc\\utils\\AgentBinaryUtils::editName","6"],[0,2,"AgentBinaryUtils.php.html#124","Hashtopolis\\inc\\utils\\AgentBinaryUtils::editType","6"],[0,1,"AgentBinaryUtils.php.html#142","Hashtopolis\\inc\\utils\\AgentBinaryUtils::deleteBinary","2"],[0,2,"AgentBinaryUtils.php.html#154","Hashtopolis\\inc\\utils\\AgentBinaryUtils::getBinary","6"],[0,4,"AgentBinaryUtils.php.html#167","Hashtopolis\\inc\\utils\\AgentBinaryUtils::executeUpgrade","20"],[0,2,"AgentBinaryUtils.php.html#207","Hashtopolis\\inc\\utils\\AgentBinaryUtils::checkUpdate","6"],[0,2,"AgentBinaryUtils.php.html#222","Hashtopolis\\inc\\utils\\AgentBinaryUtils::getLatestVersion","6"],[0,4,"AgentBinaryUtils.php.html#244","Hashtopolis\\inc\\utils\\AgentBinaryUtils::getAgentUpdate","20"],[0,8,"AgentUtils.php.html#48","Hashtopolis\\inc\\utils\\AgentUtils::getDeviceUtilStatusColor","72"],[0,9,"AgentUtils.php.html#82","Hashtopolis\\inc\\utils\\AgentUtils::getDeviceTempStatusColor","90"],[0,8,"AgentUtils.php.html#115","Hashtopolis\\inc\\utils\\AgentUtils::getCpuUtilStatusColor","72"],[0,4,"AgentUtils.php.html#147","Hashtopolis\\inc\\utils\\AgentUtils::getDeviceUtilStatusValue","20"],[0,5,"AgentUtils.php.html#168","Hashtopolis\\inc\\utils\\AgentUtils::getDeviceTempStatusValue","30"],[0,4,"AgentUtils.php.html#188","Hashtopolis\\inc\\utils\\AgentUtils::getCpuUtilStatusValue","20"],[0,11,"AgentUtils.php.html#211","Hashtopolis\\inc\\utils\\AgentUtils::getGraphData","132"],[0,2,"AgentUtils.php.html#286","Hashtopolis\\inc\\utils\\AgentUtils::setAgentCpu","6"],[0,1,"AgentUtils.php.html#297","Hashtopolis\\inc\\utils\\AgentUtils::clearErrors","2"],[0,2,"AgentUtils.php.html#311","Hashtopolis\\inc\\utils\\AgentUtils::rename","6"],[0,3,"AgentUtils.php.html#326","Hashtopolis\\inc\\utils\\AgentUtils::delete","12"],[0,3,"AgentUtils.php.html#350","Hashtopolis\\inc\\utils\\AgentUtils::deleteDependencies","12"],[0,12,"AgentUtils.php.html#400","Hashtopolis\\inc\\utils\\AgentUtils::assign","156"],[0,4,"AgentUtils.php.html#463","Hashtopolis\\inc\\utils\\AgentUtils::changeIgnoreErrors","20"],[0,2,"AgentUtils.php.html#496","Hashtopolis\\inc\\utils\\AgentUtils::setTrusted","6"],[0,4,"AgentUtils.php.html#508","Hashtopolis\\inc\\utils\\AgentUtils::changeOwner","20"],[0,2,"AgentUtils.php.html#538","Hashtopolis\\inc\\utils\\AgentUtils::changeCmdParameters","6"],[0,6,"AgentUtils.php.html#554","Hashtopolis\\inc\\utils\\AgentUtils::setActive","42"],[0,2,"AgentUtils.php.html#578","Hashtopolis\\inc\\utils\\AgentUtils::createVoucher","6"],[0,3,"AgentUtils.php.html#595","Hashtopolis\\inc\\utils\\AgentUtils::deleteVoucher","12"],[0,2,"AgentUtils.php.html#644","Hashtopolis\\inc\\utils\\AgentUtils::getAggregateCracked","6"],[0,2,"AgentUtils.php.html#664","Hashtopolis\\inc\\utils\\AgentUtils::getActiveChunk","6"],[0,9,"ApiUtils.php.html#22","Hashtopolis\\inc\\utils\\ApiUtils::update","90"],[0,5,"ApiUtils.php.html#60","Hashtopolis\\inc\\utils\\ApiUtils::editKey","30"],[0,3,"ApiUtils.php.html#91","Hashtopolis\\inc\\utils\\ApiUtils::createKey","12"],[0,2,"ApiUtils.php.html#117","Hashtopolis\\inc\\utils\\ApiUtils::deleteKey","6"],[0,1,"ApiUtils.php.html#129","Hashtopolis\\inc\\utils\\ApiUtils::createGroup","2"],[0,3,"ApiUtils.php.html#140","Hashtopolis\\inc\\utils\\ApiUtils::deleteGroup","12"],[0,3,"AssignmentUtils.php.html#19","Hashtopolis\\inc\\utils\\AssignmentUtils::setBenchmark","12"],[0,2,"BackgroundJobUtils.php.html#48","Hashtopolis\\inc\\utils\\BackgroundJobUtils::getJob","6"],[0,9,"ChunkUtils.php.html#30","Hashtopolis\\inc\\utils\\ChunkUtils::handleExistingChunk","90"],[0,6,"ConfigUtils.php.html#145","Hashtopolis\\inc\\utils\\ConfigUtils::set","42"],[0,1,"ConfigUtils.php.html#182","Hashtopolis\\inc\\utils\\ConfigUtils::getSections","2"],[0,1,"ConfigUtils.php.html#190","Hashtopolis\\inc\\utils\\ConfigUtils::getAll","2"],[0,2,"ConfigUtils.php.html#236","Hashtopolis\\inc\\utils\\ConfigUtils::updateConfigs","6"],[0,9,"ConfigUtils.php.html#249","Hashtopolis\\inc\\utils\\ConfigUtils::updateConfig","90"],[0,14,"ConfigUtils.php.html#291","Hashtopolis\\inc\\utils\\ConfigUtils::rebuildCache","210"],[0,7,"ConfigUtils.php.html#377","Hashtopolis\\inc\\utils\\ConfigUtils::scanFiles","56"],[0,1,"ConfigUtils.php.html#421","Hashtopolis\\inc\\utils\\ConfigUtils::clearAll","2"],[0,1,"CrackerUtils.php.html#164","Hashtopolis\\inc\\utils\\CrackerUtils::getBinaries","2"],[0,1,"CrackerUtils.php.html#173","Hashtopolis\\inc\\utils\\CrackerUtils::getBinaryTypes","2"],[0,28,"FileUtils.php.html#127","Hashtopolis\\inc\\utils\\FileUtils::add","812"],[0,9,"FileUtils.php.html#274","Hashtopolis\\inc\\utils\\FileUtils::saveChanges","90"],[0,2,"HashlistUtils.php.html#54","Hashtopolis\\inc\\utils\\HashlistUtils::editNotes","6"],[0,4,"HashlistUtils.php.html#69","Hashtopolis\\inc\\utils\\HashlistUtils::getHash","20"],[0,2,"HashlistUtils.php.html#91","Hashtopolis\\inc\\utils\\HashlistUtils::getHashlists","6"],[0,1,"HashlistUtils.php.html#103","Hashtopolis\\inc\\utils\\HashlistUtils::getSuperhashlists","2"],[0,11,"HashlistUtils.php.html#117","Hashtopolis\\inc\\utils\\HashlistUtils::applyPreconfTasks","132"],[0,14,"HashlistUtils.php.html#207","Hashtopolis\\inc\\utils\\HashlistUtils::createWordlists","210"],[0,5,"HashlistUtils.php.html#277","Hashtopolis\\inc\\utils\\HashlistUtils::setSecret","30"],[0,4,"HashlistUtils.php.html#309","Hashtopolis\\inc\\utils\\HashlistUtils::setArchived","20"],[0,2,"HashlistUtils.php.html#341","Hashtopolis\\inc\\utils\\HashlistUtils::rename","6"],[0,55,"HashlistUtils.php.html#362","Hashtopolis\\inc\\utils\\HashlistUtils::processZap","3080"],[0,18,"HashlistUtils.php.html#613","Hashtopolis\\inc\\utils\\HashlistUtils::delete","342"],[0,2,"HashlistUtils.php.html#726","Hashtopolis\\inc\\utils\\HashlistUtils::getHashlist","6"],[0,14,"HashlistUtils.php.html#742","Hashtopolis\\inc\\utils\\HashlistUtils::export","210"],[0,54,"HashlistUtils.php.html#839","Hashtopolis\\inc\\utils\\HashlistUtils::createHashlist","2970"],[0,13,"HashlistUtils.php.html#1075","Hashtopolis\\inc\\utils\\HashlistUtils::createSuperhashlist","182"],[0,13,"HashlistUtils.php.html#1135","Hashtopolis\\inc\\utils\\HashlistUtils::leftlist","182"],[0,6,"HashlistUtils.php.html#1205","Hashtopolis\\inc\\utils\\HashlistUtils::getCrackedHashes","42"],[0,3,"HashlistUtils.php.html#1241","Hashtopolis\\inc\\utils\\HashlistUtils::changeAccessGroup","12"],[0,7,"HealthUtils.php.html#130","Hashtopolis\\inc\\utils\\HealthUtils::getAttackPlain","56"],[0,6,"HealthUtils.php.html#161","Hashtopolis\\inc\\utils\\HealthUtils::createHealthCheck","42"],[0,3,"MigrationUtils.php.html#15","Hashtopolis\\inc\\utils\\MigrationUtils::runDatabaseMigration","12"],[0,3,"NotificationUtils.php.html#27","Hashtopolis\\inc\\utils\\NotificationUtils::assertOwner","12"],[0,2,"NotificationUtils.php.html#52","Hashtopolis\\inc\\utils\\NotificationUtils::createNotification","6"],[0,4,"NotificationUtils.php.html#142","Hashtopolis\\inc\\utils\\NotificationUtils::setActive","20"],[0,1,"NotificationUtils.php.html#165","Hashtopolis\\inc\\utils\\NotificationUtils::delete","2"],[0,5,"NotificationUtils.php.html#181","Hashtopolis\\inc\\utils\\NotificationUtils::validateUpdate","30"],[0,5,"NotificationUtils.php.html#209","Hashtopolis\\inc\\utils\\NotificationUtils::validateAction","30"],[0,2,"NotificationUtils.php.html#230","Hashtopolis\\inc\\utils\\NotificationUtils::ownerMayUseAction","6"],[0,2,"NotificationUtils.php.html#243","Hashtopolis\\inc\\utils\\NotificationUtils::validateNotificationChannel","6"],[0,2,"NotificationUtils.php.html#253","Hashtopolis\\inc\\utils\\NotificationUtils::validateReceiver","6"],[0,1,"NotificationUtils.php.html#269","Hashtopolis\\inc\\utils\\NotificationUtils::updateAction","2"],[0,1,"NotificationUtils.php.html#283","Hashtopolis\\inc\\utils\\NotificationUtils::updateNotification","2"],[0,1,"NotificationUtils.php.html#297","Hashtopolis\\inc\\utils\\NotificationUtils::updateReceiver","2"],[0,2,"NotificationUtils.php.html#310","Hashtopolis\\inc\\utils\\NotificationUtils::getNotification","6"],[0,3,"PretaskUtils.php.html#33","Hashtopolis\\inc\\utils\\PretaskUtils::changeAttack","12"],[0,1,"PretaskUtils.php.html#48","Hashtopolis\\inc\\utils\\PretaskUtils::getFromTask","2"],[0,1,"PretaskUtils.php.html#70","Hashtopolis\\inc\\utils\\PretaskUtils::getDefault","2"],[0,3,"PretaskUtils.php.html#94","Hashtopolis\\inc\\utils\\PretaskUtils::setCpuOnlyTask","12"],[0,3,"PretaskUtils.php.html#108","Hashtopolis\\inc\\utils\\PretaskUtils::setSmallTask","12"],[0,1,"PretaskUtils.php.html#122","Hashtopolis\\inc\\utils\\PretaskUtils::setPriority","2"],[0,2,"PretaskUtils.php.html#133","Hashtopolis\\inc\\utils\\PretaskUtils::setMaxAgents","6"],[0,3,"PretaskUtils.php.html#147","Hashtopolis\\inc\\utils\\PretaskUtils::setColor","12"],[0,2,"PretaskUtils.php.html#161","Hashtopolis\\inc\\utils\\PretaskUtils::setChunkTime","6"],[0,2,"PretaskUtils.php.html#175","Hashtopolis\\inc\\utils\\PretaskUtils::renamePretask","6"],[0,1,"PretaskUtils.php.html#188","Hashtopolis\\inc\\utils\\PretaskUtils::deletePretask","2"],[0,2,"PretaskUtils.php.html#207","Hashtopolis\\inc\\utils\\PretaskUtils::getPretasks","6"],[0,2,"PretaskUtils.php.html#225","Hashtopolis\\inc\\utils\\PretaskUtils::getPretask","6"],[0,8,"PretaskUtils.php.html#241","Hashtopolis\\inc\\utils\\PretaskUtils::runPretask","72"],[0,18,"PretaskUtils.php.html#324","Hashtopolis\\inc\\utils\\PretaskUtils::createPretask","342"],[0,3,"RunnerUtils.php.html#15","Hashtopolis\\inc\\utils\\RunnerUtils::startService","12"],[0,4,"RunnerUtils.php.html#33","Hashtopolis\\inc\\utils\\RunnerUtils::getStatus","20"],[0,2,"RunnerUtils.php.html#53","Hashtopolis\\inc\\utils\\RunnerUtils::stopService","6"],[0,4,"RunnerUtils.php.html#66","Hashtopolis\\inc\\utils\\RunnerUtils::isAvailable","20"],[0,1,"RunnerUtils.php.html#85","Hashtopolis\\inc\\utils\\RunnerUtils::getDir","2"],[0,16,"SupertaskUtils.php.html#44","Hashtopolis\\inc\\utils\\SupertaskUtils::bulkSupertask","272"],[0,3,"SupertaskUtils.php.html#115","Hashtopolis\\inc\\utils\\SupertaskUtils::createIterationPretasks","12"],[0,1,"SupertaskUtils.php.html#160","Hashtopolis\\inc\\utils\\SupertaskUtils::renameSupertask","2"],[0,3,"SupertaskUtils.php.html#170","Hashtopolis\\inc\\utils\\SupertaskUtils::deleteSupertask","12"],[0,1,"SupertaskUtils.php.html#197","Hashtopolis\\inc\\utils\\SupertaskUtils::getRunningSubtasks","2"],[0,3,"SupertaskUtils.php.html#210","Hashtopolis\\inc\\utils\\SupertaskUtils::getRunningSupertask","12"],[0,1,"SupertaskUtils.php.html#225","Hashtopolis\\inc\\utils\\SupertaskUtils::getAllSupertasks","2"],[0,1,"SupertaskUtils.php.html#235","Hashtopolis\\inc\\utils\\SupertaskUtils::getPretasksOfSupertask","2"],[0,2,"SupertaskUtils.php.html#249","Hashtopolis\\inc\\utils\\SupertaskUtils::getSupertask","6"],[0,16,"SupertaskUtils.php.html#265","Hashtopolis\\inc\\utils\\SupertaskUtils::runSupertask","272"],[0,8,"SupertaskUtils.php.html#364","Hashtopolis\\inc\\utils\\SupertaskUtils::createSupertask","72"],[0,4,"SupertaskUtils.php.html#403","Hashtopolis\\inc\\utils\\SupertaskUtils::checkPretaskBinaryTypeConsistency","20"],[0,7,"SupertaskUtils.php.html#430","Hashtopolis\\inc\\utils\\SupertaskUtils::importSupertask","56"],[0,12,"SupertaskUtils.php.html#467","Hashtopolis\\inc\\utils\\SupertaskUtils::createImportPretasks","156"],[0,5,"SupertaskUtils.php.html#536","Hashtopolis\\inc\\utils\\SupertaskUtils::prepareImportMasks","30"],[0,7,"SupertaskUtils.php.html#564","Hashtopolis\\inc\\utils\\SupertaskUtils::removePretaskFromSupertask","56"],[0,5,"SupertaskUtils.php.html#594","Hashtopolis\\inc\\utils\\SupertaskUtils::addPretaskToSupertask","30"],[0,1,"TaskUtils.php.html#59","Hashtopolis\\inc\\utils\\TaskUtils::getFromPretask","2"],[0,1,"TaskUtils.php.html#92","Hashtopolis\\inc\\utils\\TaskUtils::getDefault","2"],[0,3,"TaskUtils.php.html#184","Hashtopolis\\inc\\utils\\TaskUtils::deleteArchived","12"],[0,3,"TaskUtils.php.html#229","Hashtopolis\\inc\\utils\\TaskUtils::changePreprocessorCmd","12"],[0,1,"TaskUtils.php.html#249","Hashtopolis\\inc\\utils\\TaskUtils::archiveSupertask","2"],[0,5,"TaskUtils.php.html#279","Hashtopolis\\inc\\utils\\TaskUtils::toggleArchiveTask","30"],[0,1,"TaskUtils.php.html#305","Hashtopolis\\inc\\utils\\TaskUtils::renameSupertask","2"],[0,1,"TaskUtils.php.html#325","Hashtopolis\\inc\\utils\\TaskUtils::getTasksOfWrapper","2"],[0,1,"TaskUtils.php.html#335","Hashtopolis\\inc\\utils\\TaskUtils::getTaskWrappersForUser","2"],[0,1,"TaskUtils.php.html#349","Hashtopolis\\inc\\utils\\TaskUtils::getAssignments","2"],[0,1,"TaskUtils.php.html#359","Hashtopolis\\inc\\utils\\TaskUtils::getChunks","2"],[0,2,"TaskUtils.php.html#407","Hashtopolis\\inc\\utils\\TaskUtils::copyPretaskFiles","6"],[0,10,"TaskUtils.php.html#491","Hashtopolis\\inc\\utils\\TaskUtils::deleteFinished","110"],[0,5,"TaskUtils.php.html#536","Hashtopolis\\inc\\utils\\TaskUtils::changeChunkTime","30"],[0,5,"TaskUtils.php.html#588","Hashtopolis\\inc\\utils\\TaskUtils::resetChunk","30"],[0,3,"TaskUtils.php.html#616","Hashtopolis\\inc\\utils\\TaskUtils::setBenchmark","12"],[0,5,"TaskUtils.php.html#685","Hashtopolis\\inc\\utils\\TaskUtils::delete","30"],[0,3,"TaskUtils.php.html#719","Hashtopolis\\inc\\utils\\TaskUtils::setSmallTask","12"],[0,2,"TaskUtils.php.html#734","Hashtopolis\\inc\\utils\\TaskUtils::setTaskMaxAgents","6"],[0,1,"TaskUtils.php.html#750","Hashtopolis\\inc\\utils\\TaskUtils::setSuperTaskMaxAgents","2"],[0,2,"TaskUtils.php.html#762","Hashtopolis\\inc\\utils\\TaskUtils::updateColor","6"],[0,1,"TaskUtils.php.html#778","Hashtopolis\\inc\\utils\\TaskUtils::rename","2"],[0,4,"TaskUtils.php.html#791","Hashtopolis\\inc\\utils\\TaskUtils::updateStatusTimer","20"],[0,4,"TaskUtils.php.html#835","Hashtopolis\\inc\\utils\\TaskUtils::updateMaxAgents","20"],[0,7,"TaskUtils.php.html#1142","Hashtopolis\\inc\\utils\\TaskUtils::deleteTask","56"],[0,3,"TaskUtils.php.html#1205","Hashtopolis\\inc\\utils\\TaskUtils::getChunk","12"],[0,2,"TaskUtils.php.html#1285","Hashtopolis\\inc\\utils\\TaskUtils::unassignAllAgents","6"],[0,6,"TaskUtils.php.html#1304","Hashtopolis\\inc\\utils\\TaskUtils::getImportantTask","42"],[0,2,"TaskUtils.php.html#1327","Hashtopolis\\inc\\utils\\TaskUtils::depriorizeAllTasks","6"],[0,1,"TaskUtils.php.html#1356","Hashtopolis\\inc\\utils\\TaskUtils::getFilesOfPretask","2"],[0,4,"TaskUtils.php.html#1369","Hashtopolis\\inc\\utils\\TaskUtils::deleteSupertask","20"],[0,3,"TaskUtils.php.html#1395","Hashtopolis\\inc\\utils\\TaskUtils::getCrackedHashes","12"],[0,2,"TaskUtils.php.html#1425","Hashtopolis\\inc\\utils\\TaskUtils::isFinished","6"],[0,5,"TaskUtils.php.html#1435","Hashtopolis\\inc\\utils\\TaskUtils::getCrackerInfo","30"],[0,4,"TaskUtils.php.html#1552","Hashtopolis\\inc\\utils\\TaskUtils::getTimeSpentOnTask","20"],[0,2,"TaskUtils.php.html#1583","Hashtopolis\\inc\\utils\\TaskUtils::getCurrentSpeedOfTask","6"],[0,6,"TaskUtils.php.html#1600","Hashtopolis\\inc\\utils\\TaskUtils::tuneChunkDuration","42"],[0,1,"UserUtils.php.html#37","Hashtopolis\\inc\\utils\\UserUtils::getUsers","2"],[0,5,"UserUtils.php.html#92","Hashtopolis\\inc\\utils\\UserUtils::userForgotPassword","30"],[0,2,"UserUtils.php.html#155","Hashtopolis\\inc\\utils\\UserUtils::setRights","6"],[0,5,"UserUtils.php.html#183","Hashtopolis\\inc\\utils\\UserUtils::changePassword","30"],[9.375,13,"TaskUtils.php.html#1226","Hashtopolis\\inc\\utils\\TaskUtils::checkTask","138.79"],[29.411764705882355,8,"ChunkUtils.php.html#114","Hashtopolis\\inc\\utils\\ChunkUtils::createNewChunk","30.51"],[30,6,"TaskUtils.php.html#443","Hashtopolis\\inc\\utils\\TaskUtils::getIntegerPriorityValue","18.35"],[36.666666666666664,18,"ConfigUtils.php.html#83","Hashtopolis\\inc\\utils\\ConfigUtils::validateAndNormalizeConfigValue","100.31"],[38.88888888888889,5,"ConfigUtils.php.html#200","Hashtopolis\\inc\\utils\\ConfigUtils::updateSingleConfig","10.71"],[46.666666666666664,3,"FileUtils.php.html#96","Hashtopolis\\inc\\utils\\FileUtils::delete","4.37"],[47.368421052631575,15,"NotificationUtils.php.html#82","Hashtopolis\\inc\\utils\\NotificationUtils::createNotificationSetting","47.80"],[54.54545454545454,14,"ConfigUtils.php.html#37","Hashtopolis\\inc\\utils\\ConfigUtils::getConfigValueBounds","32.41"],[60,2,"AccessUtils.php.html#195","Hashtopolis\\inc\\utils\\AccessUtils::getOrCreateDefaultAccessGroup","2.26"],[60,3,"LockUtils.php.html#58","Hashtopolis\\inc\\utils\\LockUtils::release","3.58"],[62.5,5,"CrackerScanUtils.php.html#171","Hashtopolis\\inc\\utils\\CrackerScanUtils::runVersion","6.32"],[66.66666666666666,4,"AgentUtils.php.html#478","Hashtopolis\\inc\\utils\\AgentUtils::getAgent","4.59"],[66.66666666666666,10,"CrackerUtils.php.html#423","Hashtopolis\\inc\\utils\\CrackerUtils::storeLocalCopy","13.70"],[66.66666666666666,3,"CrackerUtils.php.html#837","Hashtopolis\\inc\\utils\\CrackerUtils::checkCrackerBinary","3.33"],[66.66666666666666,2,"HealthUtils.php.html#99","Hashtopolis\\inc\\utils\\HealthUtils::getAttackMode","2.15"],[66.66666666666666,2,"Lock.php.html#36","Hashtopolis\\inc\\utils\\Lock::getLock","2.15"],[66.66666666666666,2,"Lock.php.html#55","Hashtopolis\\inc\\utils\\Lock::release","2.15"],[66.66666666666666,5,"TaskUtils.php.html#208","Hashtopolis\\inc\\utils\\TaskUtils::changeAttackCmd","5.93"],[66.66666666666666,3,"TaskUtils.php.html#372","Hashtopolis\\inc\\utils\\TaskUtils::getTaskWrapper","3.33"],[67.85714285714286,12,"TaskUtils.php.html#1084","Hashtopolis\\inc\\utils\\TaskUtils::getCandidateTasks","16.78"],[69.23076923076923,5,"CrackerUtils.php.html#747","Hashtopolis\\inc\\utils\\CrackerUtils::addHashtypeToBinary","5.73"],[70,5,"TaskUtils.php.html#471","Hashtopolis\\inc\\utils\\TaskUtils::setCpuTask","5.68"],[70.83333333333334,5,"TaskUtils.php.html#636","Hashtopolis\\inc\\utils\\TaskUtils::purgeTask","5.62"],[71.42857142857143,3,"LockUtils.php.html#15","Hashtopolis\\inc\\utils\\LockUtils::get","3.21"],[71.42857142857143,3,"LockUtils.php.html#39","Hashtopolis\\inc\\utils\\LockUtils::tryGet","3.21"],[71.42857142857143,3,"TaskUtils.php.html#390","Hashtopolis\\inc\\utils\\TaskUtils::getTask","3.21"],[74.48979591836735,38,"TaskUtils.php.html#878","Hashtopolis\\inc\\utils\\TaskUtils::createTask","61.97"],[75,3,"CrackerUtils.php.html#134","Hashtopolis\\inc\\utils\\CrackerUtils::deleteScanJobs","3.14"],[75,2,"FileChecksumUtils.php.html#79","Hashtopolis\\inc\\utils\\FileChecksumUtils::describeFailure","2.06"],[75,2,"RefreshTokenUtils.php.html#302","Hashtopolis\\inc\\utils\\RefreshTokenUtils::findByPlain","2.06"],[75,3,"TaskUtils.php.html#568","Hashtopolis\\inc\\utils\\TaskUtils::abortChunk","3.14"],[75,2,"UserUtils.php.html#291","Hashtopolis\\inc\\utils\\UserUtils::getUser","2.06"],[76.92307692307693,16,"DownloadUtils.php.html#31","Hashtopolis\\inc\\utils\\DownloadUtils::handleRangeRequest","19.15"],[77.77777777777779,9,"CrackerScanUtils.php.html#202","Hashtopolis\\inc\\utils\\CrackerScanUtils::runBinary","9.89"],[77.77777777777779,3,"CrackerUtils.php.html#184","Hashtopolis\\inc\\utils\\CrackerUtils::createBinaryType","3.10"],[77.77777777777779,5,"CrackerUtils.php.html#655","Hashtopolis\\inc\\utils\\CrackerUtils::changeAccessGroup","5.27"],[77.77777777777779,3,"UserUtils.php.html#211","Hashtopolis\\inc\\utils\\UserUtils::setPassword","3.10"],[78.125,9,"CrackerScanUtils.php.html#75","Hashtopolis\\inc\\utils\\CrackerScanUtils::unpackArchive","9.85"],[78.57142857142857,5,"FileUtils.php.html#363","Hashtopolis\\inc\\utils\\FileUtils::fileCountLines","5.25"],[80,2,"AccessGroupUtils.php.html#80","Hashtopolis\\inc\\utils\\AccessGroupUtils::rename","2.03"],[80,5,"FileChecksumUtils.php.html#51","Hashtopolis\\inc\\utils\\FileChecksumUtils::computeChecksum","5.20"],[80,5,"HealthUtils.php.html#112","Hashtopolis\\inc\\utils\\HealthUtils::getAttackInput","5.20"],[80,2,"TaskUtils.php.html#425","Hashtopolis\\inc\\utils\\TaskUtils::setSupertaskPriority","2.03"],[82.22222222222221,11,"DownloadUtils.php.html#86","Hashtopolis\\inc\\utils\\DownloadUtils::startDownload","11.68"],[82.85714285714286,13,"TaskUtils.php.html#1018","Hashtopolis\\inc\\utils\\TaskUtils::getBestTask","13.85"],[83.33333333333334,2,"CrackerUtils.php.html#476","Hashtopolis\\inc\\utils\\CrackerUtils::refreshLocalCopy","2.02"],[83.33333333333334,2,"Lock.php.html#23","Hashtopolis\\inc\\utils\\Lock::__construct","2.02"],[83.33333333333334,3,"PreprocessorUtils.php.html#145","Hashtopolis\\inc\\utils\\PreprocessorUtils::editKeyspaceCommand","3.04"],[83.33333333333334,3,"PreprocessorUtils.php.html#164","Hashtopolis\\inc\\utils\\PreprocessorUtils::editSkipCommand","3.04"],[83.33333333333334,3,"PreprocessorUtils.php.html#183","Hashtopolis\\inc\\utils\\PreprocessorUtils::editLimitCommand","3.04"],[84.21052631578947,9,"AccessUtils.php.html#211","Hashtopolis\\inc\\utils\\AccessUtils::agentCanAccessTask","9.32"],[84.61538461538461,5,"BackgroundJobUtils.php.html#26","Hashtopolis\\inc\\utils\\BackgroundJobUtils::enqueue","5.09"],[85.71428571428571,8,"AccessControl.php.html#82","Hashtopolis\\inc\\utils\\AccessControl::givenByDependency","8.19"],[85.71428571428571,2,"CrackerUtils.php.html#350","Hashtopolis\\inc\\utils\\CrackerUtils::isSevenZipArchive","2.01"],[86.66666666666667,6,"CrackerScanUtils.php.html#137","Hashtopolis\\inc\\utils\\CrackerScanUtils::runExampleHashes","6.09"],[86.95652173913044,11,"TaskUtils.php.html#140","Hashtopolis\\inc\\utils\\TaskUtils::getStatus","11.27"],[87.5,2,"UserUtils.php.html#135","Hashtopolis\\inc\\utils\\UserUtils::disableUser","2.01"],[88.46153846153845,4,"UserUtils.php.html#47","Hashtopolis\\inc\\utils\\UserUtils::deleteUser","4.02"],[88.88888888888889,14,"CrackerUtils.php.html#255","Hashtopolis\\inc\\utils\\CrackerUtils::createBinaryFromUpload","14.27"],[89.47368421052632,6,"RefreshTokenUtils.php.html#141","Hashtopolis\\inc\\utils\\RefreshTokenUtils::rotate","6.04"],[89.65517241379311,8,"UserUtils.php.html#241","Hashtopolis\\inc\\utils\\UserUtils::createUser","8.07"],[90,10,"CrackerScanUtils.php.html#264","Hashtopolis\\inc\\utils\\CrackerScanUtils::parseHashcatModes","10.10"],[90.9090909090909,2,"CrackerUtils.php.html#507","Hashtopolis\\inc\\utils\\CrackerUtils::deleteBinary","2.00"],[90.9090909090909,6,"CrackerUtils.php.html#532","Hashtopolis\\inc\\utils\\CrackerUtils::deleteBinaryType","6.03"],[92.85714285714286,2,"CrackerScanUtils.php.html#440","Hashtopolis\\inc\\utils\\CrackerScanUtils::sevenZipAvailable","2.00"],[92.85714285714286,5,"CrackerUtils.php.html#803","Hashtopolis\\inc\\utils\\CrackerUtils::setHashtypesOfBinary","5.01"],[92.85714285714286,5,"TaskWrapperUtils.php.html#40","Hashtopolis\\inc\\utils\\TaskWrapperUtils::updatePriority","5.01"],[94.73684210526315,8,"HashtypeUtils.php.html#52","Hashtopolis\\inc\\utils\\HashtypeUtils::addHashtype","8.01"],[95.23809523809523,9,"CrackerUtils.php.html#590","Hashtopolis\\inc\\utils\\CrackerUtils::updateBinary","9"],[100,4,"AccessControl.php.html#25","Hashtopolis\\inc\\utils\\AccessControl::getInstance","4"],[100,1,"AccessControl.php.html#38","Hashtopolis\\inc\\utils\\AccessControl::getUser","1"],[100,3,"AccessControl.php.html#48","Hashtopolis\\inc\\utils\\AccessControl::__construct","3"],[100,2,"AccessControl.php.html#62","Hashtopolis\\inc\\utils\\AccessControl::reload","2"],[100,5,"AccessControl.php.html#99","Hashtopolis\\inc\\utils\\AccessControl::hasPermission","5"],[100,8,"AccessControl.php.html#121","Hashtopolis\\inc\\utils\\AccessControl::hasPermissionFor","8"],[100,1,"AccessControlUtils.php.html#22","Hashtopolis\\inc\\utils\\AccessControlUtils::getMembers","1"],[100,2,"AccessControlUtils.php.html#39","Hashtopolis\\inc\\utils\\AccessControlUtils::addToPermissions","2"],[100,11,"AccessControlUtils.php.html#58","Hashtopolis\\inc\\utils\\AccessControlUtils::updateGroupPermissions","11"],[100,4,"AccessControlUtils.php.html#106","Hashtopolis\\inc\\utils\\AccessControlUtils::createGroup","4"],[100,2,"AccessControlUtils.php.html#126","Hashtopolis\\inc\\utils\\AccessControlUtils::deleteGroup","2"],[100,2,"AccessControlUtils.php.html#144","Hashtopolis\\inc\\utils\\AccessControlUtils::getGroup","2"],[100,1,"AccessGroupUtils.php.html#32","Hashtopolis\\inc\\utils\\AccessGroupUtils::getUsers","1"],[100,1,"AccessGroupUtils.php.html#42","Hashtopolis\\inc\\utils\\AccessGroupUtils::getAgents","1"],[100,1,"AccessGroupUtils.php.html#51","Hashtopolis\\inc\\utils\\AccessGroupUtils::getGroups","1"],[100,4,"AccessGroupUtils.php.html#62","Hashtopolis\\inc\\utils\\AccessGroupUtils::createGroup","4"],[100,4,"AccessGroupUtils.php.html#95","Hashtopolis\\inc\\utils\\AccessGroupUtils::abortChunksGroup","4"],[100,2,"AccessGroupUtils.php.html#119","Hashtopolis\\inc\\utils\\AccessGroupUtils::addAgent","2"],[100,2,"AccessGroupUtils.php.html#140","Hashtopolis\\inc\\utils\\AccessGroupUtils::addUser","2"],[100,2,"AccessGroupUtils.php.html#161","Hashtopolis\\inc\\utils\\AccessGroupUtils::removeAgent","2"],[100,2,"AccessGroupUtils.php.html#180","Hashtopolis\\inc\\utils\\AccessGroupUtils::removeUser","2"],[100,2,"AccessGroupUtils.php.html#198","Hashtopolis\\inc\\utils\\AccessGroupUtils::deleteGroup","2"],[100,2,"AccessGroupUtils.php.html#243","Hashtopolis\\inc\\utils\\AccessGroupUtils::getGroup","2"],[100,4,"AccessUtils.php.html#29","Hashtopolis\\inc\\utils\\AccessUtils::userCanAccessHashlists","4"],[100,5,"AccessUtils.php.html#47","Hashtopolis\\inc\\utils\\AccessUtils::getPermissionArrayConverted","5"],[100,1,"AccessUtils.php.html#80","Hashtopolis\\inc\\utils\\AccessUtils::userCanAccessAgent","1"],[100,2,"AccessUtils.php.html#102","Hashtopolis\\inc\\utils\\AccessUtils::userCanAccessTask","2"],[100,2,"AccessUtils.php.html#116","Hashtopolis\\inc\\utils\\AccessUtils::userCanAccessFile","2"],[100,1,"AccessUtils.php.html#127","Hashtopolis\\inc\\utils\\AccessUtils::userCanAccessCrackerBinary","1"],[100,6,"AccessUtils.php.html#136","Hashtopolis\\inc\\utils\\AccessUtils::intersection","6"],[100,1,"AccessUtils.php.html#157","Hashtopolis\\inc\\utils\\AccessUtils::getAccessGroupsOfUser","1"],[100,1,"AccessUtils.php.html#171","Hashtopolis\\inc\\utils\\AccessUtils::getAccessGroupIdsOfUser","1"],[100,1,"AccessUtils.php.html#182","Hashtopolis\\inc\\utils\\AccessUtils::getAccessGroupsOfAgent","1"],[100,2,"AccountUtils.php.html#21","Hashtopolis\\inc\\utils\\AccountUtils::setEmail","2"],[100,3,"AccountUtils.php.html#36","Hashtopolis\\inc\\utils\\AccountUtils::validateSessionLifetime","3"],[100,1,"AccountUtils.php.html#51","Hashtopolis\\inc\\utils\\AccountUtils::updateSessionLifetime","1"],[100,5,"AccountUtils.php.html#65","Hashtopolis\\inc\\utils\\AccountUtils::changePassword","5"],[100,2,"AgentUtils.php.html#618","Hashtopolis\\inc\\utils\\AgentUtils::getAggregateCrackingTime","2"],[100,2,"BackgroundJobUtils.php.html#59","Hashtopolis\\inc\\utils\\BackgroundJobUtils::deleteJob","2"],[100,17,"ChunkUtils.php.html#152","Hashtopolis\\inc\\utils\\ChunkUtils::calculateChunkSize","17"],[100,2,"ConfigUtils.php.html#169","Hashtopolis\\inc\\utils\\ConfigUtils::get","2"],[100,6,"CrackerBinaryUtils.php.html#26","Hashtopolis\\inc\\utils\\CrackerBinaryUtils::getNewestVersion","6"],[100,2,"CrackerScanUtils.php.html#56","Hashtopolis\\inc\\utils\\CrackerScanUtils::getLocalArchivePath","2"],[100,13,"CrackerScanUtils.php.html#333","Hashtopolis\\inc\\utils\\CrackerScanUtils::parseHashcatModesPlain","13"],[100,3,"CrackerScanUtils.php.html#381","Hashtopolis\\inc\\utils\\CrackerScanUtils::commitPlainMode","3"],[100,4,"CrackerScanUtils.php.html#396","Hashtopolis\\inc\\utils\\CrackerScanUtils::parseHashcatVersion","4"],[100,3,"CrackerScanUtils.php.html#411","Hashtopolis\\inc\\utils\\CrackerScanUtils::versionLessThan","3"],[100,1,"CrackerScanUtils.php.html#426","Hashtopolis\\inc\\utils\\CrackerScanUtils::formatVersion","1"],[100,2,"CrackerScanUtils.php.html#436","Hashtopolis\\inc\\utils\\CrackerScanUtils::childEnvironment","2"],[100,3,"CrackerScanUtils.php.html#477","Hashtopolis\\inc\\utils\\CrackerScanUtils::binaryCandidates","3"],[100,6,"CrackerScanUtils.php.html#497","Hashtopolis\\inc\\utils\\CrackerScanUtils::findBinary","6"],[100,2,"CrackerUtils.php.html#48","Hashtopolis\\inc\\utils\\CrackerUtils::validateBinaryTypeName","2"],[100,2,"CrackerUtils.php.html#61","Hashtopolis\\inc\\utils\\CrackerUtils::isHashcatBinary","2"],[100,4,"CrackerUtils.php.html#80","Hashtopolis\\inc\\utils\\CrackerUtils::enqueueScan","4"],[100,1,"CrackerUtils.php.html#113","Hashtopolis\\inc\\utils\\CrackerUtils::withBinaryLock","1"],[100,3,"CrackerUtils.php.html#147","Hashtopolis\\inc\\utils\\CrackerUtils::getScanJobs","3"],[100,5,"CrackerUtils.php.html#216","Hashtopolis\\inc\\utils\\CrackerUtils::createBinary","5"],[100,1,"CrackerUtils.php.html#330","Hashtopolis\\inc\\utils\\CrackerUtils::getCrackersPath","1"],[100,1,"CrackerUtils.php.html#337","Hashtopolis\\inc\\utils\\CrackerUtils::getImportPath","1"],[100,1,"CrackerUtils.php.html#345","Hashtopolis\\inc\\utils\\CrackerUtils::buildArchiveFilename","1"],[100,6,"CrackerUtils.php.html#367","Hashtopolis\\inc\\utils\\CrackerUtils::decodeInlineArchive","6"],[100,3,"CrackerUtils.php.html#397","Hashtopolis\\inc\\utils\\CrackerUtils::validateDownloadUrl","3"],[100,4,"CrackerUtils.php.html#494","Hashtopolis\\inc\\utils\\CrackerUtils::deleteLocalArchive","4"],[100,4,"CrackerUtils.php.html#629","Hashtopolis\\inc\\utils\\CrackerUtils::checkAccessGroup","4"],[100,2,"CrackerUtils.php.html#676","Hashtopolis\\inc\\utils\\CrackerUtils::getBinaryType","2"],[100,2,"CrackerUtils.php.html#690","Hashtopolis\\inc\\utils\\CrackerUtils::getBinary","2"],[100,1,"CrackerUtils.php.html#707","Hashtopolis\\inc\\utils\\CrackerUtils::getHashtypesOfBinary","1"],[100,2,"CrackerUtils.php.html#726","Hashtopolis\\inc\\utils\\CrackerUtils::binarySupportsHashtype","2"],[100,2,"CrackerUtils.php.html#779","Hashtopolis\\inc\\utils\\CrackerUtils::removeHashtypeFromBinary","2"],[100,3,"FileChecksumUtils.php.html#95","Hashtopolis\\inc\\utils\\FileChecksumUtils::recomputeFile","3"],[100,4,"FileChecksumUtils.php.html#118","Hashtopolis\\inc\\utils\\FileChecksumUtils::removePendingJobs","4"],[100,2,"FileChecksumUtils.php.html#145","Hashtopolis\\inc\\utils\\FileChecksumUtils::invalidate","2"],[100,2,"FileChecksumUtils.php.html#163","Hashtopolis\\inc\\utils\\FileChecksumUtils::enqueue","2"],[100,3,"FileChecksumUtils.php.html#179","Hashtopolis\\inc\\utils\\FileChecksumUtils::enqueueMany","3"],[100,1,"FileChecksumUtils.php.html#197","Hashtopolis\\inc\\utils\\FileChecksumUtils::hasUnfinishedJob","1"],[100,4,"FileChecksumUtils.php.html#209","Hashtopolis\\inc\\utils\\FileChecksumUtils::fileIdsWithUnfinishedJob","4"],[100,3,"FileChecksumUtils.php.html#230","Hashtopolis\\inc\\utils\\FileChecksumUtils::toReprDigest","3"],[100,2,"FileDownloadUtils.php.html#19","Hashtopolis\\inc\\utils\\FileDownloadUtils::addDownload","2"],[100,1,"FileDownloadUtils.php.html#35","Hashtopolis\\inc\\utils\\FileDownloadUtils::removeFile","1"],[100,6,"FileUtils.php.html#32","Hashtopolis\\inc\\utils\\FileUtils::loadFilesByCategory","6"],[100,3,"FileUtils.php.html#68","Hashtopolis\\inc\\utils\\FileUtils::setFileType","3"],[100,1,"FileUtils.php.html#81","Hashtopolis\\inc\\utils\\FileUtils::getFiles","1"],[100,1,"FileUtils.php.html#260","Hashtopolis\\inc\\utils\\FileUtils::switchSecret","1"],[100,3,"FileUtils.php.html#343","Hashtopolis\\inc\\utils\\FileUtils::getFile","3"],[100,3,"HashtypeUtils.php.html#23","Hashtopolis\\inc\\utils\\HashtypeUtils::deleteHashtype","3"],[100,4,"HealthUtils.php.html#29","Hashtopolis\\inc\\utils\\HealthUtils::resetAgentCheck","4"],[100,4,"HealthUtils.php.html#61","Hashtopolis\\inc\\utils\\HealthUtils::checkNeeded","4"],[100,4,"HealthUtils.php.html#83","Hashtopolis\\inc\\utils\\HealthUtils::checkCompletion","4"],[100,4,"HealthUtils.php.html#144","Hashtopolis\\inc\\utils\\HealthUtils::getAttackNumHashes","4"],[100,4,"HealthUtils.php.html#219","Hashtopolis\\inc\\utils\\HealthUtils::generateHash","4"],[100,2,"HealthUtils.php.html#232","Hashtopolis\\inc\\utils\\HealthUtils::deleteHealthCheck","2"],[100,3,"JwtTokenUtils.php.html#23","Hashtopolis\\inc\\utils\\JwtTokenUtils::createKey","3"],[100,2,"JwtTokenUtils.php.html#40","Hashtopolis\\inc\\utils\\JwtTokenUtils::deleteKey","2"],[100,1,"Lock.php.html#47","Hashtopolis\\inc\\utils\\Lock::tryGetLock","1"],[100,2,"LockUtils.php.html#77","Hashtopolis\\inc\\utils\\LockUtils::deleteLockFile","2"],[100,2,"LockUtils.php.html#89","Hashtopolis\\inc\\utils\\LockUtils::deleteCrackerBinaryLockFile","2"],[100,10,"MagicBytes.php.html#23","Hashtopolis\\inc\\utils\\MagicBytes::detectFormat","10"],[100,5,"MagicBytes.php.html#39","Hashtopolis\\inc\\utils\\MagicBytes::getRequiredMagicBytesLength","5"],[100,2,"MagicBytes.php.html#54","Hashtopolis\\inc\\utils\\MagicBytes::isZstdFrameSkippable","2"],[100,4,"MigrationUtils.php.html#36","Hashtopolis\\inc\\utils\\MigrationUtils::getAllGenerations","4"],[100,3,"MigrationUtils.php.html#63","Hashtopolis\\inc\\utils\\MigrationUtils::getMigrationStartEntry","3"],[100,12,"PreprocessorUtils.php.html#28","Hashtopolis\\inc\\utils\\PreprocessorUtils::addPreprocessor","12"],[100,2,"PreprocessorUtils.php.html#76","Hashtopolis\\inc\\utils\\PreprocessorUtils::delete","2"],[100,2,"PreprocessorUtils.php.html#92","Hashtopolis\\inc\\utils\\PreprocessorUtils::getPreprocessor","2"],[100,2,"PreprocessorUtils.php.html#107","Hashtopolis\\inc\\utils\\PreprocessorUtils::editName","2"],[100,3,"PreprocessorUtils.php.html#126","Hashtopolis\\inc\\utils\\PreprocessorUtils::editBinaryName","3"],[100,12,"PreprocessorUtils.php.html#206","Hashtopolis\\inc\\utils\\PreprocessorUtils::editPreprocessor","12"],[100,1,"RefreshTokenUtils.php.html#64","Hashtopolis\\inc\\utils\\RefreshTokenUtils::lifetimeSeconds","1"],[100,2,"RefreshTokenUtils.php.html#79","Hashtopolis\\inc\\utils\\RefreshTokenUtils::maxLifetimeSeconds","2"],[100,1,"RefreshTokenUtils.php.html#95","Hashtopolis\\inc\\utils\\RefreshTokenUtils::hashToken","1"],[100,1,"RefreshTokenUtils.php.html#108","Hashtopolis\\inc\\utils\\RefreshTokenUtils::issue","1"],[100,1,"RefreshTokenUtils.php.html#186","Hashtopolis\\inc\\utils\\RefreshTokenUtils::claim","1"],[100,3,"RefreshTokenUtils.php.html#208","Hashtopolis\\inc\\utils\\RefreshTokenUtils::resolveLostClaim","3"],[100,2,"RefreshTokenUtils.php.html#233","Hashtopolis\\inc\\utils\\RefreshTokenUtils::revoke","2"],[100,1,"RefreshTokenUtils.php.html#247","Hashtopolis\\inc\\utils\\RefreshTokenUtils::revokeFamily","1"],[100,1,"RefreshTokenUtils.php.html#261","Hashtopolis\\inc\\utils\\RefreshTokenUtils::revokeAllForUser","1"],[100,1,"RefreshTokenUtils.php.html#275","Hashtopolis\\inc\\utils\\RefreshTokenUtils::deleteAllForUser","1"],[100,2,"RefreshTokenUtils.php.html#289","Hashtopolis\\inc\\utils\\RefreshTokenUtils::purgeExpired","2"],[100,1,"TaskUtils.php.html#128","Hashtopolis\\inc\\utils\\TaskUtils::editNotes","1"],[100,2,"TaskUtils.php.html#263","Hashtopolis\\inc\\utils\\TaskUtils::archiveTask","2"],[100,1,"TaskUtils.php.html#315","Hashtopolis\\inc\\utils\\TaskUtils::getTaskOfWrapper","1"],[100,2,"TaskUtils.php.html#817","Hashtopolis\\inc\\utils\\TaskUtils::updatePriority","2"],[100,1,"TaskUtils.php.html#1344","Hashtopolis\\inc\\utils\\TaskUtils::getFilesOfTask","1"],[100,1,"TaskUtils.php.html#1465","Hashtopolis\\inc\\utils\\TaskUtils::numberOfOtherAssignedAgents","1"],[100,3,"TaskUtils.php.html#1481","Hashtopolis\\inc\\utils\\TaskUtils::isSaturatedByOtherAgents","3"],[100,6,"TaskUtils.php.html#1498","Hashtopolis\\inc\\utils\\TaskUtils::isTaskSaturatedByOtherAgents","6"],[100,2,"TaskUtils.php.html#1519","Hashtopolis\\inc\\utils\\TaskUtils::isWrapperSaturatedByOtherAgents","2"],[100,2,"TaskUtils.php.html#1536","Hashtopolis\\inc\\utils\\TaskUtils::getTaskProgress","2"],[100,2,"TaskWrapperUtils.php.html#23","Hashtopolis\\inc\\utils\\TaskWrapperUtils::getTaskWrapper","2"],[100,1,"UserUtils.php.html#124","Hashtopolis\\inc\\utils\\UserUtils::enableUser","1"]]</script>
+  <script type="text/javascript" defer>
+  const barLabels = [
+    '0%',
+    '0-10%',
+    '10-20%',
+    '20-30%',
+    '30-40%',
+    '40-50%',
+    '50-60%',
+    '60-70%',
+    '70-80%',
+    '80-90%',
+    '90-100%',
+    '100%'
+  ];
+  const barConfig = (name, fullName, values) => ({
+    axis: {
+      x: {
+        type: "category",
+        categories: barLabels,
+      },
+      y: {
+        label: {
+          text: `#${name}`,
+          position: 'outer-top',
+        },
+      },
+    },
+    bindto: `#${name}CoverageDistribution`,
+    data: {
+      columns: [
+        [fullName].concat(values),
+      ],
+      colors: {
+        [fullName]: "rgba(69, 114, 167, 0.75)",
+      },
+      type: "bar",
+    },
+    bar: {
+      width: {
+        ratio: 0.9,
+      },
+    },
+    grid: {
+      focus: {
+        show: false,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">Coverage ${barLabels[data[0].x]}</th></tr>
+            <tr><td class="value">${data[0].value} ${name}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  bb.generate(
+    barConfig('classes', "Class Coverage", [7,1,2,0,3,0,2,0,4,3,9,6])
+  );
+  bb.generate(
+    barConfig('methods', "Method Coverage", [168,1,0,1,3,2,1,13,18,22,8,130])
+  );
+
+  const scatterConfig = (name, complexityData) => ({
+    axis: {
+      x: {
+        label: {
+          text: 'Code Coverage (in percent)',
+          position: 'outer-right',
+        },
+        tick: {
+          values: [0, 20, 40, 60, 80, 100],
+        },
+      },
+      y: {
+        label: {
+          text: 'Cyclomatic Complexity',
+          position: 'outer-top',
+        },
+        min: 0,
+        padding: {
+          bottom: 0,
+          top: 5,
+        },
+      },
+    },
+    bindto: `#${name}Complexity`,
+    data: {
+      columns: [
+        ["complexity_x"].concat(complexityData.map(d => d[0])),
+        ["complexity"].concat(complexityData.map(d => d[1])),
+      ],
+      onclick: function(data, element) {
+        window.location = complexityData[data.index][2];
+      },
+      type: "scatter",
+      xs: {
+        "complexity": "complexity_x",
+      },
+    },
+    grid: {
+      focus: {
+        show: true,
+        y: true,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        const coverage = Math.round(data[0].x);
+        const complexity = data[0].value;
+        const targetName = complexityData[data[0].index][3];
+        const crap = complexityData[data[0].index][4];
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">${targetName}</th></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Coverage</td><td class="name">${coverage}%</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Complexity</td><td class="value">${complexity}</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Crap</td><td class="value">${crap}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  const classComplexityData = JSON.parse(document.getElementById('complexity_class').textContent);
+  bb.generate(
+    scatterConfig("class", classComplexityData)
+  );
+  const methodComplexityData = JSON.parse(document.getElementById('complexity_method').textContent);
+  bb.generate(
+    scatterConfig("method", methodComplexityData),
+  );
+  </script>
+ </body>
+</html>

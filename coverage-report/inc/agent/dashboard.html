@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/html/src/inc/agent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/billboard.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/html/src</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">inc</a></li>
+         <li class="breadcrumb-item"><a href="index.html">agent</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classesCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="PQueryCheckClientVersion.php.html#5">Hashtopolis\inc\agent\PQueryCheckClientVersion</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryClientError.php.html#5">Hashtopolis\inc\agent\PQueryClientError</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryDeRegister.php.html#5">Hashtopolis\inc\agent\PQueryDeRegister</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryDownloadBinary.php.html#5">Hashtopolis\inc\agent\PQueryDownloadBinary</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetChunk.php.html#5">Hashtopolis\inc\agent\PQueryGetChunk</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetFile.php.html#5">Hashtopolis\inc\agent\PQueryGetFile</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetFileStatus.php.html#5">Hashtopolis\inc\agent\PQueryGetFileStatus</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetFound.php.html#5">Hashtopolis\inc\agent\PQueryGetFound</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetHashlist.php.html#5">Hashtopolis\inc\agent\PQueryGetHashlist</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetHealthCheck.php.html#5">Hashtopolis\inc\agent\PQueryGetHealthCheck</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetTask.php.html#5">Hashtopolis\inc\agent\PQueryGetTask</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryLogin.php.html#5">Hashtopolis\inc\agent\PQueryLogin</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryRegister.php.html#5">Hashtopolis\inc\agent\PQueryRegister</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQuerySendBenchmark.php.html#5">Hashtopolis\inc\agent\PQuerySendBenchmark</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQuerySendHealthCheck.php.html#5">Hashtopolis\inc\agent\PQuerySendHealthCheck</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQuerySendKeyspace.php.html#5">Hashtopolis\inc\agent\PQuerySendKeyspace</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQuerySendProgress.php.html#5">Hashtopolis\inc\agent\PQuerySendProgress</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryUpdateInformation.php.html#5">Hashtopolis\inc\agent\PQueryUpdateInformation</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="PQuerySendProgress.php.html#5">Hashtopolis\inc\agent\PQuerySendProgress</a></td><td class="text-right">0.0%</td><td class="text-right">9</td><td class="text-right">90</td></tr>
+       <tr><td><a href="PQuerySendHealthCheck.php.html#5">Hashtopolis\inc\agent\PQuerySendHealthCheck</a></td><td class="text-right">0.0%</td><td class="text-right">8</td><td class="text-right">72</td></tr>
+       <tr><td><a href="PQuerySendBenchmark.php.html#5">Hashtopolis\inc\agent\PQuerySendBenchmark</a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="PQueryUpdateInformation.php.html#5">Hashtopolis\inc\agent\PQueryUpdateInformation</a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="PQueryClientError.php.html#5">Hashtopolis\inc\agent\PQueryClientError</a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="PQueryGetFile.php.html#5">Hashtopolis\inc\agent\PQueryGetFile</a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="PQuerySendKeyspace.php.html#5">Hashtopolis\inc\agent\PQuerySendKeyspace</a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="PQueryCheckClientVersion.php.html#5">Hashtopolis\inc\agent\PQueryCheckClientVersion</a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryDownloadBinary.php.html#5">Hashtopolis\inc\agent\PQueryDownloadBinary</a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryGetChunk.php.html#5">Hashtopolis\inc\agent\PQueryGetChunk</a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryGetFound.php.html#5">Hashtopolis\inc\agent\PQueryGetFound</a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryGetHashlist.php.html#5">Hashtopolis\inc\agent\PQueryGetHashlist</a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryLogin.php.html#5">Hashtopolis\inc\agent\PQueryLogin</a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryRegister.php.html#5">Hashtopolis\inc\agent\PQueryRegister</a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryDeRegister.php.html#5">Hashtopolis\inc\agent\PQueryDeRegister</a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PQueryGetFileStatus.php.html#5">Hashtopolis\inc\agent\PQueryGetFileStatus</a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PQueryGetHealthCheck.php.html#5">Hashtopolis\inc\agent\PQueryGetHealthCheck</a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PQueryGetTask.php.html#5">Hashtopolis\inc\agent\PQueryGetTask</a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2 style="margin-top: 3rem;">Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodsCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="PQueryCheckClientVersion.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryCheckClientVersion::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryClientError.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryClientError::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryDeRegister.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryDeRegister::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryDownloadBinary.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryDownloadBinary::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetChunk.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetChunk::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetFile.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetFile::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetFileStatus.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetFileStatus::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetFound.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetFound::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetHashlist.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetHashlist::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetHealthCheck.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetHealthCheck::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryGetTask.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetTask::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryLogin.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryLogin::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryRegister.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryRegister::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQuerySendBenchmark.php.html#6"><abbr title="Hashtopolis\inc\agent\PQuerySendBenchmark::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQuerySendHealthCheck.php.html#6"><abbr title="Hashtopolis\inc\agent\PQuerySendHealthCheck::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQuerySendKeyspace.php.html#6"><abbr title="Hashtopolis\inc\agent\PQuerySendKeyspace::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQuerySendProgress.php.html#6"><abbr title="Hashtopolis\inc\agent\PQuerySendProgress::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PQueryUpdateInformation.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryUpdateInformation::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="PQuerySendProgress.php.html#6"><abbr title="Hashtopolis\inc\agent\PQuerySendProgress::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">9</td><td class="text-right">90</td></tr>
+       <tr><td><a href="PQuerySendHealthCheck.php.html#6"><abbr title="Hashtopolis\inc\agent\PQuerySendHealthCheck::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">8</td><td class="text-right">72</td></tr>
+       <tr><td><a href="PQuerySendBenchmark.php.html#6"><abbr title="Hashtopolis\inc\agent\PQuerySendBenchmark::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="PQueryUpdateInformation.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryUpdateInformation::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="PQueryClientError.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryClientError::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="PQueryGetFile.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetFile::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="PQuerySendKeyspace.php.html#6"><abbr title="Hashtopolis\inc\agent\PQuerySendKeyspace::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="PQueryCheckClientVersion.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryCheckClientVersion::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryDownloadBinary.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryDownloadBinary::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryGetChunk.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetChunk::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryGetFound.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetFound::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryGetHashlist.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetHashlist::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryLogin.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryLogin::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryRegister.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryRegister::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="PQueryDeRegister.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryDeRegister::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PQueryGetFileStatus.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetFileStatus::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PQueryGetHealthCheck.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetHealthCheck::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="PQueryGetTask.php.html#6"><abbr title="Hashtopolis\inc\agent\PQueryGetTask::isValid">isValid</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 12.5.7</a> using <a href="https://www.php.net/" target="_top">PHP 8.5.13</a> and <a href="https://phpunit.de/">PHPUnit 12.5.34</a> at Thu Dec 17 15:51:00 UTC 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/billboard.pkgd.min.js?v=12.5.7" type="text/javascript"></script>
+  <script type="application/json" id="complexity_class">[[0,3,"PQueryCheckClientVersion.php.html#5","Hashtopolis\\inc\\agent\\PQueryCheckClientVersion","12"],[0,4,"PQueryClientError.php.html#5","Hashtopolis\\inc\\agent\\PQueryClientError","20"],[0,2,"PQueryDeRegister.php.html#5","Hashtopolis\\inc\\agent\\PQueryDeRegister","6"],[0,3,"PQueryDownloadBinary.php.html#5","Hashtopolis\\inc\\agent\\PQueryDownloadBinary","12"],[0,3,"PQueryGetChunk.php.html#5","Hashtopolis\\inc\\agent\\PQueryGetChunk","12"],[0,4,"PQueryGetFile.php.html#5","Hashtopolis\\inc\\agent\\PQueryGetFile","20"],[0,2,"PQueryGetFileStatus.php.html#5","Hashtopolis\\inc\\agent\\PQueryGetFileStatus","6"],[0,3,"PQueryGetFound.php.html#5","Hashtopolis\\inc\\agent\\PQueryGetFound","12"],[0,3,"PQueryGetHashlist.php.html#5","Hashtopolis\\inc\\agent\\PQueryGetHashlist","12"],[0,2,"PQueryGetHealthCheck.php.html#5","Hashtopolis\\inc\\agent\\PQueryGetHealthCheck","6"],[0,2,"PQueryGetTask.php.html#5","Hashtopolis\\inc\\agent\\PQueryGetTask","6"],[0,3,"PQueryLogin.php.html#5","Hashtopolis\\inc\\agent\\PQueryLogin","12"],[0,3,"PQueryRegister.php.html#5","Hashtopolis\\inc\\agent\\PQueryRegister","12"],[0,5,"PQuerySendBenchmark.php.html#5","Hashtopolis\\inc\\agent\\PQuerySendBenchmark","30"],[0,8,"PQuerySendHealthCheck.php.html#5","Hashtopolis\\inc\\agent\\PQuerySendHealthCheck","72"],[0,4,"PQuerySendKeyspace.php.html#5","Hashtopolis\\inc\\agent\\PQuerySendKeyspace","20"],[0,9,"PQuerySendProgress.php.html#5","Hashtopolis\\inc\\agent\\PQuerySendProgress","90"],[0,5,"PQueryUpdateInformation.php.html#5","Hashtopolis\\inc\\agent\\PQueryUpdateInformation","30"],[100,0,"PActions.php.html#5","Hashtopolis\\inc\\agent\\PActions","0"],[100,0,"PQuery.php.html#5","Hashtopolis\\inc\\agent\\PQuery","0"],[100,0,"PResponse.php.html#5","Hashtopolis\\inc\\agent\\PResponse","0"],[100,0,"PResponseBinaryDownload.php.html#5","Hashtopolis\\inc\\agent\\PResponseBinaryDownload","0"],[100,0,"PResponseClientUpdate.php.html#5","Hashtopolis\\inc\\agent\\PResponseClientUpdate","0"],[100,0,"PResponseDeRegister.php.html#5","Hashtopolis\\inc\\agent\\PResponseDeRegister","0"],[100,0,"PResponseError.php.html#5","Hashtopolis\\inc\\agent\\PResponseError","0"],[100,0,"PResponseErrorMessage.php.html#5","Hashtopolis\\inc\\agent\\PResponseErrorMessage","0"],[100,0,"PResponseGetChunk.php.html#5","Hashtopolis\\inc\\agent\\PResponseGetChunk","0"],[100,0,"PResponseGetFile.php.html#5","Hashtopolis\\inc\\agent\\PResponseGetFile","0"],[100,0,"PResponseGetFileStatus.php.html#5","Hashtopolis\\inc\\agent\\PResponseGetFileStatus","0"],[100,0,"PResponseGetFound.php.html#5","Hashtopolis\\inc\\agent\\PResponseGetFound","0"],[100,0,"PResponseGetHashlist.php.html#5","Hashtopolis\\inc\\agent\\PResponseGetHashlist","0"],[100,0,"PResponseGetHealthCheck.php.html#5","Hashtopolis\\inc\\agent\\PResponseGetHealthCheck","0"],[100,0,"PResponseGetTask.php.html#5","Hashtopolis\\inc\\agent\\PResponseGetTask","0"],[100,0,"PResponseLogin.php.html#5","Hashtopolis\\inc\\agent\\PResponseLogin","0"],[100,0,"PResponseRegister.php.html#5","Hashtopolis\\inc\\agent\\PResponseRegister","0"],[100,0,"PResponseSendBenchmark.php.html#5","Hashtopolis\\inc\\agent\\PResponseSendBenchmark","0"],[100,0,"PResponseSendHealthCheck.php.html#5","Hashtopolis\\inc\\agent\\PResponseSendHealthCheck","0"],[100,0,"PResponseSendKeyspace.php.html#5","Hashtopolis\\inc\\agent\\PResponseSendKeyspace","0"],[100,0,"PResponseSendProgress.php.html#5","Hashtopolis\\inc\\agent\\PResponseSendProgress","0"],[100,0,"PValues.php.html#5","Hashtopolis\\inc\\agent\\PValues","0"],[100,0,"PValuesBenchmarkType.php.html#5","Hashtopolis\\inc\\agent\\PValuesBenchmarkType","0"],[100,0,"PValuesChunkType.php.html#5","Hashtopolis\\inc\\agent\\PValuesChunkType","0"],[100,0,"PValuesDownloadBinaryType.php.html#5","Hashtopolis\\inc\\agent\\PValuesDownloadBinaryType","0"],[100,0,"PValuesDownloadVersion.php.html#5","Hashtopolis\\inc\\agent\\PValuesDownloadVersion","0"],[100,0,"PValuesTask.php.html#5","Hashtopolis\\inc\\agent\\PValuesTask","0"],[100,0,"PValuesUpdateVersion.php.html#5","Hashtopolis\\inc\\agent\\PValuesUpdateVersion","0"]]</script>
+  <script type="application/json" id="complexity_method">[[0,3,"PQueryCheckClientVersion.php.html#6","Hashtopolis\\inc\\agent\\PQueryCheckClientVersion::isValid","12"],[0,4,"PQueryClientError.php.html#6","Hashtopolis\\inc\\agent\\PQueryClientError::isValid","20"],[0,2,"PQueryDeRegister.php.html#6","Hashtopolis\\inc\\agent\\PQueryDeRegister::isValid","6"],[0,3,"PQueryDownloadBinary.php.html#6","Hashtopolis\\inc\\agent\\PQueryDownloadBinary::isValid","12"],[0,3,"PQueryGetChunk.php.html#6","Hashtopolis\\inc\\agent\\PQueryGetChunk::isValid","12"],[0,4,"PQueryGetFile.php.html#6","Hashtopolis\\inc\\agent\\PQueryGetFile::isValid","20"],[0,2,"PQueryGetFileStatus.php.html#6","Hashtopolis\\inc\\agent\\PQueryGetFileStatus::isValid","6"],[0,3,"PQueryGetFound.php.html#6","Hashtopolis\\inc\\agent\\PQueryGetFound::isValid","12"],[0,3,"PQueryGetHashlist.php.html#6","Hashtopolis\\inc\\agent\\PQueryGetHashlist::isValid","12"],[0,2,"PQueryGetHealthCheck.php.html#6","Hashtopolis\\inc\\agent\\PQueryGetHealthCheck::isValid","6"],[0,2,"PQueryGetTask.php.html#6","Hashtopolis\\inc\\agent\\PQueryGetTask::isValid","6"],[0,3,"PQueryLogin.php.html#6","Hashtopolis\\inc\\agent\\PQueryLogin::isValid","12"],[0,3,"PQueryRegister.php.html#6","Hashtopolis\\inc\\agent\\PQueryRegister::isValid","12"],[0,5,"PQuerySendBenchmark.php.html#6","Hashtopolis\\inc\\agent\\PQuerySendBenchmark::isValid","30"],[0,8,"PQuerySendHealthCheck.php.html#6","Hashtopolis\\inc\\agent\\PQuerySendHealthCheck::isValid","72"],[0,4,"PQuerySendKeyspace.php.html#6","Hashtopolis\\inc\\agent\\PQuerySendKeyspace::isValid","20"],[0,9,"PQuerySendProgress.php.html#6","Hashtopolis\\inc\\agent\\PQuerySendProgress::isValid","90"],[0,5,"PQueryUpdateInformation.php.html#6","Hashtopolis\\inc\\agent\\PQueryUpdateInformation::isValid","30"],[100,0,"PQuery.php.html#16","Hashtopolis\\inc\\agent\\PQuery::isValid","0"]]</script>
+  <script type="text/javascript" defer>
+  const barLabels = [
+    '0%',
+    '0-10%',
+    '10-20%',
+    '20-30%',
+    '30-40%',
+    '40-50%',
+    '50-60%',
+    '60-70%',
+    '70-80%',
+    '80-90%',
+    '90-100%',
+    '100%'
+  ];
+  const barConfig = (name, fullName, values) => ({
+    axis: {
+      x: {
+        type: "category",
+        categories: barLabels,
+      },
+      y: {
+        label: {
+          text: `#${name}`,
+          position: 'outer-top',
+        },
+      },
+    },
+    bindto: `#${name}CoverageDistribution`,
+    data: {
+      columns: [
+        [fullName].concat(values),
+      ],
+      colors: {
+        [fullName]: "rgba(69, 114, 167, 0.75)",
+      },
+      type: "bar",
+    },
+    bar: {
+      width: {
+        ratio: 0.9,
+      },
+    },
+    grid: {
+      focus: {
+        show: false,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">Coverage ${barLabels[data[0].x]}</th></tr>
+            <tr><td class="value">${data[0].value} ${name}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  bb.generate(
+    barConfig('classes', "Class Coverage", [18,0,0,0,0,0,0,0,0,0,0,28])
+  );
+  bb.generate(
+    barConfig('methods', "Method Coverage", [18,0,0,0,0,0,0,0,0,0,0,1])
+  );
+
+  const scatterConfig = (name, complexityData) => ({
+    axis: {
+      x: {
+        label: {
+          text: 'Code Coverage (in percent)',
+          position: 'outer-right',
+        },
+        tick: {
+          values: [0, 20, 40, 60, 80, 100],
+        },
+      },
+      y: {
+        label: {
+          text: 'Cyclomatic Complexity',
+          position: 'outer-top',
+        },
+        min: 0,
+        padding: {
+          bottom: 0,
+          top: 5,
+        },
+      },
+    },
+    bindto: `#${name}Complexity`,
+    data: {
+      columns: [
+        ["complexity_x"].concat(complexityData.map(d => d[0])),
+        ["complexity"].concat(complexityData.map(d => d[1])),
+      ],
+      onclick: function(data, element) {
+        window.location = complexityData[data.index][2];
+      },
+      type: "scatter",
+      xs: {
+        "complexity": "complexity_x",
+      },
+    },
+    grid: {
+      focus: {
+        show: true,
+        y: true,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        const coverage = Math.round(data[0].x);
+        const complexity = data[0].value;
+        const targetName = complexityData[data[0].index][3];
+        const crap = complexityData[data[0].index][4];
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">${targetName}</th></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Coverage</td><td class="name">${coverage}%</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Complexity</td><td class="value">${complexity}</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Crap</td><td class="value">${crap}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  const classComplexityData = JSON.parse(document.getElementById('complexity_class').textContent);
+  bb.generate(
+    scatterConfig("class", classComplexityData)
+  );
+  const methodComplexityData = JSON.parse(document.getElementById('complexity_method').textContent);
+  bb.generate(
+    scatterConfig("method", methodComplexityData),
+  );
+  </script>
+ </body>
+</html>

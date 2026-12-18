@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/html/src/inc/apiv2/openapi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../../_css/billboard.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/html/src</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">inc</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">apiv2</a></li>
+         <li class="breadcrumb-item"><a href="index.html">openapi</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classesCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="SpecSanitizer.php.html#10">Hashtopolis\inc\apiv2\openapi\SpecSanitizer</a></td><td class="text-right">87%</td></tr>
+       <tr><td><a href="HelperApiPathBuilder.php.html#13">Hashtopolis\inc\apiv2\openapi\HelperApiPathBuilder</a></td><td class="text-right">89%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="SpecSanitizer.php.html#10">Hashtopolis\inc\apiv2\openapi\SpecSanitizer</a></td><td class="text-right">88.0%</td><td class="text-right">125</td><td class="text-right">152</td></tr>
+       <tr><td><a href="HelperApiPathBuilder.php.html#13">Hashtopolis\inc\apiv2\openapi\HelperApiPathBuilder</a></td><td class="text-right">89.5%</td><td class="text-right">15</td><td class="text-right">15</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2 style="margin-top: 3rem;">Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodsCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="SpecSanitizer.php.html#321"><abbr title="Hashtopolis\inc\apiv2\openapi\SpecSanitizer::recursiveFixValues">recursiveFixValues</abbr></a></td><td class="text-right">60%</td></tr>
+       <tr><td><a href="ModelApiPathBuilder.php.html#715"><abbr title="Hashtopolis\inc\apiv2\openapi\ModelApiPathBuilder::makeRelationships">makeRelationships</abbr></a></td><td class="text-right">63%</td></tr>
+       <tr><td><a href="SpecSanitizer.php.html#281"><abbr title="Hashtopolis\inc\apiv2\openapi\SpecSanitizer::tagDescription">tagDescription</abbr></a></td><td class="text-right">84%</td></tr>
+       <tr><td><a href="HelperApiPathBuilder.php.html#20"><abbr title="Hashtopolis\inc\apiv2\openapi\HelperApiPathBuilder::addRoute">addRoute</abbr></a></td><td class="text-right">87%</td></tr>
+       <tr><td><a href="JsonApiFragments.php.html#384"><abbr title="Hashtopolis\inc\apiv2\openapi\JsonApiFragments::makeDescription">makeDescription</abbr></a></td><td class="text-right">88%</td></tr>
+       <tr><td><a href="SpecOverrides.php.html#58"><abbr title="Hashtopolis\inc\apiv2\openapi\SpecOverrides::__construct">__construct</abbr></a></td><td class="text-right">88%</td></tr>
+       <tr><td><a href="SpecSanitizer.php.html#304"><abbr title="Hashtopolis\inc\apiv2\openapi\SpecSanitizer::collectSchemaRefs">collectSchemaRefs</abbr></a></td><td class="text-right">88%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="SpecSanitizer.php.html#321"><abbr title="Hashtopolis\inc\apiv2\openapi\SpecSanitizer::recursiveFixValues">recursiveFixValues</abbr></a></td><td class="text-right">60.0%</td><td class="text-right">24</td><td class="text-right">60</td></tr>
+       <tr><td><a href="SpecOverrides.php.html#58"><abbr title="Hashtopolis\inc\apiv2\openapi\SpecOverrides::__construct">__construct</abbr></a></td><td class="text-right">88.0%</td><td class="text-right">17</td><td class="text-right">17</td></tr>
+       <tr><td><a href="HelperApiPathBuilder.php.html#20"><abbr title="Hashtopolis\inc\apiv2\openapi\HelperApiPathBuilder::addRoute">addRoute</abbr></a></td><td class="text-right">87.7%</td><td class="text-right">13</td><td class="text-right">13</td></tr>
+       <tr><td><a href="JsonApiFragments.php.html#384"><abbr title="Hashtopolis\inc\apiv2\openapi\JsonApiFragments::makeDescription">makeDescription</abbr></a></td><td class="text-right">88.0%</td><td class="text-right">11</td><td class="text-right">11</td></tr>
+       <tr><td><a href="SpecSanitizer.php.html#304"><abbr title="Hashtopolis\inc\apiv2\openapi\SpecSanitizer::collectSchemaRefs">collectSchemaRefs</abbr></a></td><td class="text-right">88.9%</td><td class="text-right">10</td><td class="text-right">10</td></tr>
+       <tr><td><a href="ModelApiPathBuilder.php.html#715"><abbr title="Hashtopolis\inc\apiv2\openapi\ModelApiPathBuilder::makeRelationships">makeRelationships</abbr></a></td><td class="text-right">63.7%</td><td class="text-right">5</td><td class="text-right">6</td></tr>
+       <tr><td><a href="SpecSanitizer.php.html#281"><abbr title="Hashtopolis\inc\apiv2\openapi\SpecSanitizer::tagDescription">tagDescription</abbr></a></td><td class="text-right">84.6%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 12.5.7</a> using <a href="https://www.php.net/" target="_top">PHP 8.5.13</a> and <a href="https://phpunit.de/">PHPUnit 12.5.34</a> at Thu Dec 17 15:51:00 UTC 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/billboard.pkgd.min.js?v=12.5.7" type="text/javascript"></script>
+  <script type="application/json" id="complexity_class">[[87.98076923076923,125,"SpecSanitizer.php.html#10","Hashtopolis\\inc\\apiv2\\openapi\\SpecSanitizer","152.13"],[89.47368421052632,15,"HelperApiPathBuilder.php.html#13","Hashtopolis\\inc\\apiv2\\openapi\\HelperApiPathBuilder","15.26"],[93.50180505415162,57,"ModelApiPathBuilder.php.html#17","Hashtopolis\\inc\\apiv2\\openapi\\ModelApiPathBuilder","57.89"],[95.45454545454545,41,"SpecOverrides.php.html#37","Hashtopolis\\inc\\apiv2\\openapi\\SpecOverrides","41"],[95.55555555555556,15,"RouteIntrospector.php.html#15","Hashtopolis\\inc\\apiv2\\openapi\\RouteIntrospector","15"],[96.20253164556962,35,"FeatureTypeMapper.php.html#11","Hashtopolis\\inc\\apiv2\\openapi\\FeatureTypeMapper","35"],[97.68339768339769,34,"JsonApiFragments.php.html#9","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments","34"],[100,1,"RouteTarget.php.html#14","Hashtopolis\\inc\\apiv2\\openapi\\RouteTarget","1"],[100,8,"SpecBuilder.php.html#23","Hashtopolis\\inc\\apiv2\\openapi\\SpecBuilder","8"],[100,9,"StaticFragments.php.html#10","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments","9"]]</script>
+  <script type="application/json" id="complexity_method">[[60,24,"SpecSanitizer.php.html#321","Hashtopolis\\inc\\apiv2\\openapi\\SpecSanitizer::recursiveFixValues","60.86"],[63.74999999999999,5,"ModelApiPathBuilder.php.html#715","Hashtopolis\\inc\\apiv2\\openapi\\ModelApiPathBuilder::makeRelationships","6.19"],[84.61538461538461,5,"SpecSanitizer.php.html#281","Hashtopolis\\inc\\apiv2\\openapi\\SpecSanitizer::tagDescription","5.09"],[87.6923076923077,13,"HelperApiPathBuilder.php.html#20","Hashtopolis\\inc\\apiv2\\openapi\\HelperApiPathBuilder::addRoute","13.32"],[88,11,"JsonApiFragments.php.html#384","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::makeDescription","11.21"],[88,17,"SpecOverrides.php.html#58","Hashtopolis\\inc\\apiv2\\openapi\\SpecOverrides::__construct","17.50"],[88.88888888888889,10,"SpecSanitizer.php.html#304","Hashtopolis\\inc\\apiv2\\openapi\\SpecSanitizer::collectSchemaRefs","10.14"],[90,3,"ModelApiPathBuilder.php.html#612","Hashtopolis\\inc\\apiv2\\openapi\\ModelApiPathBuilder::addAggregateProperties","3.01"],[90.9090909090909,2,"JsonApiFragments.php.html#306","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::buildHelperResourceResponse","2.00"],[91.66666666666666,5,"JsonApiFragments.php.html#231","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::buildPatchPost","5.01"],[92.3076923076923,10,"RouteIntrospector.php.html#69","Hashtopolis\\inc\\apiv2\\openapi\\RouteIntrospector::cleanPathTemplate","10.05"],[92.85714285714286,8,"SpecOverrides.php.html#215","Hashtopolis\\inc\\apiv2\\openapi\\SpecOverrides::makeNullable","8.02"],[93.10344827586206,15,"FeatureTypeMapper.php.html#100","Hashtopolis\\inc\\apiv2\\openapi\\FeatureTypeMapper::makeProperties","15.07"],[94.70198675496688,86,"SpecSanitizer.php.html#11","Hashtopolis\\inc\\apiv2\\openapi\\SpecSanitizer::sanitize","87.10"],[97.14285714285714,14,"FeatureTypeMapper.php.html#15","Hashtopolis\\inc\\apiv2\\openapi\\FeatureTypeMapper::typeLookup","14"],[98.42105263157895,40,"ModelApiPathBuilder.php.html#28","Hashtopolis\\inc\\apiv2\\openapi\\ModelApiPathBuilder::addRoute","40"],[100,6,"FeatureTypeMapper.php.html#73","Hashtopolis\\inc\\apiv2\\openapi\\FeatureTypeMapper::mapToProperties","6"],[100,1,"HelperApiPathBuilder.php.html#14","Hashtopolis\\inc\\apiv2\\openapi\\HelperApiPathBuilder::__construct","1"],[100,1,"HelperApiPathBuilder.php.html#123","Hashtopolis\\inc\\apiv2\\openapi\\HelperApiPathBuilder::parsePhpDoc","1"],[100,1,"JsonApiFragments.php.html#26","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::resourceIdSchema","1"],[100,1,"JsonApiFragments.php.html#36","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::jsonApiResponse","1"],[100,1,"JsonApiFragments.php.html#50","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::jsonApiRequestBody","1"],[100,1,"JsonApiFragments.php.html#64","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::problemResponse","1"],[100,1,"JsonApiFragments.php.html#80","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::commonErrorResponses","1"],[100,1,"JsonApiFragments.php.html#94","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::makeJsonApiHeader","1"],[100,1,"JsonApiFragments.php.html#120","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::makeLinks","1"],[100,1,"JsonApiFragments.php.html#156","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::makeSelfLink","1"],[100,1,"JsonApiFragments.php.html#174","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::makeListMeta","1"],[100,1,"JsonApiFragments.php.html#197","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::buildCountResponse","1"],[100,1,"JsonApiFragments.php.html#267","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::buildMetaResponse","1"],[100,1,"JsonApiFragments.php.html#279","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::buildMetaSchemaResponse","1"],[100,2,"JsonApiFragments.php.html#326","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::buildMultipleWriteEnvelope","2"],[100,2,"JsonApiFragments.php.html#360","Hashtopolis\\inc\\apiv2\\openapi\\JsonApiFragments::buildPostPatchRelation","2"],[100,1,"ModelApiPathBuilder.php.html#18","Hashtopolis\\inc\\apiv2\\openapi\\ModelApiPathBuilder::__construct","1"],[100,1,"ModelApiPathBuilder.php.html#632","Hashtopolis\\inc\\apiv2\\openapi\\ModelApiPathBuilder::makeFilterParameter","1"],[100,2,"ModelApiPathBuilder.php.html#655","Hashtopolis\\inc\\apiv2\\openapi\\ModelApiPathBuilder::makeIncludeParameter","2"],[100,3,"ModelApiPathBuilder.php.html#690","Hashtopolis\\inc\\apiv2\\openapi\\ModelApiPathBuilder::addRelationComponents","3"],[100,2,"ModelApiPathBuilder.php.html#812","Hashtopolis\\inc\\apiv2\\openapi\\ModelApiPathBuilder::makeExpandables","2"],[100,5,"RouteIntrospector.php.html#20","Hashtopolis\\inc\\apiv2\\openapi\\RouteIntrospector::introspect","5"],[100,1,"RouteTarget.php.html#15","Hashtopolis\\inc\\apiv2\\openapi\\RouteTarget::__construct","1"],[100,1,"SpecBuilder.php.html#34","Hashtopolis\\inc\\apiv2\\openapi\\SpecBuilder::__construct","1"],[100,4,"SpecBuilder.php.html#46","Hashtopolis\\inc\\apiv2\\openapi\\SpecBuilder::buildFromApp","4"],[100,3,"SpecBuilder.php.html#150","Hashtopolis\\inc\\apiv2\\openapi\\SpecBuilder::buildForApiClasses","3"],[100,1,"SpecOverrides.php.html#107","Hashtopolis\\inc\\apiv2\\openapi\\SpecOverrides::defaults","1"],[100,1,"SpecOverrides.php.html#135","Hashtopolis\\inc\\apiv2\\openapi\\SpecOverrides::has","1"],[100,9,"SpecOverrides.php.html#147","Hashtopolis\\inc\\apiv2\\openapi\\SpecOverrides::apply","9"],[100,2,"SpecOverrides.php.html#191","Hashtopolis\\inc\\apiv2\\openapi\\SpecOverrides::applyDescriptions","2"],[100,3,"SpecOverrides.php.html#202","Hashtopolis\\inc\\apiv2\\openapi\\SpecOverrides::applyDescriptionEntries","3"],[100,1,"StaticFragments.php.html#15","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments::errorComponents","1"],[100,1,"StaticFragments.php.html#44","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments::authTokenPath","1"],[100,1,"StaticFragments.php.html#88","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments::authRefreshPath","1"],[100,1,"StaticFragments.php.html#155","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments::rotatedCookieHeader","1"],[100,1,"StaticFragments.php.html#170","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments::clearedCookieHeader","1"],[100,1,"StaticFragments.php.html#185","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments::problemResponse","1"],[100,1,"StaticFragments.php.html#198","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments::tokenComponents","1"],[100,1,"StaticFragments.php.html#253","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments::tusHeader","1"],[100,1,"StaticFragments.php.html#270","Hashtopolis\\inc\\apiv2\\openapi\\StaticFragments::applyImportFileTusPaths","1"]]</script>
+  <script type="text/javascript" defer>
+  const barLabels = [
+    '0%',
+    '0-10%',
+    '10-20%',
+    '20-30%',
+    '30-40%',
+    '40-50%',
+    '50-60%',
+    '60-70%',
+    '70-80%',
+    '80-90%',
+    '90-100%',
+    '100%'
+  ];
+  const barConfig = (name, fullName, values) => ({
+    axis: {
+      x: {
+        type: "category",
+        categories: barLabels,
+      },
+      y: {
+        label: {
+          text: `#${name}`,
+          position: 'outer-top',
+        },
+      },
+    },
+    bindto: `#${name}CoverageDistribution`,
+    data: {
+      columns: [
+        [fullName].concat(values),
+      ],
+      colors: {
+        [fullName]: "rgba(69, 114, 167, 0.75)",
+      },
+      type: "bar",
+    },
+    bar: {
+      width: {
+        ratio: 0.9,
+      },
+    },
+    grid: {
+      focus: {
+        show: false,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">Coverage ${barLabels[data[0].x]}</th></tr>
+            <tr><td class="value">${data[0].value} ${name}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  bb.generate(
+    barConfig('classes', "Class Coverage", [0,0,0,0,0,0,0,0,0,2,5,3])
+  );
+  bb.generate(
+    barConfig('methods', "Method Coverage", [0,0,0,0,0,0,0,2,0,5,9,41])
+  );
+
+  const scatterConfig = (name, complexityData) => ({
+    axis: {
+      x: {
+        label: {
+          text: 'Code Coverage (in percent)',
+          position: 'outer-right',
+        },
+        tick: {
+          values: [0, 20, 40, 60, 80, 100],
+        },
+      },
+      y: {
+        label: {
+          text: 'Cyclomatic Complexity',
+          position: 'outer-top',
+        },
+        min: 0,
+        padding: {
+          bottom: 0,
+          top: 5,
+        },
+      },
+    },
+    bindto: `#${name}Complexity`,
+    data: {
+      columns: [
+        ["complexity_x"].concat(complexityData.map(d => d[0])),
+        ["complexity"].concat(complexityData.map(d => d[1])),
+      ],
+      onclick: function(data, element) {
+        window.location = complexityData[data.index][2];
+      },
+      type: "scatter",
+      xs: {
+        "complexity": "complexity_x",
+      },
+    },
+    grid: {
+      focus: {
+        show: true,
+        y: true,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        const coverage = Math.round(data[0].x);
+        const complexity = data[0].value;
+        const targetName = complexityData[data[0].index][3];
+        const crap = complexityData[data[0].index][4];
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">${targetName}</th></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Coverage</td><td class="name">${coverage}%</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Complexity</td><td class="value">${complexity}</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Crap</td><td class="value">${crap}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  const classComplexityData = JSON.parse(document.getElementById('complexity_class').textContent);
+  bb.generate(
+    scatterConfig("class", classComplexityData)
+  );
+  const methodComplexityData = JSON.parse(document.getElementById('complexity_method').textContent);
+  bb.generate(
+    scatterConfig("method", methodComplexityData),
+  );
+  </script>
+ </body>
+</html>

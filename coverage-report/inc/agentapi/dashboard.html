@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/html/src/inc/agentapi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/billboard.min.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=12.5.7" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/html/src</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">inc</a></li>
+         <li class="breadcrumb-item"><a href="index.html">agentapi</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classesCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AgentApiApp.php.html#37">Hashtopolis\inc\agentapi\AgentApiApp</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="auth/TokenAuthMiddleware.php.html#39">Hashtopolis\inc\agentapi\auth\TokenAuthMiddleware</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="common/AgentBodyParserMiddleware.php.html#23">Hashtopolis\inc\agentapi\common\AgentBodyParserMiddleware</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/CheckClientVersionAction.php.html#35">Hashtopolis\inc\agentapi\model\CheckClientVersionAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/ClientErrorAction.php.html#37">Hashtopolis\inc\agentapi\model\ClientErrorAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/DeregisterAction.php.html#28">Hashtopolis\inc\agentapi\model\DeregisterAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/DownloadBinaryAction.php.html#32">Hashtopolis\inc\agentapi\model\DownloadBinaryAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetChunkAction.php.html#44">Hashtopolis\inc\agentapi\model\GetChunkAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetFileAction.php.html#31">Hashtopolis\inc\agentapi\model\GetFileAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetFileStatusAction.php.html#25">Hashtopolis\inc\agentapi\model\GetFileStatusAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetFoundAction.php.html#30">Hashtopolis\inc\agentapi\model\GetFoundAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetHashlistAction.php.html#30">Hashtopolis\inc\agentapi\model\GetHashlistAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetHealthCheckAction.php.html#30">Hashtopolis\inc\agentapi\model\GetHealthCheckAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetTaskAction.php.html#44">Hashtopolis\inc\agentapi\model\GetTaskAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/LoginAction.php.html#33">Hashtopolis\inc\agentapi\model\LoginAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/RegisterAgentAction.php.html#40">Hashtopolis\inc\agentapi\model\RegisterAgentAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendBenchmarkAction.php.html#35">Hashtopolis\inc\agentapi\model\SendBenchmarkAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendHealthCheckAction.php.html#32">Hashtopolis\inc\agentapi\model\SendHealthCheckAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendKeyspaceAction.php.html#37">Hashtopolis\inc\agentapi\model\SendKeyspaceAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#63">Hashtopolis\inc\agentapi\model\SendProgressAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/TestConnectionAction.php.html#24">Hashtopolis\inc\agentapi\model\TestConnectionAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/UpdateInformationAction.php.html#26">Hashtopolis\inc\agentapi\model\UpdateInformationAction</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#31">Hashtopolis\inc\agentapi\schema\OpenApiSchema</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/SchemaRegistry.php.html#56">Hashtopolis\inc\agentapi\schema\SchemaRegistry</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="common/AgentResponseTrait.php.html#21">Hashtopolis\inc\agentapi\common\AgentResponseTrait</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="model/SendProgressAction.php.html#63">Hashtopolis\inc\agentapi\model\SendProgressAction</a></td><td class="text-right">0.0%</td><td class="text-right">106</td><td class="text-right">11342</td></tr>
+       <tr><td><a href="model/GetChunkAction.php.html#44">Hashtopolis\inc\agentapi\model\GetChunkAction</a></td><td class="text-right">0.0%</td><td class="text-right">28</td><td class="text-right">812</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#31">Hashtopolis\inc\agentapi\schema\OpenApiSchema</a></td><td class="text-right">0.0%</td><td class="text-right">25</td><td class="text-right">650</td></tr>
+       <tr><td><a href="model/GetTaskAction.php.html#44">Hashtopolis\inc\agentapi\model\GetTaskAction</a></td><td class="text-right">0.0%</td><td class="text-right">24</td><td class="text-right">600</td></tr>
+       <tr><td><a href="model/SendBenchmarkAction.php.html#35">Hashtopolis\inc\agentapi\model\SendBenchmarkAction</a></td><td class="text-right">0.0%</td><td class="text-right">18</td><td class="text-right">342</td></tr>
+       <tr><td><a href="model/UpdateInformationAction.php.html#26">Hashtopolis\inc\agentapi\model\UpdateInformationAction</a></td><td class="text-right">0.0%</td><td class="text-right">16</td><td class="text-right">272</td></tr>
+       <tr><td><a href="model/SendHealthCheckAction.php.html#32">Hashtopolis\inc\agentapi\model\SendHealthCheckAction</a></td><td class="text-right">0.0%</td><td class="text-right">15</td><td class="text-right">240</td></tr>
+       <tr><td><a href="model/DownloadBinaryAction.php.html#32">Hashtopolis\inc\agentapi\model\DownloadBinaryAction</a></td><td class="text-right">0.0%</td><td class="text-right">14</td><td class="text-right">210</td></tr>
+       <tr><td><a href="model/GetFoundAction.php.html#30">Hashtopolis\inc\agentapi\model\GetFoundAction</a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="model/GetHashlistAction.php.html#30">Hashtopolis\inc\agentapi\model\GetHashlistAction</a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="model/SendKeyspaceAction.php.html#37">Hashtopolis\inc\agentapi\model\SendKeyspaceAction</a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="model/ClientErrorAction.php.html#37">Hashtopolis\inc\agentapi\model\ClientErrorAction</a></td><td class="text-right">0.0%</td><td class="text-right">12</td><td class="text-right">156</td></tr>
+       <tr><td><a href="model/GetFileAction.php.html#31">Hashtopolis\inc\agentapi\model\GetFileAction</a></td><td class="text-right">0.0%</td><td class="text-right">10</td><td class="text-right">110</td></tr>
+       <tr><td><a href="model/RegisterAgentAction.php.html#40">Hashtopolis\inc\agentapi\model\RegisterAgentAction</a></td><td class="text-right">0.0%</td><td class="text-right">10</td><td class="text-right">110</td></tr>
+       <tr><td><a href="auth/TokenAuthMiddleware.php.html#39">Hashtopolis\inc\agentapi\auth\TokenAuthMiddleware</a></td><td class="text-right">0.0%</td><td class="text-right">8</td><td class="text-right">72</td></tr>
+       <tr><td><a href="model/CheckClientVersionAction.php.html#35">Hashtopolis\inc\agentapi\model\CheckClientVersionAction</a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="AgentApiApp.php.html#37">Hashtopolis\inc\agentapi\AgentApiApp</a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="model/DeregisterAction.php.html#28">Hashtopolis\inc\agentapi\model\DeregisterAction</a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="model/GetHealthCheckAction.php.html#30">Hashtopolis\inc\agentapi\model\GetHealthCheckAction</a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="model/LoginAction.php.html#33">Hashtopolis\inc\agentapi\model\LoginAction</a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="common/AgentBodyParserMiddleware.php.html#23">Hashtopolis\inc\agentapi\common\AgentBodyParserMiddleware</a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="model/GetFileStatusAction.php.html#25">Hashtopolis\inc\agentapi\model\GetFileStatusAction</a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2 style="margin-top: 3rem;">Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodsCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AgentApiApp.php.html#41"><abbr title="Hashtopolis\inc\agentapi\AgentApiApp::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="auth/TokenAuthMiddleware.php.html#51"><abbr title="Hashtopolis\inc\agentapi\auth\TokenAuthMiddleware::process">process</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="common/AgentBodyParserMiddleware.php.html#24"><abbr title="Hashtopolis\inc\agentapi\common\AgentBodyParserMiddleware::process">process</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/CheckClientVersionAction.php.html#38"><abbr title="Hashtopolis\inc\agentapi\model\CheckClientVersionAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/ClientErrorAction.php.html#40"><abbr title="Hashtopolis\inc\agentapi\model\ClientErrorAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/DeregisterAction.php.html#31"><abbr title="Hashtopolis\inc\agentapi\model\DeregisterAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/DownloadBinaryAction.php.html#35"><abbr title="Hashtopolis\inc\agentapi\model\DownloadBinaryAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetChunkAction.php.html#47"><abbr title="Hashtopolis\inc\agentapi\model\GetChunkAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetChunkAction.php.html#211"><abbr title="Hashtopolis\inc\agentapi\model\GetChunkAction::sendChunk">sendChunk</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetFileAction.php.html#34"><abbr title="Hashtopolis\inc\agentapi\model\GetFileAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetFileStatusAction.php.html#28"><abbr title="Hashtopolis\inc\agentapi\model\GetFileStatusAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetFoundAction.php.html#33"><abbr title="Hashtopolis\inc\agentapi\model\GetFoundAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetHashlistAction.php.html#33"><abbr title="Hashtopolis\inc\agentapi\model\GetHashlistAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetHealthCheckAction.php.html#33"><abbr title="Hashtopolis\inc\agentapi\model\GetHealthCheckAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetTaskAction.php.html#47"><abbr title="Hashtopolis\inc\agentapi\model\GetTaskAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetTaskAction.php.html#125"><abbr title="Hashtopolis\inc\agentapi\model\GetTaskAction::noTask">noTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/GetTaskAction.php.html#135"><abbr title="Hashtopolis\inc\agentapi\model\GetTaskAction::sendTask">sendTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/LoginAction.php.html#36"><abbr title="Hashtopolis\inc\agentapi\model\LoginAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/RegisterAgentAction.php.html#43"><abbr title="Hashtopolis\inc\agentapi\model\RegisterAgentAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendBenchmarkAction.php.html#38"><abbr title="Hashtopolis\inc\agentapi\model\SendBenchmarkAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendHealthCheckAction.php.html#35"><abbr title="Hashtopolis\inc\agentapi\model\SendHealthCheckAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendKeyspaceAction.php.html#40"><abbr title="Hashtopolis\inc\agentapi\model\SendKeyspaceAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#66"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#407"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::saveAgentStats">saveAgentStats</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#434"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::saveDebugOutput">saveDebugOutput</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#453"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::processPlainCrack">processPlainCrack</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#519"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::flushPlainBatch">flushPlainBatch</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#536"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::processWPACrack">processWPACrack</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#587"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::processBinaryCrack">processBinaryCrack</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/TestConnectionAction.php.html#25"><abbr title="Hashtopolis\inc\agentapi\model\TestConnectionAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="model/UpdateInformationAction.php.html#29"><abbr title="Hashtopolis\inc\agentapi\model\UpdateInformationAction::__invoke">__invoke</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#37"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::generate">generate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#116"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::generateJson">generateJson</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#127"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::buildRequestSchema">buildRequestSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#159"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::buildResponseSchema">buildResponseSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#188"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::buildErrorEnvelopeSchema">buildErrorEnvelopeSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#207"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::buildInvEnvelopeSchema">buildInvEnvelopeSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#227"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::buildPropertySchema">buildPropertySchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#255"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::primitiveSchema">primitiveSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#272"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::schemaName">schemaName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="schema/SchemaRegistry.php.html#58"><abbr title="Hashtopolis\inc\agentapi\schema\SchemaRegistry::getSchema">getSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="common/AgentResponseTrait.php.html#27"><abbr title="Hashtopolis\inc\agentapi\common\AgentResponseTrait::success">success</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="common/AgentResponseTrait.php.html#37"><abbr title="Hashtopolis\inc\agentapi\common\AgentResponseTrait::error">error</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="common/AgentResponseTrait.php.html#48"><abbr title="Hashtopolis\inc\agentapi\common\AgentResponseTrait::updateAgent">updateAgent</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="model/SendProgressAction.php.html#66"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">70</td><td class="text-right">4970</td></tr>
+       <tr><td><a href="model/GetChunkAction.php.html#47"><abbr title="Hashtopolis\inc\agentapi\model\GetChunkAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">26</td><td class="text-right">702</td></tr>
+       <tr><td><a href="model/SendBenchmarkAction.php.html#38"><abbr title="Hashtopolis\inc\agentapi\model\SendBenchmarkAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">18</td><td class="text-right">342</td></tr>
+       <tr><td><a href="model/UpdateInformationAction.php.html#29"><abbr title="Hashtopolis\inc\agentapi\model\UpdateInformationAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">16</td><td class="text-right">272</td></tr>
+       <tr><td><a href="model/SendHealthCheckAction.php.html#35"><abbr title="Hashtopolis\inc\agentapi\model\SendHealthCheckAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">15</td><td class="text-right">240</td></tr>
+       <tr><td><a href="model/DownloadBinaryAction.php.html#35"><abbr title="Hashtopolis\inc\agentapi\model\DownloadBinaryAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">14</td><td class="text-right">210</td></tr>
+       <tr><td><a href="model/GetFoundAction.php.html#33"><abbr title="Hashtopolis\inc\agentapi\model\GetFoundAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="model/GetHashlistAction.php.html#33"><abbr title="Hashtopolis\inc\agentapi\model\GetHashlistAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="model/GetTaskAction.php.html#47"><abbr title="Hashtopolis\inc\agentapi\model\GetTaskAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="model/SendKeyspaceAction.php.html#40"><abbr title="Hashtopolis\inc\agentapi\model\SendKeyspaceAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="model/ClientErrorAction.php.html#40"><abbr title="Hashtopolis\inc\agentapi\model\ClientErrorAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">12</td><td class="text-right">156</td></tr>
+       <tr><td><a href="model/GetFileAction.php.html#34"><abbr title="Hashtopolis\inc\agentapi\model\GetFileAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">10</td><td class="text-right">110</td></tr>
+       <tr><td><a href="model/GetTaskAction.php.html#135"><abbr title="Hashtopolis\inc\agentapi\model\GetTaskAction::sendTask">sendTask</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">10</td><td class="text-right">110</td></tr>
+       <tr><td><a href="model/RegisterAgentAction.php.html#43"><abbr title="Hashtopolis\inc\agentapi\model\RegisterAgentAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">10</td><td class="text-right">110</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#407"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::saveAgentStats">saveAgentStats</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">10</td><td class="text-right">110</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#536"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::processWPACrack">processWPACrack</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">10</td><td class="text-right">110</td></tr>
+       <tr><td><a href="auth/TokenAuthMiddleware.php.html#51"><abbr title="Hashtopolis\inc\agentapi\auth\TokenAuthMiddleware::process">process</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">8</td><td class="text-right">72</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#453"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::processPlainCrack">processPlainCrack</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">8</td><td class="text-right">72</td></tr>
+       <tr><td><a href="model/CheckClientVersionAction.php.html#38"><abbr title="Hashtopolis\inc\agentapi\model\CheckClientVersionAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#255"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::primitiveSchema">primitiveSchema</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">6</td><td class="text-right">42</td></tr>
+       <tr><td><a href="AgentApiApp.php.html#41"><abbr title="Hashtopolis\inc\agentapi\AgentApiApp::create">create</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="model/DeregisterAction.php.html#31"><abbr title="Hashtopolis\inc\agentapi\model\DeregisterAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="model/GetHealthCheckAction.php.html#33"><abbr title="Hashtopolis\inc\agentapi\model\GetHealthCheckAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="model/LoginAction.php.html#36"><abbr title="Hashtopolis\inc\agentapi\model\LoginAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#434"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::saveDebugOutput">saveDebugOutput</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#159"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::buildResponseSchema">buildResponseSchema</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#227"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::buildPropertySchema">buildPropertySchema</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="common/AgentBodyParserMiddleware.php.html#24"><abbr title="Hashtopolis\inc\agentapi\common\AgentBodyParserMiddleware::process">process</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="model/SendProgressAction.php.html#587"><abbr title="Hashtopolis\inc\agentapi\model\SendProgressAction::processBinaryCrack">processBinaryCrack</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#37"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::generate">generate</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#127"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::buildRequestSchema">buildRequestSchema</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="model/GetChunkAction.php.html#211"><abbr title="Hashtopolis\inc\agentapi\model\GetChunkAction::sendChunk">sendChunk</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="model/GetFileStatusAction.php.html#28"><abbr title="Hashtopolis\inc\agentapi\model\GetFileStatusAction::__invoke">__invoke</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="schema/OpenApiSchema.php.html#272"><abbr title="Hashtopolis\inc\agentapi\schema\OpenApiSchema::schemaName">schemaName</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 12.5.7</a> using <a href="https://www.php.net/" target="_top">PHP 8.5.13</a> and <a href="https://phpunit.de/">PHPUnit 12.5.34</a> at Thu Dec 17 15:51:00 UTC 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/billboard.pkgd.min.js?v=12.5.7" type="text/javascript"></script>
+  <script type="application/json" id="complexity_class">[[0,5,"AgentApiApp.php.html#37","Hashtopolis\\inc\\agentapi\\AgentApiApp","30"],[0,8,"auth\/TokenAuthMiddleware.php.html#39","Hashtopolis\\inc\\agentapi\\auth\\TokenAuthMiddleware","72"],[0,3,"common\/AgentBodyParserMiddleware.php.html#23","Hashtopolis\\inc\\agentapi\\common\\AgentBodyParserMiddleware","12"],[0,7,"model\/CheckClientVersionAction.php.html#35","Hashtopolis\\inc\\agentapi\\model\\CheckClientVersionAction","56"],[0,12,"model\/ClientErrorAction.php.html#37","Hashtopolis\\inc\\agentapi\\model\\ClientErrorAction","156"],[0,5,"model\/DeregisterAction.php.html#28","Hashtopolis\\inc\\agentapi\\model\\DeregisterAction","30"],[0,14,"model\/DownloadBinaryAction.php.html#32","Hashtopolis\\inc\\agentapi\\model\\DownloadBinaryAction","210"],[0,28,"model\/GetChunkAction.php.html#44","Hashtopolis\\inc\\agentapi\\model\\GetChunkAction","812"],[0,10,"model\/GetFileAction.php.html#31","Hashtopolis\\inc\\agentapi\\model\\GetFileAction","110"],[0,2,"model\/GetFileStatusAction.php.html#25","Hashtopolis\\inc\\agentapi\\model\\GetFileStatusAction","6"],[0,13,"model\/GetFoundAction.php.html#30","Hashtopolis\\inc\\agentapi\\model\\GetFoundAction","182"],[0,13,"model\/GetHashlistAction.php.html#30","Hashtopolis\\inc\\agentapi\\model\\GetHashlistAction","182"],[0,4,"model\/GetHealthCheckAction.php.html#30","Hashtopolis\\inc\\agentapi\\model\\GetHealthCheckAction","20"],[0,24,"model\/GetTaskAction.php.html#44","Hashtopolis\\inc\\agentapi\\model\\GetTaskAction","600"],[0,4,"model\/LoginAction.php.html#33","Hashtopolis\\inc\\agentapi\\model\\LoginAction","20"],[0,10,"model\/RegisterAgentAction.php.html#40","Hashtopolis\\inc\\agentapi\\model\\RegisterAgentAction","110"],[0,18,"model\/SendBenchmarkAction.php.html#35","Hashtopolis\\inc\\agentapi\\model\\SendBenchmarkAction","342"],[0,15,"model\/SendHealthCheckAction.php.html#32","Hashtopolis\\inc\\agentapi\\model\\SendHealthCheckAction","240"],[0,13,"model\/SendKeyspaceAction.php.html#37","Hashtopolis\\inc\\agentapi\\model\\SendKeyspaceAction","182"],[0,106,"model\/SendProgressAction.php.html#63","Hashtopolis\\inc\\agentapi\\model\\SendProgressAction","11342"],[0,1,"model\/TestConnectionAction.php.html#24","Hashtopolis\\inc\\agentapi\\model\\TestConnectionAction","2"],[0,16,"model\/UpdateInformationAction.php.html#26","Hashtopolis\\inc\\agentapi\\model\\UpdateInformationAction","272"],[0,25,"schema\/OpenApiSchema.php.html#31","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema","650"],[0,1,"schema\/SchemaRegistry.php.html#56","Hashtopolis\\inc\\agentapi\\schema\\SchemaRegistry","2"],[0,3,"common\/AgentResponseTrait.php.html#21","Hashtopolis\\inc\\agentapi\\common\\AgentResponseTrait","12"],[100,3,"common\/ActionRegistry.php.html#35","Hashtopolis\\inc\\agentapi\\common\\ActionRegistry","3"],[100,2,"common\/AgentEnvelope.php.html#18","Hashtopolis\\inc\\agentapi\\common\\AgentEnvelope","2"],[100,2,"error\/AgentErrorHandler.php.html#19","Hashtopolis\\inc\\agentapi\\error\\AgentErrorHandler","2"]]</script>
+  <script type="application/json" id="complexity_method">[[0,5,"AgentApiApp.php.html#41","Hashtopolis\\inc\\agentapi\\AgentApiApp::create","30"],[0,8,"auth\/TokenAuthMiddleware.php.html#51","Hashtopolis\\inc\\agentapi\\auth\\TokenAuthMiddleware::process","72"],[0,3,"common\/AgentBodyParserMiddleware.php.html#24","Hashtopolis\\inc\\agentapi\\common\\AgentBodyParserMiddleware::process","12"],[0,7,"model\/CheckClientVersionAction.php.html#38","Hashtopolis\\inc\\agentapi\\model\\CheckClientVersionAction::__invoke","56"],[0,12,"model\/ClientErrorAction.php.html#40","Hashtopolis\\inc\\agentapi\\model\\ClientErrorAction::__invoke","156"],[0,5,"model\/DeregisterAction.php.html#31","Hashtopolis\\inc\\agentapi\\model\\DeregisterAction::__invoke","30"],[0,14,"model\/DownloadBinaryAction.php.html#35","Hashtopolis\\inc\\agentapi\\model\\DownloadBinaryAction::__invoke","210"],[0,26,"model\/GetChunkAction.php.html#47","Hashtopolis\\inc\\agentapi\\model\\GetChunkAction::__invoke","702"],[0,2,"model\/GetChunkAction.php.html#211","Hashtopolis\\inc\\agentapi\\model\\GetChunkAction::sendChunk","6"],[0,10,"model\/GetFileAction.php.html#34","Hashtopolis\\inc\\agentapi\\model\\GetFileAction::__invoke","110"],[0,2,"model\/GetFileStatusAction.php.html#28","Hashtopolis\\inc\\agentapi\\model\\GetFileStatusAction::__invoke","6"],[0,13,"model\/GetFoundAction.php.html#33","Hashtopolis\\inc\\agentapi\\model\\GetFoundAction::__invoke","182"],[0,13,"model\/GetHashlistAction.php.html#33","Hashtopolis\\inc\\agentapi\\model\\GetHashlistAction::__invoke","182"],[0,4,"model\/GetHealthCheckAction.php.html#33","Hashtopolis\\inc\\agentapi\\model\\GetHealthCheckAction::__invoke","20"],[0,13,"model\/GetTaskAction.php.html#47","Hashtopolis\\inc\\agentapi\\model\\GetTaskAction::__invoke","182"],[0,1,"model\/GetTaskAction.php.html#125","Hashtopolis\\inc\\agentapi\\model\\GetTaskAction::noTask","2"],[0,10,"model\/GetTaskAction.php.html#135","Hashtopolis\\inc\\agentapi\\model\\GetTaskAction::sendTask","110"],[0,4,"model\/LoginAction.php.html#36","Hashtopolis\\inc\\agentapi\\model\\LoginAction::__invoke","20"],[0,10,"model\/RegisterAgentAction.php.html#43","Hashtopolis\\inc\\agentapi\\model\\RegisterAgentAction::__invoke","110"],[0,18,"model\/SendBenchmarkAction.php.html#38","Hashtopolis\\inc\\agentapi\\model\\SendBenchmarkAction::__invoke","342"],[0,15,"model\/SendHealthCheckAction.php.html#35","Hashtopolis\\inc\\agentapi\\model\\SendHealthCheckAction::__invoke","240"],[0,13,"model\/SendKeyspaceAction.php.html#40","Hashtopolis\\inc\\agentapi\\model\\SendKeyspaceAction::__invoke","182"],[0,70,"model\/SendProgressAction.php.html#66","Hashtopolis\\inc\\agentapi\\model\\SendProgressAction::__invoke","4970"],[0,10,"model\/SendProgressAction.php.html#407","Hashtopolis\\inc\\agentapi\\model\\SendProgressAction::saveAgentStats","110"],[0,4,"model\/SendProgressAction.php.html#434","Hashtopolis\\inc\\agentapi\\model\\SendProgressAction::saveDebugOutput","20"],[0,8,"model\/SendProgressAction.php.html#453","Hashtopolis\\inc\\agentapi\\model\\SendProgressAction::processPlainCrack","72"],[0,1,"model\/SendProgressAction.php.html#519","Hashtopolis\\inc\\agentapi\\model\\SendProgressAction::flushPlainBatch","2"],[0,10,"model\/SendProgressAction.php.html#536","Hashtopolis\\inc\\agentapi\\model\\SendProgressAction::processWPACrack","110"],[0,3,"model\/SendProgressAction.php.html#587","Hashtopolis\\inc\\agentapi\\model\\SendProgressAction::processBinaryCrack","12"],[0,1,"model\/TestConnectionAction.php.html#25","Hashtopolis\\inc\\agentapi\\model\\TestConnectionAction::__invoke","2"],[0,16,"model\/UpdateInformationAction.php.html#29","Hashtopolis\\inc\\agentapi\\model\\UpdateInformationAction::__invoke","272"],[0,3,"schema\/OpenApiSchema.php.html#37","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema::generate","12"],[0,1,"schema\/OpenApiSchema.php.html#116","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema::generateJson","2"],[0,3,"schema\/OpenApiSchema.php.html#127","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema::buildRequestSchema","12"],[0,4,"schema\/OpenApiSchema.php.html#159","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema::buildResponseSchema","20"],[0,1,"schema\/OpenApiSchema.php.html#188","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema::buildErrorEnvelopeSchema","2"],[0,1,"schema\/OpenApiSchema.php.html#207","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema::buildInvEnvelopeSchema","2"],[0,4,"schema\/OpenApiSchema.php.html#227","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema::buildPropertySchema","20"],[0,6,"schema\/OpenApiSchema.php.html#255","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema::primitiveSchema","42"],[0,2,"schema\/OpenApiSchema.php.html#272","Hashtopolis\\inc\\agentapi\\schema\\OpenApiSchema::schemaName","6"],[0,1,"schema\/SchemaRegistry.php.html#58","Hashtopolis\\inc\\agentapi\\schema\\SchemaRegistry::getSchema","2"],[0,1,"common\/AgentResponseTrait.php.html#27","Hashtopolis\\inc\\agentapi\\common\\AgentResponseTrait::success","2"],[0,1,"common\/AgentResponseTrait.php.html#37","Hashtopolis\\inc\\agentapi\\common\\AgentResponseTrait::error","2"],[0,1,"common\/AgentResponseTrait.php.html#48","Hashtopolis\\inc\\agentapi\\common\\AgentResponseTrait::updateAgent","2"],[100,2,"common\/ActionRegistry.php.html#63","Hashtopolis\\inc\\agentapi\\common\\ActionRegistry::getHandler","2"],[100,1,"common\/ActionRegistry.php.html#71","Hashtopolis\\inc\\agentapi\\common\\ActionRegistry::getActions","1"],[100,1,"common\/AgentEnvelope.php.html#26","Hashtopolis\\inc\\agentapi\\common\\AgentEnvelope::success","1"],[100,1,"common\/AgentEnvelope.php.html#41","Hashtopolis\\inc\\agentapi\\common\\AgentEnvelope::error","1"],[100,1,"error\/AgentErrorHandler.php.html#23","Hashtopolis\\inc\\agentapi\\error\\AgentErrorHandler::invResponse","1"],[100,1,"error\/AgentErrorHandler.php.html#37","Hashtopolis\\inc\\agentapi\\error\\AgentErrorHandler::errorResponse","1"]]</script>
+  <script type="text/javascript" defer>
+  const barLabels = [
+    '0%',
+    '0-10%',
+    '10-20%',
+    '20-30%',
+    '30-40%',
+    '40-50%',
+    '50-60%',
+    '60-70%',
+    '70-80%',
+    '80-90%',
+    '90-100%',
+    '100%'
+  ];
+  const barConfig = (name, fullName, values) => ({
+    axis: {
+      x: {
+        type: "category",
+        categories: barLabels,
+      },
+      y: {
+        label: {
+          text: `#${name}`,
+          position: 'outer-top',
+        },
+      },
+    },
+    bindto: `#${name}CoverageDistribution`,
+    data: {
+      columns: [
+        [fullName].concat(values),
+      ],
+      colors: {
+        [fullName]: "rgba(69, 114, 167, 0.75)",
+      },
+      type: "bar",
+    },
+    bar: {
+      width: {
+        ratio: 0.9,
+      },
+    },
+    grid: {
+      focus: {
+        show: false,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">Coverage ${barLabels[data[0].x]}</th></tr>
+            <tr><td class="value">${data[0].value} ${name}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  bb.generate(
+    barConfig('classes', "Class Coverage", [25,0,0,0,0,0,0,0,0,0,0,3])
+  );
+  bb.generate(
+    barConfig('methods', "Method Coverage", [44,0,0,0,0,0,0,0,0,0,0,6])
+  );
+
+  const scatterConfig = (name, complexityData) => ({
+    axis: {
+      x: {
+        label: {
+          text: 'Code Coverage (in percent)',
+          position: 'outer-right',
+        },
+        tick: {
+          values: [0, 20, 40, 60, 80, 100],
+        },
+      },
+      y: {
+        label: {
+          text: 'Cyclomatic Complexity',
+          position: 'outer-top',
+        },
+        min: 0,
+        padding: {
+          bottom: 0,
+          top: 5,
+        },
+      },
+    },
+    bindto: `#${name}Complexity`,
+    data: {
+      columns: [
+        ["complexity_x"].concat(complexityData.map(d => d[0])),
+        ["complexity"].concat(complexityData.map(d => d[1])),
+      ],
+      onclick: function(data, element) {
+        window.location = complexityData[data.index][2];
+      },
+      type: "scatter",
+      xs: {
+        "complexity": "complexity_x",
+      },
+    },
+    grid: {
+      focus: {
+        show: true,
+        y: true,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        const coverage = Math.round(data[0].x);
+        const complexity = data[0].value;
+        const targetName = complexityData[data[0].index][3];
+        const crap = complexityData[data[0].index][4];
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">${targetName}</th></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Coverage</td><td class="name">${coverage}%</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Complexity</td><td class="value">${complexity}</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Crap</td><td class="value">${crap}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  const classComplexityData = JSON.parse(document.getElementById('complexity_class').textContent);
+  bb.generate(
+    scatterConfig("class", classComplexityData)
+  );
+  const methodComplexityData = JSON.parse(document.getElementById('complexity_method').textContent);
+  bb.generate(
+    scatterConfig("method", methodComplexityData),
+  );
+  </script>
+ </body>
+</html>

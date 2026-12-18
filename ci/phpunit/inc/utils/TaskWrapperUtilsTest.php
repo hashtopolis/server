@@ -4,20 +4,14 @@ namespace Hashtopolis\inc\utils;
 
 use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\Factory;
-use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\models\CrackerBinary;
 use Hashtopolis\dba\models\CrackerBinaryType;
-use Hashtopolis\dba\models\CrackerBinaryHashtype;
-use Hashtopolis\dba\models\HashType;
 use Hashtopolis\dba\models\AccessGroupUser;
-use Hashtopolis\inc\Util;
-use Hashtopolis\inc\defines\DDirectories;
-use Hashtopolis\inc\apiv2\error\HttpConflict;
+use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\HTException;
 use Hashtopolis\TestBase;
 use Override;
-use PDOException;
 
 require_once(dirname(__FILE__) . '/../../TestBase.php');
 require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
@@ -93,17 +87,10 @@ final class TaskWrapperUtilsTest extends TestBase {
    * associated with the task wrapper.
    */
   public function testUpdatePriorityNormalTaskSuccess(): void {
-    $user = $this->createUser('test-user');
-    $group = $this->createAccessGroup('test-group');
-    $hashType = $this->createHashType();
-    $hashlist = $this->createHashlist($group, $hashType);
-    $taskWrapper = $this->createTaskWrapper($group, $hashlist);
-
-    $crackerBinaryType = $this->createCrackerBinaryType();
-    $crackerBinary = $this->createCrackerBinary($crackerBinaryType);
-    $task = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
-
-    $this->createDatabaseObject(Factory::getAccessGroupUserFactory(), new AccessGroupUser(null, $group->getId(), $user->getId()));
+    $taskHelper = $this->createTaskHelper();
+    $user = $taskHelper['user'];
+    $taskWrapper = $taskHelper['taskWrapper'];
+    $task = $taskHelper['task'];
 
     $newPriority = 10;
     TaskWrapperUtils::updatePriority($taskWrapper->getId(), $newPriority, $user);
@@ -117,26 +104,43 @@ final class TaskWrapperUtilsTest extends TestBase {
    * type NORMAL but no associated task is found.
    */
   public function testUpdatePriorityNormalTaskNoTaskThrowsHttpError(): void {
-    $user = $this->createUser('test-user');
-    $group = $this->createAccessGroup('test-group');
-    $hashType = $this->createHashType();
-    $hashlist = $this->createHashlist($group, $hashType);
-    $taskWrapper = $this->createTaskWrapper($group, $hashlist);
+//    $user = $this->createUser('test-user');
+//    $group = $this->createAccessGroup('test-group');
+//    $hashType = $this->createHashType();
+//    $hashlist = $this->createHashlist($group, $hashType);
+//    $taskWrapper = $this->createTaskWrapper($group, $hashlist);
+    $taskWrapperHelper = $this->createTaskWrapperHelper(false, DTaskTypes::SUPERTASK);
+    $user = $taskWrapperHelper['user'];
+    $taskWrapper = $taskWrapperHelper['taskWrapper'];
 
     $this->expectException(HttpError::class);
     $this->expectExceptionMessage('Invalid task, Taskwrapper does not have a task');
     TaskWrapperUtils::updatePriority($taskWrapper->getId(), 10, $user);
   }
 
+  private function createTaskWrapperHelper(bool $createAccessGroupUser = true, int $taskTypeForTaskWrapper = DTaskTypes::NORMAL): array {
+    $user = $this->createUser("phpunit");
+    $accessGroup = $this->createAccessGroup("phpunit");
+    if ($createAccessGroupUser) {
+      $this->createAccessGroupUser($user, $accessGroup);
+    }
+
+    $hashType = $this->createHashType();
+    $hashList = $this->createHashlist($accessGroup, $hashType);
+
+    $taskWrapper = $this->createTaskWrapper($accessGroup, $hashList, $taskTypeForTaskWrapper);
+
+    return ["user" => $user, "accessGroup" => $accessGroup, "hashType" => $hashType, "hashlist" => $hashList, "taskWrapper" => $taskWrapper];
+  }
+
   /*
    * Verifies that updatePriority() correctly handles a supertask wrapper.
    */
   public function testUpdatePrioritySupertaskSuccess(): void {
-    $user = $this->createUser('test-user');
-    $group = $this->createAccessGroup('test-group');
-    $hashType = $this->createHashType();
-    $hashlist = $this->createHashlist($group, $hashType);
-    $taskWrapper = $this->createTaskWrapper($group, $hashlist, \Hashtopolis\inc\defines\DTaskTypes::SUPERTASK);
+    $taskWrapperHelper = $this->createTaskWrapperHelper(true, DTaskTypes::SUPERTASK);
+    $user = $taskWrapperHelper['user'];
+    $group =  $taskWrapperHelper['accessGroup'];
+    $taskWrapper = $taskWrapperHelper['taskWrapper'];
 
     $this->createDatabaseObject(Factory::getAccessGroupUserFactory(), new AccessGroupUser(null, $group->getId(), $user->getId()));
 
