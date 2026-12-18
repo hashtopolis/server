@@ -344,21 +344,30 @@ class TestBase extends TestCase {
     return $agent;
   }
 
-  public function createTaskHelper(): array {
+  public function createTaskWrapperHelper(bool $createAccessGroupUser = true, int $taskTypeForTaskWrapper = DTaskTypes::NORMAL): array {
     $user = $this->createUser("phpunit");
     $accessGroup = $this->createAccessGroup("phpunit");
-    $this->createAccessGroupUser($user, $accessGroup);
+    if ($createAccessGroupUser) {
+      $this->createAccessGroupUser($user, $accessGroup);
+    }
 
     $hashType = $this->createHashType();
-    $hashlist = $this->createHashlist($accessGroup, $hashType);
+    $hashList = $this->createHashlist($accessGroup, $hashType);
 
-    $taskWrapper = $this->createTaskWrapper($accessGroup, $hashlist);
+    $taskWrapper = $this->createTaskWrapper($accessGroup, $hashList, $taskTypeForTaskWrapper);
+
+    return ["user" => $user, "accessGroup" => $accessGroup, "hashType" => $hashType, "hashlist" => $hashList, "taskWrapper" => $taskWrapper];
+  }
+
+  public function createTaskHelper(): array {
+    $taskWrapperHelper = $this->createTaskWrapperHelper(true, DTaskTypes::NORMAL);
+    $taskWrapper = $taskWrapperHelper['taskWrapper'];
 
     $crackerBinaryType = $this->createCrackerBinaryType();
     $crackerBinary = $this->createCrackerBinary($crackerBinaryType);
     $task = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
 
-    return array("user" => $user, "accessGroup" => $accessGroup, "hashType" => $hashType, "hashlist" => $hashlist, "taskWrapper" => $taskWrapper, "crackerBinaryType" => $crackerBinaryType, "crackerBinary" => $crackerBinary, "task" => $task);
+    return array_merge($taskWrapperHelper, ["crackerBinaryType" => $crackerBinaryType, "crackerBinary" => $crackerBinary, "task" => $task]);
   }
 
   /**
