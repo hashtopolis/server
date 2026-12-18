@@ -77,6 +77,24 @@ class ModelApiPathBuilder {
       return;
     }
 
+    /* A to-one relationship is changed by writing its key on this model, with
+       the checks of isAllowedToMutate() (see patchToOneRelationshipLink()). A
+       key that is not a mutable column of the model makes the route answer 400
+       or 403 for every request (a key that is only a form field counts as
+       read-only), so the spec does not advertise it, and a key that is
+       nullable lets the request clear the relationship with null. */
+    $toOneKeyFeature = $isToOne
+      ? (call_user_func($class::getDBAclass() . '::getFeatures')[$relationConfig['relationKey']] ?? null)
+      : null;
+    $isToOneWritable = $toOneKeyFeature !== null
+      && !$toOneKeyFeature['read_only']
+      && !$toOneKeyFeature['protected']
+      && !$toOneKeyFeature['private'];
+
+    if ($isToOne && $method === "patch" && !$isToOneWritable) {
+      return;
+    }
+
     $expandables = implode(",", $class->getExpandables());
     /**
      * Create component objects
@@ -278,7 +296,14 @@ class ModelApiPathBuilder {
 
       $components[$name . "Response"] = $singleDocument;
 
-      $this->addRelationComponents($name, $relation, ($isToMany && !$isToOne), $relationTypeName, $components);
+      $this->addRelationComponents(
+        $name,
+        $relation,
+        ($isToMany && !$isToOne),
+        $relationTypeName,
+        $isToOneWritable && $toOneKeyFeature['null'],
+        $components
+      );
 
       $components[$name . "SingleResponse"] = $singleDocument;
 
@@ -317,6 +342,10 @@ class ModelApiPathBuilder {
     ];
 
     $paths[$path][$method]["description"] = $this->jsonApiFragments->makeDescription($isRelation, $method, $singleObject);
+
+    if ($isToOne && $method === "patch" && $toOneKeyFeature['null']) {
+      $paths[$path][$method]["description"] .= " Send data: null to clear it.";
+    }
 
     if ($isRelation && in_array($method, ["post", "patch", "delete"], true)) {
       $paths[$path][$method]["responses"]["204"] =
@@ -810,25 +839,27 @@ class ModelApiPathBuilder {
    *
    * The GetResponse is the linkage the relationship route answers with. An
    * unset to-one relationship is answered with null data, like the linkage
-   * inside the resource object (see makeRelationships).
+   * inside the resource object (see makeRelationships). A to-one request
+   * may send null data as well when $isNullable, to clear the relationship.
    */
-  private function addRelationComponents(string $name, ?string $relation, bool $isToMany, ?string $relationTypeName, array &$components): void {
+  private function addRelationComponents(string $name, ?string $relation, bool $isToMany, ?string $relationTypeName, bool $isNullable, array &$components): void {
     if ($relation === null) {
       return;
     }
     assert($relationTypeName !== null);
     $properties = $this->jsonApiFragments->buildPostPatchRelation($relationTypeName, $isToMany);
 
+    /* A to-one linkage can be null when it is read, and when it is written where the key is nullable */
+    $nullableProperties = $isToMany ? null : ["data" => ["oneOf" => [$properties["data"], ["type" => "null"]]]];
+
     $components[$name . "Relation" . ucfirst($relation)] =
       [
         "type" => "object",
         "required" => ["data"],
-        "properties" => $properties,
+        "properties" => (!$isToMany && $isNullable) ? $nullableProperties : $properties,
       ];
 
-    $getProperties = $isToMany
-      ? $properties
-      : ["data" => ["oneOf" => [$properties["data"], ["type" => "null"]]]];
+    $getProperties = $isToMany ? $properties : $nullableProperties;
     $components[$name . "Relation" . ucfirst($relation) . "GetResponse"] =
       [
         "type" => "object",

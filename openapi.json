@@ -2568,7 +2568,7 @@
                         "bearerAuth": []
                     }
                 ],
-                "description": "PATCH request to update a to one relationship.",
+                "description": "PATCH request to update a to one relationship. Send data: null to clear it.",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -6989,94 +6989,6 @@
                 ],
                 "summary": "Get AgentAssignments",
                 "operationId": "getAgentassignmentsByIdRelationshipsAgent"
-            },
-            "patch": {
-                "tags": [
-                    "AgentAssignments"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAssignmentRelationAgent"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update AgentAssignments",
-                "operationId": "patchAgentassignmentsByIdRelationshipsAgent"
             }
         },
         "/api/v2/ui/agentassignments/{id}/task": {
@@ -7318,94 +7230,6 @@
                 ],
                 "summary": "Get AgentAssignments",
                 "operationId": "getAgentassignmentsByIdRelationshipsTask"
-            },
-            "patch": {
-                "tags": [
-                    "AgentAssignments"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAssignmentRelationTask"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update AgentAssignments",
-                "operationId": "patchAgentassignmentsByIdRelationshipsTask"
             }
         },
         "/api/v2/ui/agentassignments/{id}": {
@@ -9028,94 +8852,6 @@
                 ],
                 "summary": "Get AgentErrors",
                 "operationId": "getAgenterrorsByIdRelationshipsTask"
-            },
-            "patch": {
-                "tags": [
-                    "AgentErrors"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentErrorRelationTask"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update AgentErrors",
-                "operationId": "patchAgenterrorsByIdRelationshipsTask"
             }
         },
         "/api/v2/ui/agenterrors/{id}": {
@@ -10398,94 +10134,6 @@
                 ],
                 "summary": "Get ApiTokens",
                 "operationId": "getApiTokensByIdRelationshipsUser"
-            },
-            "patch": {
-                "tags": [
-                    "ApiTokens"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/ApiTokenRelationUser"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update ApiTokens",
-                "operationId": "patchApiTokensByIdRelationshipsUser"
             }
         },
         "/api/v2/ui/apiTokens/{id}": {
@@ -11221,94 +10869,6 @@
                 ],
                 "summary": "Get BackgroundJobs",
                 "operationId": "getBackgroundJobsByIdRelationshipsUser"
-            },
-            "patch": {
-                "tags": [
-                    "BackgroundJobs"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/BackgroundJobRelationUser"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update BackgroundJobs",
-                "operationId": "patchBackgroundJobsByIdRelationshipsUser"
             }
         },
         "/api/v2/ui/backgroundJobs/{id}": {
@@ -12031,94 +11591,6 @@
                 ],
                 "summary": "Get Chunks",
                 "operationId": "getChunksByIdRelationshipsAgent"
-            },
-            "patch": {
-                "tags": [
-                    "Chunks"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/ChunkRelationAgent"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Chunks",
-                "operationId": "patchChunksByIdRelationshipsAgent"
             }
         },
         "/api/v2/ui/chunks/{id}/task": {
@@ -12360,94 +11832,6 @@
                 ],
                 "summary": "Get Chunks",
                 "operationId": "getChunksByIdRelationshipsTask"
-            },
-            "patch": {
-                "tags": [
-                    "Chunks"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/ChunkRelationTask"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Chunks",
-                "operationId": "patchChunksByIdRelationshipsTask"
             }
         },
         "/api/v2/ui/chunks/{id}": {
@@ -13102,94 +12486,6 @@
                 ],
                 "summary": "Get Configs",
                 "operationId": "getConfigsByIdRelationshipsConfigSection"
-            },
-            "patch": {
-                "tags": [
-                    "Configs"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/ConfigRelationConfigSection"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Configs",
-                "operationId": "patchConfigsByIdRelationshipsConfigSection"
             }
         },
         "/api/v2/ui/configs/{id}": {
@@ -14424,94 +13720,6 @@
                 ],
                 "summary": "Get CrackerBinarys",
                 "operationId": "getCrackersByIdRelationshipsCrackerBinaryType"
-            },
-            "patch": {
-                "tags": [
-                    "CrackerBinarys"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/CrackerBinaryRelationCrackerBinaryType"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update CrackerBinarys",
-                "operationId": "patchCrackersByIdRelationshipsCrackerBinaryType"
             }
         },
         "/api/v2/ui/crackers/{id}/accessGroup": {
@@ -20779,7 +19987,7 @@
                         "bearerAuth": []
                     }
                 ],
-                "description": "PATCH request to update a to one relationship.",
+                "description": "PATCH request to update a to one relationship. Send data: null to clear it.",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -21022,94 +20230,6 @@
                 ],
                 "summary": "Get Hashs",
                 "operationId": "getHashesByIdRelationshipsHashlist"
-            },
-            "patch": {
-                "tags": [
-                    "Hashs"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/HashRelationHashlist"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Hashs",
-                "operationId": "patchHashesByIdRelationshipsHashlist"
             }
         },
         "/api/v2/ui/hashes/{id}": {
@@ -22167,94 +21287,6 @@
                 ],
                 "summary": "Get Hashlists",
                 "operationId": "getHashlistsByIdRelationshipsHashType"
-            },
-            "patch": {
-                "tags": [
-                    "Hashlists"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/HashlistRelationHashType"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Hashlists",
-                "operationId": "patchHashlistsByIdRelationshipsHashType"
             }
         },
         "/api/v2/ui/hashlists/{id}/hashes": {
@@ -25665,94 +24697,6 @@
                 ],
                 "summary": "Get HealthCheckAgents",
                 "operationId": "getHealthcheckagentsByIdRelationshipsAgent"
-            },
-            "patch": {
-                "tags": [
-                    "HealthCheckAgents"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/HealthCheckAgentRelationAgent"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update HealthCheckAgents",
-                "operationId": "patchHealthcheckagentsByIdRelationshipsAgent"
             }
         },
         "/api/v2/ui/healthcheckagents/{id}/healthCheck": {
@@ -25933,94 +24877,6 @@
                 ],
                 "summary": "Get HealthCheckAgents",
                 "operationId": "getHealthcheckagentsByIdRelationshipsHealthCheck"
-            },
-            "patch": {
-                "tags": [
-                    "HealthCheckAgents"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/HealthCheckAgentRelationHealthCheck"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update HealthCheckAgents",
-                "operationId": "patchHealthcheckagentsByIdRelationshipsHealthCheck"
             }
         },
         "/api/v2/ui/healthcheckagents/{id}": {
@@ -26813,94 +25669,6 @@
                 ],
                 "summary": "Get HealthChecks",
                 "operationId": "getHealthchecksByIdRelationshipsCrackerBinary"
-            },
-            "patch": {
-                "tags": [
-                    "HealthChecks"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/HealthCheckRelationCrackerBinary"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update HealthChecks",
-                "operationId": "patchHealthchecksByIdRelationshipsCrackerBinary"
             }
         },
         "/api/v2/ui/healthchecks/{id}/hashType": {
@@ -27078,94 +25846,6 @@
                 ],
                 "summary": "Get HealthChecks",
                 "operationId": "getHealthchecksByIdRelationshipsHashType"
-            },
-            "patch": {
-                "tags": [
-                    "HealthChecks"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/HealthCheckRelationHashType"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update HealthChecks",
-                "operationId": "patchHealthchecksByIdRelationshipsHashType"
             }
         },
         "/api/v2/ui/healthchecks/{id}/healthCheckAgents": {
@@ -31650,94 +30330,6 @@
                 ],
                 "summary": "Get Speeds",
                 "operationId": "getSpeedsByIdRelationshipsAgent"
-            },
-            "patch": {
-                "tags": [
-                    "Speeds"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/SpeedRelationAgent"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Speeds",
-                "operationId": "patchSpeedsByIdRelationshipsAgent"
             }
         },
         "/api/v2/ui/speeds/{id}/task": {
@@ -31979,94 +30571,6 @@
                 ],
                 "summary": "Get Speeds",
                 "operationId": "getSpeedsByIdRelationshipsTask"
-            },
-            "patch": {
-                "tags": [
-                    "Speeds"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/SpeedRelationTask"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Speeds",
-                "operationId": "patchSpeedsByIdRelationshipsTask"
             }
         },
         "/api/v2/ui/speeds/{id}": {
@@ -34750,94 +33254,6 @@
                 ],
                 "summary": "Get Tasks",
                 "operationId": "getTasksByIdRelationshipsCrackerBinary"
-            },
-            "patch": {
-                "tags": [
-                    "Tasks"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/TaskRelationCrackerBinary"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Tasks",
-                "operationId": "patchTasksByIdRelationshipsCrackerBinary"
             }
         },
         "/api/v2/ui/tasks/{id}/crackerBinaryType": {
@@ -35055,94 +33471,6 @@
                 ],
                 "summary": "Get Tasks",
                 "operationId": "getTasksByIdRelationshipsCrackerBinaryType"
-            },
-            "patch": {
-                "tags": [
-                    "Tasks"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/TaskRelationCrackerBinaryType"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Tasks",
-                "operationId": "patchTasksByIdRelationshipsCrackerBinaryType"
             }
         },
         "/api/v2/ui/tasks/{id}/hashlist": {
@@ -35363,94 +33691,6 @@
                 ],
                 "summary": "Get Tasks",
                 "operationId": "getTasksByIdRelationshipsHashlist"
-            },
-            "patch": {
-                "tags": [
-                    "Tasks"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/TaskRelationHashlist"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update Tasks",
-                "operationId": "patchTasksByIdRelationshipsHashlist"
             }
         },
         "/api/v2/ui/tasks/{id}/assignedAgents": {
@@ -38338,94 +36578,6 @@
                 ],
                 "summary": "Get TaskWrappers",
                 "operationId": "getTaskwrappersByIdRelationshipsHashlist"
-            },
-            "patch": {
-                "tags": [
-                    "TaskWrappers"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/TaskWrapperRelationHashlist"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update TaskWrappers",
-                "operationId": "patchTaskwrappersByIdRelationshipsHashlist"
             }
         },
         "/api/v2/ui/taskwrappers/{id}/hashType": {
@@ -38603,94 +36755,6 @@
                 ],
                 "summary": "Get TaskWrappers",
                 "operationId": "getTaskwrappersByIdRelationshipsHashType"
-            },
-            "patch": {
-                "tags": [
-                    "TaskWrappers"
-                ],
-                "responses": {
-                    "400": {
-                        "description": "Invalid request",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Authentication failed",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Permission denied",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "204": {
-                        "description": "Successfull operation"
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Resource already exists",
-                        "content": {
-                            "application/problem+json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "description": "PATCH request to update a to one relationship.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/vnd.api+json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/TaskWrapperRelationHashType"
-                            }
-                        }
-                    }
-                },
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "summary": "Update TaskWrappers",
-                "operationId": "patchTaskwrappersByIdRelationshipsHashType"
             }
         },
         "/api/v2/ui/taskwrappers/{id}/task": {
@@ -51349,21 +49413,28 @@
                 ],
                 "properties": {
                     "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "user"
+                        "oneOf": [
+                            {
+                                "type": "object",
+                                "required": [
+                                    "type",
+                                    "id"
+                                ],
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "const": "user"
+                                    },
+                                    "id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                }
                             },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
+                            {
+                                "type": "null"
                             }
-                        }
+                        ]
                     }
                 }
             },
@@ -53586,31 +51657,6 @@
                     }
                 }
             },
-            "AgentAssignmentRelationAgent": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "agent"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "AgentAssignmentRelationAgentGetResponse": {
                 "type": "object",
                 "required": [
@@ -53640,31 +51686,6 @@
                                 "type": "null"
                             }
                         ]
-                    }
-                }
-            },
-            "AgentAssignmentRelationTask": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "task"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -55130,31 +53151,6 @@
                     }
                 }
             },
-            "AgentErrorRelationTask": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "task"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "AgentErrorRelationTaskGetResponse": {
                 "type": "object",
                 "required": [
@@ -56493,31 +54489,6 @@
                     }
                 }
             },
-            "ApiTokenRelationUser": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "user"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "ApiTokenRelationUserGetResponse": {
                 "type": "object",
                 "required": [
@@ -57220,31 +55191,6 @@
                         },
                         "maxItems": 0,
                         "description": "Always empty: the count is reported under meta."
-                    }
-                }
-            },
-            "BackgroundJobRelationUser": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "user"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -58657,31 +56603,6 @@
                     }
                 }
             },
-            "ChunkRelationAgent": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "agent"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "ChunkRelationAgentGetResponse": {
                 "type": "object",
                 "required": [
@@ -58711,31 +56632,6 @@
                                 "type": "null"
                             }
                         ]
-                    }
-                }
-            },
-            "ChunkRelationTask": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "task"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -60305,31 +58201,6 @@
                         },
                         "maxItems": 0,
                         "description": "Always empty: the count is reported under meta."
-                    }
-                }
-            },
-            "ConfigRelationConfigSection": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "configSection"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -63399,31 +61270,6 @@
                         },
                         "maxItems": 0,
                         "description": "Always empty: the count is reported under meta."
-                    }
-                }
-            },
-            "CrackerBinaryRelationCrackerBinaryType": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "crackerBinaryType"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -68935,21 +66781,28 @@
                 ],
                 "properties": {
                     "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "chunk"
+                        "oneOf": [
+                            {
+                                "type": "object",
+                                "required": [
+                                    "type",
+                                    "id"
+                                ],
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "const": "chunk"
+                                    },
+                                    "id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                }
                             },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
+                            {
+                                "type": "null"
                             }
-                        }
+                        ]
                     }
                 }
             },
@@ -68982,31 +66835,6 @@
                                 "type": "null"
                             }
                         ]
-                    }
-                }
-            },
-            "HashRelationHashlist": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "hashlist"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -72790,31 +70618,6 @@
                     }
                 }
             },
-            "HashlistRelationHashType": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "hashType"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "HashlistRelationHashTypeGetResponse": {
                 "type": "object",
                 "required": [
@@ -74956,31 +72759,6 @@
                     }
                 }
             },
-            "HealthCheckAgentRelationAgent": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "agent"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "HealthCheckAgentRelationAgentGetResponse": {
                 "type": "object",
                 "required": [
@@ -75010,31 +72788,6 @@
                                 "type": "null"
                             }
                         ]
-                    }
-                }
-            },
-            "HealthCheckAgentRelationHealthCheck": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "healthCheck"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -76776,31 +74529,6 @@
                     }
                 }
             },
-            "HealthCheckRelationCrackerBinary": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "crackerBinary"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "HealthCheckRelationCrackerBinaryGetResponse": {
                 "type": "object",
                 "required": [
@@ -76830,31 +74558,6 @@
                                 "type": "null"
                             }
                         ]
-                    }
-                }
-            },
-            "HealthCheckRelationHashType": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "hashType"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -81774,31 +79477,6 @@
                     }
                 }
             },
-            "SpeedRelationAgent": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "agent"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "SpeedRelationAgentGetResponse": {
                 "type": "object",
                 "required": [
@@ -81828,31 +79506,6 @@
                                 "type": "null"
                             }
                         ]
-                    }
-                }
-            },
-            "SpeedRelationTask": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "task"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -87435,31 +85088,6 @@
                     }
                 }
             },
-            "TaskRelationCrackerBinary": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "crackerBinary"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "TaskRelationCrackerBinaryGetResponse": {
                 "type": "object",
                 "required": [
@@ -87492,31 +85120,6 @@
                     }
                 }
             },
-            "TaskRelationCrackerBinaryType": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "crackerBinaryType"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "TaskRelationCrackerBinaryTypeGetResponse": {
                 "type": "object",
                 "required": [
@@ -87546,31 +85149,6 @@
                                 "type": "null"
                             }
                         ]
-                    }
-                }
-            },
-            "TaskRelationHashlist": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "hashlist"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -91041,31 +88619,6 @@
                     }
                 }
             },
-            "TaskWrapperRelationHashlist": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "hashlist"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
-                    }
-                }
-            },
             "TaskWrapperRelationHashlistGetResponse": {
                 "type": "object",
                 "required": [
@@ -91095,31 +88648,6 @@
                                 "type": "null"
                             }
                         ]
-                    }
-                }
-            },
-            "TaskWrapperRelationHashType": {
-                "type": "object",
-                "required": [
-                    "data"
-                ],
-                "properties": {
-                    "data": {
-                        "type": "object",
-                        "required": [
-                            "type",
-                            "id"
-                        ],
-                        "properties": {
-                            "type": {
-                                "type": "string",
-                                "const": "hashType"
-                            },
-                            "id": {
-                                "type": "integer",
-                                "example": 1
-                            }
-                        }
                     }
                 }
             },
@@ -96057,7 +93585,7 @@
         },
         {
             "name": "Chunks",
-            "description": "Reading and writing the resources served under `/api/v2/ui/chunks`."
+            "description": "Reading the resources served under `/api/v2/ui/chunks`."
         },
         {
             "name": "ConfigSections",
@@ -96097,7 +93625,7 @@
         },
         {
             "name": "HealthCheckAgents",
-            "description": "Reading and writing the resources served under `/api/v2/ui/healthcheckagents`."
+            "description": "Reading the resources served under `/api/v2/ui/healthcheckagents`."
         },
         {
             "name": "HealthChecks",
@@ -96129,7 +93657,7 @@
         },
         {
             "name": "Speeds",
-            "description": "Reading and writing the resources served under `/api/v2/ui/speeds`."
+            "description": "Reading the resources served under `/api/v2/ui/speeds`."
         },
         {
             "name": "SupertaskPretasks",
