@@ -43094,6 +43094,16 @@
                         "description": "No content"
                     }
                 },
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/vnd.api+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CurrentUserHelperAPIPatch"
+                            }
+                        }
+                    }
+                },
                 "tags": [
                     "Helpers"
                 ],
@@ -94584,6 +94594,45 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/UserResourceObject"
+                    }
+                }
+            },
+            "CurrentUserHelperAPIPatch": {
+                "type": "object",
+                "required": [
+                    "data"
+                ],
+                "properties": {
+                    "data": {
+                        "type": "object",
+                        "required": [
+                            "attributes"
+                        ],
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "description": "Not used"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "description": "Not used"
+                            },
+                            "attributes": {
+                                "type": "object",
+                                "description": "The attributes to change; the ones left out stay unchanged.",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "description": "The new email address, checked with PHP's FILTER_VALIDATE_EMAIL"
+                                    },
+                                    "sessionLifetime": {
+                                        "type": "integer",
+                                        "minimum": 7200,
+                                        "description": "The new session lifetime in seconds, from 7200 up to the maxSessionLength setting, which is given in hours"
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },

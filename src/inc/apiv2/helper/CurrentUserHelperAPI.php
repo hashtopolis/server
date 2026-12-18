@@ -14,6 +14,7 @@ use Psr\Container\NotFoundExceptionInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Hashtopolis\inc\utils\AccountUtils;
+use Hashtopolis\inc\utils\RefreshTokenUtils;
 
 class CurrentUserHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
@@ -131,5 +132,32 @@ class CurrentUserHelperAPI extends AbstractHelperAPI {
   /* actionPatch returns 204 No Content, so there is no response body to document for PATCH. */
   public static function getNoContentMethods(): array {
     return ["PATCH"];
+  }
+
+  /**
+   * actionPatch() reads the email and/or the session lifetime from data.attributes.
+   */
+  public static function getRequestBodyFields(string $method): ?array {
+    if ($method !== "PATCH") {
+      return null;
+    }
+
+    return [
+      User::EMAIL => [
+        "type" => "str",
+        "openapi_schema" => [
+          "type" => "string",
+          "description" => "The new email address, checked with PHP's FILTER_VALIDATE_EMAIL"
+        ]
+      ],
+      User::SESSION_LIFETIME => [
+        "type" => "int",
+        "openapi_schema" => [
+          "type" => "integer",
+          "minimum" => RefreshTokenUtils::MIN_LIFETIME_SECONDS,
+          "description" => "The new session lifetime in seconds, from 7200 up to the maxSessionLength setting, which is given in hours"
+        ]
+      ]
+    ];
   }
 }

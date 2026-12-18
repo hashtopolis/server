@@ -148,14 +148,22 @@ abstract class AbstractBaseAPI {
    * Create features from form fields
    */
   protected function getFeatures(): array {
+    return self::withFeatureDefaults($this->getFormFields());
+  }
+
+  /**
+   * Fills in the flags that field definitions in the format of getFormFields() leave out.
+   */
+  final protected static function withFeatureDefaults(array $fields): array {
     $features = [];
-    foreach ($this->getFormFields() as $key => $feature) {
+    foreach ($fields as $key => $feature) {
       /* Initiate default values */
       $features[$key] = $feature + ['null' => false, 'protected' => false, 'private' => false, 'choices' => "unset", 'pk' => false, 'read_only' => true];
       if (!array_key_exists('alias', $feature)) {
         $features[$key]['alias'] = $key;
       }
     }
+
     return $features;
   }
 

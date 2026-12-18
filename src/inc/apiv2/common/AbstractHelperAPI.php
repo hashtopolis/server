@@ -55,6 +55,31 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
   }
 
   /**
+   * The fields a method other than GET and POST (e.g. "PATCH") reads from data.attributes of a JSON:API
+   * body at the helper's base URI, or null when it reads no body. POST bodies are described from
+   * getFormFields(); this is the same field format, so a helper declares only its fields and the spec
+   * builder adds the JSON:API document around them. Every field is optional: the ones left out stay
+   * unchanged. Like a form field, a field can state its own schema under "openapi_schema", e.g. to add
+   * a description or a minimum.
+   */
+  public static function getRequestBodyFields(string $method): ?array {
+    return null;
+  }
+
+  /**
+   * The fields of getRequestBodyFields() as features keyed by alias, null when the method reads no body.
+   */
+  final public function getRequestBodyFeatures(string $method): ?array {
+    $fields = static::getRequestBodyFields($method);
+
+    if ($fields === null) {
+      return null;
+    }
+
+    return $this->mapFeatures(self::withFeatureDefaults($fields));
+  }
+
+  /**
    * Whether the helper answers through startDownload(), which also serves a byte range (206, or 416
    * for a range it can't serve) and answers 304 when If-None-Match carries the file's ETag.
    */

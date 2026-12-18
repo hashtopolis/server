@@ -260,6 +260,51 @@ final class FullSpecTest extends TestCase {
   }
 
   /**
+   * A helper that handles a method other than GET and POST itself and reads a body declares its fields
+   * with getRequestBodyFields(), and the spec documents exactly those fields, keyed by alias, under
+   * data.attributes of a required JSON:API body, with the schema a field states under openapi_schema,
+   * e.g. PATCH /helper/currentUser.
+   */
+  public function testHelperBodiesOfOtherMethodsAreDocumented(): void {
+    $checked = 0;
+    foreach (ApiRegistry::HELPER_API_CLASSES as $class) {
+      foreach ($class::getAvailableMethods() as $method) {
+        $fields = in_array(strtoupper($method), ['GET', 'POST'], true) ? null : $class::getRequestBodyFields(strtoupper($method));
+
+        if ($fields === null) {
+          continue;
+        }
+
+        $operation = self::$sanitized['paths'][$class::getBaseUri()][strtolower($method)];
+
+        $this->assertArrayHasKey('requestBody', $operation, "$method {$class::getBaseUri()} documents no body");
+
+        $ref = $operation['requestBody']['content']['application/vnd.api+json']['schema']['$ref'];
+        $documented = self::$sanitized['components']['schemas'][substr($ref, strlen('#/components/schemas/'))];
+        $data = $documented['properties']['data'];
+        $attributes = $data['properties']['attributes']['properties'];
+        $aliases = array_map(fn(string $key) => $fields[$key]['alias'] ?? $key, array_keys($fields));
+
+        $this->assertTrue($operation['requestBody']['required'], "$method {$class::getBaseUri()} body is required");
+        $this->assertSame(['data'], $documented['required'], "$method {$class::getBaseUri()} requires data");
+        $this->assertSame(['attributes'], $data['required'], "$method {$class::getBaseUri()} requires only data.attributes");
+        $this->assertSame($aliases, array_keys($attributes), "$method {$class::getBaseUri()} body fields");
+
+        foreach ($fields as $key => $field) {
+          if (isset($field['openapi_schema'])) {
+            $alias = $field['alias'] ?? $key;
+            $this->assertSame($field['openapi_schema'], $attributes[$alias], "$method {$class::getBaseUri()} $alias schema");
+          }
+        }
+
+        $checked++;
+      }
+    }
+
+    $this->assertGreaterThan(0, $checked, 'no helper declares a body for a method other than POST');
+  }
+
+  /**
    * AbstractModelAPI::post() validates the attributes of a create against getAllPostParameters()
    * with the same rule as helper bodies. Every <Model>Create schema has to say the same.
    */
@@ -300,8 +345,19 @@ final class FullSpecTest extends TestCase {
    */
   public function testUpdatesNameTheObjectTheyChangeAndCreatesDoNot(): void {
     $schemas = self::$sanitized['components']['schemas'];
-    $patches = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Patch'));
     $creates = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Create'));
+
+    /* Helper bodies (e.g. CurrentUserHelperAPIPatch) are not resource updates */
+    $helperBodies = [];
+    foreach (ApiRegistry::HELPER_API_CLASSES as $class) {
+      foreach ($class::getAvailableMethods() as $method) {
+        if (!in_array(strtoupper($method), ['GET', 'POST'], true) && $class::getRequestBodyFields(strtoupper($method)) !== null) {
+          $helperBodies[] = (new ReflectionClass($class))->getShortName() . ucfirst(strtolower($method));
+        }
+      }
+    }
+
+    $patches = array_filter(array_keys($schemas), fn(string $name) => str_ends_with($name, 'Patch') && !in_array($name, $helperBodies, true));
 
     $this->assertNotEmpty($patches);
     $this->assertNotEmpty($creates);
