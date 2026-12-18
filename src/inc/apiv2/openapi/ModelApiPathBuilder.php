@@ -2,6 +2,7 @@
 
 namespace Hashtopolis\inc\apiv2\openapi;
 
+use Hashtopolis\inc\apiv2\common\AbstractBaseAPI;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Middlewares\Utils\HttpErrorException;
 use Psr\Container\ContainerInterface;
@@ -205,12 +206,16 @@ class ModelApiPathBuilder {
         $included
       );
 
+      /* The same features and rule AbstractModelAPI::post() validates a create with */
       $createFeatures = $class->getAllPostParameters($class->getCreateValidFeatures());
-      $requiredCreateAttributes = array_values(array_map(
-        fn($f) => $f['alias'],
-        array_filter($createFeatures, fn($f) => !$f['null'])
-      ));
-      $properties_create = $this->jsonApiFragments->buildPatchPost($this->typeMapper->makeProperties($createFeatures), $typeName, false, $requiredCreateAttributes);
+      $validCreateKeys = AbstractBaseAPI::validParameterKeys($createFeatures);
+      $requiredCreateAttributes = AbstractBaseAPI::requiredParameterKeys($createFeatures);
+      $properties_create = $this->jsonApiFragments->buildPatchPost(
+        $this->typeMapper->makeProperties(array_intersect_key($createFeatures, array_flip($validCreateKeys))),
+        $typeName,
+        false,
+        $requiredCreateAttributes
+      );
       /* Descriptions document the creation, the response corrections do not
          apply to a request schema */
       $properties_create["data"]["properties"]["attributes"] = $this->overrides->applyDescriptions(

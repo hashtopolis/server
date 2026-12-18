@@ -53547,7 +53547,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                                 }
                                             }
                                         }
@@ -54100,7 +54101,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                                 }
                                             }
                                         }
@@ -54653,7 +54655,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                                 }
                                             }
                                         }
@@ -55258,7 +55261,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                                 }
                                             }
                                         }
@@ -55768,6 +55772,13 @@
                                 "properties": {
                                     "typeName": {
                                         "type": "string"
+                                    },
+                                    "isChunkingAvailable": {
+                                        "type": [
+                                            "boolean",
+                                            "null"
+                                        ],
+                                        "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                     }
                                 },
                                 "required": [
@@ -55962,7 +55973,8 @@
                                         "type": [
                                             "boolean",
                                             "null"
-                                        ]
+                                        ],
+                                        "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                     }
                                 }
                             },
@@ -56349,7 +56361,8 @@
                                         "type": [
                                             "boolean",
                                             "null"
-                                        ]
+                                        ],
+                                        "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                     }
                                 }
                             },
@@ -56787,7 +56800,8 @@
                                             "type": [
                                                 "boolean",
                                                 "null"
-                                            ]
+                                            ],
+                                            "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                         }
                                     }
                                 },
@@ -69104,15 +69118,17 @@
                                         "type": "string"
                                     },
                                     "isActive": {
-                                        "type": "boolean"
+                                        "type": [
+                                            "boolean",
+                                            "null"
+                                        ]
                                     }
                                 },
                                 "required": [
                                     "actionFilter",
                                     "action",
                                     "notification",
-                                    "receiver",
-                                    "isActive"
+                                    "receiver"
                                 ]
                             }
                         }
@@ -76500,7 +76516,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                                 }
                                             }
                                         }
@@ -77487,7 +77504,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                                 }
                                             }
                                         }
@@ -78526,7 +78544,8 @@
                                                     "type": [
                                                         "boolean",
                                                         "null"
-                                                    ]
+                                                    ],
+                                                    "description": "Whether crackers of this type support chunking. Hashtopolis only supports crackers that do, so a create sets it to true and ignores a value sent; an update stores the value sent."
                                                 }
                                             }
                                         }

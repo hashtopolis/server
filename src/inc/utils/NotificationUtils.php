@@ -73,7 +73,7 @@ class NotificationUtils {
    * @param User $user the owner of the notification
    * @param callable(string|array): bool $hasPermission tells whether the caller holds a DAccessControl
    *   permission (an array meaning any one of them)
-   * @param bool $isActive
+   * @param bool $isActive whether the notification is sent from the start
    * @return NotificationSetting
    * @throws HTException
    * @throws HttpError
