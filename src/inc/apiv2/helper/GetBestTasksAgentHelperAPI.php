@@ -19,7 +19,7 @@ use Psr\Container\NotFoundExceptionInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
-class GetBestTasksAgent extends AbstractHelperAPI {
+class GetBestTasksAgentHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {
     return "/api/v2/helper/getBestTasksAgent";
   }
@@ -106,7 +106,7 @@ class GetBestTasksAgent extends AbstractHelperAPI {
   }
 
   public static function register($app): void {
-    $baseUri = GetBestTasksAgent::getBaseUri();
+    $baseUri = GetBestTasksAgentHelperAPI::getBaseUri();
 
     /* Allow CORS preflight requests */
     $app->options($baseUri, function (Request $request, Response $response): Response {
