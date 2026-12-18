@@ -442,7 +442,7 @@ class CrackerUtils {
         unlink($temporary);
         throw new HttpError("The archive at the download url is not a valid 7z archive!");
       }
-      if (!rename($temporary, $target)) {
+      if (!@rename($temporary, $target)) {
         if (file_exists($temporary)) {
           unlink($temporary);
         }
