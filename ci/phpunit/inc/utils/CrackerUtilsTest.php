@@ -959,7 +959,7 @@ final class CrackerUtilsTest extends TestBase {
   // Verifies that checkCrackerBinary() of a hashcat binary which is only
   // referenced by an url downloads the archive and queues a scan of the
   // binary instead of associating anything directly.
-  public function qtestCheckCrackerBinaryUrlBinaryDownloadsAndEnqueuesScan(): void {
+  public function testCheckCrackerBinaryUrlBinaryDownloadsAndEnqueuesScan(): void {
     $url = $this->serveHttpFile('cracker.7z', self::SEVEN_ZIP_MAGIC . 'checked-content');
     // binaries of the test are registered for cleanup on tearDown
     $binary = $this->createDatabaseObject(
