@@ -22,8 +22,6 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
  * TestBase::tearDown() cleans them up in reverse registration order.
  */
 final class TaskWrapperUtilsTest extends TestBase {
-  private ?AbstractModel $type = null;
-  private ?AbstractModel $binary = null;
   private string|false $savedBackendUrl = false;
 
   // Creates a CrackerBinaryType and one CrackerBinary before each test.
@@ -33,14 +31,6 @@ final class TaskWrapperUtilsTest extends TestBase {
     parent::setUp();
     $this->savedBackendUrl = getenv('HASHTOPOLIS_BACKEND_URL');
     putenv('HASHTOPOLIS_BACKEND_URL=http://localhost:8080/api/v2');
-    $this->type = $this->createDatabaseObject(
-      Factory::getCrackerBinaryTypeFactory(),
-      new CrackerBinaryType(null, 'test-crackerutils-type', 1)
-    );
-    $this->binary = $this->createDatabaseObject(
-      Factory::getCrackerBinaryFactory(),
-      new CrackerBinary(null, $this->type->getId(), '1.0.0', 'http://example.com', 'testcracker', null, 1)
-    );
   }
 
   #[Override]
@@ -123,7 +113,6 @@ final class TaskWrapperUtilsTest extends TestBase {
     $this->createDatabaseObject(Factory::getAccessGroupUserFactory(), new AccessGroupUser(null, $group->getId(), $user->getId()));
 
     TaskWrapperUtils::updatePriority($taskWrapper->getId(), 10, $user);
-    $this->assertTrue(true);
   }
 
   /*
