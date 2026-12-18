@@ -1400,7 +1400,12 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
    */
   public function patchMultiple(Request $request, Response $response, array $args): Response {
     $this->preCommon($request);
-    $data = $request->getParsedBody()['data'];
+    $data = $request->getParsedBody()['data'] ?? null;
+
+    if (!is_array($data)) {
+      throw new HttpError('No data was sent! Send the json data in the following format: {"data":[{"type": "foo", "id": 1, "attributes": {}}]}');
+    }
+
     $objects = [];
     $aliasedfeatures = $this->getAliasedFeatures();
     foreach ($data as $resourceRecord) {
@@ -1436,7 +1441,11 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
    */
   public function deleteMultiple(Request $request, Response $response, array $args): Response {
     $this->preCommon($request);
-    $data = $request->getParsedBody()['data'];
+    $data = $request->getParsedBody()['data'] ?? null;
+
+    if (!is_array($data)) {
+      throw new HttpError('No data was sent! Send the json data in the following format: {"data":[{"type": "foo", "id": 1}]}');
+    }
 
     foreach ($data as $resourceRecord) {
       if (!$this->validateResourceRecord($resourceRecord)) {
@@ -1483,7 +1492,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
   public function post(Request $request, Response $response, array $args): Response {
     $this->preCommon($request);
 
-    $data = $request->getParsedBody()["data"];
+    $data = $request->getParsedBody()["data"] ?? null;
     if ($data == null) {
       throw new HttpError("POST request requires data to be present", 403);
     }

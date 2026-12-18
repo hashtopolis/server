@@ -33,10 +33,17 @@ class ImportCrackedHashesHelperAPI extends AbstractHelperAPI {
   public function getFormFields(): array {
     return [
       Hashlist::HASHLIST_ID => ["type" => "int"],
-      "sourceType" => ['type' => 'str'],
-      "sourceData" => ['type' => 'str'],
+      "sourceType" => ['type' => 'str', 'choices' => ['paste' => 'Paste', 'import' => 'Import', 'url' => 'URL']],
+      "sourceData" => [
+        'type' => 'str',
+        'openapi_schema' => [
+          'type' => 'string',
+          'description' => 'The base64 encoded hashes for sourceType paste, a file name in the import directory for import, a URL for url'
+        ]
+      ],
       "separator" => ['type' => 'str'],
-      "overwrite" => ['type' => 'int'],
+      /* Read with isset() in actionPost(): leaving it out means no overwrite */
+      "overwrite" => ['type' => 'int', 'null' => true],
     ];
   }
 

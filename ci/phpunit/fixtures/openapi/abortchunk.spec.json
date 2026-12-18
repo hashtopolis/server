@@ -420,7 +420,11 @@
                     "chunkId": {
                         "type": "integer"
                     }
-                }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "chunkId"
+                ]
             },
             "Hashtopolis\\inc\\apiv2\\helper\\AbortChunkHelperAPIResponse": {
                 "type": "object",

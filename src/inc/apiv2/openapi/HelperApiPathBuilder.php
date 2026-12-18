@@ -2,6 +2,7 @@
 
 namespace Hashtopolis\inc\apiv2\openapi;
 
+use Hashtopolis\inc\apiv2\common\AbstractBaseAPI;
 use Hashtopolis\inc\apiv2\common\AbstractHelperAPI;
 use ReflectionMethod;
 
@@ -28,12 +29,24 @@ class HelperApiPathBuilder {
     $reflectionApiMethod = new ReflectionMethod($name, $apiMethod);
     $paths[$path][$method]["description"] = $this->parsePhpDoc($reflectionApiMethod->getDocComment());
     $parameters = $class->getCreateValidFeatures();
-    $properties = $this->typeMapper->makeProperties($parameters);
-    $components[$name] =
-      [
-        "type" => "object",
-        "properties" => $properties,
-      ];
+    $validKeys = AbstractBaseAPI::validParameterKeys($parameters);
+    $requiredKeys = AbstractBaseAPI::requiredParameterKeys($parameters);
+    $properties = $this->typeMapper->makeProperties(array_intersect_key($parameters, array_flip($validKeys)));
+
+    /**
+     * The body schema states what AbstractBaseAPI::validateParameters() enforces:
+     * the required keys, and no keys besides the helper's form fields.
+     */
+    $components[$name] = [
+      "type" => "object",
+      "properties" => $properties,
+      "additionalProperties" => false,
+    ];
+
+    if (count($requiredKeys) > 0) {
+      $components[$name]["required"] = array_values($requiredKeys);
+    }
+
     /**
      * Helpers run behind the same authentication and permission checks as the
      * model routes and resolve the objects they act on, so they answer the same
@@ -47,11 +60,12 @@ class HelperApiPathBuilder {
       $bodyDescription = $this->parsePhpDoc($reflectionMethodFormFields->getDocComment());
       /**
        * A helper takes a flat map of its form fields, not a JSON:API document,
-       * so its request body is plain application/json.
+       * so its request body is plain application/json. A missing body counts as
+       * an empty object, so the body is only required when a field is.
        */
       $paths[$path][$method]["requestBody"] = [
         "description" => $bodyDescription,
-        "required" => true,
+        "required" => count($requiredKeys) > 0,
         "content" => [
           "application/json" => [
             "schema" => [
