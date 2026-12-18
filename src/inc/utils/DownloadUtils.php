@@ -13,6 +13,15 @@ use Slim\Exception\HttpForbiddenException;
  * based caching and partial content (HTTP range) requests.
  */
 class DownloadUtils {
+  /** Content type of a .7z download */
+  public const SEVEN_ZIP_MEDIA_TYPE = "application/x-7z-compressed";
+
+  /** Content type of every other download */
+  public const DOWNLOAD_MEDIA_TYPE = "application/force-download";
+
+  /** The content types startDownload() answers with, for the spec of the helpers that use it */
+  public const MEDIA_TYPES = [self::SEVEN_ZIP_MEDIA_TYPE, self::DOWNLOAD_MEDIA_TYPE];
+
   /**
    * Handles a HTTP range request for a file download. Parses the range given
    * in the 'Range' header, ensures the range is valid and updates the file
@@ -98,10 +107,10 @@ class DownloadUtils {
 
     $exp = explode(".", $path);
     if ($exp[sizeof($exp) - 1] == '7z') {
-      $contentType = "application/x-7z-compressed";
+      $contentType = self::SEVEN_ZIP_MEDIA_TYPE;
     }
     else {
-      $contentType = "application/force-download";
+      $contentType = self::DOWNLOAD_MEDIA_TYPE;
     }
     $fp = @fopen($path, "rb");
 

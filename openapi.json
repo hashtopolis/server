@@ -43453,7 +43453,80 @@
                         }
                     },
                     "200": {
-                        "description": "successful operation"
+                        "description": "The file",
+                        "content": {
+                            "application/x-7z-compressed": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            },
+                            "application/force-download": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Content-Range": {
+                                "description": "The byte range sent, e.g. `bytes 0-1023/4096`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
+                            "ETag": {
+                                "description": "Identifies this version of the file, for If-None-Match",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "206": {
+                        "description": "The requested byte range of the file",
+                        "content": {
+                            "application/x-7z-compressed": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            },
+                            "application/force-download": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Content-Range": {
+                                "description": "The byte range sent, e.g. `bytes 0-1023/4096`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
+                            "ETag": {
+                                "description": "Identifies this version of the file, for If-None-Match",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "The file is unchanged: If-None-Match carries its ETag"
+                    },
+                    "416": {
+                        "description": "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file",
+                        "headers": {
+                            "Content-Range": {
+                                "description": "The range of the whole file, `bytes 0-<last byte>/<size>`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
                     }
                 },
                 "parameters": [
@@ -43467,6 +43540,25 @@
                         "required": true,
                         "example": 1,
                         "description": "The ID of the agent zip to download."
+                    },
+                    {
+                        "name": "Range",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "A single byte range to download: `bytes=<start>-<end>`, `bytes=<start>-` or `bytes=-<suffix length>`. A range that ends past the file is cut at its end.",
+                        "example": "bytes=0-1023"
+                    },
+                    {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The ETag of a previous download; the answer is 304 without a body when the file is unchanged"
                     }
                 ],
                 "tags": [
@@ -43822,7 +43914,80 @@
                         }
                     },
                     "200": {
-                        "description": "successful operation"
+                        "description": "The file",
+                        "content": {
+                            "application/x-7z-compressed": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            },
+                            "application/force-download": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Content-Range": {
+                                "description": "The byte range sent, e.g. `bytes 0-1023/4096`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
+                            "ETag": {
+                                "description": "Identifies this version of the file, for If-None-Match",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "206": {
+                        "description": "The requested byte range of the file",
+                        "content": {
+                            "application/x-7z-compressed": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            },
+                            "application/force-download": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Content-Range": {
+                                "description": "The byte range sent, e.g. `bytes 0-1023/4096`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
+                            "ETag": {
+                                "description": "Identifies this version of the file, for If-None-Match",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "The file is unchanged: If-None-Match carries its ETag"
+                    },
+                    "416": {
+                        "description": "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file",
+                        "headers": {
+                            "Content-Range": {
+                                "description": "The range of the whole file, `bytes 0-<last byte>/<size>`",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
                     }
                 },
                 "parameters": [
@@ -43836,6 +44001,25 @@
                         "required": true,
                         "example": 1,
                         "description": "The ID of the file to download."
+                    },
+                    {
+                        "name": "Range",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "A single byte range to download: `bytes=<start>-<end>`, `bytes=<start>-` or `bytes=-<suffix length>`. A range that ends past the file is cut at its end.",
+                        "example": "bytes=0-1023"
+                    },
+                    {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The ETag of a previous download; the answer is 304 without a body when the file is unchanged"
                     }
                 ],
                 "tags": [
@@ -44099,7 +44283,15 @@
                         }
                     },
                     "200": {
-                        "description": "successful operation"
+                        "description": "The file",
+                        "content": {
+                            "image/png": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
                     }
                 },
                 "parameters": [
@@ -44112,7 +44304,7 @@
                         },
                         "required": false,
                         "example": 1,
-                        "description": "The ID of the supertask where you want to create the progress image of."
+                        "description": "The ID of the task wrapper of a supertask (the taskWrapperId of its tasks) to draw the progress of. Give task or supertask, not both; with neither the request is refused."
                     },
                     {
                         "in": "query",
@@ -44123,7 +44315,7 @@
                         },
                         "required": false,
                         "example": 1,
-                        "description": "The ID of the task where you want to create the progress image of."
+                        "description": "The ID of the task to draw the progress of. Give task or supertask, not both; with neither the request is refused."
                     }
                 ],
                 "tags": [

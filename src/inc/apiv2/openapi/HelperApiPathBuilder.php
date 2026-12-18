@@ -77,12 +77,27 @@ class HelperApiPathBuilder {
     }
     else if ($method == "get") {
       $paths[$path][$method]["parameters"] = $class->getParamsSwagger();
+
+      if ($class::isDownload()) {
+        array_push($paths[$path][$method]["parameters"], ...$this->downloadHeaderParameters());
+      }
     }
 
     /* A method that answers 204 No Content has no response body to describe. */
     $noContentMethods = array_map('strtolower', $class::getNoContentMethods());
     if (in_array($method, $noContentMethods, true)) {
       $paths[$path][$method]["responses"]["204"] = ["description" => "No content"];
+      return;
+    }
+
+    /* A helper that answers a GET with a file has no JSON:API document to describe */
+    $binaryMediaTypes = $class::getBinaryMediaTypes();
+
+    if ($method == "get" && count($binaryMediaTypes) > 0) {
+      foreach ($this->binaryResponses($binaryMediaTypes, $class::isDownload()) as $status => $binaryResponse) {
+        $paths[$path][$method]["responses"][$status] = $binaryResponse;
+      }
+
       return;
     }
 
@@ -132,6 +147,63 @@ class HelperApiPathBuilder {
         "description" => "successful operation",
       ];
     }
+  }
+
+  /**
+   * The responses of a helper that answers with a file. A download (DownloadUtils::startDownload())
+   * also answers a byte range, a range it can't serve and an unchanged file.
+   *
+   * @param string[] $mediaTypes
+   * @return array<int, array> status code => response (PHP turns numeric string keys into ints)
+   */
+  private function binaryResponses(array $mediaTypes, bool $isDownload): array {
+    $content = [];
+    foreach ($mediaTypes as $mediaType) {
+      $content[$mediaType] = ["schema" => ["type" => "string", "format" => "binary"]];
+    }
+
+    $responses = ["200" => ["description" => "The file", "content" => $content]];
+    if ($isDownload) {
+      $etag = ["description" => "Identifies this version of the file, for If-None-Match", "schema" => ["type" => "string"]];
+      $contentRange = ["description" => "The byte range sent, e.g. `bytes 0-1023/4096`", "schema" => ["type" => "string"]];
+      $fileRange = ["description" => "The range of the whole file, `bytes 0-<last byte>/<size>`", "schema" => ["type" => "string"]];
+      $responses["200"]["headers"] = ["Content-Range" => $contentRange, "ETag" => $etag];
+      $responses["206"] = [
+        "description" => "The requested byte range of the file",
+        "content" => $content,
+        "headers" => ["Content-Range" => $contentRange, "ETag" => $etag]
+      ];
+      $responses["304"] = ["description" => "The file is unchanged: If-None-Match carries its ETag"];
+      $responses["416"] = [
+        "description" => "The Range header can't be served: several ranges, a malformed or empty range, or one that starts past the end of the file",
+        "headers" => ["Content-Range" => $fileRange]
+      ];
+    }
+
+    return $responses;
+  }
+
+  /**
+   * The request headers DownloadUtils::startDownload() reads.
+   */
+  private function downloadHeaderParameters(): array {
+    return [
+      [
+        "name" => "Range",
+        "in" => "header",
+        "required" => false,
+        "schema" => ["type" => "string"],
+        "description" => "A single byte range to download: `bytes=<start>-<end>`, `bytes=<start>-` or `bytes=-<suffix length>`. A range that ends past the file is cut at its end.",
+        "example" => "bytes=0-1023"
+      ],
+      [
+        "name" => "If-None-Match",
+        "in" => "header",
+        "required" => false,
+        "schema" => ["type" => "string"],
+        "description" => "The ETag of a previous download; the answer is 304 without a body when the file is unchanged"
+      ]
+    ];
   }
 
   private function parsePhpDoc($doc): string {
