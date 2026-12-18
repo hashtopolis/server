@@ -161,21 +161,24 @@
                         ]
                     },
                     {
-                        "name": "aggregate",
+                        "name": "aggregate[config]",
                         "in": "query",
-                        "style": "deepObject",
-                        "explode": true,
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": {
-                                "type": "string"
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "valueBoundaries"
+                                ]
                             }
                         },
-                        "required": false,
-                        "description": "Aggregated fields to include by type (comma separated values). Possible options: config: valueBoundaries",
-                        "example": {
-                            "aggregate[config]": "valueBoundaries"
-                        }
+                        "description": "Computed fields to add to every `config` in the response, included ones as well.",
+                        "example": [
+                            "valueBoundaries"
+                        ]
                     }
                 ]
             },
@@ -698,6 +701,26 @@
                         "description": "Relationships to include in the response, comma seperated. Possible options: configSection",
                         "example": [
                             "configSection"
+                        ]
+                    },
+                    {
+                        "name": "aggregate[config]",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "valueBoundaries"
+                                ]
+                            }
+                        },
+                        "description": "Computed fields to add to every `config` in the response, included ones as well.",
+                        "example": [
+                            "valueBoundaries"
                         ]
                     }
                 ]

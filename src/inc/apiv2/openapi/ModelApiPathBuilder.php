@@ -6,6 +6,7 @@ use Hashtopolis\inc\apiv2\common\AbstractBaseAPI;
 use Hashtopolis\inc\apiv2\common\AbstractModelAPI;
 use Middlewares\Utils\HttpErrorException;
 use Psr\Container\ContainerInterface;
+use ReflectionClass;
 
 /**
  * Builds the path and component entries for a model API route by
@@ -501,7 +502,7 @@ class ModelApiPathBuilder {
       ];
 
       if (!str_contains($pattern, "relation:")) {
-        $parameters[] = $this->makeIncludeParameter($class);
+        array_push($parameters, ...$this->makeSingleResourceParameters($class, $container));
       }
       else if (!$isRelation) {
         /**
@@ -512,7 +513,9 @@ class ModelApiPathBuilder {
          */
         assert($relationApiClassName !== null);
         $relatedApi = new $relationApiClassName($container);
-        $relatedParameters = $isToMany ? $this->makeListParameters($relatedApi) : [$this->makeIncludeParameter($relatedApi)];
+        $relatedParameters = $isToMany
+          ? $this->makeListParameters($relatedApi, $container)
+          : $this->makeSingleResourceParameters($relatedApi, $container);
         array_push($parameters, ...$relatedParameters);
       }
     }
@@ -537,7 +540,7 @@ class ModelApiPathBuilder {
           ];
           return;
         }
-        $parameters = $this->makeListParameters($class);
+        $parameters = $this->makeListParameters($class, $container);
       }
       else {
         $parameters = [];
@@ -609,7 +612,7 @@ class ModelApiPathBuilder {
    * reads them, and it serves both the collection route and the to-many related-resource routes
    * (/{id}/<relationship>) that list the related resources, so both declare them.
    */
-  private function makeListParameters($class): array {
+  private function makeListParameters($class, ContainerInterface $container): array {
     $primaryKey = $this->primaryKeyFeature($class);
     $exampleCursor = "{\"primary\":{\"" . ($primaryKey['alias'] ?? "id") . "\": 123}}";
     $parameters = [
@@ -652,36 +655,84 @@ class ModelApiPathBuilder {
       $this->makeSortParameter(),
       $this->makeIncludeParameter($class)
     ];
+    array_push($parameters, ...$this->makeAggregateParameters($this->aggregateFieldsets($class, $container)));
 
-    $aggregateFieldsets = $class->getAggregateFieldsets();
-    if (!empty($aggregateFieldsets)) {
-      $aggregateExamples = [];
-      $aggregateDescriptionParts = [];
-      foreach ($aggregateFieldsets as $fieldset => $options) {
-        if (empty($options)) {
-          continue;
+    return $parameters;
+  }
+
+  /**
+   * The query parameters of a single resource of $class, which getOneResource() reads: include,
+   * and aggregate when the resource or one it can include has aggregates.
+   */
+  private function makeSingleResourceParameters($class, ContainerInterface $container): array {
+    return [
+      $this->makeIncludeParameter($class),
+      ...$this->makeAggregateParameters($this->aggregateFieldsets($class, $container))
+    ];
+  }
+
+  /**
+   * The aggregate fieldsets a response about $class can contain: its own and those of the resources it
+   * can include. obj2Resource() computes the aggregates of every resource it renders with that
+   * resource's own API class, so an included resource's fieldset applies as well.
+   *
+   * @return array<string, array{type: string, names: string[]}> fieldset key => the JSON:API type it
+   *   applies to and its aggregate names
+   */
+  private function aggregateFieldsets($class, ContainerInterface $container): array {
+    $classMapper = $container->get('classMapper');
+
+    $classes = [$class];
+    foreach (array_merge($class->getToOneRelationships(), $class->getToManyRelationships()) as $relation) {
+      /* Every API class is registered at runtime; a spec built for a subset of them (the fixture tests) skips the others */
+      if ($classMapper->has($relation['relationType'])) {
+        $classes[] = new ($classMapper->get($relation['relationType']))($container);
+      }
+    }
+
+    $fieldsets = [];
+    foreach ($classes as $api) {
+      /* The JSON:API type, as the response schemas name it: the API class without "API" */
+      $type = lcfirst(substr((new ReflectionClass($api))->getShortName(), 0, -3));
+
+      foreach ($api->getAggregateFieldsets() as $key => $options) {
+        if (!empty($options)) {
+          $fieldsets[$key] = ['type' => $type, 'names' => array_keys($options)];
         }
-        $aggregateExamples["aggregate[" . $fieldset . "]"] = implode(",", array_keys($options));
-        $aggregateDescriptionParts[] = $fieldset . ": " . implode(", ", array_keys($options));
       }
+    }
 
-      if (!empty($aggregateExamples)) {
-        $parameters[] = [
-          "name" => "aggregate",
-          "in" => "query",
-          "style" => "deepObject",
-          "explode" => true,
-          "schema" => [
-            "type" => "object",
-            "additionalProperties" => [
-              "type" => "string"
-            ]
-          ],
-          "required" => false,
-          "description" => "Aggregated fields to include by type (comma separated values). Possible options: " . implode(" | ", $aggregateDescriptionParts),
-          "example" => $aggregateExamples
-        ];
-      }
+    return $fieldsets;
+  }
+
+  /**
+   * One "aggregate[<key>]" query parameter per fieldset key, listing the aggregate names the key
+   * allows. aggregateData() splits the value on commas, which "style: form, explode: false"
+   * serializes from a string array, and refuses an unknown name with 400; a key that matches no
+   * rendered resource is ignored. A single deepObject "aggregate" parameter can't say this:
+   * OpenAPI leaves arrays inside a deepObject undefined.
+   *
+   * @param array<string, array{type: string, names: string[]}> $fieldsets see aggregateFieldsets()
+   */
+  private function makeAggregateParameters(array $fieldsets): array {
+    $parameters = [];
+    foreach ($fieldsets as $key => $fieldset) {
+      $parameters[] = [
+        "name" => "aggregate[$key]",
+        "in" => "query",
+        "required" => false,
+        "style" => "form",
+        "explode" => false,
+        "schema" => [
+          "type" => "array",
+          "items" => [
+            "type" => "string",
+            "enum" => $fieldset['names']
+          ]
+        ],
+        "description" => "Computed fields to add to every `{$fieldset['type']}` in the response, included ones as well.",
+        "example" => $fieldset['names']
+      ];
     }
 
     return $parameters;
@@ -897,6 +948,11 @@ class ModelApiPathBuilder {
         "required" => $requiredAttributes,
         "properties" => $attrProperties
       ]);
+      /* obj2Resource() computes an included resource's aggregates with its own API class as well */
+      $attributesSchema = $this->addAggregateProperties(
+        $attributesSchema,
+        $this->typeMapper->makeProperties($expandApiClass->getAggregateFeatures(), true)
+      );
       $properties[$typeName] = [
         "required" => ["id", "type", "attributes"],
         "properties" => [

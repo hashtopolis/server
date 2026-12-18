@@ -163,6 +163,44 @@
                             "crackerBinaryType",
                             "accessGroup"
                         ]
+                    },
+                    {
+                        "name": "aggregate[task]",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "totalAssignedAgents",
+                                    "dispatched",
+                                    "searched",
+                                    "status",
+                                    "totalNumberOfChunks",
+                                    "currentSpeed",
+                                    "estimatedTime",
+                                    "cprogress",
+                                    "timeSpent",
+                                    "cracked"
+                                ]
+                            }
+                        },
+                        "description": "Computed fields to add to every `task` in the response, included ones as well.",
+                        "example": [
+                            "totalAssignedAgents",
+                            "dispatched",
+                            "searched",
+                            "status",
+                            "totalNumberOfChunks",
+                            "currentSpeed",
+                            "estimatedTime",
+                            "cprogress",
+                            "timeSpent",
+                            "cracked"
+                        ]
                     }
                 ]
             },
@@ -580,6 +618,44 @@
                         "example": [
                             "crackerVersions",
                             "tasks"
+                        ]
+                    },
+                    {
+                        "name": "aggregate[task]",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "totalAssignedAgents",
+                                    "dispatched",
+                                    "searched",
+                                    "status",
+                                    "totalNumberOfChunks",
+                                    "currentSpeed",
+                                    "estimatedTime",
+                                    "cprogress",
+                                    "timeSpent",
+                                    "cracked"
+                                ]
+                            }
+                        },
+                        "description": "Computed fields to add to every `task` in the response, included ones as well.",
+                        "example": [
+                            "totalAssignedAgents",
+                            "dispatched",
+                            "searched",
+                            "status",
+                            "totalNumberOfChunks",
+                            "currentSpeed",
+                            "estimatedTime",
+                            "cprogress",
+                            "timeSpent",
+                            "cracked"
                         ]
                     }
                 ]
@@ -1179,21 +1255,42 @@
                         ]
                     },
                     {
-                        "name": "aggregate",
+                        "name": "aggregate[task]",
                         "in": "query",
-                        "style": "deepObject",
-                        "explode": true,
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": {
-                                "type": "string"
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "totalAssignedAgents",
+                                    "dispatched",
+                                    "searched",
+                                    "status",
+                                    "totalNumberOfChunks",
+                                    "currentSpeed",
+                                    "estimatedTime",
+                                    "cprogress",
+                                    "timeSpent",
+                                    "cracked"
+                                ]
                             }
                         },
-                        "required": false,
-                        "description": "Aggregated fields to include by type (comma separated values). Possible options: task: totalAssignedAgents, dispatched, searched, status, totalNumberOfChunks, currentSpeed, estimatedTime, cprogress, timeSpent, cracked",
-                        "example": {
-                            "aggregate[task]": "totalAssignedAgents,dispatched,searched,status,totalNumberOfChunks,currentSpeed,estimatedTime,cprogress,timeSpent,cracked"
-                        }
+                        "description": "Computed fields to add to every `task` in the response, included ones as well.",
+                        "example": [
+                            "totalAssignedAgents",
+                            "dispatched",
+                            "searched",
+                            "status",
+                            "totalNumberOfChunks",
+                            "currentSpeed",
+                            "estimatedTime",
+                            "cprogress",
+                            "timeSpent",
+                            "cracked"
+                        ]
                     }
                 ]
             }
@@ -2089,6 +2186,44 @@
                         "example": [
                             "crackerBinaryType",
                             "accessGroup"
+                        ]
+                    },
+                    {
+                        "name": "aggregate[task]",
+                        "in": "query",
+                        "required": false,
+                        "style": "form",
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "totalAssignedAgents",
+                                    "dispatched",
+                                    "searched",
+                                    "status",
+                                    "totalNumberOfChunks",
+                                    "currentSpeed",
+                                    "estimatedTime",
+                                    "cprogress",
+                                    "timeSpent",
+                                    "cracked"
+                                ]
+                            }
+                        },
+                        "description": "Computed fields to add to every `task` in the response, included ones as well.",
+                        "example": [
+                            "totalAssignedAgents",
+                            "dispatched",
+                            "searched",
+                            "status",
+                            "totalNumberOfChunks",
+                            "currentSpeed",
+                            "estimatedTime",
+                            "cprogress",
+                            "timeSpent",
+                            "cracked"
                         ]
                     }
                 ]
@@ -3551,6 +3686,62 @@
                                                 },
                                                 "preprocessorCommand": {
                                                     "type": "string"
+                                                },
+                                                "totalAssignedAgents": {
+                                                    "type": "integer"
+                                                },
+                                                "dispatched": {
+                                                    "type": "string"
+                                                },
+                                                "searched": {
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "oneOf": [
+                                                        {
+                                                            "const": 0,
+                                                            "title": "init",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 1,
+                                                            "title": "running",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 2,
+                                                            "title": "idle",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 3,
+                                                            "title": "completed",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 4,
+                                                            "title": "skipped",
+                                                            "type": "integer"
+                                                        }
+                                                    ]
+                                                },
+                                                "totalNumberOfChunks": {
+                                                    "type": "integer"
+                                                },
+                                                "currentSpeed": {
+                                                    "type": "integer"
+                                                },
+                                                "estimatedTime": {
+                                                    "type": "integer"
+                                                },
+                                                "cprogress": {
+                                                    "type": "integer"
+                                                },
+                                                "timeSpent": {
+                                                    "type": "integer"
+                                                },
+                                                "cracked": {
+                                                    "type": "integer"
                                                 }
                                             }
                                         }
@@ -4106,6 +4297,62 @@
                                                 },
                                                 "preprocessorCommand": {
                                                     "type": "string"
+                                                },
+                                                "totalAssignedAgents": {
+                                                    "type": "integer"
+                                                },
+                                                "dispatched": {
+                                                    "type": "string"
+                                                },
+                                                "searched": {
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "oneOf": [
+                                                        {
+                                                            "const": 0,
+                                                            "title": "init",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 1,
+                                                            "title": "running",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 2,
+                                                            "title": "idle",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 3,
+                                                            "title": "completed",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 4,
+                                                            "title": "skipped",
+                                                            "type": "integer"
+                                                        }
+                                                    ]
+                                                },
+                                                "totalNumberOfChunks": {
+                                                    "type": "integer"
+                                                },
+                                                "currentSpeed": {
+                                                    "type": "integer"
+                                                },
+                                                "estimatedTime": {
+                                                    "type": "integer"
+                                                },
+                                                "cprogress": {
+                                                    "type": "integer"
+                                                },
+                                                "timeSpent": {
+                                                    "type": "integer"
+                                                },
+                                                "cracked": {
+                                                    "type": "integer"
                                                 }
                                             }
                                         }
@@ -4661,6 +4908,62 @@
                                                 },
                                                 "preprocessorCommand": {
                                                     "type": "string"
+                                                },
+                                                "totalAssignedAgents": {
+                                                    "type": "integer"
+                                                },
+                                                "dispatched": {
+                                                    "type": "string"
+                                                },
+                                                "searched": {
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "oneOf": [
+                                                        {
+                                                            "const": 0,
+                                                            "title": "init",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 1,
+                                                            "title": "running",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 2,
+                                                            "title": "idle",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 3,
+                                                            "title": "completed",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 4,
+                                                            "title": "skipped",
+                                                            "type": "integer"
+                                                        }
+                                                    ]
+                                                },
+                                                "totalNumberOfChunks": {
+                                                    "type": "integer"
+                                                },
+                                                "currentSpeed": {
+                                                    "type": "integer"
+                                                },
+                                                "estimatedTime": {
+                                                    "type": "integer"
+                                                },
+                                                "cprogress": {
+                                                    "type": "integer"
+                                                },
+                                                "timeSpent": {
+                                                    "type": "integer"
+                                                },
+                                                "cracked": {
+                                                    "type": "integer"
                                                 }
                                             }
                                         }
@@ -5268,6 +5571,62 @@
                                                 },
                                                 "preprocessorCommand": {
                                                     "type": "string"
+                                                },
+                                                "totalAssignedAgents": {
+                                                    "type": "integer"
+                                                },
+                                                "dispatched": {
+                                                    "type": "string"
+                                                },
+                                                "searched": {
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "oneOf": [
+                                                        {
+                                                            "const": 0,
+                                                            "title": "init",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 1,
+                                                            "title": "running",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 2,
+                                                            "title": "idle",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 3,
+                                                            "title": "completed",
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "const": 4,
+                                                            "title": "skipped",
+                                                            "type": "integer"
+                                                        }
+                                                    ]
+                                                },
+                                                "totalNumberOfChunks": {
+                                                    "type": "integer"
+                                                },
+                                                "currentSpeed": {
+                                                    "type": "integer"
+                                                },
+                                                "estimatedTime": {
+                                                    "type": "integer"
+                                                },
+                                                "cprogress": {
+                                                    "type": "integer"
+                                                },
+                                                "timeSpent": {
+                                                    "type": "integer"
+                                                },
+                                                "cracked": {
+                                                    "type": "integer"
                                                 }
                                             }
                                         }
