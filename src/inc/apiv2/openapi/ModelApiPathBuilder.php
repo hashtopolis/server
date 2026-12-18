@@ -565,6 +565,7 @@ class ModelApiPathBuilder {
             "description" => "Amount of data to retrieve inside a single page"
           ],
           $this->makeFilterParameter($primaryKey),
+          $this->makeSortParameter(),
           $this->makeIncludeParameter($class)
         ];
 
@@ -662,6 +663,32 @@ class ModelApiPathBuilder {
    * separated value, which is exactly how "style: form, explode: false"
    * serializes a string array: `?include=a,b`.
    */
+  /**
+   * The "sort" query parameter. AbstractBaseAPI::makeOrderFilterTemplates() reads it as a
+   * comma separated list, which "style: form, explode: false" serializes from a string array.
+   * The keys are not enumerated: besides the attributes they include "-" prefixes and
+   * relationship fields, which would multiply the list for every endpoint.
+   */
+  private function makeSortParameter(): array {
+    return [
+      "name" => "sort",
+      "in" => "query",
+      "required" => false,
+      "style" => "form",
+      "explode" => false,
+      "schema" => [
+        "type" => "array",
+        "items" => [
+          "type" => "string"
+        ]
+      ],
+      "description" => "Attributes to sort by, comma separated and applied in order. Prefix an attribute with `-` to sort it descending. "
+        . "`id` stands for the primary key, and a related resource's attribute can be given as `<relationship>.<attribute>` (one level). "
+        . "Without the primary key in the list, it is added as the last sort key, so equal values keep a stable order.",
+      "example" => ["-id"]
+    ];
+  }
+
   private function makeIncludeParameter($class): array {
     $expandables = $class->getExpandables();
     $parameter = [
