@@ -344,21 +344,42 @@ class TestBase extends TestCase {
     return $agent;
   }
 
-  public function createTaskHelper(): array {
+  /**
+   * used to create a task wrapper and its associated dependencies for testing
+   *
+   * @param bool $createAccessGroupUser adding access group user association if true. Otherwise not.
+   * @param int $taskTypeForTaskWrapper task tyoe for task wrapper
+   * @return array
+   */
+  public function createTaskWrapperHelper(bool $createAccessGroupUser = true, int $taskTypeForTaskWrapper = DTaskTypes::NORMAL): array {
     $user = $this->createUser("phpunit");
     $accessGroup = $this->createAccessGroup("phpunit");
-    $this->createAccessGroupUser($user, $accessGroup);
+    if ($createAccessGroupUser) {
+      $this->createAccessGroupUser($user, $accessGroup);
+    }
 
     $hashType = $this->createHashType();
-    $hashlist = $this->createHashlist($accessGroup, $hashType);
+    $hashList = $this->createHashlist($accessGroup, $hashType);
 
-    $taskWrapper = $this->createTaskWrapper($accessGroup, $hashlist);
+    $taskWrapper = $this->createTaskWrapper($accessGroup, $hashList, $taskTypeForTaskWrapper);
+
+    return ["user" => $user, "accessGroup" => $accessGroup, "hashType" => $hashType, "hashlist" => $hashList, "taskWrapper" => $taskWrapper];
+  }
+
+  /**
+   * used to create a task and its associated dependencies for testing
+   *
+   * @return array
+   */
+  public function createTaskHelper(): array {
+    $taskWrapperHelper = $this->createTaskWrapperHelper(true, DTaskTypes::NORMAL);
+    $taskWrapper = $taskWrapperHelper['taskWrapper'];
 
     $crackerBinaryType = $this->createCrackerBinaryType();
     $crackerBinary = $this->createCrackerBinary($crackerBinaryType);
     $task = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
 
-    return array("user" => $user, "accessGroup" => $accessGroup, "hashType" => $hashType, "hashlist" => $hashlist, "taskWrapper" => $taskWrapper, "crackerBinaryType" => $crackerBinaryType, "crackerBinary" => $crackerBinary, "task" => $task);
+    return array_merge($taskWrapperHelper, ["crackerBinaryType" => $crackerBinaryType, "crackerBinary" => $crackerBinary, "task" => $task]);
   }
 
   /**
