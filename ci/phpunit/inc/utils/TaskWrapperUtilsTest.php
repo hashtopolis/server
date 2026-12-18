@@ -127,4 +127,18 @@ final class TaskWrapperUtilsTest extends TestBase {
     $this->expectException(HTException::class);
     TaskWrapperUtils::updatePriority(99999, 10, $user);
   }
+
+  /*
+   * Verifies that updatePriority() throws HttpError when the task wrapper type
+   * is not recognized.
+   */
+  public function testUpdatePriorityUnrecognizedTaskTypeThrowsHttpError(): void {
+    $taskWrapperHelper = $this->createTaskWrapperHelper(true, 999);
+    $user = $taskWrapperHelper['user'];
+    $taskWrapper = $taskWrapperHelper['taskWrapper'];
+
+    $this->expectException(HttpError::class);
+    $this->expectExceptionMessage('Internal Error: taskType not recognized');
+    TaskWrapperUtils::updatePriority($taskWrapper->getId(), 10, $user);
+  }
 }
