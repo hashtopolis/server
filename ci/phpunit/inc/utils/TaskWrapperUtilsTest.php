@@ -98,7 +98,10 @@ final class TaskWrapperUtilsTest extends TestBase {
 
     $this->expectException(HttpError::class);
     $this->expectExceptionMessage('Invalid task, Taskwrapper does not have a task');
-    TaskWrapperUtils::updatePriority($taskWrapper->getId(), 10, $user);
+    $priority = 10;
+    TaskWrapperUtils::updatePriority($taskWrapper->getId(), $priority, $user);
+    $reloadedTaskWrapper = Factory::getTaskWrapperFactory()->get($taskWrapper->getId());
+    $this->assertEquals($priority, $reloadedTaskWrapper->getPriority());
   }
 
   /*
