@@ -753,19 +753,29 @@ class TaskUtils {
   }
 
   /**
+   * A task color as it is stored: six hex digits without '#'. Anything else, an empty string or
+   * null included, means no color and is stored as null.
+   *
+   * @param string|null $color six hex digits, with or without a leading '#'
+   * @return string|null
+   */
+  public static function normalizeColor(?string $color): ?string {
+    if ($color !== null && preg_match('/^#?([0-9A-Fa-f]{6})$/', trim($color), $matches) === 1) {
+      return $matches[1];
+    }
+    return null;
+  }
+
+  /**
    * @param int $taskId
-   * @param string $color
+   * @param string|null $color see normalizeColor()
    * @param User $user
    * @throws HTException
    * @throws Exception
    */
-  public static function updateColor(int $taskId, string $color, User $user): void {
-    // change task color
+  public static function updateColor(int $taskId, ?string $color, User $user): void {
     $task = TaskUtils::getTask($taskId, $user);
-    if (preg_match("/[0-9A-Za-z]{6}/", $color) == 0) {
-      $color = null;
-    }
-    Factory::getTaskFactory()->set($task, Task::COLOR, $color);
+    Factory::getTaskFactory()->set($task, Task::COLOR, self::normalizeColor($color));
   }
 
   /**
@@ -854,7 +864,7 @@ class TaskUtils {
    * @param int $chunkTime
    * @param int $status
    * @param string $benchtype
-   * @param string $color
+   * @param string|null $color see normalizeColor()
    * @param boolean $isCpuOnly
    * @param boolean $isSmall
    * @param int $usePreprocessor
@@ -875,7 +885,7 @@ class TaskUtils {
    * @throws HttpForbidden
    * @throws Exception
    */
-  public static function createTask(int $hashlistId, string $name, string $attackCmd, int $chunkTime, int $status, string $benchtype, string $color, bool $isCpuOnly, bool $isSmall, int $usePreprocessor, string $preprocessorCommand, int $skip, int $priority, int $maxAgents, array $files, int $crackerVersionId, User $user, string $notes = "", int $staticChunking = DTaskStaticChunking::NORMAL, int $chunkSize = 0, int $enforcePipe = 0): Task {
+  public static function createTask(int $hashlistId, string $name, string $attackCmd, int $chunkTime, int $status, string $benchtype, ?string $color, bool $isCpuOnly, bool $isSmall, int $usePreprocessor, string $preprocessorCommand, int $skip, int $priority, int $maxAgents, array $files, int $crackerVersionId, User $user, string $notes = "", int $staticChunking = DTaskStaticChunking::NORMAL, int $chunkSize = 0, int $enforcePipe = 0): Task {
     $hashlist = Factory::getHashlistFactory()->get($hashlistId);
     if ($hashlist == null) {
       throw new HttpError("Invalid hashlist ID!");
@@ -940,9 +950,7 @@ class TaskUtils {
       $attackCmd = "--hex-salt " . $attackCmd;
     }
     $benchtype = ($benchtype == 'speed') ? 1 : 0;
-    if (preg_match("/[0-9A-Za-z]{6}/", $color) != 1) {
-      $color = null;
-    }
+    $color = self::normalizeColor($color);
     $isCpuOnly = ($isCpuOnly) ? 1 : 0;
     $isSmall = ($isSmall) ? 1 : 0;
     $preprocessor = null;
