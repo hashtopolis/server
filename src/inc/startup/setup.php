@@ -67,7 +67,18 @@ if (!$initialSetup && StartupConfig::getInstance()->getDatabaseType() == "mysql"
  * - if needed (because there are more generations available), run the previous step again
  */
 
-if (!$initialSetup) {
+/* The migrations normally run on every startup. HASHTOPOLIS_MIGRATIONS_ENABLE=0 hands them to the
+ * developer instead: a branch switch or hand-written SQL can leave sqlx unable to continue applying
+ * its history, and as a failing migration aborts this script, that otherwise takes the whole
+ * container down with it. A database which has no schema yet is migrated regardless of the setting,
+ * as the initial setup below writes to tables only the migrations create.
+ */
+$runMigrations = $initialSetup || StartupConfig::getInstance()->getMigrationsEnabled();
+if (!$runMigrations) {
+  echo "Database migrations are disabled (HASHTOPOLIS_MIGRATIONS_ENABLE=0), skipping. Run them with 'php -f inc/migrate.php'.\n";
+}
+
+if (!$initialSetup && $runMigrations) {
   // retrieve the oldest migration
   $oF = new OrderFilter(_sqlx_migrations::VERSION, "ASC");
   $firstEntry = Factory::getSqlxMigrationsFactory()->filter([Factory::ORDER => $oF], true);
@@ -128,7 +139,9 @@ if (!$initialSetup) {
 }
 
 // run database migration on current generation to be fully up-to-date
-MigrationUtils::runDatabaseMigration();
+if ($runMigrations) {
+  MigrationUtils::runDatabaseMigration();
+}
 
 if ($initialSetup === true) {
   // if peppers are not set, generate them and save them

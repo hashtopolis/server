@@ -19,6 +19,11 @@ services:
       HASHTOPOLIS_BACKEND_URL: http://localhost:8080/api/v2
       HASHTOPOLIS_FRONTEND_URLS: http://localhost:4200,http://127.0.0.1:4200
       HASHTOPOLIS_CRON_ENABLE: 0
+      # Running the migrations at startup is the normal behaviour; set HASHTOPOLIS_MIGRATIONS_ENABLE=0
+      # in .devcontainer/.env to take them over by hand, for instance while switching between branches
+      # whose migration sets differ, and run them yourself with 'php -f src/inc/migrate.php'. A database
+      # which has no schema yet is migrated either way, so a fresh container always comes up usable.
+      HASHTOPOLIS_MIGRATIONS_ENABLE: ${HASHTOPOLIS_MIGRATIONS_ENABLE:-1}
     depends_on:
       - hashtopolis-db-dev
     ports:
