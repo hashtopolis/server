@@ -58,7 +58,7 @@ class PaginationTest(BaseTest):
         r = requests.post(connector._api_endpoint + f'/ui/accessgroups/{group.id}/relationships/userMembers',
                           headers={**connector._headers, 'Content-Type': 'application/json'},
                           data=json.dumps({"data": members}))
-        self.assertEqual(r.status_code, 201, r.text)
+        self.assertEqual(r.status_code, 204, r.text)
 
         # identical hash in a visible hashlist and (created afterwards, so with a higher hashId) in a hidden one
         source_data = b64encode(b'6a204bd89f3c8348afd5c77c717a097a\n').decode('utf-8')

@@ -634,6 +634,28 @@ final class FullSpecTest extends TestCase {
   }
 
   /**
+   * Relationship writes answer 204 No Content, since JSON:API defines no 201 for them, and the spec
+   * documents 204 as their only success response.
+   */
+  public function testRelationshipWritesDocumentNoContent(): void {
+    $checked = 0;
+    foreach (self::$sanitized['paths'] as $path => $operations) {
+      if (!str_contains($path, '/relationships/')) {
+        continue;
+      }
+
+      foreach (array_intersect_key($operations, array_flip(['post', 'patch', 'delete'])) as $method => $operation) {
+        $success = array_values(array_filter(array_map('strval', array_keys($operation['responses'])), fn(string $code) => $code[0] === '2'));
+        $checked++;
+
+        $this->assertSame(['204'], $success, "$method $path");
+      }
+    }
+
+    $this->assertGreaterThan(50, $checked, 'relationship writes checked');
+  }
+
+  /**
    * obj2Resource() adds the requested aggregates to every resource it renders, included ones too,
    * with that resource's own API class. So the list and the single GET of a resource declare the
    * aggregate keys of the resource and of every resource it can include, each as an "aggregate[<key>]"
