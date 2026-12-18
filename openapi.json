@@ -48885,7 +48885,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -49988,7 +49989,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -51143,7 +51145,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -52316,7 +52319,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -52850,7 +52854,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -53436,7 +53441,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -54581,7 +54587,8 @@
                                             "type": "integer"
                                         },
                                         "isArchived": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                         },
                                         "notes": {
                                             "type": "string"
@@ -54983,7 +54990,8 @@
                                             "type": "integer"
                                         },
                                         "isArchived": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                         },
                                         "notes": {
                                             "type": "string"
@@ -57817,7 +57825,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -58503,7 +58512,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -61322,7 +61332,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -61933,7 +61944,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -62544,7 +62556,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -63207,7 +63220,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -64120,7 +64134,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -64565,7 +64580,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -65062,7 +65078,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -68262,7 +68279,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -68807,7 +68825,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -69085,9 +69104,6 @@
                                     "hashTypeId": {
                                         "type": "integer"
                                     },
-                                    "hashCount": {
-                                        "type": "integer"
-                                    },
                                     "separator": {
                                         "type": [
                                             "string",
@@ -69125,7 +69141,6 @@
                                     "name",
                                     "format",
                                     "hashTypeId",
-                                    "hashCount",
                                     "isSecret",
                                     "isHexSalt",
                                     "isSalted",
@@ -69372,7 +69387,8 @@
                                         "type": "integer"
                                     },
                                     "hashCount": {
-                                        "type": "integer"
+                                        "type": "integer",
+                                        "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "separator": {
                                         "type": [
@@ -69866,7 +69882,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -70008,7 +70025,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -70206,7 +70224,8 @@
                                         "type": "integer"
                                     },
                                     "hashCount": {
-                                        "type": "integer"
+                                        "type": "integer",
+                                        "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "separator": {
                                         "type": [
@@ -70700,7 +70719,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -70842,7 +70862,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -71040,7 +71061,8 @@
                                         "type": "integer"
                                     },
                                     "hashCount": {
-                                        "type": "integer"
+                                        "type": "integer",
+                                        "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "separator": {
                                         "type": [
@@ -71534,7 +71556,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -71676,7 +71699,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -71925,7 +71949,8 @@
                                             "type": "integer"
                                         },
                                         "hashCount": {
-                                            "type": "integer"
+                                            "type": "integer",
+                                            "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "separator": {
                                             "type": [
@@ -72420,7 +72445,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -72562,7 +72588,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -77387,10 +77414,8 @@
                                         "type": "string"
                                     },
                                     "isActive": {
-                                        "type": [
-                                            "boolean",
-                                            "null"
-                                        ]
+                                        "type": "boolean",
+                                        "default": true
                                     }
                                 },
                                 "required": [
@@ -79412,9 +79437,6 @@
                                     "maxAgents": {
                                         "type": "integer"
                                     },
-                                    "isMaskImport": {
-                                        "type": "boolean"
-                                    },
                                     "crackerBinaryTypeId": {
                                         "type": "integer"
                                     }
@@ -79431,7 +79453,6 @@
                                     "useNewBench",
                                     "priority",
                                     "maxAgents",
-                                    "isMaskImport",
                                     "crackerBinaryTypeId"
                                 ]
                             }
@@ -79477,9 +79498,6 @@
                                         "type": "integer"
                                     },
                                     "isCpuTask": {
-                                        "type": "boolean"
-                                    },
-                                    "isMaskImport": {
                                         "type": "boolean"
                                     },
                                     "isSmall": {
@@ -79546,9 +79564,6 @@
                                             "type": "integer"
                                         },
                                         "isCpuTask": {
-                                            "type": "boolean"
-                                        },
-                                        "isMaskImport": {
                                             "type": "boolean"
                                         },
                                         "isSmall": {
@@ -79711,7 +79726,8 @@
                                         "type": "integer"
                                     },
                                     "isMaskImport": {
-                                        "type": "boolean"
+                                        "type": "boolean",
+                                        "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "crackerBinaryTypeId": {
                                         "type": "integer"
@@ -79979,7 +79995,8 @@
                                         "type": "integer"
                                     },
                                     "isMaskImport": {
-                                        "type": "boolean"
+                                        "type": "boolean",
+                                        "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                     },
                                     "crackerBinaryTypeId": {
                                         "type": "integer"
@@ -80298,7 +80315,8 @@
                                             "type": "integer"
                                         },
                                         "isMaskImport": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -81007,7 +81025,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -81584,7 +81603,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -82194,7 +82214,8 @@
                                             "type": "integer"
                                         },
                                         "isMaskImport": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -82419,7 +82440,8 @@
                                             "type": "integer"
                                         },
                                         "isMaskImport": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -82644,7 +82666,8 @@
                                             "type": "integer"
                                         },
                                         "isMaskImport": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -82921,7 +82944,8 @@
                                             "type": "integer"
                                         },
                                         "isMaskImport": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "True for pretasks the mask supertask builder created, false for every other. Only the server sets it: a create or update that sends it is refused."
                                         },
                                         "crackerBinaryTypeId": {
                                             "type": "integer"
@@ -83609,7 +83633,8 @@
                                 "type": "integer"
                             },
                             "isArchived": {
-                                "type": "boolean"
+                                "type": "boolean",
+                                "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                             },
                             "notes": {
                                 "type": "string"
@@ -84074,7 +84099,9 @@
                                         ]
                                     },
                                     "isArchived": {
-                                        "type": "boolean"
+                                        "type": "boolean",
+                                        "default": false,
+                                        "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                     },
                                     "notes": {
                                         "type": "string"
@@ -84110,7 +84137,6 @@
                                     "useNewBench",
                                     "skipKeyspace",
                                     "crackerBinaryId",
-                                    "isArchived",
                                     "notes",
                                     "staticChunks",
                                     "chunkSize",
@@ -84440,7 +84466,8 @@
                                         "type": "integer"
                                     },
                                     "isArchived": {
-                                        "type": "boolean"
+                                        "type": "boolean",
+                                        "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                     },
                                     "notes": {
                                         "type": "string"
@@ -84993,7 +85020,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -85432,7 +85460,8 @@
                                         "type": "integer"
                                     },
                                     "isArchived": {
-                                        "type": "boolean"
+                                        "type": "boolean",
+                                        "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                     },
                                     "notes": {
                                         "type": "string"
@@ -85985,7 +86014,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -86475,7 +86505,8 @@
                                             "type": "integer"
                                         },
                                         "isArchived": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                         },
                                         "notes": {
                                             "type": "string"
@@ -87029,7 +87060,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -88314,7 +88346,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -88493,7 +88526,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -89057,7 +89091,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -89236,7 +89271,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -89800,7 +89836,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -89979,7 +90016,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -90595,7 +90633,8 @@
                                                     "type": "integer"
                                                 },
                                                 "hashCount": {
-                                                    "type": "integer"
+                                                    "type": "integer",
+                                                    "description": "Number of hashes in the hashlist, or in its member hashlists for a superhashlist. Only the server sets it: a create or update that sends it is refused."
                                                 },
                                                 "separator": {
                                                     "type": [
@@ -90774,7 +90813,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -91603,7 +91643,8 @@
                                             "type": "integer"
                                         },
                                         "isArchived": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                         },
                                         "notes": {
                                             "type": "string"
@@ -92193,7 +92234,8 @@
                                             "type": "integer"
                                         },
                                         "isArchived": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                         },
                                         "notes": {
                                             "type": "string"

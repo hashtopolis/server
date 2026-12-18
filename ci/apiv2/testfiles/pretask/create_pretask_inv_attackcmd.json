@@ -9,7 +9,6 @@
   "useNewBench": true,
   "priority": 10,
   "maxAgents": 10,
-  "isMaskImport": false,
   "crackerBinaryTypeId": 1,
   "files": []
 }

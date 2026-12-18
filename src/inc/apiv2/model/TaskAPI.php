@@ -40,6 +40,13 @@ class TaskAPI extends AbstractModelAPI {
   }
 
   /**
+   * A new task is not archived unless the create says so.
+   */
+  public static function getCreateDefaults(): array {
+    return [Task::IS_ARCHIVED => false];
+  }
+
+  /**
    * @param Task $object
    * @throws Exception
    */
@@ -303,7 +310,8 @@ class TaskAPI extends AbstractModelAPI {
       $data[Task::NOTES],
       $data[Task::STATIC_CHUNKS],
       $data[Task::CHUNK_SIZE],
-      $data[Task::FORCE_PIPE]
+      $data[Task::FORCE_PIPE],
+      (bool)$data[Task::IS_ARCHIVED]
     );
 
     return $task->getId();

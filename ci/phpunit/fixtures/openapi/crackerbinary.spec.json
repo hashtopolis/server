@@ -3666,7 +3666,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -4277,7 +4278,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -4888,7 +4890,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"
@@ -5551,7 +5554,8 @@
                                                     "type": "integer"
                                                 },
                                                 "isArchived": {
-                                                    "type": "boolean"
+                                                    "type": "boolean",
+                                                    "description": "Whether the task is archived; agents are not given archived tasks. A create with true creates the task and its wrapper archived."
                                                 },
                                                 "notes": {
                                                     "type": "string"

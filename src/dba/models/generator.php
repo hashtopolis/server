@@ -384,7 +384,7 @@ $CONF['Hashlist'] = [
     ['name' => 'hashlistName', 'read_only' => false, 'type' => 'str(100)', 'alias' => UQueryHashlist::HASHLIST_NAME],
     ['name' => 'format', 'read_only' => true, 'type' => 'int', 'choices' => $FieldHashlistFormatChoices],
     ['name' => 'hashTypeId', 'read_only' => true, 'type' => 'int', 'relation' => 'HashType'],
-    ['name' => 'hashCount', 'read_only' => true, 'type' => 'int'],
+    ['name' => 'hashCount', 'read_only' => true, 'type' => 'int', 'protected' => true],
     ['name' => 'saltSeparator', 'read_only' => true, 'type' => 'str(10)', 'null' => true, 'alias' => UQueryHashlist::HASHLIST_SEPARATOR],
     ['name' => 'cracked', 'read_only' => true, 'type' => 'int', 'protected' => true],
     ['name' => 'isSecret', 'read_only' => false, 'type' => 'bool'],
@@ -491,7 +491,7 @@ $CONF['Pretask'] = [
     ['name' => 'useNewBench', 'read_only' => false, 'type' => 'bool'],
     ['name' => 'priority', 'read_only' => false, 'type' => 'int'],
     ['name' => 'maxAgents', 'read_only' => false, 'type' => 'int'],
-    ['name' => 'isMaskImport', 'read_only' => false, 'type' => 'bool'],
+    ['name' => 'isMaskImport', 'read_only' => true, 'type' => 'bool', 'protected' => true],
     ['name' => 'crackerBinaryTypeId', 'read_only' => false, 'type' => 'int'],
   ],
 ];

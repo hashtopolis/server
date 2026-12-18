@@ -305,8 +305,8 @@ final class FullSpecTest extends TestCase {
   }
 
   /**
-   * AbstractModelAPI::post() validates the attributes of a create against getAllPostParameters()
-   * with the same rule as helper bodies. Every <Model>Create schema has to say the same.
+   * AbstractModelAPI::post() fills in getCreateDefaults() and then validates the attributes of a create
+   * against getAllPostParameters(). Every <Model>Create schema has to say the same.
    */
   public function testCreateBodiesStateWhatValidationEnforces(): void {
     $schemas = self::$sanitized['components']['schemas'];
@@ -329,7 +329,17 @@ final class FullSpecTest extends TestCase {
       $attributes = $schemas[$name]['properties']['data']['properties']['attributes'];
 
       $this->assertEqualsCanonicalizing(AbstractBaseAPI::validParameterKeys($features), array_keys($attributes['properties']), "$name attributes");
-      $this->assertEqualsCanonicalizing(AbstractBaseAPI::requiredParameterKeys($features), $attributes['required'] ?? [], "$name required attributes");
+      $this->assertEqualsCanonicalizing($class::requiredCreateKeys($features), $attributes['required'] ?? [], "$name required attributes");
+
+      /* An attribute with a create default is optional without being nullable */
+      foreach ($class::getCreateDefaults() as $alias => $default) {
+        $property = $attributes['properties'][$alias] ?? null;
+        $type = ['boolean' => 'boolean', 'integer' => 'integer', 'string' => 'string', 'double' => 'number'][gettype($default)] ?? gettype($default);
+
+        $this->assertNotNull($property, "$name.$alias has a create default but is no create attribute");
+        $this->assertSame($default, $property['default'] ?? null, "$name.$alias default");
+        $this->assertSame($type, $property['type'] ?? null, "$name.$alias default has the type of the attribute, which must not be nullable");
+      }
 
       $checked++;
     }
