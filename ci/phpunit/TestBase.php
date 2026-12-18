@@ -344,6 +344,13 @@ class TestBase extends TestCase {
     return $agent;
   }
 
+  /**
+   * used to create a task wrapper and its associated dependencies for testing
+   *
+   * @param bool $createAccessGroupUser adding access group user association if true. Otherwise not.
+   * @param int $taskTypeForTaskWrapper task tyoe for task wrapper
+   * @return array
+   */
   public function createTaskWrapperHelper(bool $createAccessGroupUser = true, int $taskTypeForTaskWrapper = DTaskTypes::NORMAL): array {
     $user = $this->createUser("phpunit");
     $accessGroup = $this->createAccessGroup("phpunit");
@@ -359,6 +366,11 @@ class TestBase extends TestCase {
     return ["user" => $user, "accessGroup" => $accessGroup, "hashType" => $hashType, "hashlist" => $hashList, "taskWrapper" => $taskWrapper];
   }
 
+  /**
+   * used to create a task and its associated dependencies for testing
+   *
+   * @return array
+   */
   public function createTaskHelper(): array {
     $taskWrapperHelper = $this->createTaskWrapperHelper(true, DTaskTypes::NORMAL);
     $taskWrapper = $taskWrapperHelper['taskWrapper'];
