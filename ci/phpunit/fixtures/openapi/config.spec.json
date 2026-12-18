@@ -718,7 +718,7 @@
                         }
                     },
                     "409": {
-                        "description": "Resource already exists",
+                        "description": "Resource already exists, or data.id does not match the id in the path",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
@@ -1721,12 +1721,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "config"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
@@ -3487,12 +3492,17 @@
                         "type": "object",
                         "required": [
                             "type",
+                            "id",
                             "attributes"
                         ],
                         "properties": {
                             "type": {
                                 "type": "string",
                                 "const": "configSection"
+                            },
+                            "id": {
+                                "type": "integer",
+                                "example": 1
                             },
                             "attributes": {
                                 "type": "object",
