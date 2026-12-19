@@ -1,14 +1,30 @@
 import test_task
 import test_user
+import time
+import requests
 from hashtopolis import Agent, Config, Helper
 from hashtopolis import HashtopolisError
 from hashtopolis_agent import ProcessState
 
-from utils import BaseTest
+from utils import BaseTest, get_bearer_token, get_hashtopolis_uri
 
 
 class AgentTest(BaseTest):
     model_class = Agent
+
+    def test_list_server_time(self):
+        token = get_bearer_token()
+        before = int(time.time())
+        response = requests.get(
+            f"{get_hashtopolis_uri()}/api/v2/ui/agents",
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=10,
+        )
+        response.raise_for_status()
+        observed = response.json()["meta"]["serverTime"]
+        self.assertIs(type(observed), int)
+        self.assertGreaterEqual(observed, before - 1)
+        self.assertLessEqual(observed, int(time.time()) + 1)
 
     def create_test_object(self, *nargs, **kwargs):
         return self.create_agent(*nargs, **kwargs)

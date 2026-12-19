@@ -1013,6 +1013,9 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     }
 
     /* Request objects */
+    // A lower bound on the time of the collection read; never date older rows
+    // with a timestamp obtained after the database query has finished.
+    $serverTime = time();
     $filterObjects = $factory->filter($finalFs);
     /* JOIN statements will return related modules as well, discard for now */
     $objects = $filterObjects[$factory->getModelname()];
@@ -1122,8 +1125,7 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       "next" => $linksNext,
       "prev" => $linksPrev,
     ];
-
-    $metadata = ["page" => ["total_elements" => $total]];
+    $metadata = ["page" => ["total_elements" => $total], "serverTime" => $serverTime];
     if ($apiClass->permissionErrors !== null) {
       $metadata["Include errors"] = $apiClass->permissionErrors;
     }
