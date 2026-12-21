@@ -4,9 +4,10 @@ namespace Hashtopolis\inc\utils;
 
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\models\ApiGroup;
-use Hashtopolis\inc\HTException;
+use Hashtopolis\dba\models\ApiKey;
 use Hashtopolis\inc\defines\USection;
 use Hashtopolis\inc\defines\USectionTest;
+use Hashtopolis\inc\HTException;
 use Hashtopolis\TestBase;
 use Override;
 
@@ -99,5 +100,78 @@ final class ApiUtilsTest extends TestBase {
 
     $reloaded = Factory::getApiGroupFactory()->get($group->getId());
     $this->assertEquals($initialPerms, $reloaded->getPermissions());
+  }
+
+  /*
+   * Verifies that editKey() successfully updates the user, group, and validity dates of an API key.
+   */
+  public function testEditKeySuccess(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $newGroup = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'new-group'));
+    $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user->getId(), $group->getId()));
+
+    $startValid = '2026-01-01 00:00:00';
+    $endValid = '2026-12-31 23:59:59';
+
+    ApiUtils::editKey($key->getId(), $user->getId(), $newGroup->getId(), $startValid, $endValid);
+
+    $reloaded = Factory::getApiKeyFactory()->get($key->getId());
+    $this->assertEquals($user->getId(), $reloaded->getUserId());
+    $this->assertEquals($newGroup->getId(), $reloaded->getApiGroupId());
+    $this->assertEquals(strtotime($startValid), $reloaded->getStartValid());
+    $this->assertEquals(strtotime($endValid), $reloaded->getEndValid());
+  }
+
+  /*
+   * Verifies that editKey() throws an exception when the API key ID is invalid.
+   */
+  public function testEditKeyInvalidKeyId(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("Invalid API key!");
+    ApiUtils::editKey(9999, $user->getId(), $group->getId(), '2026-01-01', '2026-12-31');
+  }
+
+  /*
+   * Verifies that editKey() throws an exception when the user ID is invalid.
+   */
+  public function testEditKeyInvalidUserId(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user->getId(), $group->getId()));
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("Invalid user selected!");
+    ApiUtils::editKey($key->getId(), 9999, $group->getId(), '2026-01-01', '2026-12-31');
+  }
+
+  /*
+   * Verifies that editKey() throws an exception when the API group ID is invalid.
+   */
+  public function testEditKeyInvalidGroupId(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user->getId(), $group->getId()));
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("Invalid API group selected!");
+    ApiUtils::editKey($key->getId(), $user->getId(), 9999, '2026-01-01', '2026-12-31');
+  }
+
+  /*
+   * Verifies that editKey() throws an exception when the provided user ID does not match the key owner.
+   */
+  public function testEditKeyOwnershipMismatch(): void {
+    $user1 = $this->createUser('user-1');
+    $user2 = $this->createUser('user-2');
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user1->getId(), $group->getId()));
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("Can't change key owner!");
+    ApiUtils::editKey($key->getId(), $user2->getId(), $group->getId(), '2026-01-01', '2026-12-31');
   }
 }
