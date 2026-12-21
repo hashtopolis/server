@@ -2,13 +2,9 @@
 
 namespace Hashtopolis\inc\utils;
 
-use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\Factory;
-use Hashtopolis\dba\models\CrackerBinary;
-use Hashtopolis\dba\models\CrackerBinaryType;
-use Hashtopolis\dba\models\AccessGroupUser;
-use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\inc\apiv2\error\HttpError;
+use Hashtopolis\inc\defines\DTaskTypes;
 use Hashtopolis\inc\HTException;
 use Hashtopolis\TestBase;
 use Override;
@@ -24,9 +20,10 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
 final class TaskWrapperUtilsTest extends TestBase {
   private string|false $savedBackendUrl = false;
 
-  // Creates a CrackerBinaryType and one CrackerBinary before each test.
-  // These records provide valid IDs for the "happy path" tests and a known
-  // duplicate name for the conflict test.
+  /**
+   * Saves the current backend URL and sets it to a known value to ensure
+   * consistent behavior across API tests.
+   */
   protected function setUp(): void {
     parent::setUp();
     $this->savedBackendUrl = getenv('HASHTOPOLIS_BACKEND_URL');
@@ -98,10 +95,8 @@ final class TaskWrapperUtilsTest extends TestBase {
 
     $this->expectException(HttpError::class);
     $this->expectExceptionMessage('Invalid task, Taskwrapper does not have a task');
-    $priority = 10;
-    TaskWrapperUtils::updatePriority($taskWrapper->getId(), $priority, $user);
-    $reloadedTaskWrapper = Factory::getTaskWrapperFactory()->get($taskWrapper->getId());
-    $this->assertEquals($priority, $reloadedTaskWrapper->getPriority());
+
+    TaskWrapperUtils::updatePriority($taskWrapper->getId(), 10, $user);
   }
 
   /*
@@ -113,9 +108,10 @@ final class TaskWrapperUtilsTest extends TestBase {
     $group =  $taskWrapperHelper['accessGroup'];
     $taskWrapper = $taskWrapperHelper['taskWrapper'];
 
-    $this->createDatabaseObject(Factory::getAccessGroupUserFactory(), new AccessGroupUser(null, $group->getId(), $user->getId()));
-
-    TaskWrapperUtils::updatePriority($taskWrapper->getId(), 10, $user);
+    $priority = 10;
+    TaskWrapperUtils::updatePriority($taskWrapper->getId(), $priority, $user);
+    $reloadedTaskWrapper = Factory::getTaskWrapperFactory()->get($taskWrapper->getId());
+    $this->assertEquals($priority, $reloadedTaskWrapper->getPriority());
   }
 
   /*

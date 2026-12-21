@@ -348,7 +348,7 @@ class TestBase extends TestCase {
    * used to create a task wrapper and its associated dependencies for testing
    *
    * @param bool $createAccessGroupUser adding access group user association if true. Otherwise not.
-   * @param int $taskTypeForTaskWrapper task tyoe for task wrapper
+   * @param int $taskTypeForTaskWrapper task type for task wrapper
    * @return array
    */
   public function createTaskWrapperHelper(bool $createAccessGroupUser = true, int $taskTypeForTaskWrapper = DTaskTypes::NORMAL): array {
