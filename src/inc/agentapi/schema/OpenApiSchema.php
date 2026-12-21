@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Hashtopolis\inc\agentapi\schema;
 
-use Hashtopolis\inc\agent\PActions;
 use Hashtopolis\inc\agent\PQuery;
 use Hashtopolis\inc\agent\PResponse;
 use Hashtopolis\inc\agent\PResponseErrorMessage;

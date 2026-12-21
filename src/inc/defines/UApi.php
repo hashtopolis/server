@@ -3,7 +3,6 @@
 namespace Hashtopolis\inc\defines;
 
 use ReflectionClass;
-use ReflectionException;
 
 abstract class UApi {
   abstract public function describe($constant);

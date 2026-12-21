@@ -14,7 +14,6 @@ use Hashtopolis\inc\defines\DPrince;
 use Hashtopolis\inc\defines\DServerLog;
 use Hashtopolis\inc\defines\DTaskStaticChunking;
 use Hashtopolis\inc\HTException;
-use Hashtopolis\inc\agent\PQuery;
 use Hashtopolis\inc\SConfig;
 use Hashtopolis\inc\Util;
 

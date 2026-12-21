@@ -9,8 +9,6 @@ use Hashtopolis\dba\models\File;
 use Hashtopolis\inc\defines\DBackgroundJobType;
 use Hashtopolis\inc\apiv2\common\AbstractHelperAPI;
 use Hashtopolis\inc\HTException;
-use Psr\Container\ContainerExceptionInterface;
-use Psr\Container\NotFoundExceptionInterface;
 
 class RecountFileLinesHelperAPI extends AbstractHelperAPI {
   public static function getBaseUri(): string {

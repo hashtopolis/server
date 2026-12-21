@@ -2,7 +2,6 @@
 
 namespace Hashtopolis\inc\utils;
 
-use Exception;
 use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\QueryFilter;

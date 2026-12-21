@@ -19,7 +19,6 @@ error_reporting(E_ALL ^ E_DEPRECATED);
 
 use Hashtopolis\inc\apiv2\auth\HashtopolisAuthenticator;
 use Hashtopolis\inc\apiv2\auth\JwtAuthenticationFactory;
-use Hashtopolis\inc\apiv2\auth\JWTBeforeHandler;
 use Hashtopolis\inc\apiv2\common\ClassMapper;
 use Hashtopolis\inc\apiv2\error\ErrorHandler;
 use Hashtopolis\inc\apiv2\util\CorsHackMiddleware;
@@ -28,7 +27,6 @@ use Hashtopolis\inc\apiv2\util\TokenAsParameterMiddleware;
 use Hashtopolis\inc\apiv2\common\ApiRegistry;
 
 use DI\Container;
-use Hashtopolis\inc\StartupConfig;
 use Psr\Container\ContainerInterface;
 use Slim\Factory\AppFactory;
 use Slim\Middleware\ContentLengthMiddleware;
