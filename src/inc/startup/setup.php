@@ -70,12 +70,14 @@ if (!$initialSetup && StartupConfig::getInstance()->getDatabaseType() == "mysql"
 /* The migrations normally run on every startup. HASHTOPOLIS_MIGRATIONS_ENABLE=0 hands them to the
  * developer instead: a branch switch or hand-written SQL can leave sqlx unable to continue applying
  * its history, and as a failing migration aborts this script, that otherwise takes the whole
- * container down with it. A database which has no schema yet is migrated regardless of the setting,
- * as the initial setup below writes to tables only the migrations create.
+ * container down with it. It is a development convenience and nothing a deployment configures, so it
+ * is read straight from the environment here rather than through StartupConfig. A database which has
+ * no schema yet is migrated regardless of the setting, as the initial setup below writes to tables
+ * only the migrations create.
  */
-$runMigrations = $initialSetup || StartupConfig::getInstance()->getMigrationsEnabled();
+$runMigrations = $initialSetup || getenv('HASHTOPOLIS_MIGRATIONS_ENABLE') !== "0";
 if (!$runMigrations) {
-  echo "Database migrations are disabled (HASHTOPOLIS_MIGRATIONS_ENABLE=0), skipping. Run them with 'php -f inc/migrate.php'.\n";
+  echo "Database migrations are disabled (HASHTOPOLIS_MIGRATIONS_ENABLE=0), skipping...\n";
 }
 
 if (!$initialSetup && $runMigrations) {

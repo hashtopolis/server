@@ -13,7 +13,6 @@ final class StartupConfigTest extends TestBase {
    * @throws ReflectionException
    */
   protected function tearDown(): void {
-    putenv('HASHTOPOLIS_MIGRATIONS_ENABLE');
     $p = (new ReflectionClass(StartupConfig::class))->getProperty('instance');
     $p->setValue(null, null);
     parent::tearDown();
@@ -121,35 +120,6 @@ final class StartupConfigTest extends TestBase {
     if ($original !== null) {
       $_SERVER['SERVER_NAME'] = $original;
     }
-  }
-
-  /**
-   * The migrations run at startup unless the environment says otherwise.
-   */
-  public function testGetMigrationsEnabledDefaultsToTrue(): void {
-    putenv('HASHTOPOLIS_MIGRATIONS_ENABLE');
-    StartupConfig::reload();
-    $this->assertTrue(StartupConfig::getInstance()->getMigrationsEnabled());
-  }
-
-  /**
-   * HASHTOPOLIS_MIGRATIONS_ENABLE=0 switches the migrations off.
-   */
-  public function testGetMigrationsEnabledIsFalseWhenDisabled(): void {
-    putenv('HASHTOPOLIS_MIGRATIONS_ENABLE=0');
-    StartupConfig::reload();
-    $this->assertFalse(StartupConfig::getInstance()->getMigrationsEnabled());
-  }
-
-  /**
-   * An empty HASHTOPOLIS_MIGRATIONS_ENABLE leaves the migrations on. Docker Compose writes an empty
-   * value for every variable it passes through which is absent from the .env file, so an empty value
-   * means the setting was never configured, not that it was set to false.
-   */
-  public function testGetMigrationsEnabledIgnoresEmptyValue(): void {
-    putenv('HASHTOPOLIS_MIGRATIONS_ENABLE=');
-    StartupConfig::reload();
-    $this->assertTrue(StartupConfig::getInstance()->getMigrationsEnabled());
   }
 
   /**

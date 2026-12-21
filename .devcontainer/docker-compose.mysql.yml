@@ -21,8 +21,8 @@ services:
       HASHTOPOLIS_CRON_ENABLE: 0
       # Running the migrations at startup is the normal behaviour; set HASHTOPOLIS_MIGRATIONS_ENABLE=0
       # in .devcontainer/.env to take them over by hand, for instance while switching between branches
-      # whose migration sets differ, and run them yourself with 'php -f src/inc/migrate.php'. A database
-      # which has no schema yet is migrated either way, so a fresh container always comes up usable.
+      # whose migration sets differ, and run them yourself when it suits (see CONTRIBUTING.md). A
+      # database which has no schema yet is migrated either way, so a fresh container comes up usable.
       HASHTOPOLIS_MIGRATIONS_ENABLE: ${HASHTOPOLIS_MIGRATIONS_ENABLE:-1}
     depends_on:
       - hashtopolis-db-dev

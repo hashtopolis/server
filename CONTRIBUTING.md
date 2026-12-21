@@ -38,10 +38,11 @@ When submitting a pull request that includes database migration scripts, adhere 
 
 `src/inc/startup/setup.php` runs the migrations on every container start, and a migration that cannot be applied aborts the setup, which stops the container from coming up at all. That is the right behaviour for a deployment and a nuisance during development: switching to a branch with a different set of migrations leaves a version in `_sqlx_migrations` that the source no longer has, and SQL run against the database by hand collides with what a migration wants to do.
 
-Set `HASHTOPOLIS_MIGRATIONS_ENABLE=0` in `.devcontainer/.env` (gitignored, already read by the devcontainer compose files) to take the migrations over yourself. The container then starts without touching the migration history, and they can be run whenever wanted:
+Set `HASHTOPOLIS_MIGRATIONS_ENABLE=0` in `.devcontainer/.env` (gitignored, already read by the devcontainer compose files) to take the migrations over yourself. The container then starts without touching the migration history. Run them when the database is in a state they can be applied to again, either by taking the setting back out and restarting the container, or with `sqlx` directly:
 
 ```bash
-docker exec -w /var/www/html/src hashtopolis-server-dev php -f inc/migrate.php
+docker exec -w /var/www/html/src hashtopolis-server-dev \
+  sqlx migrate run --source migrations/mysql/ -D mysql://hashtopolis:hashtopolis@hashtopolis-db-dev:3306/hashtopolis
 ```
 
 A database which has no schema yet is migrated regardless of the setting — the initial setup writes to tables only the migrations create, so a fresh container always comes up usable. The setting is deliberately not offered in the production compose files: a server running against an out-of-date schema fails in ways that are much harder to read than a failed migration.
