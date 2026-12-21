@@ -5,6 +5,7 @@ namespace Hashtopolis\inc\utils;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\models\ApiGroup;
 use Hashtopolis\dba\models\ApiKey;
+use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\inc\defines\USection;
 use Hashtopolis\inc\defines\USectionTest;
 use Hashtopolis\inc\HTException;
@@ -173,5 +174,52 @@ final class ApiUtilsTest extends TestBase {
     $this->expectException(HTException::class);
     $this->expectExceptionMessage("Can't change key owner!");
     ApiUtils::editKey($key->getId(), $user2->getId(), $group->getId(), '2026-01-01', '2026-12-31');
+  }
+
+  /*
+   * Verifies that createKey() successfully creates a new API key for a valid user and group.
+   */
+  public function testCreateKeySuccess(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+
+    ApiUtils::createKey($user->getId(), $group->getId());
+
+    // Verify that a key was actually created
+    $qF = new QueryFilter(ApiKey::USER_ID, $user->getId(), "=");
+    $keys = Factory::getApiKeyFactory()->filter([Factory::FILTER => $qF]);
+
+    $this->assertNotEmpty($keys);
+    $key = current($keys);
+    $this->assertEquals($user->getId(), $key->getUserId());
+    $this->assertEquals($group->getId(), $key->getApiGroupId());
+    $this->assertEquals(ApiUtils::KEY_LENGTH, strlen($key->getAccessKey()));
+
+    // Manually clean up keys to prevent FK errors, as ApiUtils::createKey bypasses TestBase tracking.
+    foreach ($keys as $k) {
+        Factory::getApiKeyFactory()->delete($k);
+    }
+  }
+
+  /*
+   * Verifies that createKey() throws an exception when an invalid user ID is provided.
+   */
+  public function testCreateKeyInvalidUserId(): void {
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("Invalid user ID!");
+    ApiUtils::createKey(9999, $group->getId());
+  }
+
+  /*
+   * Verifies that createKey() throws an exception when an invalid group ID is provided.
+   */
+  public function testCreateKeyInvalidGroupId(): void {
+    $user = $this->createUser('test-user');
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("Invalid API group ID!");
+    ApiUtils::createKey($user->getId(), 9999);
   }
 }
