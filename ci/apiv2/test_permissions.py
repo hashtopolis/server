@@ -1846,6 +1846,28 @@ class PermissionsTest(BaseTest):
         self.assertIn('image/', response.headers['Content-Type'])
         self.assertGreater(len(response.content), 0)
 
+    def test_api_token_get_task_progress_image_helper_denies_user_without_task_access_group(self):
+        """getTaskProgressImage helper must enforce the task's access-group ACL.
+
+        A token with the two read scopes but whose user is not a member of the task's
+        access group must not receive the task's progress image, neither through the
+        task nor through the supertask (task wrapper) parameter. This protects the
+        helper from bypassing the ACLs enforced by /ui/tasks and /ui/taskwrappers.
+        """
+        hashlist = self.create_hashlist()
+        task = self.create_task(hashlist)
+        auth = create_restricted_user(self, {
+            'permJwtApiKeyCreate': True,
+            'permTaskRead': True,
+            'permTaskWrapperRead': True,
+        })
+        token = create_apitoken_raw(self, auth, ['permTaskRead', 'permTaskWrapperRead'])
+
+        response = request_with_api_token(token.token, f'/helper/getTaskProgressImage?task={task.id}', method='GET')
+        self.assertEqual(response.status_code, 403, response.text)
+        response = request_with_api_token(token.token, f'/helper/getTaskProgressImage?supertask={task.taskWrapperId}', method='GET')
+        self.assertEqual(response.status_code, 403, response.text)
+
     def test_api_token_create_supertask_helper_allowed_with_declared_scopes(self):
         """createSupertask helper succeeds with exactly its declared required scopes.
 
@@ -2393,6 +2415,28 @@ class PermissionsTest(BaseTest):
         body = response.json()
         self.assertGreaterEqual(len(body['data']), 1)
         self.assertIn(hash_obj.id, [item['id'] for item in body['data']])
+
+    def test_api_token_get_cracks_of_task_helper_denies_user_without_task_access_group(self):
+        """getCracksOfTask helper must enforce the task's access-group ACL.
+
+        A token with the three read scopes but whose user is not a member of the task's
+        access group must not receive the task's cracked hashes and plaintexts. This
+        protects the helper from bypassing the ACLs enforced by /ui/tasks and /ui/hashes.
+        """
+        hash_obj = self._create_cracked_hash_with_chunk()
+        chunk = Chunk.objects.get(chunkId=hash_obj.chunkId)
+        auth = create_restricted_user(self, {
+            'permJwtApiKeyCreate': True,
+            'permHashlistRead': True,
+            'permHashRead': True,
+            'permTaskRead': True,
+        })
+        token = create_apitoken_raw(self, auth, ['permHashlistRead', 'permHashRead', 'permTaskRead'])
+
+        response = request_with_api_token(token.token, f'/helper/getCracksOfTask?task={chunk.taskId}', method='GET')
+        self.assertEqual(response.status_code, 403, response.text)
+        self.assertNotIn('thisisplain', response.text)
+        self.assertNotIn('otherplain', response.text)
 
     def _relationship_payload(self, resource_type, resource_id):
         return {'data': [{'type': resource_type, 'id': resource_id}]}
