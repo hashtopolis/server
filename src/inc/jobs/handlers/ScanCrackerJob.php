@@ -10,6 +10,7 @@ use Hashtopolis\inc\defines\DBackgroundJobType;
 use Hashtopolis\inc\jobs\BackgroundJobHandler;
 use Hashtopolis\inc\jobs\BackgroundJobResult;
 use Hashtopolis\inc\jobs\payload\JobPayloadField;
+use Hashtopolis\inc\utils\CrackerBinaryRunner;
 use Hashtopolis\inc\utils\CrackerScanUtils;
 use Hashtopolis\inc\utils\CrackerUtils;
 use Hashtopolis\inc\utils\HashtypeUtils;
@@ -114,7 +115,7 @@ class ScanCrackerJob implements BackgroundJobHandler {
       return new BackgroundJobResult(-1, $e->getMessage());
     }
     finally {
-      self::removeDirectory($tempDir);
+      CrackerBinaryRunner::removeDirectory($tempDir);
     }
 
     $modes = $machineReadable
@@ -145,29 +146,5 @@ class ScanCrackerJob implements BackgroundJobHandler {
         ($version === null ? "" : " of hashcat " . CrackerScanUtils::formatVersion($version)) .
         ", created $created hashtypes, added $added and removed $removed associations."
     );
-  }
-
-  /**
-   * Recursively removes the given directory and its contents. The contents
-   * come from a user-controlled archive, so symlinks must never be followed:
-   * is_dir() resolves symlinks, so a link to a directory would be recursed
-   * into and delete files outside the scanned directory. Links are removed
-   * themselves instead, directories are only descended into when they are
-   * real directories.
-   */
-  private static function removeDirectory(string $dir): void {
-    foreach (glob($dir . '/*') ?: [] as $path) {
-      if (is_link($path)) {
-        // remove the link itself, never recurse through it
-        @unlink($path);
-      }
-      else if (is_dir($path)) {
-        self::removeDirectory($path);
-      }
-      else {
-        @unlink($path);
-      }
-    }
-    @rmdir($dir);
   }
 }

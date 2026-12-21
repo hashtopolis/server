@@ -837,8 +837,7 @@ final class ScanCrackerJobTest extends TestBase {
     mkdir($dir . '/inner');
     symlink($sentinelDir, $dir . '/inner/escape-link');
 
-    $removeDirectory = new \ReflectionMethod(\Hashtopolis\inc\jobs\handlers\ScanCrackerJob::class, 'removeDirectory');
-    $removeDirectory->invoke(null, $dir);
+    \Hashtopolis\inc\utils\CrackerBinaryRunner::removeDirectory($dir);
 
     // the whole structure including the symlinks is removed
     $this->assertFileDoesNotExist($dir);

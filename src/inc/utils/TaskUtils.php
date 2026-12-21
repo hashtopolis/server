@@ -35,6 +35,7 @@ use Hashtopolis\dba\Aggregation;
 use Hashtopolis\inc\apiv2\error\HttpError;
 use Hashtopolis\inc\apiv2\error\HttpForbidden;
 use Hashtopolis\inc\defines\DAccessControl;
+use Hashtopolis\inc\defines\DBackgroundJobType;
 use Hashtopolis\inc\defines\DConfig;
 use Hashtopolis\inc\defines\DDirectories;
 use Hashtopolis\inc\defines\DFileType;
@@ -52,6 +53,27 @@ use Hashtopolis\inc\SConfig;
 use Hashtopolis\inc\Util;
 
 class TaskUtils {
+  /**
+   * Enqueues the background job which calculates the keyspace of the given
+   * task on the server. A task with a keyspace of 0 is not handed out to
+   * agents, it becomes available once the job stored its keyspace. Tasks
+   * which already have a keyspace are left alone.
+   *
+   * The calculation which follows the creation or the purge of a task is a
+   * job of the system, so it is enqueued without a user; a user is only
+   * recorded when one explicitly asks for the calculation.
+   *
+   * @param Task $task task to calculate the keyspace of
+   * @param User|null $user user which explicitly asked for the calculation, null if triggered by the system
+   * @throws HTException
+   */
+  public static function scheduleKeyspaceCalculation(Task $task, ?User $user = null): void {
+    if ($task->getKeyspace() != 0) {
+      return;
+    }
+    BackgroundJobUtils::enqueue(DBackgroundJobType::CALCULATE_KEYSPACE, [Task::TASK_ID => (int)$task->getId()], $user);
+  }
+
   /**
    * @param Pretask $copy
    * @return Task
@@ -221,9 +243,10 @@ class TaskUtils {
       // no change required, we avoid all the overhead
       return;
     }
-    TaskUtils::purgeTask($task->getId(), $user);
+    TaskUtils::purgeTask($task->getId(), $user, false);
     $task = TaskUtils::getTask($taskId, $user); // reload task, otherwise we overwrite purge changes
-    Factory::getTaskFactory()->set($task, Task::ATTACK_CMD, $attackCmd);
+    $task = Factory::getTaskFactory()->set($task, Task::ATTACK_CMD, $attackCmd);
+    self::scheduleKeyspaceCalculation($task);
   }
 
   public static function changePreprocessorCmd(int $taskId, string $preprocessorCmd, User $user): void {
@@ -633,7 +656,7 @@ class TaskUtils {
    * @throws HTException
    * @throws Exception
    */
-  public static function purgeTask(int $taskId, User $user): void {
+  public static function purgeTask(int $taskId, User $user, bool $scheduleKeyspace=true): void {
     // delete all task chunks, forget its keyspace value and reset progress to zero
     $task = Factory::getTaskFactory()->get($taskId);
     if ($task == null) {
@@ -673,6 +696,11 @@ class TaskUtils {
     Factory::getTaskWrapperFactory()->update($taskWrapper);
 
     Factory::getAgentFactory()->getDB()->commit();
+
+    // the keyspace was reset, agents only get the task again once it is recalculated
+    if ($scheduleKeyspace) {
+      self::scheduleKeyspaceCalculation(Factory::getTaskFactory()->get($task->getId()));
+    }
   }
 
   /**
@@ -1013,6 +1041,8 @@ class TaskUtils {
     }
     Factory::getAgentFactory()->getDB()->commit();
 
+    self::scheduleKeyspaceCalculation($task);
+
     $payload = new DataSet(array(DPayloadKeys::TASK => $task));
     NotificationHandler::checkNotifications(DNotificationType::NEW_TASK, $payload);
     return $task;
@@ -1103,6 +1133,11 @@ class TaskUtils {
     $oF = new OrderFilter(Task::PRIORITY, "DESC");
     $tasks = Factory::getTaskFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
     foreach ($tasks as $task) {
+      // the keyspace is calculated by the server, until then the task is not ready for agents
+      if (!self::isKeyspaceKnown($task)) {
+        continue;
+      }
+
       // check if it's a small task or maxAgents limits the number of assignments
       if (self::isTaskSaturatedByOtherAgents($task, $agent)) {
         continue;
@@ -1142,6 +1177,15 @@ class TaskUtils {
       $candidateTasks[] = $task;
     }
     return $candidateTasks;
+  }
+
+  /**
+   * Whether the keyspace of the task is known. Only tasks with a known
+   * keyspace are handed out to agents; the keyspace is calculated by the
+   * server (see scheduleKeyspaceCalculation()), the agents never measure it.
+   */
+  public static function isKeyspaceKnown(Task $task): bool {
+    return $task->getKeyspace() != 0;
   }
 
   /**

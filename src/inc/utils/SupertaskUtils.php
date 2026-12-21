@@ -316,6 +316,7 @@ class SupertaskUtils {
     $taskWrapper = new TaskWrapper(null, $wrapperPriority, $wrapperMaxAgents, DTaskTypes::SUPERTASK, $hashlist->getId(), $hashlist->getAccessGroupId(), $supertask->getSupertaskName(), 0, 0);
     $taskWrapper = Factory::getTaskWrapperFactory()->save($taskWrapper);
 
+    $createdTasks = [];
     foreach ($pretasks as $pretask) {
       $task = new Task(
         null,
@@ -348,9 +349,14 @@ class SupertaskUtils {
       }
       $task = Factory::getTaskFactory()->save($task);
       TaskUtils::copyPretaskFiles($pretask, $task);
+      $createdTasks[] = $task;
     }
 
     Factory::getAgentFactory()->getDB()->commit();
+
+    foreach ($createdTasks as $task) {
+      TaskUtils::scheduleKeyspaceCalculation($task);
+    }
   }
 
   /**

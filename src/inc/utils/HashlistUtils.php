@@ -121,6 +121,7 @@ class HashlistUtils {
     }
 
     $addCount = 0;
+    $createdTasks = [];
     Factory::getAgentFactory()->getDB()->beginTransaction();
     $oF = new OrderFilter(Task::PRIORITY, "DESC LIMIT 1");
     $highest = Factory::getTaskFactory()->filter([Factory::ORDER => $oF], true);
@@ -182,6 +183,7 @@ class HashlistUtils {
         );
         $newTask = Factory::getTaskFactory()->save($newTask);
         $addCount++;
+        $createdTasks[] = $newTask;
 
         TaskUtils::copyPretaskFiles($task, $newTask);
 
@@ -190,6 +192,9 @@ class HashlistUtils {
       }
     }
     Factory::getAgentFactory()->getDB()->commit();
+    foreach ($createdTasks as $createdTask) {
+      TaskUtils::scheduleKeyspaceCalculation($createdTask);
+    }
     if ($addCount == 0) {
       throw new HTException("Didn't create any tasks!");
     }

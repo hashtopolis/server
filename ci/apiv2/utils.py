@@ -6,6 +6,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import requests
+import subprocess
 import tempfile
 import threading
 import time
@@ -149,10 +150,7 @@ def do_create_agent_with_task(gpu_temperatures=None, gpu_utilisations=None,
     # agent: Retrieve required Task
     dummy_agent.get_task()
     dummy_agent.get_hashlist()
-    # agent: Calculate Keyspace
-    dummy_agent.get_chunk()
-    dummy_agent.send_keyspace()
-    # agent: Send benchmark information
+    # agent: Send benchmark information (the keyspace is known, the server calculated it)
     dummy_agent.get_chunk()
     dummy_agent.send_benchmark()
     # agent: Send progress information
@@ -326,9 +324,62 @@ def do_create_supertask(pretasks=[], extra_payload={}, **kwargs):
     return _do_create_obj_from_file(Supertask, 'create_supertask', extra_payload, **kwargs)
 
 
-def do_create_task(hashlist, extra_payload={}, **kwargs):
+# Keyspace the test tasks get by default, see do_create_task()
+DEFAULT_TASK_KEYSPACE = 56800
+
+SERVER_DOCUMENT_ROOT = '/var/www/html/src'
+CRON_RUNNER = SERVER_DOCUMENT_ROOT + '/inc/cron.php'
+
+
+def run_background_job_runner():
+    """Run the background job runner of the server once, draining all pending jobs."""
+    result = subprocess.run(
+        ['php', '-d', 'xdebug.mode=off', '-f', CRON_RUNNER],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, f"Background job runner failed: {result.stderr}"
+
+
+def set_task_keyspace(task_id, keyspace):
+    """Store the keyspace of a task directly on the server.
+
+    The keyspace of a task is calculated by the server in a background job, agents only get tasks
+    whose keyspace is known. Running the real calculation needs a cracker binary which can handle the
+    attack command of the task, so tests which only need a task agents can work on set a known
+    keyspace directly instead, the way the finished job would. Like the background job runner, this
+    runs on the server itself.
+    """
+    code = (
+        "require '" + SERVER_DOCUMENT_ROOT + "/../vendor/autoload.php';"
+        "require '" + SERVER_DOCUMENT_ROOT + "/inc/startup/include.php';"
+        "$f = Hashtopolis\\dba\\Factory::getTaskFactory();"
+        "$t = $f->get((int)$argv[1]);"
+        "if ($t === null) { fwrite(STDERR, 'no such task'); exit(1); }"
+        "$f->set($t, Hashtopolis\\dba\\models\\Task::KEYSPACE, (int)$argv[2]);"
+    )
+    result = subprocess.run(
+        ['php', '-d', 'xdebug.mode=off', '-r', code, '--', str(task_id), str(keyspace)],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, f"Setting the keyspace of task {task_id} failed: {result.stderr}"
+
+
+def do_create_task(hashlist, extra_payload={}, keyspace=DEFAULT_TASK_KEYSPACE, **kwargs):
+    """Create a task from a test file.
+
+    The server enqueues the calculation of the keyspace of a new task, agents do not get the task
+    before it is known. Unless ``keyspace`` is ``None``, the task gets the given keyspace right away
+    (see set_task_keyspace()), so it is ready for agents; pass ``keyspace=None`` to keep the task in
+    the state right after its creation.
+    """
     extra_payload['hashlistId'] = int(hashlist.id)
-    return _do_create_obj_from_file(Task, 'create_task', extra_payload, **kwargs)
+    task = _do_create_obj_from_file(Task, 'create_task', extra_payload, **kwargs)
+    if keyspace is None:
+        return task
+    set_task_keyspace(task.id, keyspace)
+    return Task.objects.get(id=task.id)
 
 
 def do_create_user(global_permission_group_id=1):

@@ -213,15 +213,8 @@ data_get_chunk = {
 response = requests.post(url, headers=headers, json=data_get_chunk)
 status = response.json().get('status')
 
-if status == 'keyspace_required':
-    data_send_keyspace = {
-        'action': 'sendKeyspace',
-        'token': token,
-        'taskId': task_id,
-        'keyspace': 5000000
-    }
-    print(requests.post(url, headers=headers, json=data_send_keyspace).json())
-elif status == 'benchmark':
+# The server calculates the keyspace of a task itself, agents only get tasks whose keyspace is known
+if status == 'benchmark':
     data_send_benchmark = {
         'action': 'sendBenchmark',
         'token': token,

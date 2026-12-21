@@ -17,9 +17,9 @@ def _complete_task(base_test, task):
     ``checkpointSum - skipSum == keyspace``.
 
     A dedicated agent is created and assigned only to this task, then walked
-    through the agent protocol. The flow is adaptive: getChunk may report
-    ``keyspace_required`` (first call), ``benchmark`` (when useNewBench is set)
-    or ``OK`` (a real chunk). Each intermediate status is satisfied before
+    through the agent protocol. The task already has its keyspace (KEYSPACE, the
+    default of the test tasks), so getChunk reports ``benchmark`` (when
+    useNewBench is set) or ``OK`` (a real chunk). Each intermediate status is satisfied before
     requesting the next chunk. With progress=100 the server stores
     ``checkpoint = skip + length`` on the chunk, so for a single chunk covering
     the whole keyspace the completion condition is satisfied.
@@ -36,9 +36,7 @@ def _complete_task(base_test, task):
     # Loop until a real chunk is dispatched, satisfying intermediate requests.
     while dummy_agent.chunk['status'] != 'OK':
         status = dummy_agent.chunk['status']
-        if status == 'keyspace_required':
-            dummy_agent.send_keyspace(keyspace=KEYSPACE)
-        elif status == 'benchmark':
+        if status == 'benchmark':
             dummy_agent.send_benchmark()
         else:
             raise AssertionError(f"Unexpected chunk status: {status}")
@@ -103,9 +101,7 @@ class CompletedCountTest(BaseTest):
         dummy_agent.get_chunk()
         while dummy_agent.chunk['status'] != 'OK':
             status = dummy_agent.chunk['status']
-            if status == 'keyspace_required':
-                dummy_agent.send_keyspace(keyspace=KEYSPACE)
-            elif status == 'benchmark':
+            if status == 'benchmark':
                 dummy_agent.send_benchmark()
             dummy_agent.get_chunk()
         # Only 50% progress -> checkpoint < skip + length -> not completed

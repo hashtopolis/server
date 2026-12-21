@@ -22,10 +22,10 @@ import urllib.parse
 
 import requests
 
-from hashtopolis import Agent, Config, Cracker, File, HealthCheck, Voucher
+from hashtopolis import Agent, Config, Cracker, File, HealthCheck, Task, Voucher
 from hashtopolis_agent import DummyAgent
-from utils import (BaseTest, SEVEN_ZIP_MAGIC, do_create_agentassignent, do_create_dummy_agent,
-                   do_create_voucher, get_hashtopolis_uri)
+from utils import (BaseTest, DEFAULT_TASK_KEYSPACE, SEVEN_ZIP_MAGIC, do_create_agentassignent,
+                   do_create_dummy_agent, do_create_voucher, get_hashtopolis_uri, set_task_keyspace)
 
 
 AGENT_ENDPOINT = '/api/server.php'
@@ -126,11 +126,14 @@ class AgentProtocolBase(BaseTest):
         self.delete_after_test(agent)
         return dummy, agent
 
-    def _setup_assigned_agent(self, hashlist=None, task_extra=None, benchmark='0'):
+    def _setup_assigned_agent(self, hashlist=None, task_extra=None, benchmark='0',
+                              keyspace=DEFAULT_TASK_KEYSPACE):
         """Create agent + hashlist + task + assignment; return (dummy, agent, task, hashlist).
 
         The task uses ``staticChunks=0`` (NORMAL) by default so the benchmark
-        step is exercised. Pass ``task_extra`` to override task fields.
+        step is exercised. Pass ``task_extra`` to override task fields. The task
+        gets the given keyspace, the way the server stores it once its
+        calculation finished; ``keyspace=None`` keeps it uncalculated.
         The assignment is created with the given ``benchmark`` value ('0' or ''
         both occur in production, e.g. assignments created without a benchmark).
         """
@@ -140,30 +143,23 @@ class AgentProtocolBase(BaseTest):
         extra = {'staticChunks': 0}
         if task_extra:
             extra.update(task_extra)
-        task = self.create_task(hashlist, extra_payload=extra)
+        task = self.create_task(hashlist, extra_payload=extra, keyspace=keyspace)
         assignment = do_create_agentassignent(agent, task, benchmark)
         self.delete_after_test(assignment)
         return dummy, agent, task, hashlist
 
-    def _drive_agent_to_chunk(self, dummy, task_id, keyspace=56800):
+    def _drive_agent_to_chunk(self, dummy, task_id):
         """Drive an agent through the lifecycle until it gets a chunk (status=OK).
 
-        Handles both fresh tasks (keyspace_required → benchmark → OK) and tasks
-        where the keyspace was already set by another agent (benchmark → OK).
+        The keyspace of the task must already be known (the server calculates
+        it, the test tasks get it on creation), so the lifecycle is
+        benchmark → OK, or OK directly when the benchmark is already known.
         The assignment must already exist (created via ``do_create_agentassignent``).
         Returns the parsed OK chunk response dict (with chunkId, skip, length).
         """
         _, body = agent_request({"action": "getChunk", "token": dummy.token, "taskId": task_id})
         resp = parse_envelope(body)
         self.assertEqual(resp['response'], "SUCCESS", f"getChunk failed: {resp}")
-
-        if resp['status'] == "keyspace_required":
-            agent_request({
-                "action": "sendKeyspace", "token": dummy.token,
-                "taskId": task_id, "keyspace": keyspace,
-            })
-            _, body = agent_request({"action": "getChunk", "token": dummy.token, "taskId": task_id})
-            resp = parse_envelope(body)
 
         if resp['status'] == "benchmark":
             agent_request({
@@ -1036,9 +1032,11 @@ class TestGetFile(AgentProtocolBase):
 class TestGetChunk(AgentProtocolBase):
     """Tests for the getChunk action — retrieve a chunk to work on for an assigned task."""
 
-    def test_get_chunk_keyspace_required(self):
-        """A new task (keyspace=0) returns status='keyspace_required'."""
-        dummy, agent, task, _ = self._setup_assigned_agent()
+    def test_get_chunk_without_keyspace(self):
+        """A task whose keyspace the server did not calculate yet (keyspace=0) is not
+        worked on: getChunk never asks the agent to measure it ('keyspace_required'),
+        it returns status='fully_dispatched' so the agent asks for another task."""
+        dummy, agent, task, _ = self._setup_assigned_agent(keyspace=None)
         code, body = agent_request({
             "action": "getChunk",
             "token": dummy.token,
@@ -1048,17 +1046,11 @@ class TestGetChunk(AgentProtocolBase):
         resp = parse_envelope(body)
         self.assertEqual(resp['action'], "getChunk")
         self.assertEqual(resp['response'], "SUCCESS")
-        self.assertEqual(resp['status'], "keyspace_required")
+        self.assertEqual(resp['status'], "fully_dispatched")
 
     def test_get_chunk_benchmark_required(self):
         """After keyspace is set but before benchmark returns status='benchmark'."""
         dummy, agent, task, _ = self._setup_assigned_agent()
-        agent_request({
-            "action": "sendKeyspace",
-            "token": dummy.token,
-            "taskId": task.id,
-            "keyspace": 56800,
-        })
         code, body = agent_request({
             "action": "getChunk",
             "token": dummy.token,
@@ -1078,12 +1070,6 @@ class TestGetChunk(AgentProtocolBase):
         and never fall through to chunk dispatching with an unknown speed.
         """
         dummy, agent, task, _ = self._setup_assigned_agent(benchmark='')
-        agent_request({
-            "action": "sendKeyspace",
-            "token": dummy.token,
-            "taskId": task.id,
-            "keyspace": 56800,
-        })
         code, body = agent_request({
             "action": "getChunk",
             "token": dummy.token,
@@ -1098,12 +1084,6 @@ class TestGetChunk(AgentProtocolBase):
     def test_get_chunk_ok(self):
         """After keyspace + benchmark returns status='OK' with chunkId, skip, length."""
         dummy, agent, task, _ = self._setup_assigned_agent()
-        agent_request({
-            "action": "sendKeyspace",
-            "token": dummy.token,
-            "taskId": task.id,
-            "keyspace": 56800,
-        })
         agent_request({
             "action": "sendBenchmark",
             "token": dummy.token,
@@ -1134,12 +1114,7 @@ class TestGetChunk(AgentProtocolBase):
         dummy, agent, task, _ = self._setup_assigned_agent(
             task_extra={'chunkSize': 600, 'skipKeyspace': 0}
         )
-        agent_request({
-            "action": "sendKeyspace",
-            "token": dummy.token,
-            "taskId": task.id,
-            "keyspace": 100,
-        })
+        set_task_keyspace(task.id, 100)
         agent_request({
             "action": "sendBenchmark",
             "token": dummy.token,
@@ -1218,50 +1193,23 @@ class TestGetChunk(AgentProtocolBase):
 # ---------------------------------------------------------------------------
 
 class TestSendKeyspaceAndBenchmark(AgentProtocolBase):
-    """Tests for the sendKeyspace and sendBenchmark actions — agent reports keyspace and benchmark results."""
+    """Tests for the sendKeyspace and sendBenchmark actions — the agent reports benchmark results,
+    a reported keyspace is rejected as the server calculates it."""
 
-    def test_send_keyspace_success(self):
-        """Sending a valid keyspace for an assigned task returns SUCCESS with keyspace='OK'."""
-        retval = self.create_agent_with_task()
-        dummy = retval['dummy_agent']
-        task = retval['task']
+    def test_send_keyspace_is_rejected(self):
+        """The server calculates the keyspace of tasks itself: a keyspace an agent
+        sends is rejected and never stored."""
+        dummy, agent, task, _ = self._setup_assigned_agent(keyspace=None)
         code, body = agent_request({
             "action": "sendKeyspace",
             "token": dummy.token,
             "taskId": task.id,
             "keyspace": 56800,
         })
-        self.assertEqual(code, 200)
-        self.assertEqual(parse_envelope(body), {
-            "action": "sendKeyspace",
-            "response": "SUCCESS",
-            "keyspace": "OK",
-        })
-
-    def test_send_keyspace_invalid_task(self):
-        """Sending keyspace for a non-existent task returns 'Invalid task ID!'."""
-        dummy = self._dummy()
-        code, body = agent_request({
-            "action": "sendKeyspace",
-            "token": dummy.token,
-            "taskId": 99999999,
-            "keyspace": 100,
-        })
         assert_error_envelope(self, body, "sendKeyspace")
-        self.assertEqual(parse_envelope(body)['message'], "Invalid task ID!")
-
-    def test_send_keyspace_not_assigned(self):
-        """Sending keyspace for a task the agent is not assigned to returns 'You are not assigned to this task!'."""
-        dummy, agent, task, _ = self._setup_assigned_agent()
-        dummy_b, agent_b = self._dummy_with_agent()
-        code, body = agent_request({
-            "action": "sendKeyspace",
-            "token": dummy_b.token,
-            "taskId": task.id,
-            "keyspace": 100,
-        })
-        assert_error_envelope(self, body, "sendKeyspace")
-        self.assertEqual(parse_envelope(body)['message'], "You are not assigned to this task!")
+        self.assertEqual(parse_envelope(body)['message'],
+                         "The keyspace of tasks is calculated by the server, agents do not send it!")
+        self.assertEqual(Task.objects.get(id=task.id).keyspace, 0)
 
     def test_send_keyspace_invalid_token(self):
         """Sending keyspace with a bogus token returns 'Invalid token!'."""

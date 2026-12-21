@@ -300,6 +300,8 @@ class PretaskUtils {
     TaskUtils::copyPretaskFiles($pretask, $task);
     Factory::getAgentFactory()->getDB()->commit();
 
+    TaskUtils::scheduleKeyspaceCalculation($task);
+
     $payload = new DataSet(array(DPayloadKeys::TASK => $task));
     NotificationHandler::checkNotifications(DNotificationType::NEW_TASK, $payload);
   }

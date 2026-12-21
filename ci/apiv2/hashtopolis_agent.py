@@ -186,13 +186,8 @@ class DummyAgent(object):
         # "skip": 45000,
         # "length": 10000
         # }
-        # In case it is required to measure the keyspace of the corresponding task.
-        # {
-        # "action":"getChunk",
-        # "response":"SUCCESS",
-        # "status":"keyspace_required"
-        # }
-        # In case the current task is already fully dispatched and the agent should request for a new task.
+        # In case the current task is already fully dispatched, or its keyspace is not calculated by the
+        # server yet, and the agent should request for a new task.
         # {
         # "action":"getChunk",
         # "response":"SUCCESS",
@@ -216,18 +211,6 @@ class DummyAgent(object):
         # "response":"SUCCESS",
         # "status":"health_check"
         # }
-    def send_keyspace(self, keyspace=56800):
-        assert self.task and self.task['taskId']
-        token = self.authenticate()
-        payload = {
-            "action": "sendKeyspace",
-            "token": token,
-            "taskId": self.task['taskId'],
-            "keyspace": keyspace
-        }
-        retval = self._do_request(payload)
-        self.chunk = retval
-
     def send_benchmark(self, benchmark_type="run", result=674):
         # type=speed || result = 674:674.74
         assert self.task and self.task['taskId']

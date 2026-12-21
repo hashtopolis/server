@@ -29,8 +29,9 @@ A detailed [Basic Workflow](./user_manual/basic_workflow.md) section is availabl
 
 2. The server assigns these agents to the highest-priority task for which they have the necessary permissions.
 
-3. Before cracking begins, the server initiates a keyspace calculation for the assigned task. This calculation is performed by one or more agents assigned to the task. A few points to note:
-    - Ideally, only one agent would perform this calculation since the result is always the same. However, having multiple agents perform it prevents idle time if a single agent fails.
+3. Before cracking begins, the keyspace of the task has to be known. The server calculates it itself in a background job as soon as the task is created, by running the cracker binary of the task with `--keyspace`. Agents only get tasks whose keyspace has been calculated. A few points to note:
+    - If the calculation fails, e.g. because the attack command is invalid, the task is not handed out to agents. The reason is recorded in the background job and the log, and the calculation can be retried with the `recalculateKeyspace` helper.
+    - Options which write files or start servers (e.g. `-o`, `--potfile-path`, `--session`) and absolute paths are not allowed in attack commands, as the server runs the command itself.
     - The concept of **keyspace** in Hashcat differs from the traditional definition. See the [Hashcat Wiki](https://hashcat.net/wiki/doku.php?id=frequently_asked_questions#what_is_a_keyspace) for more information.
     Briefly, Hashcat’s `--keyspace` option is designed to optimize workload distribution rather than represent the exact total keyspace. If you know the idea of "base" and "amplifier," Hashcat’s keyspace command outputs the size of the base, whereas the traditional keyspace is base × amplifier.
 

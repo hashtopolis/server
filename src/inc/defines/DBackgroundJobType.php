@@ -7,4 +7,5 @@ class DBackgroundJobType {
   public const SCAN_CRACKER = 'scan_cracker';
   public const CHECKSUM_FILE = 'checksum_file';
   public const CLEANING = 'cleaning';
+  public const CALCULATE_KEYSPACE = 'calculate_keyspace';
 }
