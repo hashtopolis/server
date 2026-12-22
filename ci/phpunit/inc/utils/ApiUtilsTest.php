@@ -285,4 +285,39 @@ final class ApiUtilsTest extends TestBase {
     // Manually clean up group to prevent duplicates or pollution, as ApiUtils::createGroup bypasses TestBase tracking.
     Factory::getApiGroupFactory()->delete($group);
   }
+
+  /*
+   * Verifies that deleteGroup() successfully deletes an existing API group.
+   */
+  public function testDeleteGroupSuccess(): void {
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'delete-me-group'));
+    $groupId = $group->getId();
+
+    ApiUtils::deleteGroup($groupId);
+
+    $reloaded = Factory::getApiGroupFactory()->get($groupId);
+    $this->assertNull($reloaded);
+  }
+
+  /*
+   * Verifies that deleteGroup() throws an exception when an invalid group ID is provided.
+   */
+  public function testDeleteGroupInvalidId(): void {
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("Invalid group ID!");
+    ApiUtils::deleteGroup(9999);
+  }
+
+  /*
+   * Verifies that deleteGroup() throws an exception when the group has associated API keys.
+   */
+  public function testDeleteGroupWithMembers(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'member-group'));
+    $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-key', 0, $user->getId(), $group->getId()));
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("You cannot delete an API group with members!");
+    ApiUtils::deleteGroup($group->getId());
+  }
 }
