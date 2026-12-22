@@ -92,7 +92,14 @@ class GetCracksOfTaskHelperAPI extends AbstractHelperAPI {
     if ($task == null) {
       throw new HttpError("No task has been found with provided task id");
     }
-    $hashlists = Util::checkSuperHashlist(Factory::getHashlistFactory()->get(Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId())->getHashlistId()));
+    $taskWrapper = Factory::getTaskWrapperFactory()->get($task->getTaskWrapperId());
+    if ($taskWrapper == null) {
+      throw new HttpError("No task wrapper has been found for provided task id");
+    }
+    if (!in_array($taskWrapper->getAccessGroupId(), $this->getCurrentUserAccessGroupIds())) {
+      throw new HttpForbidden("No access to this task!");
+    }
+    $hashlists = Util::checkSuperHashlist(Factory::getHashlistFactory()->get($taskWrapper->getHashlistId()));
     if ($hashlists[0]->getFormat() == DHashlistFormat::PLAIN) {
       $hashFactory = Factory::getHashFactory();
     }

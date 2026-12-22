@@ -120,6 +120,9 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
     else {
       throw new HttpError("No task or super task has been provided");
     }
+    if (!in_array($taskWrapper->getAccessGroupId(), $this->getCurrentUserAccessGroupIds())) {
+      throw new HttpForbidden("No access to this task!");
+    }
 
     $size = array(1500, 32);
 
