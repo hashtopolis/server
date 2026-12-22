@@ -2,14 +2,9 @@
 
 namespace Hashtopolis\inc\utils;
 
-use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\Factory;
-use Hashtopolis\dba\models\CrackerBinary;
-use Hashtopolis\dba\models\CrackerBinaryType;
 use Hashtopolis\dba\models\Assignment;
 use Hashtopolis\dba\models\User;
-use Hashtopolis\dba\models\Agent;
-use Hashtopolis\dba\models\AccessGroup;
 use Hashtopolis\dba\models\AccessGroupUser;
 use Hashtopolis\dba\models\AccessGroupAgent;
 use Hashtopolis\inc\HTException;

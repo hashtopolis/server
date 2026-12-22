@@ -5,7 +5,6 @@ namespace Hashtopolis\inc\utils;
 use Exception;
 use Hashtopolis\dba\Factory;
 use Hashtopolis\dba\models\BackgroundJob;
-use Hashtopolis\dba\models\File;
 use Hashtopolis\dba\models\User;
 use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\UpdateSet;

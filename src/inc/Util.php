@@ -1702,7 +1702,7 @@ class Util {
   }
 
   /**
-   * @param $array AbstractModel[]
+   * @param AbstractModel[] $array
    * @return array
    */
   public static function arrayOfIds(array $array): array {

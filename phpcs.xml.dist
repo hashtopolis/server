@@ -14,7 +14,10 @@
     <config name="php_version" value="80200"/>
 
     <!-- project sniff standard: else/elseif/catch/finally on their own line -->
-    <config name="installed_paths" value="ci/phpcs-standard"/>
+    <!-- plus the slevomat standard for extra checks (unused imports etc.);
+         keep in sync with vendor/squizlabs/php_codesniffer/CodeSniffer.conf
+         which the dealerdirect composer plugin keeps up to date on install -->
+    <config name="installed_paths" value="ci/phpcs-standard,vendor/slevomat/coding-standard"/>
 
     <!-- house rule: warnings (line length, bootstrap side effects) are advisory
          and must not fail CI or composer cs-check; only errors do -->
@@ -33,6 +36,15 @@
 
     <!-- continuation keywords must start on a new line after the closing brace -->
     <rule ref="Hashtopolis.ControlStructures.ControlContinuationNewline"/>
+
+    <!-- unused imports (use statements) are errors; check docblock annotations
+         too, because this codebase references classes only via @throws etc.
+         (e.g. "use Exception;" in TaskWrapperUtils.php) -->
+    <rule ref="SlevomatCodingStandard.Namespaces.UnusedUses">
+        <properties>
+            <property name="searchAnnotations" value="true"/>
+        </properties>
+    </rule>
 
     <!-- two-keyword else if instead of elseif -->
     <rule ref="Hashtopolis.ControlStructures.RequiresElseIf"/>
