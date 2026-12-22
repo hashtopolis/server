@@ -8,9 +8,9 @@ use Hashtopolis\dba\models\ApiKey;
 use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\inc\defines\USection;
 use Hashtopolis\inc\defines\USectionTest;
+use Hashtopolis\inc\defines\USectionUser;
 use Hashtopolis\inc\HTException;
 use Hashtopolis\TestBase;
-use Override;
 
 require_once(dirname(__FILE__) . '/../../TestBase.php');
 require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
@@ -19,41 +19,32 @@ require_once(dirname(__FILE__) . '/../../../../src/inc/startup/include.php');
  * Unit tests for ApiUtils.
  */
 final class ApiUtilsTest extends TestBase {
-  private string|false $savedBackendUrl = false;
-
-  protected function setUp(): void {
-    parent::setUp();
-    $this->savedBackendUrl = getenv('HASHTOPOLIS_BACKEND_URL');
-    putenv('HASHTOPOLIS_BACKEND_URL=http://localhost:8080/api/v2');
-  }
-
-  #[Override]
-  protected function tearDown(): void {
-    try {
-      parent::tearDown();
-    }
-    finally {
-      if ($this->savedBackendUrl === false) {
-        putenv('HASHTOPOLIS_BACKEND_URL');
-      }
-      else {
-        putenv('HASHTOPOLIS_BACKEND_URL=' . $this->savedBackendUrl);
-      }
-    }
-  }
-
   /*
-   * Verifies that update() correctly updates permissions for a valid API group.
+   * Verifies that update() correctly updates permissions for a valid API group
+   * and does not affect other permissions.
    */
   public function testUpdateSuccess(): void {
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, json_encode([USection::TEST => [USectionTest::CONNECTION => false]]), 'test-group'));
+    $initialPerms = [
+      USection::TEST => [
+        USectionTest::CONNECTION => false,
+        USectionTest::ACCESS => true,
+      ],
+      USection::USER => [
+        USectionUser::ENABLE_USER => true,
+      ]
+    ];
+    $group = $this->createApiGroup(json_encode($initialPerms));
 
+    // update connection permission
     ApiUtils::update($group->getId(), [USectionTest::CONNECTION . "-1"], USection::TEST);
 
     $reloaded = Factory::getApiGroupFactory()->get($group->getId());
     $perms = json_decode($reloaded->getPermissions(), true);
 
     $this->assertTrue($perms[USection::TEST][USectionTest::CONNECTION]);
+    // following assertions should be unchanged
+    $this->assertTrue($perms[USection::TEST][USectionTest::ACCESS]);
+    $this->assertTrue($perms[USection::USER][USectionUser::ENABLE_USER]);
   }
 
   /*
@@ -69,7 +60,7 @@ final class ApiUtilsTest extends TestBase {
    * Verifies that update() throws an exception when attempting to modify an administrator group.
    */
   public function testUpdateAdminGroup(): void {
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, 'ALL', 'admin-group'));
+    $group = $this->createApiGroup('ALL');
 
     $this->expectException(HTException::class);
     $this->expectExceptionMessage("Administrator group cannot be changed!");
@@ -80,27 +71,27 @@ final class ApiUtilsTest extends TestBase {
    * Verifies that update() ignores permission strings with an invalid format.
    */
   public function testUpdateInvalidFormat(): void {
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, json_encode([USection::TEST => [USectionTest::CONNECTION => false]]), 'test-group'));
+    $group = $this->createApiGroup(json_encode([USection::TEST => [USectionTest::CONNECTION => false]]));
     $initialPerms = $group->getPermissions();
 
     ApiUtils::update($group->getId(), ["invalid-format"], USection::TEST);
 
     $reloaded = Factory::getApiGroupFactory()->get($group->getId());
-    $this->assertEquals($initialPerms, $reloaded->getPermissions());
+    $this->assertSame($initialPerms, $reloaded->getPermissions());
   }
 
   /*
    * Verifies that update() ignores constants that are not part of the specified section.
    */
   public function testUpdateConstantNotInSection(): void {
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, json_encode([USection::TEST => [USectionTest::CONNECTION => false]]), 'test-group'));
+    $group = $this->createApiGroup(json_encode([USection::TEST => [USectionTest::CONNECTION => false]]));
     $initialPerms = $group->getPermissions();
 
     // Use a constant that doesn't exist in USectionTest
     ApiUtils::update($group->getId(), ["NON_EXISTENT-1"], USection::TEST);
 
     $reloaded = Factory::getApiGroupFactory()->get($group->getId());
-    $this->assertEquals($initialPerms, $reloaded->getPermissions());
+    $this->assertSame($initialPerms, $reloaded->getPermissions());
   }
 
   /*
@@ -108,8 +99,8 @@ final class ApiUtilsTest extends TestBase {
    */
   public function testEditKeySuccess(): void {
     $user = $this->createUser('test-user');
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
-    $newGroup = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'new-group'));
+    $group = $this->createApiGroup('test-group');
+    $newGroup = $this->createApiGroup('new-group');
     $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user->getId(), $group->getId()));
 
     $startValid = '2026-01-01 00:00:00';
@@ -118,10 +109,10 @@ final class ApiUtilsTest extends TestBase {
     ApiUtils::editKey($key->getId(), $user->getId(), $newGroup->getId(), $startValid, $endValid);
 
     $reloaded = Factory::getApiKeyFactory()->get($key->getId());
-    $this->assertEquals($user->getId(), $reloaded->getUserId());
-    $this->assertEquals($newGroup->getId(), $reloaded->getApiGroupId());
-    $this->assertEquals(strtotime($startValid), $reloaded->getStartValid());
-    $this->assertEquals(strtotime($endValid), $reloaded->getEndValid());
+    $this->assertSame($user->getId(), $reloaded->getUserId());
+    $this->assertSame($newGroup->getId(), $reloaded->getApiGroupId());
+    $this->assertSame(strtotime($startValid), $reloaded->getStartValid());
+    $this->assertSame(strtotime($endValid), $reloaded->getEndValid());
   }
 
   /*
@@ -129,7 +120,7 @@ final class ApiUtilsTest extends TestBase {
    */
   public function testEditKeyInvalidKeyId(): void {
     $user = $this->createUser('test-user');
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $group = $this->createApiGroup('test-group');
 
     $this->expectException(HTException::class);
     $this->expectExceptionMessage("Invalid API key!");
@@ -141,7 +132,7 @@ final class ApiUtilsTest extends TestBase {
    */
   public function testEditKeyInvalidUserId(): void {
     $user = $this->createUser('test-user');
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $group = $this->createApiGroup('test-group');
     $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user->getId(), $group->getId()));
 
     $this->expectException(HTException::class);
@@ -154,7 +145,7 @@ final class ApiUtilsTest extends TestBase {
    */
   public function testEditKeyInvalidGroupId(): void {
     $user = $this->createUser('test-user');
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $group = $this->createApiGroup('test-group');
     $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user->getId(), $group->getId()));
 
     $this->expectException(HTException::class);
@@ -168,7 +159,8 @@ final class ApiUtilsTest extends TestBase {
   public function testEditKeyOwnershipMismatch(): void {
     $user1 = $this->createUser('user-1');
     $user2 = $this->createUser('user-2');
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $group = $this->createApiGroup('test-group');
+
     $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user1->getId(), $group->getId()));
 
     $this->expectException(HTException::class);
@@ -181,7 +173,7 @@ final class ApiUtilsTest extends TestBase {
    */
   public function testCreateKeySuccess(): void {
     $user = $this->createUser('test-user');
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $group = $this->createApiGroup('test-group');
 
     ApiUtils::createKey($user->getId(), $group->getId());
 
@@ -190,22 +182,18 @@ final class ApiUtilsTest extends TestBase {
     $keys = Factory::getApiKeyFactory()->filter([Factory::FILTER => $qF]);
 
     $this->assertNotEmpty($keys);
+    $this->registerDatabaseObjects(Factory::getApiKeyFactory(), $keys);
     $key = current($keys);
-    $this->assertEquals($user->getId(), $key->getUserId());
-    $this->assertEquals($group->getId(), $key->getApiGroupId());
-    $this->assertEquals(ApiUtils::KEY_LENGTH, strlen($key->getAccessKey()));
-
-    // Manually clean up keys to prevent FK errors, as ApiUtils::createKey bypasses TestBase tracking.
-    foreach ($keys as $k) {
-        Factory::getApiKeyFactory()->delete($k);
-    }
+    $this->assertSame($user->getId(), $key->getUserId());
+    $this->assertSame($group->getId(), $key->getApiGroupId());
+    $this->assertSame(30, strlen($key->getAccessKey()));
   }
 
   /*
    * Verifies that createKey() throws an exception when an invalid user ID is provided.
    */
   public function testCreateKeyInvalidUserId(): void {
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $group = $this->createApiGroup('test-group');
 
     $this->expectException(HTException::class);
     $this->expectExceptionMessage("Invalid user ID!");
@@ -228,7 +216,7 @@ final class ApiUtilsTest extends TestBase {
    */
   public function testDeleteKeySuccess(): void {
     $user = $this->createUser('test-user');
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $group = $this->createApiGroup('test-group');
     $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user->getId(), $group->getId()));
     $keyId = $key->getId();
 
@@ -251,7 +239,7 @@ final class ApiUtilsTest extends TestBase {
    * Verifies that createGroup() successfully creates a new API group with default permissions.
    */
   public function testCreateGroupSuccess(): void {
-    $name = 'test-group-unique';
+    $name = 'test-group-' . uniqid('', true);
     ApiUtils::createGroup($name);
 
     $qF = new QueryFilter(ApiGroup::NAME, $name, "=");
@@ -259,11 +247,10 @@ final class ApiUtilsTest extends TestBase {
 
     $this->assertNotEmpty($groups);
     $group = current($groups);
-    $this->assertEquals($name, $group->getName());
-    $this->assertEquals('{}', $group->getPermissions());
+    $this->registerDatabaseObject(Factory::getApiGroupFactory(), $group);
 
-    // Manually clean up group to prevent duplicates or pollution, as ApiUtils::createGroup bypasses TestBase tracking.
-    Factory::getApiGroupFactory()->delete($group);
+    $this->assertSame($name, $group->getName());
+    $this->assertSame('{}', $group->getPermissions());
   }
 
   /*
@@ -272,7 +259,7 @@ final class ApiUtilsTest extends TestBase {
   public function testCreateGroupHtmlEncoding(): void {
     $name = 'test <group> & "quotes"';
     $expectedName = htmlentities($name, ENT_QUOTES, "UTF-8");
-    
+
     ApiUtils::createGroup($name);
 
     $qF = new QueryFilter(ApiGroup::NAME, $expectedName, "=");
@@ -280,17 +267,15 @@ final class ApiUtilsTest extends TestBase {
 
     $this->assertNotEmpty($groups);
     $group = current($groups);
-    $this->assertEquals($expectedName, $group->getName());
-
-    // Manually clean up group to prevent duplicates or pollution, as ApiUtils::createGroup bypasses TestBase tracking.
-    Factory::getApiGroupFactory()->delete($group);
+    $this->registerDatabaseObject(Factory::getApiGroupFactory(), $group);
+    $this->assertSame($expectedName, $group->getName());
   }
 
   /*
    * Verifies that deleteGroup() successfully deletes an existing API group.
    */
   public function testDeleteGroupSuccess(): void {
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'delete-me-group'));
+    $group = $this->createApiGroup();
     $groupId = $group->getId();
 
     ApiUtils::deleteGroup($groupId);
@@ -313,7 +298,7 @@ final class ApiUtilsTest extends TestBase {
    */
   public function testDeleteGroupWithMembers(): void {
     $user = $this->createUser('test-user');
-    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'member-group'));
+    $group = $this->createApiGroup();
     $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-key', 0, $user->getId(), $group->getId()));
 
     $this->expectException(HTException::class);

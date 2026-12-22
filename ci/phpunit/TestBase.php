@@ -6,6 +6,7 @@ use Exception;
 use Hashtopolis\dba\AbstractModel;
 use Hashtopolis\dba\AbstractModelFactory;
 use Hashtopolis\dba\Factory;
+use Hashtopolis\dba\models\ApiGroup;
 use Hashtopolis\dba\QueryFilter;
 use Hashtopolis\dba\models\AccessGroup;
 use Hashtopolis\dba\models\AccessGroupUser;
@@ -170,6 +171,22 @@ class TestBase extends TestCase {
       new RightGroup(null, 'phpunit-' . uniqid('', true), '[]')
     );
     $this->assertTrue($group instanceof RightGroup);
+    return $group;
+  }
+
+  /**
+   * creates an API group in the database for testing
+   *
+   * @param string|null $permissions permissions for the API group as a JSON string
+   * @return ApiGroup instance of ApiGroup
+   * @throws Exception
+   */
+  protected function createApiGroup(?string $permissions = '{}'): ApiGroup {
+    $group = $this->createDatabaseObject(
+      Factory::getApiGroupFactory(),
+      new ApiGroup(null, $permissions, 'test-group-' . uniqid('', true))
+    );
+    $this->assertTrue($group instanceof ApiGroup);
     return $group;
   }
 
