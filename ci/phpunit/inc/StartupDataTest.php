@@ -71,10 +71,8 @@ final class StartupDataTest extends TestBase {
       }
       $i++; // skip ','
 
-      // Parse configSectionId
-      $configSectionId = '';
+      // Skip configSectionId (not used by the comparison map)
       while ($i < $len && ctype_digit($valuesStr[$i])) {
-        $configSectionId .= $valuesStr[$i];
         $i++;
       }
       if ($i >= $len || $valuesStr[$i] !== ',') {
@@ -108,15 +106,13 @@ final class StartupDataTest extends TestBase {
       }
       $i++; // skip ','
 
-      // Parse value (single-quoted string with possible escape sequences)
+      // Skip value (single-quoted string with possible escape sequences; not used by the comparison map)
       if ($i >= $len || $valuesStr[$i] !== "'") {
         break;
       }
       $i++; // skip opening '
-      $value = '';
       while ($i < $len) {
         if ($valuesStr[$i] === '\\' && $i + 1 < $len) {
-          $value .= $valuesStr[$i] . $valuesStr[$i + 1];
           $i += 2;
         }
         else if ($valuesStr[$i] === "'") {
@@ -124,7 +120,6 @@ final class StartupDataTest extends TestBase {
           break;
         }
         else {
-          $value .= $valuesStr[$i];
           $i++;
         }
       }

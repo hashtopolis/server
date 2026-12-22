@@ -46,6 +46,16 @@
         </properties>
     </rule>
 
+    <!-- unused local variables are errors; phpstan cannot detect these
+         (needs a control-flow graph, still an open feature request there).
+         The foreach key-only idiom (value unused when only the key is used)
+         is allowed via the sniff property below. -->
+    <rule ref="SlevomatCodingStandard.Variables.UnusedVariable">
+        <properties>
+            <property name="ignoreUnusedValuesWhenOnlyKeysAreUsedInForeach" value="true"/>
+        </properties>
+    </rule>
+
     <!-- two-keyword else if instead of elseif -->
     <rule ref="Hashtopolis.ControlStructures.RequiresElseIf"/>
 

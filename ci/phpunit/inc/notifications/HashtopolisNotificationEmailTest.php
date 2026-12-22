@@ -9,7 +9,6 @@ require_once(dirname(__FILE__) . '/../../TestBase.php');
 final class HashtopolisNotificationEmailTest extends TestBase {
   public function testSendMessageDoesNotCallSendMailWhenMailIsNotConfigured(): void {
     $mailCallCount = 0;
-    $errorLogMessages = [];
 
     \hashtopolis_set_test_mock('Hashtopolis\\inc\\is_file', static function ($path): bool {
       return false;
@@ -27,7 +26,6 @@ final class HashtopolisNotificationEmailTest extends TestBase {
 
   public function testSendMessageCallsSendMailWhenMailIsConfigured(): void {
     $mailCalls = [];
-    $errorLogMessages = [];
 
     \hashtopolis_set_test_mock('Hashtopolis\\inc\\is_file', static function ($path): bool {
       return true;

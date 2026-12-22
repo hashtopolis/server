@@ -35,7 +35,6 @@ Template::loadInstance("hashes/index");
 Menu::get()->setActive("hashes");
 
 // show hashes based on provided criteria
-$hlist = 0;
 $chunk = 0;
 $task = 0;
 $src = "";

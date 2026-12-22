@@ -1312,8 +1312,6 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     $this->preCommon($request);
     $object = $this->doFetch($args['id']);
 
-    $classMapper = $this->container->get('classMapper');
-
     return self::getOneResource($this, $object, $request, $response);
   }
 

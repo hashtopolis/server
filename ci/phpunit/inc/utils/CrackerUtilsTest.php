@@ -1237,7 +1237,7 @@ final class CrackerUtilsTest extends TestBase {
 
   // Verifies that deleteBinaryType() throws HTException when there are pretasks using this cracker type.
   public function testDeleteBinaryTypeThrowsExceptionWhenPretasksUseType(): void {
-    $pretask = $this->createDatabaseObject(
+    $this->createDatabaseObject(
       Factory::getPretaskFactory(),
       new Pretask(null, 'test-pretask', 'test-cmd', 0, 0, 'white', 0, 0, 0, 0, 0, 0, $this->type->getId())
     );
@@ -1283,7 +1283,7 @@ final class CrackerUtilsTest extends TestBase {
     );
 
     // Create a task that uses the binary
-    $task = $this->createDatabaseObject(
+    $this->createDatabaseObject(
       Factory::getTaskFactory(),
       new Task(
         null,

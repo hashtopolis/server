@@ -115,7 +115,7 @@ final class HealthUtilsTest extends TestBase {
   public function testCheckNeededReturnsFalseWhenHealthCheckIsAborted(): void {
     $abortedCheck = $this->createHealthCheck($this->crackerBinary, DHealthCheckStatus::ABORTED);
     $isolatedAgent = $this->createAgent('hc_isolated');
-    $pendingAgent = $this->createHealthCheckAgent($abortedCheck, $isolatedAgent);
+    $this->createHealthCheckAgent($abortedCheck, $isolatedAgent);
 
     $result = HealthUtils::checkNeeded($isolatedAgent);
     $this->assertFalse($result);

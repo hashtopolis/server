@@ -42,5 +42,7 @@ foreach ($directories as $directory) {
   }
 }*/
 
-// legacy, but needed for email sending
+// legacy, but needed for email sending; the variable is read at runtime via
+// `global $LANG` (e.g. templating/Statement.php), so it must stay in the global scope
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable.UnusedVariable
 $LANG = new Lang();

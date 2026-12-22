@@ -28,13 +28,6 @@ $qF = new QueryFilter(Task::TASK_WRAPPER_ID, $taskWrapper->getId(), "=");
 $oF = new OrderFilter(Task::PRIORITY, "DESC");
 $tasks = Factory::getTaskFactory()->filter([Factory::FILTER => $qF, Factory::ORDER => $oF]);
 $subtaskList = array();
-$tasksDone = 0;
-$isActive = false;
-$cracked = 0;
-$numAssignments = 0;
-$numFiles = 0;
-$fileSecret = false;
-$filesSize = 0;
 foreach ($tasks as $task) {
   $subSet = new DataSet();
   $subSet->addValue('color', $task->getColor());
