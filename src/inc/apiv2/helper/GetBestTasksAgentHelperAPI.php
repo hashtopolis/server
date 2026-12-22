@@ -36,7 +36,6 @@ class GetBestTasksAgentHelperAPI extends AbstractHelperAPI {
     return "Task[]";
   }
 
-
   /**
    * @param array $data
    * @return AbstractModel|array|null

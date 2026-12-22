@@ -23,13 +23,13 @@ use Psr\Http\Server\RequestHandlerInterface as RequestHandler;
 final class AgentBodyParserMiddleware implements MiddlewareInterface {
   public function process(Request $request, RequestHandler $handler): ResponseInterface {
     if ($request->getParsedBody() === null) {
-        $raw = file_get_contents('php://input');
-        $parsed = json_decode($raw, true);
+      $raw = file_get_contents('php://input');
+      $parsed = json_decode($raw, true);
       if (!is_array($parsed)) {
         $parsed = [];
       }
-        $request = $request->withParsedBody($parsed);
+      $request = $request->withParsedBody($parsed);
     }
-      return $handler->handle($request);
+    return $handler->handle($request);
   }
 }

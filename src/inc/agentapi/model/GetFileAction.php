@@ -29,59 +29,59 @@ use Slim\Psr7\Response;
  * URL, filename, extension and size for ``getFile.php``.
  */
 final class GetFileAction implements AgentAction {
-    use AgentResponseTrait;
+  use AgentResponseTrait;
 
   public function __invoke(Request $request, Response $response): ResponseInterface {
-      $body = $request->getParsedBody();
+    $body = $request->getParsedBody();
     if (!is_array($body)) {
-        $body = [];
+      $body = [];
     }
 
     if (!isset($body[PQuery::TOKEN]) || !isset($body[PQueryGetFile::TASK_ID]) || !isset($body[PQueryGetFile::FILENAME])) {
-        return $this->error($response, PActions::GET_FILE, 'Invalid file query!');
+      return $this->error($response, PActions::GET_FILE, 'Invalid file query!');
     }
 
       /** @var Agent $agent */
-      $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
+    $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
 
-      DServerLog::log(DServerLog::DEBUG, 'Requesting file ' . $body[PQueryGetFile::FILENAME], [$agent]);
+    DServerLog::log(DServerLog::DEBUG, 'Requesting file ' . $body[PQueryGetFile::FILENAME], [$agent]);
 
-      $task = Factory::getTaskFactory()->get($body[PQueryGetFile::TASK_ID]);
+    $task = Factory::getTaskFactory()->get($body[PQueryGetFile::TASK_ID]);
     if ($task === null) {
-        return $this->error($response, PActions::GET_FILE, 'Invalid task!');
+      return $this->error($response, PActions::GET_FILE, 'Invalid task!');
     }
 
-      $qF1 = new QueryFilter(Assignment::TASK_ID, $task->getId(), '=');
-      $qF2 = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), '=');
-      $assignment = Factory::getAssignmentFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
+    $qF1 = new QueryFilter(Assignment::TASK_ID, $task->getId(), '=');
+    $qF2 = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), '=');
+    $assignment = Factory::getAssignmentFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
     if ($assignment === null) {
-        return $this->error($response, PActions::GET_FILE, 'Client is not assigned to this task!');
+      return $this->error($response, PActions::GET_FILE, 'Client is not assigned to this task!');
     }
 
-      $file = $body[PQueryGetFile::FILENAME];
-      $qF = new QueryFilter(File::FILENAME, $file, '=');
-      $file = Factory::getFileFactory()->filter([Factory::FILTER => $qF], true);
+    $file = $body[PQueryGetFile::FILENAME];
+    $qF = new QueryFilter(File::FILENAME, $file, '=');
+    $file = Factory::getFileFactory()->filter([Factory::FILTER => $qF], true);
     if ($file === null) {
-        return $this->error($response, PActions::GET_FILE, 'Invalid file!');
+      return $this->error($response, PActions::GET_FILE, 'Invalid file!');
     }
 
-      $qF1 = new QueryFilter(FileTask::TASK_ID, $task->getId(), '=');
-      $qF2 = new QueryFilter(FileTask::FILE_ID, $file->getId(), '=');
-      $taskFile = Factory::getFileTaskFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
+    $qF1 = new QueryFilter(FileTask::TASK_ID, $task->getId(), '=');
+    $qF2 = new QueryFilter(FileTask::FILE_ID, $file->getId(), '=');
+    $taskFile = Factory::getFileTaskFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
     if ($taskFile === null) {
-        DServerLog::log(DServerLog::WARNING, 'Agent requested file not used in the task!', [$agent, $file, $task]);
-        return $this->error($response, PActions::GET_FILE, 'This file is not used for the specified task!');
+      DServerLog::log(DServerLog::WARNING, 'Agent requested file not used in the task!', [$agent, $file, $task]);
+      return $this->error($response, PActions::GET_FILE, 'This file is not used for the specified task!');
     }
 
     if ($agent->getIsTrusted() < $file->getIsSecret()) {
-        return $this->error($response, PActions::GET_FILE, 'You have no access to get this file!');
+      return $this->error($response, PActions::GET_FILE, 'You have no access to get this file!');
     }
-      $filename = $file->getFilename();
-      $extension = explode('.', $filename)[sizeof(explode('.', $filename)) - 1];
+    $filename = $file->getFilename();
+    $extension = explode('.', $filename)[sizeof(explode('.', $filename)) - 1];
 
-      $agent = $this->updateAgent($agent, PActions::GET_FILE);
+    $agent = $this->updateAgent($agent, PActions::GET_FILE);
 
-      return $this->success($response, PActions::GET_FILE, [
+    return $this->success($response, PActions::GET_FILE, [
           PResponseGetFile::FILENAME  => $filename,
           PResponseGetFile::EXTENSION => $extension,
           PResponseGetFile::URL       => 'getFile.php?file=' . $file->getId() . '&token=' . $agent->getToken(),

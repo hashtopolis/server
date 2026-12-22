@@ -26,30 +26,30 @@ use Slim\Psr7\Response;
  * call ``updateAgent()`` — the agent row no longer exists afterwards.
  */
 final class DeregisterAction implements AgentAction {
-    use AgentResponseTrait;
+  use AgentResponseTrait;
 
   public function __invoke(Request $request, Response $response): ResponseInterface {
-      $body = $request->getParsedBody();
+    $body = $request->getParsedBody();
     if (!is_array($body)) {
-        $body = [];
+      $body = [];
     }
 
     if (!isset($body[PQuery::TOKEN])) {
-        return $this->error($response, PActions::DEREGISTER, 'Invalid de-registering query!');
+      return $this->error($response, PActions::DEREGISTER, 'Invalid de-registering query!');
     }
 
       /** @var Agent $agent */
-      $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
+    $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
 
     if (!SConfig::getInstance()->getVal(DConfig::ALLOW_DEREGISTER)) {
-        return $this->error($response, PActions::DEREGISTER, 'De-registration is not allowed on this server!');
+      return $this->error($response, PActions::DEREGISTER, 'De-registration is not allowed on this server!');
     }
     try {
-        AgentUtils::delete($agent->getId(), null);
+      AgentUtils::delete($agent->getId(), null);
     }
     catch (HTException $e) {
-        return $this->error($response, PActions::DEREGISTER, 'Error occured during de-registration: ' . $e->getMessage());
+      return $this->error($response, PActions::DEREGISTER, 'Error occured during de-registration: ' . $e->getMessage());
     }
-      return $this->success($response, PActions::DEREGISTER);
+    return $this->success($response, PActions::DEREGISTER);
   }
 }

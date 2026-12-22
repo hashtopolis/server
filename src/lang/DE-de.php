@@ -5,7 +5,6 @@ $LANGUAGES[] = 'DE-de';
 $LANG['DE-de'] = array();
 $LANG['DE-de']['name'] = "German";
 
-
 //all language definitions
 
 //example_language

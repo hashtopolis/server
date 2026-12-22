@@ -47,7 +47,6 @@ class GetCracksPerDayHelperAPI extends AbstractHelperAPI {
     ];
   }
 
-
   /**
    * @param array $data
    * @return AbstractModel|array|null

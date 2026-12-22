@@ -121,17 +121,17 @@ function accessTokenResponse(Response $response, string $token, int $expires): R
 }
 
 function extractBearerToken(Request $request): ?string {
-    $header = $request->getHeaderLine('Authorization');
+  $header = $request->getHeaderLine('Authorization');
 
   if (!$header) {
-      return null;
+    return null;
   }
 
   if (!preg_match('/^Bearer\s+(.+)$/i', $header, $matches)) {
-      return null;
+    return null;
   }
 
-    return trim($matches[1]);
+  return trim($matches[1]);
 }
 
 // Exchanges an oauth token for a application JWT token

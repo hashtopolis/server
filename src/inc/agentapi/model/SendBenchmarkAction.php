@@ -33,42 +33,42 @@ use Slim\Psr7\Response;
  * Invalid results or types deactivate the agent and return an error.
  */
 final class SendBenchmarkAction implements AgentAction {
-    use AgentResponseTrait;
+  use AgentResponseTrait;
 
   public function __invoke(Request $request, Response $response): ResponseInterface {
-      $body = $request->getParsedBody();
+    $body = $request->getParsedBody();
     if (!is_array($body)) {
-        $body = [];
+      $body = [];
     }
 
     if (!isset($body[PQuery::TOKEN]) || !isset($body[PQuerySendBenchmark::TASK_ID]) || !isset($body[PQuerySendBenchmark::TYPE]) || !isset($body[PQuerySendBenchmark::RESULT])) {
-        return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid benchmark query!');
+      return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid benchmark query!');
     }
 
       /** @var Agent $agent */
-      $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
-      $agent = $this->updateAgent($agent, PActions::SEND_BENCHMARK);
+    $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
+    $agent = $this->updateAgent($agent, PActions::SEND_BENCHMARK);
 
-      $task = Factory::getTaskFactory()->get($body[PQuerySendBenchmark::TASK_ID]);
+    $task = Factory::getTaskFactory()->get($body[PQuerySendBenchmark::TASK_ID]);
     if ($task === null) {
-        return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid task ID!');
+      return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid task ID!');
     }
 
-      $qF1 = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), '=');
-      $qF2 = new QueryFilter(Assignment::TASK_ID, $task->getId(), '=');
-      $assignment = Factory::getAssignmentFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
+    $qF1 = new QueryFilter(Assignment::AGENT_ID, $agent->getId(), '=');
+    $qF2 = new QueryFilter(Assignment::TASK_ID, $task->getId(), '=');
+    $assignment = Factory::getAssignmentFactory()->filter([Factory::FILTER => [$qF1, $qF2]], true);
     if ($assignment === null) {
-        return $this->error($response, PActions::SEND_BENCHMARK, 'You are not assigned to this task!');
+      return $this->error($response, PActions::SEND_BENCHMARK, 'You are not assigned to this task!');
     }
 
-      $type = $body[PQuerySendBenchmark::TYPE];
-      $benchmark = $body[PQuerySendBenchmark::RESULT];
+    $type = $body[PQuerySendBenchmark::TYPE];
+    $benchmark = $body[PQuerySendBenchmark::RESULT];
 
-      DServerLog::log(DServerLog::TRACE, 'Agent sending benchmark', [$agent, $task, $type, $benchmark]);
+    DServerLog::log(DServerLog::TRACE, 'Agent sending benchmark', [$agent, $task, $type, $benchmark]);
 
     switch ($type) {
       case PValuesBenchmarkType::SPEED_TEST:
-          $split = explode(':', (string)$benchmark);
+        $split = explode(':', (string)$benchmark);
         if (sizeof($split) != 2 || !is_numeric($split[0]) || !is_numeric($split[1]) || $split[0] <= 0 || $split[1] <= 0) {
           Factory::getAgentFactory()->set($agent, Agent::IS_ACTIVE, 0);
           DServerLog::log(DServerLog::ERROR, 'Invalid speed test benchmark result!', [$agent, $benchmark]);
@@ -77,23 +77,23 @@ final class SendBenchmarkAction implements AgentAction {
         break;
       case PValuesBenchmarkType::RUN_TIME:
         if (!is_numeric($benchmark) || $benchmark <= 0) {
-            Factory::getAgentFactory()->set($agent, Agent::IS_ACTIVE, 0);
-            DServerLog::log(DServerLog::ERROR, 'Invalid benchmark results for runtime benchmark', [$agent, $task, $benchmark]);
-            return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid benchmark result!');
+          Factory::getAgentFactory()->set($agent, Agent::IS_ACTIVE, 0);
+          DServerLog::log(DServerLog::ERROR, 'Invalid benchmark results for runtime benchmark', [$agent, $task, $benchmark]);
+          return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid benchmark result!');
         }
-          $benchmark = $benchmark / SConfig::getInstance()->getVal(DConfig::BENCHMARK_TIME) * 100;
-          DServerLog::log(DServerLog::TRACE, 'Saving normalized runtime benchmark', [$agent, $task, $benchmark]);
+        $benchmark = $benchmark / SConfig::getInstance()->getVal(DConfig::BENCHMARK_TIME) * 100;
+        DServerLog::log(DServerLog::TRACE, 'Saving normalized runtime benchmark', [$agent, $task, $benchmark]);
         break;
       default:
-          Factory::getAgentFactory()->set($agent, Agent::IS_ACTIVE, 0);
+        Factory::getAgentFactory()->set($agent, Agent::IS_ACTIVE, 0);
         return $this->error($response, PActions::SEND_BENCHMARK, 'Invalid benchmark type!');
     }
 
-      $assignment->setBenchmark((string)$benchmark);
-      Factory::getAssignmentFactory()->update($assignment);
-      DServerLog::log(DServerLog::DEBUG, 'Saved agent benchmark', [$agent, $task, $assignment]);
+    $assignment->setBenchmark((string)$benchmark);
+    Factory::getAssignmentFactory()->update($assignment);
+    DServerLog::log(DServerLog::DEBUG, 'Saved agent benchmark', [$agent, $task, $assignment]);
 
-      return $this->success($response, PActions::SEND_BENCHMARK, [
+    return $this->success($response, PActions::SEND_BENCHMARK, [
           PResponseSendBenchmark::BENCHMARK => PValues::OK,
       ]);
   }

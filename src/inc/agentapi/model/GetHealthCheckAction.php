@@ -28,35 +28,35 @@ use Slim\Psr7\Response;
  * configured hashlist alias.
  */
 final class GetHealthCheckAction implements AgentAction {
-    use AgentResponseTrait;
+  use AgentResponseTrait;
 
   public function __invoke(Request $request, Response $response): ResponseInterface {
-      $body = $request->getParsedBody();
+    $body = $request->getParsedBody();
     if (!is_array($body)) {
-        $body = [];
+      $body = [];
     }
 
     if (!isset($body[PQuery::TOKEN])) {
-        return $this->error($response, PActions::GET_HEALTH_CHECK, 'Invalid get health check query!');
+      return $this->error($response, PActions::GET_HEALTH_CHECK, 'Invalid get health check query!');
     }
 
       /** @var Agent $agent */
-      $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
+    $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
 
-      $agent = $this->updateAgent($agent, PActions::GET_HEALTH_CHECK);
+    $agent = $this->updateAgent($agent, PActions::GET_HEALTH_CHECK);
 
-      $healthCheckAgent = HealthUtils::checkNeeded($agent);
+    $healthCheckAgent = HealthUtils::checkNeeded($agent);
     if ($healthCheckAgent === false) {
-        return $this->error($response, PActions::GET_HEALTH_CHECK, 'No health check available for this agent!');
+      return $this->error($response, PActions::GET_HEALTH_CHECK, 'No health check available for this agent!');
     }
-      $healthCheck = Factory::getHealthCheckFactory()->get($healthCheckAgent->getHealthCheckId());
+    $healthCheck = Factory::getHealthCheckFactory()->get($healthCheckAgent->getHealthCheckId());
 
-      DServerLog::log(DServerLog::INFO, 'Received health check task', [$agent, $healthCheck]);
+    DServerLog::log(DServerLog::INFO, 'Received health check task', [$agent, $healthCheck]);
 
-      $hashes = file_get_contents('/tmp/health-check-' . $healthCheck->getId() . '.txt');
-      $hashes = explode("\n", $hashes);
+    $hashes = file_get_contents('/tmp/health-check-' . $healthCheck->getId() . '.txt');
+    $hashes = explode("\n", $hashes);
 
-      return $this->success($response, PActions::GET_HEALTH_CHECK, [
+    return $this->success($response, PActions::GET_HEALTH_CHECK, [
           PResponseGetHealthCheck::ATTACK            => ' --hash-type=' . $healthCheck->getHashtypeId() . ' ' . $healthCheck->getAttackCmd() . ' ' . $agent->getCmdPars(),
           PResponseGetHealthCheck::CRACKER_BINARY_ID => (int)$healthCheck->getCrackerBinaryId(),
           PResponseGetHealthCheck::HASHES            => $hashes,

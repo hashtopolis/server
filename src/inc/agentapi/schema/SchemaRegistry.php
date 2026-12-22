@@ -56,7 +56,7 @@ use Hashtopolis\inc\agent\PValuesUpdateVersion;
 final class SchemaRegistry {
     /** @return array<string, array<string, mixed>> */
   public static function getSchema(): array {
-      return [
+    return [
           PActions::TEST_CONNECTION => [
               'summary' => 'Test the connection between agent and server (no auth required)',
               'request' => [],

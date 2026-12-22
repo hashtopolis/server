@@ -34,38 +34,38 @@ final class OpenApiSchema {
      * @return array<string, mixed>
      */
   public static function generate(): array {
-      $schemas = SchemaRegistry::getSchema();
-      $actions = ActionRegistry::getActions();
+    $schemas = SchemaRegistry::getSchema();
+    $actions = ActionRegistry::getActions();
 
-      $components = [];
-      $requestRefs = [];
-      $responseRefs = [];
+    $components = [];
+    $requestRefs = [];
+    $responseRefs = [];
 
     foreach ($actions as $action) {
-        $schema = $schemas[$action] ?? null;
+      $schema = $schemas[$action] ?? null;
       if ($schema === null) {
         continue;
       }
 
-        $reqName = self::schemaName($action, 'Request');
-        $respName = self::schemaName($action, 'Response');
+      $reqName = self::schemaName($action, 'Request');
+      $respName = self::schemaName($action, 'Response');
 
-        $components[$reqName] = self::buildRequestSchema($action, $schema['request'] ?? []);
-        $components[$respName] = self::buildResponseSchema($schema['response'] ?? [], $schema['response_variants'] ?? []);
+      $components[$reqName] = self::buildRequestSchema($action, $schema['request'] ?? []);
+      $components[$respName] = self::buildResponseSchema($schema['response'] ?? [], $schema['response_variants'] ?? []);
 
-        $requestRefs[] = ['$ref' => "#/components/schemas/$reqName"];
-        $responseRefs[] = ['$ref' => "#/components/schemas/$respName"];
+      $requestRefs[] = ['$ref' => "#/components/schemas/$reqName"];
+      $responseRefs[] = ['$ref' => "#/components/schemas/$respName"];
     }
 
-      $components['ErrorEnvelope'] = self::buildErrorEnvelopeSchema();
-      $components['InvEnvelope'] = self::buildInvEnvelopeSchema();
+    $components['ErrorEnvelope'] = self::buildErrorEnvelopeSchema();
+    $components['InvEnvelope'] = self::buildInvEnvelopeSchema();
 
-      $responseRefs[] = ['$ref' => '#/components/schemas/ErrorEnvelope'];
-      $responseRefs[] = ['$ref' => '#/components/schemas/InvEnvelope'];
+    $responseRefs[] = ['$ref' => '#/components/schemas/ErrorEnvelope'];
+    $responseRefs[] = ['$ref' => '#/components/schemas/InvEnvelope'];
 
-      $version = StartupConfig::getInstance()->getVersion();
+    $version = StartupConfig::getInstance()->getVersion();
 
-      return [
+    return [
           'openapi' => '3.1.0',
           'info' => [
               'title' => 'Hashtopolis Agent API',
@@ -113,7 +113,7 @@ final class OpenApiSchema {
      * Generate the OpenAPI document as a JSON string.
      */
   public static function generateJson(): string {
-      return json_encode(self::generate(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    return json_encode(self::generate(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
   }
 
     /**
@@ -124,23 +124,23 @@ final class OpenApiSchema {
      * @return array<string, mixed>
      */
   private static function buildRequestSchema(string $action, array $fields): array {
-      $properties = [
+    $properties = [
           PQuery::ACTION => [
               'type' => 'string',
               'enum' => [$action],
               'description' => 'The action to perform.',
           ],
       ];
-      $required = [PQuery::ACTION];
+    $required = [PQuery::ACTION];
 
-      foreach ($fields as $name => $def) {
-          $properties[$name] = self::buildPropertySchema($def);
-        if ($def['required'] ?? false) {
-            $required[] = $name;
-        }
+    foreach ($fields as $name => $def) {
+      $properties[$name] = self::buildPropertySchema($def);
+      if ($def['required'] ?? false) {
+        $required[] = $name;
       }
+    }
 
-      return [
+    return [
           'type' => 'object',
           'properties' => $properties,
           'required' => $required,
@@ -156,23 +156,23 @@ final class OpenApiSchema {
      * @return array<string, mixed>
      */
   private static function buildResponseSchema(array $fields, array $variants = []): array {
-      $properties = [
+    $properties = [
           PResponse::ACTION   => ['type' => 'string', 'description' => 'The action that was performed.'],
           PResponse::RESPONSE => ['type' => 'string', 'enum' => [PValues::SUCCESS], 'description' => 'Always "SUCCESS" for success responses.'],
       ];
-      $required = [PResponse::ACTION, PResponse::RESPONSE];
+    $required = [PResponse::ACTION, PResponse::RESPONSE];
 
-      foreach ($fields as $name => $def) {
-          $properties[$name] = self::buildPropertySchema($def);
+    foreach ($fields as $name => $def) {
+      $properties[$name] = self::buildPropertySchema($def);
+    }
+
+    foreach ($variants as $variant) {
+      foreach ($variant['response'] ?? [] as $name => $def) {
+        $properties[$name] = self::buildPropertySchema($def);
       }
+    }
 
-      foreach ($variants as $variant) {
-        foreach ($variant['response'] ?? [] as $name => $def) {
-            $properties[$name] = self::buildPropertySchema($def);
-        }
-      }
-
-      return [
+    return [
           'type' => 'object',
           'properties' => $properties,
           'required' => $required,
@@ -185,7 +185,7 @@ final class OpenApiSchema {
      * @return array<string, mixed>
      */
   private static function buildErrorEnvelopeSchema(): array {
-      return [
+    return [
           'type' => 'object',
           'title' => 'Error response',
           'description' => 'Returned when an action-specific error occurs (e.g. invalid token, invalid task, etc.).',
@@ -204,7 +204,7 @@ final class OpenApiSchema {
      * @return array<string, mixed>
      */
   private static function buildInvEnvelopeSchema(): array {
-      return [
+    return [
           'type' => 'object',
           'title' => 'Invalid query response',
           'description' => 'Returned when the action is unknown or missing.',
@@ -224,26 +224,26 @@ final class OpenApiSchema {
      * @return array<string, mixed>
      */
   private static function buildPropertySchema(array $def): array {
-      $type = $def['type'] ?? 'string';
-      $schema = [];
+    $type = $def['type'] ?? 'string';
+    $schema = [];
 
     if (str_starts_with($type, 'array<')) {
-        $itemType = substr($type, 6, -1);
-        $schema['type'] = 'array';
-        $schema['items'] = self::primitiveSchema($itemType);
+      $itemType = substr($type, 6, -1);
+      $schema['type'] = 'array';
+      $schema['items'] = self::primitiveSchema($itemType);
     }
     else {
-        $schema = self::primitiveSchema($type);
+      $schema = self::primitiveSchema($type);
     }
 
     if (isset($def['description'])) {
-        $schema['description'] = $def['description'];
+      $schema['description'] = $def['description'];
     }
     if (isset($def['enum'])) {
-        $schema['enum'] = $def['enum'];
+      $schema['enum'] = $def['enum'];
     }
 
-      return $schema;
+    return $schema;
   }
 
     /**
@@ -252,13 +252,13 @@ final class OpenApiSchema {
      * @return array<string, string>
      */
   private static function primitiveSchema(string $type): array {
-      return match ($type) {
+    return match ($type) {
           'integer' => ['type' => 'integer'],
           'boolean' => ['type' => 'boolean'],
           'number'  => ['type' => 'number'],
           'array'   => ['type' => 'array', 'items' => ['type' => 'string']],
-          default   => ['type' => 'string'],
-      };
+      default   => ['type' => 'string'],
+    };
   }
 
     /**
@@ -269,11 +269,11 @@ final class OpenApiSchema {
      * @return string  e.g. "SendKeyspaceRequest"
      */
   private static function schemaName(string $action, string $suffix): string {
-      $parts = explode(' ', str_replace('-', ' ', preg_replace('/([A-Z])/', ' $1', $action) ?? $action));
-      $name = '';
+    $parts = explode(' ', str_replace('-', ' ', preg_replace('/([A-Z])/', ' $1', $action) ?? $action));
+    $name = '';
     foreach ($parts as $part) {
-        $name .= ucfirst($part);
+      $name .= ucfirst($part);
     }
-      return $name . $suffix;
+    return $name . $suffix;
   }
 }

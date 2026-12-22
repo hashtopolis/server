@@ -24,7 +24,6 @@ class HealthCheckAPI extends AbstractModelAPI {
     return HealthCheck::class;
   }
 
-
   public static function getToOneRelationships(): array {
     return [
       'crackerBinary' => [

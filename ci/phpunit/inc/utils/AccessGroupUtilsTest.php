@@ -161,7 +161,6 @@ final class AccessGroupUtilsTest extends TestBase {
       DHashcatStatus::AUTODETECT => DHashcatStatus::AUTODETECT,
     ];
 
-
     $chunksByState = [];
     foreach ($statusCases as $initialState => $expectedState) {
       $chunksByState[$initialState] = $this->createChunk($task, $this->firstAgent, $initialState);

@@ -24,10 +24,10 @@ final class AgentEnvelope {
      * @return array<string,mixed>
      */
   public static function success(string $action, array $fields = []): array {
-      return array_merge(
-        [PResponse::ACTION => $action, PResponse::RESPONSE => PValues::SUCCESS],
-        $fields,
-      );
+    return array_merge(
+      [PResponse::ACTION => $action, PResponse::RESPONSE => PValues::SUCCESS],
+      $fields,
+    );
   }
 
     /**
@@ -39,7 +39,7 @@ final class AgentEnvelope {
      * @return array<string,mixed>
      */
   public static function error(string $action, string $message): array {
-      return [
+    return [
           PResponse::ACTION        => $action,
           PResponse::RESPONSE      => PValues::ERROR,
           PResponseErrorMessage::MESSAGE => $message,

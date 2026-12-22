@@ -62,13 +62,13 @@ final class ActionRegistry {
      */
   public static function getHandler(?string $action): ?string {
     if ($action === null) {
-        return null;
+      return null;
     }
-      return self::$map[$action] ?? null;
+    return self::$map[$action] ?? null;
   }
 
     /** @return list<string>  All registered action strings. */
   public static function getActions(): array {
-      return array_keys(self::$map);
+    return array_keys(self::$map);
   }
 }

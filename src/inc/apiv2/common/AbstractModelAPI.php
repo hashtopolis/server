@@ -146,7 +146,6 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     return static::fetchExpandObjects($objects, $expand, $relationFilters);
   }
 
-
   /**
    * @return AbstractModelFactory<TModel>
    * @throws HttpError
@@ -362,7 +361,6 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
 
     return $retval;
   }
-
 
   /**
    * Retrieve ManyToOne relation for $objects ('parents') of type $targetFactory via 'intermediate'
@@ -1549,7 +1547,6 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     return self::getOneResource($this, $object, $request, $response, 201);
   }
 
-
   /**
    * API endpoint to get a to one related resource record
    * @param Request $request
@@ -1724,7 +1721,6 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
       ->withHeader("Content-Type", "application/vnd.api+json");
   }
 
-
   /**
    * API endpoint for retrieving to many relationship resource records
    * @param Request $request
@@ -1780,7 +1776,6 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
     return self::getManyResources($relationApiClass, $request, $response, $aFs);
   }
 
-
   /**
    * API get request to retrieve the to many relationship links
    * @param Request $request
@@ -1819,7 +1814,6 @@ abstract class AbstractModelAPI extends AbstractBaseAPI {
 
     $apiClass = $this->container->get('classMapper')->get(get_class($object));
     $linksRelated = $this->routeParser->urlFor($apiClass . ':getToManyRelatedResource', $args);
-
 
     // TODO implement pagination support
     $linksNext = null;

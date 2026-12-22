@@ -219,8 +219,9 @@ class FileUtils {
         break;
       case "url":
         // from url
-        $realname = (isset($post["filename"])) ? $post["filename"] :
-          str_replace(" ", "_", htmlentities(basename($post["url"]), ENT_QUOTES, "UTF-8"));
+        $realname = (isset($post["filename"]))
+          ? $post["filename"]
+          : str_replace(" ", "_", htmlentities(basename($post["url"]), ENT_QUOTES, "UTF-8"));
 
         if (strlen($realname) == 0) {
           throw new HttpError("Empty URL/name provided!");
