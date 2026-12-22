@@ -50,8 +50,8 @@ class ImportFileHelperAPI extends AbstractHelperAPI {
    * @throws Exception
    */
   public static function getUploadPath(string $id): string {
-    return Factory::getStoredValueFactory()->get(DDirectories::TUS)->getVal() . DIRECTORY_SEPARATOR . 'uploads' .
-      DIRECTORY_SEPARATOR . basename($id) . ".part";
+    return Factory::getStoredValueFactory()->get(DDirectories::TUS)->getVal() . DIRECTORY_SEPARATOR . 'uploads'
+      . DIRECTORY_SEPARATOR . basename($id) . ".part";
   }
 
   /**

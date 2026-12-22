@@ -44,7 +44,6 @@ class GetCracksOfTaskHelperAPI extends AbstractHelperAPI {
     return "Hash[]";
   }
 
-
   /**
    * @param array $data
    * @return AbstractModel|array|null

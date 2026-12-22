@@ -830,9 +830,9 @@ foreach ($CONF as $NAME => $MODEL_CONF) {
       '"private" => ' . ($COLUMN['private'] ? 'true' : 'false') . ', ' .
       '"alias" => "' . $COLUMN['alias'] . '", ' .
       '"public" => ' . ($COLUMN['public'] ? 'true' : 'false') . ', ' .
-      '"dba_mapping" => ' . ($COLUMN['dba_mapping'] ? 'true' : 'false') .
-      (isset($COLUMN['sort_expression']) ? ', "sort_expression" => "' . $COLUMN['sort_expression'] . '"' : '') .
-      '];';
+      '"dba_mapping" => ' . ($COLUMN['dba_mapping'] ? 'true' : 'false')
+      . (isset($COLUMN['sort_expression']) ? ', "sort_expression" => "' . $COLUMN['sort_expression'] . '"' : '')
+      . '];';
     $keyVal[] = "\$dict['$col'] = \$this->$col;";
     $variables[] = "public const " . makeConstant($col) . " = \"$col\";";
   }
@@ -913,7 +913,6 @@ $class = str_replace("__MODEL_STATIC__", implode("\n  ", $static), $class);
 $class = str_replace("__MODEL_FUNCTIONS__", implode("\n\n  ", $functions), $class);
 
 file_put_contents(dirname(__FILE__) . "/../Factory.php", $class);
-
 
 function makeConstant($name) {
   $output = "";

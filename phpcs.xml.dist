@@ -59,10 +59,52 @@
     <!-- two-keyword else if instead of elseif -->
     <rule ref="Hashtopolis.ControlStructures.RequiresElseIf"/>
 
-    <!-- 2-space indentation (house convention) -->
+    <!-- at most one consecutive blank line between code lines -->
+    <rule ref="Hashtopolis.WhiteSpace.NoMultipleBlankLines"/>
+
+    <!-- 2-space indentation (house convention), enforced exactly for
+         statement lines. Lines starting with a multiline expression
+         continuation (ternary ? :, &&/||, leading strings, [ openers,
+         operators) are exempt because such a line can never start a
+         statement; chained -> calls are exempt by the sniff itself.
+         Token names must be used (not numeric values): PHP 8.5 removed
+         and renumbered several T_* constants and PHPCS defines the
+         removed ones as string codes, which the sniff resolves via
+         constant() at runtime. -->
     <rule ref="Generic.WhiteSpace.ScopeIndent">
         <properties>
             <property name="indent" value="2"/>
+            <property name="exact" value="true"/>
+            <property name="ignoreIndentationTokens" type="array">
+                <element value="T_COMMENT"/>
+                <element value="T_DOC_COMMENT_OPEN_TAG"/>
+                <element value="T_INLINE_THEN"/>
+                <element value="T_INLINE_ELSE"/>
+                <element value="T_BOOLEAN_AND"/>
+                <element value="T_BOOLEAN_OR"/>
+                <element value="T_LOGICAL_AND"/>
+                <element value="T_LOGICAL_OR"/>
+                <element value="T_STRING_CONCAT"/>
+                <element value="T_DOUBLE_ARROW"/>
+                <element value="T_COALESCE"/>
+                <element value="T_CONSTANT_ENCAPSED_STRING"/>
+                <element value="T_DOUBLE_QUOTED_STRING"/>
+                <element value="T_PLUS"/>
+                <element value="T_MINUS"/>
+                <element value="T_MULTIPLY"/>
+                <element value="T_DIVIDE"/>
+                <element value="T_MODULUS"/>
+                <element value="T_POW"/>
+                <element value="T_INSTANCEOF"/>
+                <element value="T_IS_EQUAL"/>
+                <element value="T_IS_NOT_EQUAL"/>
+                <element value="T_IS_IDENTICAL"/>
+                <element value="T_IS_NOT_IDENTICAL"/>
+                <element value="T_IS_SMALLER_OR_EQUAL"/>
+                <element value="T_IS_GREATER_OR_EQUAL"/>
+                <element value="T_SPACESHIP"/>
+                <element value="T_OPEN_SHORT_ARRAY"/>
+            </property>
         </properties>
     </rule>
     <rule ref="Generic.WhiteSpace.DisallowTabIndent"/>

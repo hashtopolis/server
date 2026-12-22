@@ -5,7 +5,6 @@ $LANGUAGES[] = 'EN-en';
 $LANG['EN-en'] = array();
 $LANG['EN-en']['name'] = "English";
 
-
 //all language definitions
 
 //example_language

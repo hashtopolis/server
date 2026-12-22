@@ -1509,8 +1509,8 @@ class TaskUtils {
       return false; // no limit configured, avoid the query
     }
     $numAssignments = self::numberOfOtherAssignedAgents($task, $agent);
-    return ($task->getIsSmall() == 1 && $numAssignments > 0) || // at least one agent is already assigned here
-      ($task->getMaxAgents() > 0 && $numAssignments >= $task->getMaxAgents()); // at least maxAgents agents are already assigned
+    return ($task->getIsSmall() == 1 && $numAssignments > 0) // at least one agent is already assigned here
+      || ($task->getMaxAgents() > 0 && $numAssignments >= $task->getMaxAgents()); // at least maxAgents agents are already assigned
   }
 
   /**

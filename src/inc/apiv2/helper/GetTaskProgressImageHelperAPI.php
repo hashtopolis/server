@@ -45,7 +45,6 @@ class GetTaskProgressImageHelperAPI extends AbstractHelperAPI {
     return ["image/png"];
   }
 
-
   /**
    * @param array $data
    * @return AbstractModel|array|null

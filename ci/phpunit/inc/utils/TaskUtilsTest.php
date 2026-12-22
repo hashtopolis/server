@@ -265,7 +265,6 @@ final class TaskUtilsTest extends TestBase {
     $this->assertEquals('custom new supertask name', $supertaskWrapperUpdated->getTaskWrapperName());
   }*/
 
-
   /**
    * Test getting the task of wrapper.
    *
@@ -306,7 +305,6 @@ final class TaskUtilsTest extends TestBase {
 
     $this->assertEquals(2, count(TaskUtils::getTaskWrappersForUser($taskObjects["user"])));
   }*/
-
 
   /**
    * Test setting the CPU only flag for a task.

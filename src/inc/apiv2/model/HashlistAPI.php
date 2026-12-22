@@ -32,7 +32,6 @@ class HashlistAPI extends AbstractModelAPI {
     return Hashlist::class;
   }
 
-
   public static function getToOneRelationships(): array {
     return [
       'accessGroup' => [
@@ -49,7 +48,6 @@ class HashlistAPI extends AbstractModelAPI {
       ],
     ];
   }
-
 
   public static function getToManyRelationships(): array {
     return [

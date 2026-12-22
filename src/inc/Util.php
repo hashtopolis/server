@@ -865,7 +865,7 @@ class Util {
     }
 
     if (($handle = @fopen($filepath, 'rb')) === false) {
-       return false;
+      return false;
     }
 
     // Read first x bytes

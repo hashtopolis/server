@@ -1356,7 +1356,6 @@ final class UtilTest extends TestBase {
     unlink($path);
   }
 
-
   /**
    * fileLineCount returns 1 for a corrupted compressed file which cannot be decompressed,
    * (note: lines are counted with default line count in this case)

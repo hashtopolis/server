@@ -30,28 +30,28 @@ use Slim\Psr7\Response;
  * type.
  */
 final class DownloadBinaryAction implements AgentAction {
-    use AgentResponseTrait;
+  use AgentResponseTrait;
 
   public function __invoke(Request $request, Response $response): ResponseInterface {
-      $body = $request->getParsedBody();
+    $body = $request->getParsedBody();
     if (!is_array($body)) {
-        $body = [];
+      $body = [];
     }
 
     if (!isset($body[PQuery::TOKEN]) || !isset($body[PQueryDownloadBinary::BINARY_TYPE])) {
-        return $this->error($response, PActions::DOWNLOAD_BINARY, 'Invalid download query!');
+      return $this->error($response, PActions::DOWNLOAD_BINARY, 'Invalid download query!');
     }
 
       /** @var Agent $agent */
-      $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
+    $agent = $request->getAttribute(AgentAction::AGENT_ATTRIBUTE);
 
-      $agent = $this->updateAgent($agent, PActions::DOWNLOAD_BINARY);
+    $agent = $this->updateAgent($agent, PActions::DOWNLOAD_BINARY);
 
     switch ($body[PQueryDownloadBinary::BINARY_TYPE]) {
       case PValuesDownloadBinaryType::EXTRACTOR:
-          DServerLog::log(DServerLog::TRACE, 'Agent ' . $agent->getId() . ' downloaded 7zr binary');
-          $filename = '7zr' . Util::getFileExtension($agent->getOs());
-          $path = Util::buildServerUrl() . SConfig::getInstance()->getVal(DConfig::BASE_URL) . '/static/' . $filename;
+        DServerLog::log(DServerLog::TRACE, 'Agent ' . $agent->getId() . ' downloaded 7zr binary');
+        $filename = '7zr' . Util::getFileExtension($agent->getOs());
+        $path = Util::buildServerUrl() . SConfig::getInstance()->getVal(DConfig::BASE_URL) . '/static/' . $filename;
         return $this->success($response, PActions::DOWNLOAD_BINARY, [
                 PResponseBinaryDownload::EXECUTABLE => $path,
             ]);
@@ -65,7 +65,7 @@ final class DownloadBinaryAction implements AgentAction {
       case PValuesDownloadBinaryType::CRACKER:
         $crackerBinary = Factory::getCrackerBinaryFactory()->get($body[PQueryDownloadBinary::BINARY_VERSION_ID]);
         if ($crackerBinary === null) {
-              return $this->error($response, PActions::DOWNLOAD_BINARY, 'Invalid cracker binary type id!');
+          return $this->error($response, PActions::DOWNLOAD_BINARY, 'Invalid cracker binary type id!');
         }
         if (
             !in_array(
@@ -73,12 +73,12 @@ final class DownloadBinaryAction implements AgentAction {
               Util::arrayOfIds(AccessUtils::getAccessGroupsOfAgent($agent))
             )
         ) {
-                return $this->error($response, PActions::DOWNLOAD_BINARY, 'No access to this cracker binary!');
+          return $this->error($response, PActions::DOWNLOAD_BINARY, 'No access to this cracker binary!');
         }
-            $crackerBinaryType = Factory::getCrackerBinaryTypeFactory()->get($crackerBinary->getCrackerBinaryTypeId());
-            DServerLog::log(DServerLog::TRACE, 'Agent ' . $agent->getId() . ' downloaded cracker binary ' . $crackerBinary->getId());
-            $ext = Util::getFileExtension($agent->getOs());
-            $url = $crackerBinary->getDownloadUrl();
+        $crackerBinaryType = Factory::getCrackerBinaryTypeFactory()->get($crackerBinary->getCrackerBinaryTypeId());
+        DServerLog::log(DServerLog::TRACE, 'Agent ' . $agent->getId() . ' downloaded cracker binary ' . $crackerBinary->getId());
+        $ext = Util::getFileExtension($agent->getOs());
+        $url = $crackerBinary->getDownloadUrl();
           // locally stored binaries are downloaded from this server, the download
           // endpoint requires the token of the requesting agent as authentication
         if ($crackerBinary->getFilename() !== null) {
@@ -93,7 +93,7 @@ final class DownloadBinaryAction implements AgentAction {
       case PValuesDownloadBinaryType::PREPROCESSOR:
         $preprocessor = Factory::getPreprocessorFactory()->get($body[PQueryDownloadBinary::PREPROCESSOR_ID]);
         if ($preprocessor === null) {
-              return $this->error($response, PActions::DOWNLOAD_BINARY, 'Invalid preprocessor id!');
+          return $this->error($response, PActions::DOWNLOAD_BINARY, 'Invalid preprocessor id!');
         }
         DServerLog::log(DServerLog::TRACE, 'Agent ' . $agent->getId() . ' downloaded preprocessor ' . $preprocessor->getId());
         $ext = Util::getFileExtension($agent->getOs());

@@ -151,7 +151,6 @@ class FileAPI extends AbstractModelAPI {
               DFileType::WORDLIST => 'dict'
             ][$data[File::FILE_TYPE]];
 
-
     /* Prepare renaming file if required */
     $doRenameImport = (($data["sourceType"] == "import") && ($data[File::FILENAME] != $data["sourceData"]));
     if ($doRenameImport) {

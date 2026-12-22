@@ -45,7 +45,6 @@ class GetFileHelperAPI extends AbstractHelperAPI {
     return true;
   }
 
-
   /**
    * @param array $data
    * @return AbstractModel|array|null

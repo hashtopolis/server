@@ -83,7 +83,6 @@ class SpeedAPI extends AbstractModelAPI {
     ];
   }
 
-
   public static function getToOneRelationships(): array {
     return [
       'agent' => [

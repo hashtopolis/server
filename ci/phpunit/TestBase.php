@@ -47,7 +47,6 @@ use RuntimeException;
 require_once(dirname(__FILE__) . '/TestMocks.php');
 require_once(dirname(__FILE__) . '/../../src/inc/startup/include.php');
 
-
 class TestBase extends TestCase {
   private array $databaseObjects;
   private string $savedDbType;

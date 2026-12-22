@@ -38,40 +38,40 @@ use Slim\Psr7\Response;
  * No token authentication is required for this action.
  */
 final class RegisterAgentAction implements AgentAction {
-    use AgentResponseTrait;
+  use AgentResponseTrait;
 
   public function __invoke(Request $request, Response $response): ResponseInterface {
-      $body = $request->getParsedBody();
+    $body = $request->getParsedBody();
     if (!is_array($body)) {
-        $body = [];
+      $body = [];
     }
 
     if (!isset($body[PQueryRegister::VOUCHER]) || !isset($body[PQueryRegister::AGENT_NAME])) {
-        return $this->error($response, PActions::REGISTER, 'Invalid registering query!');
+      return $this->error($response, PActions::REGISTER, 'Invalid registering query!');
     }
 
-      $qF = new QueryFilter(RegVoucher::VOUCHER, $body[PQueryRegister::VOUCHER], '=');
-      $voucher = Factory::getRegVoucherFactory()->filter([Factory::FILTER => $qF], true);
+    $qF = new QueryFilter(RegVoucher::VOUCHER, $body[PQueryRegister::VOUCHER], '=');
+    $voucher = Factory::getRegVoucherFactory()->filter([Factory::FILTER => $qF], true);
     if ($voucher === null) {
-        return $this->error($response, PActions::REGISTER, 'Provided voucher does not exist.');
+      return $this->error($response, PActions::REGISTER, 'Provided voucher does not exist.');
     }
 
-      $name = htmlentities($body[PQueryRegister::AGENT_NAME], ENT_QUOTES, 'UTF-8');
+    $name = htmlentities($body[PQueryRegister::AGENT_NAME], ENT_QUOTES, 'UTF-8');
 
-      $cpuOnly = 0;
+    $cpuOnly = 0;
     if (isset($body[PQueryRegister::CPU_ONLY]) && $body[PQueryRegister::CPU_ONLY]) {
-        $cpuOnly = 1;
+      $cpuOnly = 1;
     }
 
-      $token = Util::randomString(10);
-      $agent = new Agent(null, $name, '', -1, '', '', 0, 1, 0, $token, PActions::REGISTER, time(), Util::getIP(), null, $cpuOnly, '');
+    $token = Util::randomString(10);
+    $agent = new Agent(null, $name, '', -1, '', '', 0, 1, 0, $token, PActions::REGISTER, time(), Util::getIP(), null, $cpuOnly, '');
 
     if (SConfig::getInstance()->getVal(DConfig::VOUCHER_DELETION) == 0) {
-        Factory::getRegVoucherFactory()->delete($voucher);
+      Factory::getRegVoucherFactory()->delete($voucher);
     }
 
     try {
-        $agent = Factory::getAgentFactory()->save($agent);
+      $agent = Factory::getAgentFactory()->save($agent);
     }
     catch (Exception $e) {
       DServerLog::log(DServerLog::ERROR, 'Saving of agent failed!', [$agent]);
@@ -79,20 +79,20 @@ final class RegisterAgentAction implements AgentAction {
     }
 
     if ($agent === null) {
-        DServerLog::log(DServerLog::ERROR, 'Saving of agent failed!', [$agent]);
-        return $this->error($response, PActions::REGISTER, 'Could not register you to server: Saving failed!');
+      DServerLog::log(DServerLog::ERROR, 'Saving of agent failed!', [$agent]);
+      return $this->error($response, PActions::REGISTER, 'Could not register you to server: Saving failed!');
     }
 
-      $payload = new DataSet([DPayloadKeys::AGENT => $agent]);
-      NotificationHandler::checkNotifications(DNotificationType::NEW_AGENT, $payload);
-      DServerLog::log(DServerLog::INFO, 'Registered new agent', [$agent]);
+    $payload = new DataSet([DPayloadKeys::AGENT => $agent]);
+    NotificationHandler::checkNotifications(DNotificationType::NEW_AGENT, $payload);
+    DServerLog::log(DServerLog::INFO, 'Registered new agent', [$agent]);
 
-      $accessGroup = AccessUtils::getOrCreateDefaultAccessGroup();
-      $accessGroupAgent = new AccessGroupAgent(null, $accessGroup->getId(), $agent->getId());
-      Factory::getAccessGroupAgentFactory()->save($accessGroupAgent);
-      DServerLog::log(DServerLog::INFO, 'Assigned agent to access group', [$agent, $accessGroup]);
+    $accessGroup = AccessUtils::getOrCreateDefaultAccessGroup();
+    $accessGroupAgent = new AccessGroupAgent(null, $accessGroup->getId(), $agent->getId());
+    Factory::getAccessGroupAgentFactory()->save($accessGroupAgent);
+    DServerLog::log(DServerLog::INFO, 'Assigned agent to access group', [$agent, $accessGroup]);
 
-      return $this->success($response, PActions::REGISTER, [
+    return $this->success($response, PActions::REGISTER, [
           PResponseRegister::TOKEN => $token,
       ]);
   }

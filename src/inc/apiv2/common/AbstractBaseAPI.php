@@ -381,7 +381,6 @@ abstract class AbstractBaseAPI {
     $this->identity = $identity;
   }
 
-
   /**
    * @throws HttpError
    */
@@ -927,7 +926,6 @@ abstract class AbstractBaseAPI {
         ];
       }
     }
-
 
     $newObject = [
       "type" => $this->getObjectTypeName($obj),
@@ -1845,7 +1843,6 @@ abstract class AbstractBaseAPI {
     }
   }
 
-
   /*
    * Return requested parameter, prioritize query parameter over inline payload parameter
    */
@@ -1858,7 +1855,6 @@ abstract class AbstractBaseAPI {
 
     return null;
   }
-
 
   /*
    * Return requested parameter, prioritize query parameter over inline payload parameter

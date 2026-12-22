@@ -29,7 +29,6 @@ class CrackerBinaryTypeAPI extends AbstractModelAPI {
     return CrackerBinaryType::class;
   }
 
-
   public static function getToManyRelationships(): array {
     return [
       'crackerVersions' => [
@@ -74,7 +73,6 @@ class CrackerBinaryTypeAPI extends AbstractModelAPI {
     $binaryType = CrackerUtils::createBinaryType($data[CrackerBinaryType::TYPE_NAME]);
     return $binaryType->getId();
   }
-
 
   /**
    * @param CrackerBinaryType $object

@@ -1152,7 +1152,6 @@ final class CrackerUtilsTest extends TestBase {
     CrackerUtils::deleteBinary($binary->getId());
   }
 
-
   // Verifies that storeLocalCopy() throws HttpError when rename() fails,
   // and that the temporary file is cleaned up.
   public function testStoreLocalCopyThrowsHttpErrorOnRenameFailure(): void {

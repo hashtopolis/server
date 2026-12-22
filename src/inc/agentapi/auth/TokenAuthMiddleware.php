@@ -49,29 +49,29 @@ final class TokenAuthMiddleware implements MiddlewareInterface {
    * @throws Exception
    */
   public function process(Request $request, RequestHandler $handler): ResponseInterface {
-        $body = $request->getParsedBody();
-        $action = is_array($body) ? ($body[PQuery::ACTION] ?? null) : null;
+    $body = $request->getParsedBody();
+    $action = is_array($body) ? ($body[PQuery::ACTION] ?? null) : null;
 
     if (in_array($action, self::NO_AUTH_ACTIONS, true)) {
-        return $handler->handle($request);
+      return $handler->handle($request);
     }
 
     if ($action === null || ActionRegistry::getHandler($action) === null) {
-        return $handler->handle($request);
+      return $handler->handle($request);
     }
 
-        $token = is_array($body) ? ($body[PQuery::TOKEN] ?? null) : null;
+    $token = is_array($body) ? ($body[PQuery::TOKEN] ?? null) : null;
     if ($token === null) {
-        return AgentErrorHandler::errorResponse($action, 'Invalid token!');
+      return AgentErrorHandler::errorResponse($action, 'Invalid token!');
     }
 
-        $qF = new QueryFilter(Agent::TOKEN, $token, '=');
-        $agent = Factory::getAgentFactory()->filter([Factory::FILTER => [$qF]], true);
+    $qF = new QueryFilter(Agent::TOKEN, $token, '=');
+    $agent = Factory::getAgentFactory()->filter([Factory::FILTER => [$qF]], true);
     if ($agent === null) {
-        DServerLog::log(DServerLog::WARNING, 'Agent from ' . Util::getIP() . ' sent invalid token!');
-        return AgentErrorHandler::errorResponse($action, 'Invalid token!');
+      DServerLog::log(DServerLog::WARNING, 'Agent from ' . Util::getIP() . ' sent invalid token!');
+      return AgentErrorHandler::errorResponse($action, 'Invalid token!');
     }
 
-        return $handler->handle($request->withAttribute(AgentAction::AGENT_ATTRIBUTE, $agent));
+    return $handler->handle($request->withAttribute(AgentAction::AGENT_ATTRIBUTE, $agent));
   }
 }

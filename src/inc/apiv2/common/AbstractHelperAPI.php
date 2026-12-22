@@ -133,7 +133,6 @@ abstract class AbstractHelperAPI extends AbstractBaseAPI {
       return $response->withStatus(204);
     }
 
-
     /* Successful executed action of create */
     if (is_object($newObject)) {
       $apiClass = new ($this->container->get('classMapper')->get($newObject::class))($this->container);

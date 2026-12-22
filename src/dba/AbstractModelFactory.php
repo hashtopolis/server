@@ -1240,7 +1240,6 @@ abstract class AbstractModelFactory {
     if (array_key_exists(Factory::UPDATE, $options)) {
       $query = $query . " SET ";
 
-
       $updateOptions = $options[Factory::UPDATE];
       if (!is_array($updateOptions)) {
         $updateOptions = array($updateOptions);
