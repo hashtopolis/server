@@ -222,4 +222,28 @@ final class ApiUtilsTest extends TestBase {
     $this->expectExceptionMessage("Invalid API group ID!");
     ApiUtils::createKey($user->getId(), 9999);
   }
+
+  /*
+   * Verifies that deleteKey() successfully deletes an existing API key.
+   */
+  public function testDeleteKeySuccess(): void {
+    $user = $this->createUser('test-user');
+    $group = $this->createDatabaseObject(Factory::getApiGroupFactory(), new ApiGroup(null, '{}', 'test-group'));
+    $key = $this->createDatabaseObject(Factory::getApiKeyFactory(), new ApiKey(null, time(), time() + 3600, 'test-access-key', 0, $user->getId(), $group->getId()));
+    $keyId = $key->getId();
+
+    ApiUtils::deleteKey($keyId);
+
+    $reloaded = Factory::getApiKeyFactory()->get($keyId);
+    $this->assertNull($reloaded);
+  }
+
+  /*
+   * Verifies that deleteKey() throws an exception when an invalid key ID is provided.
+   */
+  public function testDeleteKeyInvalidId(): void {
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("Invalid API key ID!");
+    ApiUtils::deleteKey(9999);
+  }
 }
