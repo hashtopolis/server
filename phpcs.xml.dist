@@ -93,7 +93,7 @@
                 <element value="T_MINUS"/>
                 <element value="T_MULTIPLY"/>
                 <element value="T_DIVIDE"/>
-                <element value="T_MODULOUS"/>
+                <element value="T_MODULUS"/>
                 <element value="T_POW"/>
                 <element value="T_INSTANCEOF"/>
                 <element value="T_IS_EQUAL"/>
@@ -104,7 +104,6 @@
                 <element value="T_IS_GREATER_OR_EQUAL"/>
                 <element value="T_SPACESHIP"/>
                 <element value="T_OPEN_SHORT_ARRAY"/>
-                <element value="T_OPEN_SHORT_LIST"/>
             </property>
         </properties>
     </rule>
