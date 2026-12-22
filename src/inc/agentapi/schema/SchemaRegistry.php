@@ -220,7 +220,7 @@ final class SchemaRegistry {
           ],
 
           PActions::SEND_KEYSPACE => [
-              'summary' => 'Report the measured keyspace for a task',
+              'summary' => 'Deprecated: the server calculates the keyspace of tasks itself, a reported keyspace is rejected',
               'request' => [
                   PQuery::TOKEN                  => ['type' => 'string',  'required' => true, 'description' => 'Agent authentication token'],
                   PQuerySendKeyspace::TASK_ID    => ['type' => 'integer', 'required' => true, 'description' => 'Task ID'],

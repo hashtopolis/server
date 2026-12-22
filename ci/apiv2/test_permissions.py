@@ -480,9 +480,7 @@ class PermissionsTest(BaseTest):
         dummy_agent.get_chunk()
         while dummy_agent.chunk['status'] != 'OK':
             status = dummy_agent.chunk['status']
-            if status == 'keyspace_required':
-                dummy_agent.send_keyspace(keyspace=56800)
-            elif status == 'benchmark':
+            if status == 'benchmark':
                 dummy_agent.send_benchmark()
             else:
                 raise AssertionError(f'Unexpected chunk status: {status}')

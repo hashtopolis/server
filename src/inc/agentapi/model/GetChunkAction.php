@@ -37,9 +37,11 @@ use Slim\Psr7\Response;
  * PSR-7 controller for the ``getChunk`` action.
  *
  * Core chunk-dispatch logic.  Returns one of several ``status`` values:
- * ``health_check``, ``keyspace_required``, ``benchmark``, ``fully_dispatched``,
- * or ``OK`` (with chunkId, skip, length).  Uses a file lock to ensure only one
- * agent at a time creates chunks for a given task.
+ * ``health_check``, ``benchmark``, ``fully_dispatched`` or ``OK`` (with
+ * chunkId, skip, length).  ``keyspace_required`` is never sent anymore: the
+ * server calculates the keyspace of tasks itself, a task whose keyspace is not
+ * known yet is answered with ``fully_dispatched``.  Uses a file lock to ensure
+ * only one agent at a time creates chunks for a given task.
  */
 final class GetChunkAction implements AgentAction {
     use AgentResponseTrait;
@@ -81,10 +83,13 @@ final class GetChunkAction implements AgentAction {
         return $this->error($response, PActions::GET_CHUNK, 'You are not assigned to this task!');
     }
 
-    if ($task->getKeyspace() == 0) {
-        DServerLog::log(DServerLog::TRACE, 'Need to measure keyspace!', [$agent, $task]);
+    if (!TaskUtils::isKeyspaceKnown($task)) {
+        // the keyspace is calculated by the server, agents never measure it: the
+        // agent drops the task and asks for a new one, it gets this task again
+        // once the keyspace is known
+        DServerLog::log(DServerLog::TRACE, 'Keyspace of the task is not calculated yet!', [$agent, $task]);
         return $this->success($response, PActions::GET_CHUNK, [
-            PResponseGetChunk::CHUNK_STATUS => PValuesChunkType::KEYSPACE_REQUIRED,
+            PResponseGetChunk::CHUNK_STATUS => PValuesChunkType::FULLY_DISPATCHED,
         ]);
     }
 

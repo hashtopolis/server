@@ -29,6 +29,7 @@ use Hashtopolis\inc\apiv2\helper\ImportFileHelperAPI;
 use Hashtopolis\inc\apiv2\helper\MaskSupertaskBuilderHelperAPI;
 use Hashtopolis\inc\apiv2\helper\PurgeTaskHelperAPI;
 use Hashtopolis\inc\apiv2\helper\RebuildChunkCacheHelperAPI;
+use Hashtopolis\inc\apiv2\helper\RecalculateKeyspaceHelperAPI;
 use Hashtopolis\inc\apiv2\helper\RecomputeFileChecksumHelperAPI;
 use Hashtopolis\inc\apiv2\helper\RecountFileLinesHelperAPI;
 use Hashtopolis\inc\apiv2\helper\RescanCrackerBinaryHelperAPI;
@@ -144,6 +145,7 @@ final class ApiRegistry {
     MaskSupertaskBuilderHelperAPI::class,
     PurgeTaskHelperAPI::class,
     RebuildChunkCacheHelperAPI::class,
+    RecalculateKeyspaceHelperAPI::class,
     RecomputeFileChecksumHelperAPI::class,
     RecountFileLinesHelperAPI::class,
     RescanCrackerBinaryHelperAPI::class,

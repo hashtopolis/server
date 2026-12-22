@@ -379,9 +379,7 @@ class TaskTest(BaseTest):
         # Satisfy keyspace/benchmark requests until a real chunk is dispatched
         while dummy_agent.chunk['status'] != 'OK':
             status = dummy_agent.chunk['status']
-            if status == 'keyspace_required':
-                dummy_agent.send_keyspace(keyspace=56800)
-            elif status == 'benchmark':
+            if status == 'benchmark':
                 dummy_agent.send_benchmark()
             dummy_agent.get_chunk()
 
@@ -408,9 +406,7 @@ class TaskTest(BaseTest):
         dummy_agent.get_chunk()
         while dummy_agent.chunk['status'] != 'OK':
             status = dummy_agent.chunk['status']
-            if status == 'keyspace_required':
-                dummy_agent.send_keyspace(keyspace=56800)
-            elif status == 'benchmark':
+            if status == 'benchmark':
                 dummy_agent.send_benchmark()
             dummy_agent.get_chunk()
 

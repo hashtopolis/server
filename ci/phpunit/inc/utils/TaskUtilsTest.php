@@ -561,9 +561,10 @@ final class TaskUtilsTest extends TestBase {
     $crackerBinary = $this->createCrackerBinary($crackerBinaryType, $accessGroup->getId());
 
     $high = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
-    $high = Factory::getTaskFactory()->mset($high, [Task::PRIORITY => 10, Task::MAX_AGENTS => 0]);
+    // agents only get tasks whose keyspace the server already calculated
+    $high = Factory::getTaskFactory()->mset($high, [Task::PRIORITY => 10, Task::MAX_AGENTS => 0, Task::KEYSPACE => 1000]);
     $low = $this->createTask($taskWrapper, $crackerBinary, $crackerBinaryType);
-    $low = Factory::getTaskFactory()->mset($low, [Task::PRIORITY => 5, Task::MAX_AGENTS => 0]);
+    $low = Factory::getTaskFactory()->mset($low, [Task::PRIORITY => 5, Task::MAX_AGENTS => 0, Task::KEYSPACE => 1000]);
 
     $agents = [];
     foreach (["a", "b", "c"] as $name) {
@@ -659,6 +660,20 @@ final class TaskUtilsTest extends TestBase {
 
     $this->assertTrue(TaskUtils::isSaturatedByOtherAgents($f["high"], $f["agents"]["b"]));
     $this->assertFalse(TaskUtils::isSaturatedByOtherAgents($f["low"], $f["agents"]["b"]));
+  }
+
+  /**
+   * A task whose keyspace was not calculated by the server yet is never
+   * offered to an agent, the other tasks of the wrapper still are.
+   *
+   * @return void
+   * @throws Exception
+   */
+  public function testGetBestTaskSkipsTaskWithoutKeyspace(): void {
+    $f = $this->createSupertaskFixtures(0);
+    Factory::getTaskFactory()->set($f["high"], Task::KEYSPACE, 0);
+
+    $this->assertEquals([$f["low"]->getId()], $this->candidateTaskIds($f["agents"]["a"], $f["taskWrapper"]));
   }
 
   /**

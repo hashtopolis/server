@@ -364,6 +364,8 @@ class TaskHandler implements Handler {
     }
     Factory::getAgentFactory()->getDB()->commit();
 
+    TaskUtils::scheduleKeyspaceCalculation($task);
+
     $payload = new DataSet(array(DPayloadKeys::TASK => $task));
     NotificationHandler::checkNotifications(DNotificationType::NEW_TASK, $payload);
 

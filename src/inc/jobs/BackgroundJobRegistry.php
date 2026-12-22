@@ -3,6 +3,7 @@
 namespace Hashtopolis\inc\jobs;
 
 use Hashtopolis\inc\defines\DBackgroundJobType;
+use Hashtopolis\inc\jobs\handlers\CalculateKeyspaceJob;
 use Hashtopolis\inc\jobs\handlers\ChecksumFileJob;
 use Hashtopolis\inc\jobs\handlers\CleaningJob;
 use Hashtopolis\inc\jobs\handlers\RecountFileJob;
@@ -15,6 +16,7 @@ class BackgroundJobRegistry {
     DBackgroundJobType::SCAN_CRACKER => ScanCrackerJob::class,
     DBackgroundJobType::CHECKSUM_FILE => ChecksumFileJob::class,
     DBackgroundJobType::CLEANING => CleaningJob::class,
+    DBackgroundJobType::CALCULATE_KEYSPACE => CalculateKeyspaceJob::class,
   ];
 
   /**

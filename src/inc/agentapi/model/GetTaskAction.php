@@ -86,6 +86,11 @@ final class GetTaskAction implements AgentAction {
           return $this->noTask($response);
       }
         $currentTask = Factory::getTaskFactory()->get($assignment->getTaskId());
+      if ($currentTask === null || !TaskUtils::isKeyspaceKnown($currentTask)) {
+          DServerLog::log(DServerLog::TRACE, 'No best task available and current assigned task does not exist or has no keyspace yet', [$agent]);
+          Factory::getAssignmentFactory()->delete($assignment);
+          return $this->noTask($response);
+      }
         $currentTask = TaskUtils::checkTask($currentTask);
       if ($currentTask === null) {
           DServerLog::log(DServerLog::TRACE, 'No best task available and current assigned task is fullfilled', [$agent]);
@@ -104,6 +109,10 @@ final class GetTaskAction implements AgentAction {
         $currentTask = Factory::getTaskFactory()->get($assignment->getTaskId());
       if ($currentTask === null) {
           DServerLog::log(DServerLog::TRACE, 'Current task does not exist anymore, send new one', [$agent, $task]);
+          return $this->sendTask($response, $agent, $task, $assignment);
+      }
+      if (!TaskUtils::isKeyspaceKnown($currentTask)) {
+          DServerLog::log(DServerLog::TRACE, 'Current task has no keyspace yet, send new one', [$agent, $task]);
           return $this->sendTask($response, $agent, $task, $assignment);
       }
         $currentTask = TaskUtils::checkTask($currentTask);
