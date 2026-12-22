@@ -105,7 +105,6 @@ final class TaskWrapperUtilsTest extends TestBase {
   public function testUpdatePrioritySupertaskSuccess(): void {
     $taskWrapperHelper = $this->createTaskWrapperHelper(true, DTaskTypes::SUPERTASK);
     $user = $taskWrapperHelper['user'];
-    $group =  $taskWrapperHelper['accessGroup'];
     $taskWrapper = $taskWrapperHelper['taskWrapper'];
 
     $priority = 10;
