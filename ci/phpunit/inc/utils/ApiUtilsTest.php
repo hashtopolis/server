@@ -246,4 +246,43 @@ final class ApiUtilsTest extends TestBase {
     $this->expectExceptionMessage("Invalid API key ID!");
     ApiUtils::deleteKey(9999);
   }
+
+  /*
+   * Verifies that createGroup() successfully creates a new API group with default permissions.
+   */
+  public function testCreateGroupSuccess(): void {
+    $name = 'test-group-unique';
+    ApiUtils::createGroup($name);
+
+    $qF = new QueryFilter(ApiGroup::NAME, $name, "=");
+    $groups = Factory::getApiGroupFactory()->filter([Factory::FILTER => $qF]);
+
+    $this->assertNotEmpty($groups);
+    $group = current($groups);
+    $this->assertEquals($name, $group->getName());
+    $this->assertEquals('{}', $group->getPermissions());
+
+    // Manually clean up group to prevent duplicates or pollution, as ApiUtils::createGroup bypasses TestBase tracking.
+    Factory::getApiGroupFactory()->delete($group);
+  }
+
+  /*
+   * Verifies that createGroup() correctly encodes special characters in the group name.
+   */
+  public function testCreateGroupHtmlEncoding(): void {
+    $name = 'test <group> & "quotes"';
+    $expectedName = htmlentities($name, ENT_QUOTES, "UTF-8");
+    
+    ApiUtils::createGroup($name);
+
+    $qF = new QueryFilter(ApiGroup::NAME, $expectedName, "=");
+    $groups = Factory::getApiGroupFactory()->filter([Factory::FILTER => $qF]);
+
+    $this->assertNotEmpty($groups);
+    $group = current($groups);
+    $this->assertEquals($expectedName, $group->getName());
+
+    // Manually clean up group to prevent duplicates or pollution, as ApiUtils::createGroup bypasses TestBase tracking.
+    Factory::getApiGroupFactory()->delete($group);
+  }
 }
