@@ -25,7 +25,7 @@ session_start();
 require_once(dirname(__FILE__) . "/include.php");
 
 // create directories if not exists and ensure they are writeable
-foreach (StartupConfig::getInstance()->getDirectories() as $name => $path) {
+foreach (StartupConfig::getInstance()->getDirectories() as $path) {
   if (!file_exists($path)) {
     if (mkdir($path) === false) {
       echo "Unable to create directory '$path'!\n";

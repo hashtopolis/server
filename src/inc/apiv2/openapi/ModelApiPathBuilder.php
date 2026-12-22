@@ -968,7 +968,7 @@ class ModelApiPathBuilder {
   private function makeExpandables($class, $container): array {
     $properties = [];
     $expandables = array_merge($class->getToOneRelationships(), $class->getToManyRelationships());
-    foreach ($expandables as $expand => $expandVal) {
+    foreach ($expandables as $expandVal) {
       $expandClass = $expandVal["relationType"];
       $expandApiClass = new ($container->get('classMapper')->get($expandClass))($container);
       $nameParts = explode('\\', get_class($expandApiClass));

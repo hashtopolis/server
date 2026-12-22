@@ -393,7 +393,6 @@ else if (isset($_GET['new'])) {
   }
 
   UI::add('accessGroups', AccessUtils::getAccessGroupsOfUser(Login::getInstance()->getUser()));
-  $accessGroupIds = Util::arrayOfIds(UI::get('accessGroups'));
 
   UI::add('orig', $orig);
   UI::add('copy', $copy);

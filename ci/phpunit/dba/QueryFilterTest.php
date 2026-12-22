@@ -190,7 +190,7 @@ final class QueryFilterTest extends TestBase {
   public function testFilterWithColumnFilter(): void {
     $testId = uniqid();
     $ht1 = $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht1_' . $testId, 10, 0));
-    $ht2 = $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht2_' . $testId, 1, 0));
+    $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht2_' . $testId, 1, 0));
     $ht3 = $this->createDatabaseObject(Factory::getHashTypeFactory(), new HashType(null, 'ht3_' . $testId, 7, 0));
 
     $lF = new LikeFilter(HashType::DESCRIPTION, '%' . $testId);

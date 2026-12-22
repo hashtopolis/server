@@ -427,8 +427,8 @@ final class JoinAggregationFilterTest extends TestBase {
     $taskDone = $this->createTaskWithKeyspace($wrapper, 100);
     $this->createChunkWithProgress($taskDone, 0, 100);
 
-    $taskPending = $this->createTaskWithKeyspace($wrapper, 200);
-    // No chunks for $taskPending — it has not started yet
+    $this->createTaskWithKeyspace($wrapper, 200);
+    // No chunks for the pending task — it has not started yet
 
     $qF  = new ContainFilter(Task::TASK_WRAPPER_ID, [$wrapper->getId()]);
     $jF  = new JoinFilter(

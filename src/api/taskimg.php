@@ -93,9 +93,7 @@ if ($taskWrapper->getTaskType() == DTaskTypes::SUPERTASK && isset($_GET['superta
   }
 }
 else {
-  $progress = $task->getKeyspaceProgress();
   $keyspace = max($task->getKeyspace(), 1);
-  $taskId = $task->getId();
 
   //load chunks
   $qF = new QueryFilter(Task::TASK_ID, $task->getId(), "=");

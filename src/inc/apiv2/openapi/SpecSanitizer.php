@@ -91,7 +91,7 @@ class SpecSanitizer {
             if (!is_array($responseObj) || !isset($responseObj['content'])) {
               continue;
             }
-            foreach ($responseObj['content'] as $mediaType => &$mediaObj) {
+            foreach ($responseObj['content'] as &$mediaObj) {
               // Fix: Empty media type object
               if (is_array($mediaObj) && empty($mediaObj)) {
                 $mediaObj = ["schema" => ["type" => "object"]];
@@ -108,7 +108,7 @@ class SpecSanitizer {
 
         // Fix: Also for requestBody content
         if (isset($operation['requestBody']['content'])) {
-          foreach ($operation['requestBody']['content'] as $mediaType => &$mediaObj) {
+          foreach ($operation['requestBody']['content'] as &$mediaObj) {
             if (is_array($mediaObj) && empty($mediaObj)) {
               $mediaObj = ["schema" => ["type" => "object"]];
             }

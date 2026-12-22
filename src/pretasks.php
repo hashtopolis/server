@@ -74,18 +74,14 @@ else if (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAcc
   Menu::get()->setActive("tasks_prenew");
 
   UI::add('accessGroups', AccessUtils::getAccessGroupsOfUser(Login::getInstance()->getUser()));
-  $accessGroupIds = Util::arrayOfIds(UI::get('accessGroups'));
 
-  $orig = 0;
   $origTask = null;
   $origType = 0;
-  $hashlistId = 0;
   $copy = null;
   if (isset($_GET["copy"])) {
     //copied from a task
     $copy = Factory::getPretaskFactory()->get($_GET['copy']);
     if ($copy != null) {
-      $orig = $copy->getId();
       $origTask = clone $copy;
       $origType = 2;
       $copy->setId(0);
@@ -103,7 +99,6 @@ else if (isset($_GET['new']) && AccessControl::getInstance()->hasPermission(DAcc
   else if (isset($_GET['copyTask'])) {
     $copy = Factory::getTaskFactory()->get($_GET['copyTask']);
     if ($copy != null) {
-      $orig = $copy->getId();
       $origType = 1;
       $origTask = $copy;
       $copy = PretaskUtils::getFromTask($copy);

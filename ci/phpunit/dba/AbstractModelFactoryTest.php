@@ -1576,7 +1576,7 @@ final class AbstractModelFactoryTest extends TestBase {
    * @throws Exception
    */
   public function testJoinAggregationFilterWithJoinTableFilter(): void {
-    [$task] = $this->setupTaskWithChunks([10, 20, 30]);
+    $this->setupTaskWithChunks([10, 20, 30]);
 
     $qF = new QueryFilter(Chunk::CHECKPOINT, 20, ">=", Factory::getChunkFactory());
     $jF = new JoinFilter(Factory::getChunkFactory(), Task::TASK_ID, Chunk::TASK_ID);
@@ -1648,7 +1648,7 @@ final class AbstractModelFactoryTest extends TestBase {
    * @throws Exception
    */
   public function testJoinAggregationFilterEmptyResult(): void {
-    [$task] = $this->setupTaskWithChunks([10]);
+    $this->setupTaskWithChunks([10]);
 
     $qF = new QueryFilter(Task::TASK_ID, 999999999, "=");
     $jF = new JoinFilter(Factory::getChunkFactory(), Task::TASK_ID, Chunk::TASK_ID);
