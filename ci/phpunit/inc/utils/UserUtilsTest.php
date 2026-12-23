@@ -121,29 +121,15 @@ final class UserUtilsTest extends TestBase {
    * Verifies that getUsers() returns all users present in the database.
    */
   public function testGetUsers(): void {
-    $username1 = $this->uniqueUsername('user1');
-
-    // Create users using the factory to avoid the side effects of UserUtils::createUser (like mailing)
-    $user1 = new User(null, $username1, $username1 . '@example.com', 'hash', 'salt', 1, 1, 0, time(), 3600, 1);
-
-    Factory::getUserFactory()->save($user1);
-
-    $this->registerDatabaseObject(Factory::getUserFactory(), $user1);
+    $newUser1 = $this->createUser('user1');
+    $newUser2 = $this->createUser('user2');
 
     $usersDatabase = UserUtils::getUsers();
 
     $this->assertIsArray($usersDatabase);
-    $this->assertGreaterThanOrEqual(1, count($usersDatabase));
+    $this->assertGreaterThanOrEqual(2, count($usersDatabase));
 
-    // Verify our created users are in the list
-    $foundUser = false;
-    foreach ($usersDatabase as $u) {
-      if ($u->getId() === $user1->getId()) {
-        $foundUser = true;
-        break;
-      }
-    }
-
-    $this->assertTrue($foundUser, "User 1 should be present in the user list");
+    $this->assertContainsEquals($newUser1, $usersDatabase, "New user 1 should be present in the user list");
+    $this->assertContainsEquals($newUser2, $usersDatabase, "New user 2 should be present in the user list");
   }
 }
