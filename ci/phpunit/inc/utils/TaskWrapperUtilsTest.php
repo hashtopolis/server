@@ -24,6 +24,7 @@ final class TaskWrapperUtilsTest extends TestBase {
    * Saves the current backend URL and sets it to a known value to ensure
    * consistent behavior across API tests.
    */
+  #[Override]
   protected function setUp(): void {
     parent::setUp();
     $this->savedBackendUrl = getenv('HASHTOPOLIS_BACKEND_URL');

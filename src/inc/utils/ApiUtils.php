@@ -12,6 +12,8 @@ use Hashtopolis\inc\HTException;
 use Hashtopolis\inc\Util;
 
 class ApiUtils {
+  public const KEY_LENGTH = 30;
+
   /**
    * @param int $groupId
    * @param array $perm
@@ -100,7 +102,7 @@ class ApiUtils {
 
     do {
       // generate a unique key
-      $accessKey = Util::randomString(30);
+      $accessKey = Util::randomString(ApiUtils::KEY_LENGTH);
       $qF = new QueryFilter(ApiKey::ACCESS_KEY, $accessKey, "=");
       $count = Factory::getApiKeyFactory()->countFilter([Factory::FILTER => $qF]);
     } while ($count > 0);
