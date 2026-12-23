@@ -34,6 +34,18 @@ When submitting a pull request that includes database migration scripts, adhere 
 
 - **Timestamp ordering** — Right before a PR with new migration scripts is merged, the script file names must be updated to reflect the actual merge date prefix. This ensures correct ordering across concurrent PRs. Commit this rename into the PR branch before merging.
 
+## Running migrations by hand (dev container)
+
+`src/inc/startup/setup.php` runs the migrations on every container start, and a migration that cannot be applied aborts the setup, which stops the container from coming up at all. That is the right behaviour for a deployment and a nuisance during development: switching to a branch with a different set of migrations leaves a version in `_sqlx_migrations` that the source no longer has, and SQL run against the database by hand collides with what a migration wants to do.
+Set `HASHTOPOLIS_MIGRATIONS_ENABLE=0` in `.devcontainer/.env` (gitignored, already read by the devcontainer compose files), then recreate the devcontainer to apply the environment change. The container then starts without touching the migration history. Run migrations when the database is in a state they can be applied to again, either by removing the setting and recreating the devcontainer again (a restart alone retains the old environment), or with `sqlx` directly:
+
+```bash
+docker exec -w /var/www/html/src hashtopolis-server-dev \
+  sqlx migrate run --source migrations/mysql/ -D mysql://hashtopolis:hashtopolis@hashtopolis-db-dev:3306/hashtopolis
+```
+
+A database which has no schema yet is migrated regardless of the setting — the initial setup writes to tables only the migrations create, so a fresh container always comes up usable. The setting is deliberately not offered in the production compose files: a server running against an out-of-date schema fails in ways that are much harder to read than a failed migration.
+
 ## Xdebug installation (dev container)
 
 The dev Docker image (`hashtopolis-server-dev`) installs xdebug via [PIE](https://github.com/php/pie) (PHP Installer for Extensions), which is the official replacement for the now-deprecated PECL.
