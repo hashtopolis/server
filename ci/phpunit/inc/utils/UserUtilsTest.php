@@ -132,4 +132,17 @@ final class UserUtilsTest extends TestBase {
     $this->assertContainsEquals($newUser1, $usersDatabase, "New user 1 should be present in the user list");
     $this->assertContainsEquals($newUser2, $usersDatabase, "New user 2 should be present in the user list");
   }
+
+  /**
+   * Verifies that deleteUser() throws an exception when a user tries to delete themselves.
+   *
+   * @throws Exception
+   */
+  public function testDeleteUserSelfThrowsException(): void {
+    $user = $this->createUser('self-delete');
+
+    $this->expectException(HTException::class);
+    $this->expectExceptionMessage("You cannot delete yourself!");
+    UserUtils::deleteUser($user->getId(), $user);
+  }
 }
